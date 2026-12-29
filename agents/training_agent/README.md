@@ -57,10 +57,12 @@ The table shows the most games that a training has won so far, after each round.
 | Random | 8 | 25 | 28 | 43 | 49 |
 | Optuna (TPE) | 8 | 28 | 42 | 61 | 78 |
 | Language model | 8 | 40 | 62 | 74 | 84 |
+| Language model, repaired | 8 | 41 | 60 | 68 | 72 |
 <!-- end:rounds -->
 
 The language model leads after every round. It is ahead already in round 1, before it has seen a single result.
 Optuna starts near the random planner and catches up: after round 4 it is 6 games behind.
+The last row belongs to a second run of the language model. Section 5 explains it.
 
 The notes show how the model decides. In one search, a training won 88 games, the most of that search.
 The model did not choose it: "it is a one-seed result and the stated seed-to-seed noise is about 10 wins".
@@ -79,22 +81,22 @@ My guess: all planners lose games here, and the order stays the same.
 | Random | 49 % | **44.3 %** | 22.1 to 69.9 % |  | 0.032 |
 | Optuna (TPE) | 78 % | **67.9 %** | 21.1 to 84.1 % | 0.032 |  |
 | Language model | 83 % | **79.6 %** | 71.7 to 83.3 % | < 0.001 | 0.095 |
+| Language model, repaired | 69 % | **69.1 %** | 8.0 to 86.7 % | 0.052 | 0.909 |
+| Language model, all 16 searches | 76 % | **74.3 %** | 8.0 to 86.7 % | 0.002 | 0.506 |
 <!-- end:final -->
 
 ![Won games during the search and with new seeds](assets/planners.png)
 
-*Left: the best training so far, mean of 8 searches. Right: each dot is one search, and each line is the mean of its planner.*
+*Left: the best training so far, mean of 8 searches. Right: each dot is one search, and each line is the mean of its group. The number under each name is this mean.*
 
 `p` comes from an exact permutation test. It exchanges the names of the planners in all possible ways.
 `p` is the share of exchanges with a difference at least as large. Below 0.05, chance alone is an unlikely reason.
 
-All three planners lose games with new seeds, and the order stays the same.
+Look at the first three rows. All three planners lose games with new seeds, and the order stays the same.
 The language model beats the random planner. Its lead over Optuna is 12 points, but `p` is 0.095.
-Eight searches are too few to rule out chance, so I do not claim that it beats Optuna.
+Eight searches are too few to rule out chance. So I ran eight more, and the lead is gone: section 5 tells what happened.
 
-The planners differ in their bad cases. In this run, the worst search of the language model wins 72 %, and the worst of Optuna wins 21 %.
-One more search changed this picture. Section 5 tells what happened.
-
+Optuna has bad cases. Its worst search wins only 21 %.
 The reason is in the training curves. In 3 of the 24 final trainings of Optuna, the loss jumped and did not recover.
 In one of them it rose from 0.09 to 3.2 within 1,000 steps. These three policies won no game.
 Two final trainings of the random planner failed in the same way, and none of the language model.
@@ -108,15 +110,16 @@ Each of these recipes had won games in its search, where it ran with one seed on
 | Random | 0 s | 0 | 0 |
 | Optuna (TPE) | 0 s | 0 | 0 |
 | Language model | 1820 s | 80,210 | 0 |
+| Language model, repaired | 1321 s | 69,072 | 0 |
 <!-- end:cost -->
 
 The language model may write a recipe that is not allowed. [`recipe.py`](recipe.py) checks each recipe before a training starts.
-A refused recipe goes back to the model with the reason. In these 8 searches the model wrote no such recipe.
+A refused recipe goes back to the model with the reason. In 16 searches the model wrote no such recipe.
 
-The model thinks for 30 minutes in one search, while 8 searches share one GPU. The trainings of the same search take 5 minutes.
+The model thinks for 22 to 30 minutes in one search, while 8 searches share one GPU. The trainings of the same search take 5 minutes.
 So the plan takes most of the time here. With trainings of several hours, 30 minutes of planning would hardly count.
 
-### 5. A ninth search fails, and why
+### 5. A ninth search fails. Does the repair help?
 
 I tested this page from an empty home folder, with one search of Optuna and one of the language model.
 Optuna repeated its numbers exactly, in all 27 trainings. The language model planned other trainings than before, with the same seed.
@@ -127,17 +130,54 @@ The text had a limit of 600 characters. It stopped in the middle of a sentence: 
 The model finished this sentence in the next field, and wrote 10. Training 10 had won no game.
 The raw data is in [`results/newcomer.json`](results/newcomer.json).
 
-Three of the eight searches above also hit this limit. They named a good training, but by luck.
+Three of the first eight searches also hit this limit. They named a good training, but by luck.
 The repair is small: the model gives all numbers first, and writes its reasons after them. A test now checks this order.
 
-To judge the repair, I run all eight searches of the language model again.
+To judge the repair, I ran eight new searches of the language model.
 My guess, written before the run: the mean stays near 80 %, and no search ends below 60 %.
 
-### 6. The next question
+Both parts were wrong. No answer was cut any more, so the repair does its work.
+But the mean is 69.1 %, and two searches end at 51 % and 8 %. The other six win 76 to 87 %, like the first run.
+All 16 searches together win 74.3 %. That is better than the random planner (`p` = 0.002). A lead over Optuna is not proven (`p` = 0.506).
+The first eight searches had no bad case. So eight searches were too few to see that such cases exist.
 
-A recipe can work with one seed and fail with the next. So a search should test its best recipes with several seeds before it chooses.
-A limit on the size of the gradient could also stop the jump of the loss. [`train.py`](train.py) has no such limit yet.
-The next experiment gives all three planners both changes. My guess: Optuna gains the most, because it lost the most to failed trainings.
+### 6. Why did one search fail?
+
+The worst search tried 24 recipes. In 22 of them, the network was small: 2 layers with 256 numbers each.
+My first guess was that this network is the only reason. A test refuted it: with a larger network, the failed recipe won no game at all.
+
+So [`exchange.py`](exchange.py) takes the failed recipe and the best recipe of the eight searches. It exchanges their settings, one part at a time.
+Each number is the mean of 3 trainings with 500 games each.
+
+<!-- table:exchange -->
+| Exchanged | Value in the failed recipe | Value in the good recipe | Failed recipe with the good value | Good recipe with the failed value |
+| --- | --- | --- | --- | --- |
+| nothing |  |  | 8.0 % | 86.7 % |
+| learning rate | 0.003 | 0.001 | 4.7 % | 88.6 % |
+| batch | 1024 | 2048 | 11.5 % | 79.3 % |
+| network | 256 x 2 | 512 x 4 | 0.0 % | 29.9 % |
+| dropout | 0.2 | 0.1 | 13.3 % | 82.7 % |
+| noise | 0.05 | 0.02 | 7.8 % | 84.2 % |
+| horizon | 16 | 8 | 16.2 % | 81.6 % |
+| execute | 8 | 2 | 7.3 % | 76.4 % |
+| network and learning rate | 256 x 2, 0.003 | 512 x 4, 0.001 | 48.9 % | 42.7 % |
+<!-- end:exchange -->
+
+Read the last column first. The good recipe forgives most changes. Only the small network costs much: 86.7 % becomes 29.9 %.
+
+Now read the column before it. No single good setting saves the failed recipe, and the best of them reaches 16.2 %.
+The larger network alone makes it worse. With the learning rate of 0.003 its loss ends between 0.4 and 2.2. The good recipe ends at 0.04.
+The larger network and the lower learning rate together win 48.9 %.
+
+This is a trap for a planner that changes one thing at a time. The search tried a larger network twice, both times with weak other settings.
+It won 3 and 6 of 100 games, so the model wrote: "small 256/depth-2 still suffices". From there, no single step led out.
+
+### 7. The next question
+
+A planner should also try recipes that are far from its best one, and change several settings together.
+It should test its best recipes with several seeds before it chooses. A recipe can work with one seed and fail with the next.
+A limit on the size of the gradient could stop the jump of the loss. [`train.py`](train.py) has no such limit yet.
+The next experiment gives all three planners these changes. My guess: Optuna gains the most, because it lost the most to failed trainings.
 
 ## Core Architecture
 
@@ -149,7 +189,8 @@ The next experiment gives all three planners both changes. My guess: Optuna gain
 | [`train.py`](train.py) | one training and its games, one `result.json` |
 | [`searchers.py`](searchers.py) | the three planners |
 | [`search.py`](search.py) | the loop: plan, train on free GPUs, read the results |
-| [`luck.py`](luck.py) | experiment 1 |
+| [`luck.py`](luck.py) | the experiment of section 1 |
+| [`exchange.py`](exchange.py) | the experiment of section 6 |
 | [`report.py`](report.py) | the tables of this page from `results/` |
 
 The agent has no access to a shell. It can only fill in the settings of a recipe.
@@ -191,14 +232,25 @@ tpe-0 final: [386, 382, 384] of 500
 
 The last line is the judgment: the chosen recipe with 3 new seeds, 500 new games each.
 
-Repeat all experiments of this page, and write the tables. The run took 59 minutes on 4 H200 GPUs, for 680 trainings:
+Repeat all experiments of this page, and write the tables. The three runs took 59, 34 and 2 minutes on 4 H200 GPUs:
 
 ```bash
 export IMV_DATA="${IMV_DATA:-$HOME/imv_data}"
-RUN=all sbatch slurms/training_agent.sh                  # 24 searches and experiment 1
-python3 agents/training_agent/report.py collect "$IMV_DATA/training_agent/runs/all"
+RUN=all sbatch slurms/training_agent.sh                          # sections 1 to 4
+RUN=repaired sbatch slurms/training_agent.sh agent --repeats 8   # section 5
+RUN=exchange sbatch slurms/training_agent.sh exchange.py         # section 6
+```
+
+When the three jobs are done, copy their numbers into `results/`, write the tables and draw the picture:
+
+```bash
+export IMV_DATA="${IMV_DATA:-$HOME/imv_data}"
+runs="$IMV_DATA/training_agent/runs"
+python3 agents/training_agent/report.py collect "$runs/all"
+python3 agents/training_agent/report.py collect "$runs/repaired" repaired
+python3 agents/training_agent/report.py collect "$runs/exchange"
 python3 agents/training_agent/report.py
-pixi run python agents/training_agent/report.py chart             # the picture
+pixi run python agents/training_agent/report.py chart
 ```
 
 A run that stopped goes on when you start it again with the same `RUN`.

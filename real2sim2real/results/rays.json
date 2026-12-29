@@ -8,6 +8,22 @@
   {
    "how": "3DGUT rasterizes",
    "PSNR on hidden photos": 30.3,
+   "psnr_of_each_photo": [
+    31.07,
+    28.17,
+    29.52,
+    29.19,
+    30.66,
+    32.28,
+    30.6,
+    31.54,
+    29.17,
+    30.48,
+    29.09,
+    29.35,
+    32.04,
+    31.44
+   ],
    "one picture": "7 ms",
    "of that on the GPU (Nsight)": "5 ms",
    "training": "4 min"
@@ -15,6 +31,22 @@
   {
    "how": "3DGRT traces rays",
    "PSNR on hidden photos": 30.2,
+   "psnr_of_each_photo": [
+    31.24,
+    29.16,
+    28.7,
+    27.31,
+    29.5,
+    32.29,
+    30.98,
+    31.27,
+    29.56,
+    30.59,
+    28.46,
+    29.45,
+    31.99,
+    32.07
+   ],
    "one picture": "71 ms",
    "of that on the GPU (Nsight)": "68 ms",
    "training": "20 min"

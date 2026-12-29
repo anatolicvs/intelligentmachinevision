@@ -11,7 +11,7 @@ A splat is one big set of 3D Gaussians. Nothing in it says where the chair ends 
 
     python -m real2sim2real.scan_assets look SPLAT --out DIR [--up=-y] [--area X0,Y0,X1,Y1]
 
-`cut` and `name` need transformers and torchvision, the others gsplat and mujoco. Units: metres, kilograms, +z up, floor at 0.
+The environment `demo` runs all steps. docs/objects.md shows an example with its output. Units: metres, kilograms, +z up, floor at 0.
 Names, materials and masses are estimates. The volume from the scan limits each mass; a scale would be better.
 """
 from __future__ import annotations
@@ -323,6 +323,23 @@ def columns(Q, cell=COLUMN, gap=0.05, least=2) -> np.ndarray:
     return np.array(out)
 
 
+def board(x, cell=0.03, rough=0.02) -> np.ndarray:
+    """Points of a thing, with a flat and closed top if it has one, like a table. The scan is uneven there, and it has a hole under everything that stood on it."""
+    from scipy.ndimage import binary_fill_holes
+    org = x[:, :2].min(0)
+    ij = ((x[:, :2] - org) / cell).astype(int)
+    top = np.full(ij.max(0) + 1, -np.inf)
+    np.maximum.at(top, tuple(ij.T), x[:, 2])
+    height = np.median(top[np.isfinite(top)])
+    flat = np.abs(top - height) < rough
+    if flat.sum() < 0.7 * np.isfinite(top).sum():
+        return x
+    x = x.copy()
+    x[np.abs(x[:, 2] - height) < rough, 2] = height
+    holes = np.argwhere(binary_fill_holes(flat) & (top < height - rough))
+    return np.r_[x, np.c_[org + (holes + 0.5) * cell, np.full(len(holes), height)]]
+
+
 def first_role(row: dict) -> tuple[str, str]:
     """Only a complete, light, standing thing with a known material may move."""
     if "mass_kg" not in row:
@@ -354,6 +371,8 @@ class Scene:
             if z is None:
                 self.role[g] = ("fixed", "nothing below it in the scan")
             else:
+                x = x[x[:, 2] > min(z - 0.01, np.percentile(x[:, 2], 50))]                        # what lies below the ground is not part of the thing
+                self.rows[g]["size_m"] = np.ptp(np.percentile(x, [1, 99], axis=0), axis=0).round(3).tolist()
                 self.body[g] = (x, z)
 
     def ground(self, g, x, tree) -> float | None:
@@ -363,10 +382,14 @@ class Scene:
             return 0.0
         foot = x[x[:, 2] < low + 0.05, :2]
         mid = foot.mean(0)
-        i = np.array(tree.query_ball_point(mid, max(0.03, 0.6 * np.linalg.norm(foot - mid, axis=1).max())), int)
-        z = self.X[i[self.own[i] != g], 2]
-        z = z[(z > low - 0.06) & (z < low + 0.035)]
-        return float(np.percentile(z, 90)) if len(z) >= 15 else None
+        wide = np.linalg.norm(foot - mid, axis=1).max()
+        for reach, above, share in ((max(0.03, 0.6 * wide), 0.035, 90), (wide + 0.04, 0.05, 75)):    # below the thing, or beside it if no camera saw below
+            i = np.array(tree.query_ball_point(mid, reach), int)
+            z = self.X[i[self.own[i] != g], 2]
+            z = z[(z > low - 0.06) & (z < low + above)]
+            if len(z) >= 15:
+                return float(np.percentile(z, share))
+        return None
 
     def _shape(self, body, spec, g, x, friction) -> None:
         import mujoco
@@ -379,7 +402,7 @@ class Scene:
             spec.add_mesh(name=f"thing_{g}", file=f"thing_{g}.stl", maxhullvert=48)
             body.add_geom(type=mujoco.mjtGeom.mjGEOM_MESH, meshname=f"thing_{g}", mass=mass, friction=friction, condim=4, rgba=colour)
             return
-        b = columns(x, cell=0.03, gap=0.045, least=1)
+        b = columns(board(x), cell=0.03, gap=0.045, least=1)
         z0, z1 = b[:, 2] - b[:, 5], b[:, 2] + b[:, 5]
         z0 = np.where(z0 < z0.min() + 0.035, 0, z0)                                               # all feet end at one height
         b[:, 2], b[:, 5] = (z0 + z1) / 2, np.maximum((z1 - z0) / 2, 0.004)
@@ -506,6 +529,17 @@ def sheet(gaussians, who, assets, file, side=300, across=7) -> None:
     Image.fromarray(np.vstack([np.hstack(tiles[i:i + across]) for i in range(0, len(tiles), across)])).save(file)
 
 
+def best_view(X, own, ids, T) -> int:
+    """The number of the picture that shows most of these things, and among equals the closest one."""
+    middle, score = np.array([X[own == g].mean(0) for g in ids]), []
+    for M in T:
+        c = middle @ M[:3, :3].T + M[:3, 3]
+        front = c[:, 2] > 0.3
+        seen = front & (np.abs(c[:, :2] * FOCAL) < c[:, 2:] * [0.45 * W, 0.45 * H]).all(1)
+        score.append(seen.sum() + (1 / (1 + c[seen, 2].mean()) if seen.any() else 0))
+    return int(np.argmax(score))
+
+
 def film(gaussians, who, out: Path, T_cw, file, lift=0.3, seconds=7.0, fps=24) -> None:
     """Everything movable is lifted by hand, then the simulator lets it fall. The Gaussians follow their bodies."""
     import av
@@ -523,7 +557,8 @@ def film(gaussians, who, out: Path, T_cw, file, lift=0.3, seconds=7.0, fps=24) -
     steps = 0
     with av.open(str(file), "w") as video:
         stream = video.add_stream("libx264", rate=fps)
-        stream.width, stream.height, stream.codec_context.pix_fmt = W, H, "yuv420p"
+        c = stream.codec_context
+        c.width, c.height, c.pix_fmt = W, H, "yuv420p"
         for f in range(int(seconds * fps)):
             t = f / fps
             if t < 3.0:
@@ -559,7 +594,7 @@ def main() -> None:
     p.add_argument("--part", type=int, default=0, help="cut, name: this share of the work, one process per GPU")
     p.add_argument("--of", type=int, default=1)
     p.add_argument("--model", help="cut: SAM 2.1, name: Qwen3-VL; a Hub name or a folder")
-    p.add_argument("--view", type=int, nargs="*", help="show: numbers of the pictures to film from; without it, only the sheet")
+    p.add_argument("--view", type=int, nargs="*", help="show: numbers of the pictures to film from; without it, the picture that shows most of the things")
     a = p.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
@@ -587,9 +622,12 @@ def main() -> None:
     else:
         t, gaussians = np.load(a.out / "things.npz"), upright(a.splat, a.up)
         who = owners(gaussians, t["X"], t["own"])
-        sheet(gaussians, who, [r for r in json.loads((a.out / "assets.json").read_text()) if r["role"] == "movable"], a.out / "sheet.png")
-        for v in a.view or []:
-            film(gaussians, who, a.out, np.load(a.out / "views.npz")["T"][v], a.out / f"film_{v}.mp4")
+        movable = [r for r in json.loads((a.out / "assets.json").read_text()) if r["role"] == "movable"]
+        sheet(gaussians, who, movable, a.out / "sheet.png")
+        T = np.load(a.out / "views.npz")["T"]
+        for v in a.view or [best_view(t["X"], t["own"], [r["id"] for r in movable], T)]:
+            film(gaussians, who, a.out, T[v], a.out / f"film_{v}.mp4")
+            print(f"sheet.png and film_{v}.mp4")
     print(f"{a.step}: {time.time() - t0:.0f} s")
 
 

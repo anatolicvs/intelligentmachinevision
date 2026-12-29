@@ -1,9 +1,9 @@
 """Collect the measured files behind the comparison tables of real2sim2real/docs/comparisons.md.
 
     python -m real2sim2real.experiments.tutorial_results --race RACE/race.json --rays RAYS --speed SPEED --bench BENCH/results.json \\
-        --sight --shapes SHAPES --render ISAACLAB
+        --sight --shapes SHAPES --render ISAACLAB --things THINGS SCENE/truth/truth.json
 
-It writes results/{splat_race,rays,policy_speed,industry,rl_bench,student_sight,contact_shapes,renderers,newton_table}.json. Each row of industry.json names its source file.
+It writes results/{splat_race,rays,policy_speed,industry,rl_bench,student_sight,contact_shapes,renderers,newton_table,table_things}.json. Each row of industry.json names its source file.
 """
 from __future__ import annotations
 
@@ -33,7 +33,7 @@ def race(file: Path) -> None:
     for r in d["rows"]:
         name, needs = NAMES[r["method"]]
         time = "not measured here" if r["seconds"] is None else f"{r['seconds']:.0f}" + (" with program start" if r.get("seconds_include_start") else "")
-        rows.append({"name": name, "needs": needs, "time": time, "gaussians": r.get("gaussians"), **{k: round(r[k], 3) for k in ("psnr", "ssim", "lpips")}})
+        rows.append({"name": name, "needs": needs, "time": time, "gaussians": r.get("gaussians"), **{k: round(r[k], 3) for k in ("psnr", "ssim", "lpips")}, "psnr_of_each_photo": r["psnr_of_each_photo"]})
     write("splat_race.json", {"what": "one iPhone video, 96 photos to learn from (AnySplat: 64), the same hidden photos for all, "
                               f"{d['side']} x {d['side']} pixels, NVIDIA L40S (TokenGS: NVIDIA RTX A6000)", "hidden_photos": d["hidden_photos"], "rows": rows})
 
@@ -48,7 +48,8 @@ def rays(folder: Path) -> None:
         look = json.loads((folder / mode / "nsight.json").read_text())
         gpu = next(k["seconds"] for k in look["kernels"] if k["name"] == kernel)
         pictures = len(re.findall(r"Frame \d+, PSNR", log.split("train seconds")[1]))
-        rows.append({"how": how, "PSNR on hidden photos": round(tests[0], 1), "one picture": f"{ms:.0f} ms",
+        each = [round(float(x), 2) for x in re.findall(r"Frame \d+, PSNR: ([\d.]+)", log)]                                  # the same two tests, photo by photo
+        rows.append({"how": how, "PSNR on hidden photos": round(tests[0], 1), "psnr_of_each_photo": each[:len(each) // 2], "one picture": f"{ms:.0f} ms",
                      "of that on the GPU (Nsight)": f"{1000 * gpu / pictures:.0f} ms", "training": f"{train / 60:.0f} min", "psnr_render_program": tests[1]})
     again = {r["how"]: r.pop("psnr_render_program") for r in rows}
     write("rays.json", {"same_checkpoint_drawn_by_render_program": again, "what": "the phone video, 10,000 steps, 480 x 640 pixels, NVIDIA RTX A6000. PSNR: test at the end of training. "
@@ -187,6 +188,34 @@ def renderers(folder: Path) -> None:
         write("newton_table.json", {"what": f"the phone table in Newton {d['newton']}, {d['seconds']:g} s, nobody touches it"} | {"rows": d["rows"]})
 
 
+def things(folder: Path, truth: Path) -> None:
+    """What scan_assets.py found in the splat of the test room, beside the exact objects. The scan has its own directions, so a turn and a shift come first."""
+    from itertools import permutations
+    import numpy as np
+    from scipy.spatial.transform import Rotation
+    scan, movable = np.load(folder / "things.npz"), [r for r in json.loads((folder / "assets.json").read_text()) if r["role"] == "movable"]
+    points = {r["id"]: scan["X"][scan["own"] == r["id"]] for r in movable}
+    real = [o for o in json.loads(truth.read_text())["objects"] if "mass_kg" in o]
+    there = np.array([[*o["position"][:2], 0] for o in real])
+
+    def fit(found):
+        here = np.array([[*points[r["id"]][:, :2].mean(0), 0] for r in found])
+        turn, _ = Rotation.align_vectors(np.r_[there - there.mean(0), [[0, 0, 1]]], np.r_[here - here.mean(0), [[0, 0, 1]]])
+        return np.linalg.norm(turn.apply(here - here.mean(0)) + there.mean(0) - there, axis=1), turn
+
+    found = min(permutations(movable, len(real)), key=lambda f: fit(f)[0].sum())
+    (off, turn), rows = fit(found), []
+    for o, r, d in zip(real, found, off):
+        x = points[r["id"]]
+        x = turn.apply(x[x[:, 2] > x[:, 2].max() - r["size_m"][2]])
+        half = o["size"] if o["shape"] == "box" else [o["size"][0], *o["size"]]
+        rows.append({"object": o["name"], "found_as": r["name"], "place_off_mm": round(1000 * d, 1), "true_size_mm": [round(2000 * v) for v in half],
+                     "found_size_mm": [*(round(1000 * v) for v in np.ptp(np.percentile(x[:, :2], [1, 99], axis=0), axis=0)), round(1000 * r["size_m"][2])],
+                     "true_kg": o["mass_kg"], "guessed_kg": r["mass_kg"], "drift_mm": r["drift_mm"]})
+    write("table_things.json", {"what": "scan_assets.py on the public splat anatolicvs/r2s-synthetic-tabletop-splat, 15,000 steps", "movable": [r["name"] for r in movable],
+                                **json.loads((folder / "result.json").read_text()), "rows": rows})
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--race", type=Path)
@@ -196,7 +225,8 @@ if __name__ == "__main__":
     ap.add_argument("--shapes", type=Path)
     ap.add_argument("--render", type=Path)
     ap.add_argument("--sight", action="store_true")
+    ap.add_argument("--things", type=Path, nargs=2)
     a = ap.parse_args()
-    for value, run in ((a.shapes, shapes), (a.render, renderers), (a.sight, lambda _: sight()), (a.race, race), (a.rays, rays), (a.bench, learners), (a.speed, lambda f: industry(speed(f)))):
+    for value, run in ((a.shapes, shapes), (a.render, renderers), (a.sight, lambda _: sight()), (a.race, race), (a.rays, rays), (a.bench, learners), (a.speed, lambda f: industry(speed(f))), (a.things, lambda two: things(*two))):
         if value:
             run(value)

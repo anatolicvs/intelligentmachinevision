@@ -23,6 +23,7 @@ Each repository holds a `backup.json` with the size and SHA-256 of every file.
 Fetch one seed, then check each file against `backup.json`:
 
 ```bash
+pixi global install huggingface_hub    # only once: the command hf
 hf download anatolicvs/pi05-r2s-g1-tabletop-lora \
   --include "main_seed1/*" --include backup.json --local-dir pi05_r2s_g1_lora
 ```
@@ -66,14 +67,16 @@ The script plans each layout with the object poses. So the page replays its moto
 In the exact OpenArm scene, WebAssembly gives the outcome of native MuJoCo in every tested layout.
 In the scene from the video it also agrees in all 30 layouts of the page. The arm lifts the tin in 20 of them. In the other 10 the tin is out of reach.
 
-| Finger friction of the TidyBot | Successes, layouts from seed 1000 | Wilson 95 % |
-|---|---|---|
-| 0.7 (its own) | 189 of 200 | 0.904 to 0.969 |
-| 0.2 | 46 of 50 | 0.812 to 0.968 |
-| 0.05 | 47 of 50 | 0.838 to 0.979 |
-| 0.02 | 0 of 50 | 0.000 to 0.071 |
+<!-- table:browser -->
+| Finger friction of the TidyBot | Tin on the goal | 95 % range |
+| --- | --- | --- |
+| 0.7 | 189 of 200 | 90.4 to 96.9 % |
+| 0.2 | 46 of 50 | 81.2 to 96.8 % |
+| 0.05 | 47 of 50 | 83.8 to 97.9 % |
+| 0.02 | 0 of 50 | 0.0 to 7.1 % |
+<!-- end:browser -->
 
-Source: `results/space_tidybot.json`. This table has the scanned objects, so it is harder than the table of `results/tidybot_expert_synthetic.json`.
+The first row is the friction of the real pads. Numbers from [`results/space_tidybot.json`](../results/space_tidybot.json). This table has the scanned objects, so it is harder than the table of `results/tidybot_expert_synthetic.json`.
 
 ### Update the page by hand
 

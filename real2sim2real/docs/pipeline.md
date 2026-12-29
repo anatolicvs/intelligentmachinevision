@@ -248,7 +248,8 @@ Each tile is one folder of the scene. The gray line names our file; the blue lin
 
 ## Run the public kitchen scan
 
-A public photo scan of a kitchen goes through the whole chain. Build the two GPU environments once:
+25 public photos of a toy bulldozer on a kitchen table go through the whole chain. They come with the submodule `third_party/vggt`.
+Build the two GPU environments once:
 
 ```bash
 bash real2sim2real/envs/gsplat.sh
@@ -258,5 +259,9 @@ bash real2sim2real/envs/seg.sh
 Then submit the job to a Slurm cluster, from the root of the repository:
 
 ```bash
+git submodule update --init third_party/vggt    # the photos
 sbatch --export=ALL,STAGES="public_scan" real2sim2real/slurms/real2sim2real.sh
 ```
+
+The scene goes to `$IMV_DATA/real2sim2real/runs/job_NUMBER/public_scan/`, one folder for each stage.
+The result of each stage and its time go to [`results/public_scan_kitchen.json`](../results/public_scan_kitchen.json).

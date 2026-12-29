@@ -1871,7 +1871,8 @@ name = "plyfile"
 version = "1.1.5"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "numpy", version = "2.3.5", source = { registry = "https://pypi.org/simple" } },
+    { name = "numpy", version = "2.3.5", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'extra-13-real2sim2real-core'" },
+    { name = "numpy", version = "2.5.5", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'extra-13-real2sim2real-demo' or (extra == 'extra-13-real2sim2real-core' and extra == 'extra-13-real2sim2real-vggt')" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/de/6b/986844e4b160718f0175a0f6650f9e0039e0bfbf4ad250b0903616af34d5/plyfile-1.1.5.tar.gz", hash = "sha256:c62b505062076d72ba67845066579301553baaa93c7d23d9ac1f43495158339c", size = 36237, upload-time = "2026-07-28T08:23:13.181Z" }
 wheels = [
@@ -2140,6 +2141,7 @@ demo = [
     { name = "accelerate" },
     { name = "addict" },
     { name = "anywidget" },
+    { name = "av" },
     { name = "dataclasses-json" },
     { name = "diffusers" },
     { name = "einops" },
@@ -2165,6 +2167,7 @@ demo = [
     { name = "pandas" },
     { name = "pillow" },
     { name = "pip" },
+    { name = "plyfile" },
     { name = "polyscope" },
     { name = "psutil" },
     { name = "pycolmap" },
@@ -2178,6 +2181,7 @@ demo = [
     { name = "torchmetrics" },
     { name = "torchvision" },
     { name = "transformers" },
+    { name = "trimesh" },
 ]
 vggt = [
     { name = "vggt" },
@@ -2189,6 +2193,7 @@ requires-dist = [
     { name = "addict", marker = "extra == 'demo'", specifier = ">=2.4" },
     { name = "anywidget", marker = "extra == 'demo'", specifier = "==0.11.0" },
     { name = "av", marker = "extra == 'core'", specifier = ">=14.0" },
+    { name = "av", marker = "extra == 'demo'", specifier = ">=14.0" },
     { name = "coacd", marker = "extra == 'core'", specifier = ">=1.0.7" },
     { name = "dataclasses-json", marker = "extra == 'demo'", specifier = ">=0.6" },
     { name = "diffusers", marker = "extra == 'demo'", specifier = ">=0.43" },
@@ -2224,6 +2229,7 @@ requires-dist = [
     { name = "pillow", marker = "extra == 'demo'", specifier = ">=12" },
     { name = "pip", marker = "extra == 'demo'" },
     { name = "plyfile", marker = "extra == 'core'", specifier = ">=1.1" },
+    { name = "plyfile", marker = "extra == 'demo'", specifier = ">=1.1" },
     { name = "polyscope", marker = "extra == 'demo'", specifier = ">=2.7" },
     { name = "psutil", marker = "extra == 'demo'", specifier = ">=7.2" },
     { name = "pycolmap", marker = "extra == 'demo'", specifier = "==4.2.1" },
@@ -2243,6 +2249,7 @@ requires-dist = [
     { name = "torchvision", marker = "extra == 'demo'", specifier = "==0.24.1", index = "https://download.pytorch.org/whl/cu126" },
     { name = "transformers", marker = "extra == 'demo'", specifier = "==5.24.1" },
     { name = "trimesh", marker = "extra == 'core'", specifier = ">=4.5" },
+    { name = "trimesh", marker = "extra == 'demo'", specifier = ">=4.5" },
     { name = "usd-core", marker = "extra == 'core'", specifier = ">=25.11" },
     { name = "vggt", marker = "extra == 'vggt'", git = "https://github.com/facebookresearch/vggt?rev=a288dd0f14786c93483e45524328726ab7b1b4ce" },
     { name = "websockets", marker = "extra == 'core'", specifier = ">=11.0" },
@@ -2728,7 +2735,8 @@ name = "trimesh"
 version = "5.2.5"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "numpy", version = "2.3.5", source = { registry = "https://pypi.org/simple" } },
+    { name = "numpy", version = "2.3.5", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'extra-13-real2sim2real-core'" },
+    { name = "numpy", version = "2.5.5", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'extra-13-real2sim2real-demo' or (extra == 'extra-13-real2sim2real-core' and extra == 'extra-13-real2sim2real-vggt')" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/fa/12/1169aba7b07f58af11dbb5b0dabb45336149d859c78cf42ad9fe71d694ca/trimesh-5.2.5.tar.gz", hash = "sha256:3be5998490fcaaae275b6b1e06bf7d46797f429f1781b7548ebf470072f586cc", size = 903905, upload-time = "2026-12-12T16:38:26.166Z" }
 wheels = [

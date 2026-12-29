@@ -8,60 +8,131 @@ Paths such as `results/...` start in the folder `real2sim2real/`. [Back to the s
 
 Read the top row for viewing and the middle row for the export. The dark tile stands for the CPU tests of the export code.
 
-| Item | What it does | Measured |
-|---|---|---|
-| `tools/view_splat.py` | viser web viewer; renders a gsplat PLY or a 3DGRUT checkpoint at the browser camera | Kitchen splat, 481,308 Gaussians, 779 x 520: median 4.2 ms per frame on an A100 (`results/view_splat_kitchen.json`) |
-| `tools/train_3dgrut_live.py` | Trains 3DGRUT and sends the live model to the browser between steps; TensorBoard to `$TENSORBOARD_ROOT/real2sim2real/<run>` | Garden, 4000 steps in 192 s with the browser open, frame 12 ms. A second run with a test pass: 27.14 dB PSNR in 117 s (`results/live_3dgrut_garden.json`) |
-| `export.isaac_usd` | Writes `simulation_isaac_usd/`. `scene.usda`: metres, +Z up, physics scene, ground, held-out cameras. `objects.usdc`: rigid bodies. The splat as NuRec USDZ and as `ParticleField3DGaussianSplat` | Kitchen: 56.8 MB NuRec, 113.6 MB ParticleField; float16 position error at most 1.95 mm (`results/isaac_usd_export_kitchen.json`) |
-| ParticleField writer | Activated values, float32 | Matches the Isaac Sim converter `usd_convert_gsplat` 0.1.26: orientations differ by at most 1.2e-7, all other arrays are equal (`results/isaac_usd_converter_oracle_kitchen.json`) |
-| `tools/isaac_usd_check.py` | Runs in the Isaac Sim 6.2 image. Renders the held-out cameras, settles the bodies 5 s, then drops one body from 5 cm | L40S: both formats render. Against gsplat: NuRec 23.09 dB, ParticleField 17.39 dB (2 of 3 cameras; the renderer returned no first frame). A100: NuRec 24.87 dB, 3 cameras. PhysX: the bulldozer moves 15 nm in 5 s. After the 5 cm drop it rests again (`results/isaac_usd_kitchen.json`; `results/isaac_usd_kitchen_a100.json`) |
+You can look at a splat, watch it learn, and take it to Isaac Sim.
+Run every command from the root of the repository.
 
-The splat in the stage is static: a body that moves under PhysX shows only its mesh (`show_meshes`).
-The training GUI of 3DGRUT (`with_gui=True`) needs a display, and it waits for a click on "Train". The viewers above need neither.
+## Look at a splat
 
-View a scene on a GPU node, then open the page from your laptop through an SSH tunnel:
+You need an NVIDIA GPU. The first two commands install the viewer and download a splat of a table (120 MB). The third one starts the viewer:
 
 ```bash
-IMV_DATA=${IMV_DATA:-$HOME/imv_data}
+export IMV_DATA="${IMV_DATA:-$HOME/imv_data}"
 bash real2sim2real/envs/viewer.sh
-PYTHONPATH=$PWD "$IMV_DATA/real2sim2real/envs/viewer/bin/python" -m real2sim2real.tools.view_splat \
-  "$IMV_DATA/real2sim2real/scenes/kitchen_vggt" --port 8080
+pixi global install huggingface_hub    # only once: the command hf
+hf download anatolicvs/r2s-synthetic-tabletop-splat --include "*26391583/splat.ply" --local-dir $IMV_DATA/table_splat
+PYTHONPATH=$PWD $IMV_DATA/real2sim2real/envs/viewer/bin/python -m real2sim2real.tools.view_splat \
+  $IMV_DATA/table_splat/recon_gsplat_dw0_seed0_26391583/splat.ply --port 8080
 ```
 
+The last line that it prints shows what it loaded:
+
+```text
+[view_splat] .../splat.ply (471176 Gaussians, SH degree 3) on port 8080
+```
+
+Open <http://localhost:8080> and drag with the mouse. The GPU draws each picture anew from the place of your view.
+You can also give the viewer a scene folder of the pipeline. Then it finds the splat itself, and shows the cameras of the photos too.
+A checkpoint of 3DGRUT (`ckpt_last.pt`) opens in the same way. Add `--backend 3dgrut` in the environment of 3DGRUT.
+
+The viewer runs on another computer? Open a tunnel from your laptop. Then the same address works:
+
 ```bash
-NODE=gpu-node-1                 # the GPU node that runs the viewer
-LOGIN=you@login.example.org     # your login host
+NODE=gpu-node-1                 # the computer that runs the viewer
+LOGIN=you@login.example.org     # the computer that you log in to
 ssh -N -L 8080:$NODE:8080 $LOGIN
 ```
 
-Then open <http://localhost:8080>. A 3DGRUT checkpoint opens the same way (`.../ckpt_last.pt`); add `--backend 3dgrut` in the 3DGRUT environment.
+## Watch a splat learn
 
-Train 3DGRUT and watch it learn (3DGRUT container of `real2sim2real/envs/artifixer.sh`, viser from `real2sim2real/envs/viser_py312.sh`):
+[`train_3dgrut_live.py`](../tools/train_3dgrut_live.py) trains with 3DGRUT and sends the model to the same viewer between two steps.
+It needs the container of `real2sim2real/envs/artifixer.sh`, the viewer package of `real2sim2real/envs/viser_py312.sh`, and photos with camera poses from COLMAP.
+This example uses the garden of [Mip-NeRF 360](https://jonbarron.info/mipnerf360/).
 
 ```bash
-IMV_DATA=$(realpath ${IMV_DATA:-$HOME/imv_data})
-PYTHONPATH=$PWD:$IMV_DATA/real2sim2real/envs/viser_py312 TENSORBOARD_ROOT=$IMV_DATA/tensorboard \
-  TORCH_HOME=$IMV_DATA/real2sim2real/torch_home "$IMV_DATA/real2sim2real/envs/artifixer/bin/python" \
-  -m real2sim2real.tools.train_3dgrut_live --run garden_live --port 8080 --up=-y -- \
-  --config-name apps/colmap_3dgut.yaml path=$IMV_DATA/real2sim2real/mipnerf360/360_v2/garden \
-  out_dir=$IMV_DATA/real2sim2real/3dgrut_runs experiment_name=garden_live dataset.downsample_factor=8 n_iterations=4000 \
-  export_ingp.enabled=false +novel_path=null +selected_indices_file=null +train_test_split_file=null \
-  +image_path_override=null +num_selected_indices=1000000
+export IMV_DATA=$(realpath "${IMV_DATA:-$HOME/imv_data}")
+R=$IMV_DATA/real2sim2real
+export PYTHONPATH=$PWD:$R/envs/viser_py312 TENSORBOARD_ROOT=$IMV_DATA/tensorboard TORCH_HOME=$R/torch_home
+VIEWER=(--run garden_live --port 8080 --up=-y)                          # name of the run, address, and which axis points up
+PHOTOS=(path=$R/mipnerf360/360_v2/garden dataset.downsample_factor=8)   # the photos, at one eighth of their size
+TRAINING=(--config-name apps/colmap_3dgut.yaml n_iterations=4000 out_dir=$R/3dgrut_runs experiment_name=garden_live)
+UNUSED=(export_ingp.enabled=false +novel_path=null +selected_indices_file=null +train_test_split_file=null
+        +image_path_override=null +num_selected_indices=1000000)        # the loader asks for these keys; they change nothing here
+$R/envs/artifixer/bin/python -m real2sim2real.tools.train_3dgrut_live "${VIEWER[@]}" -- "${TRAINING[@]}" "${PHOTOS[@]}" "${UNUSED[@]}"
 ```
 
-The COLMAP loader of this fork reads the five `+...` keys (`threedgrut/datasets/__init__.py`, lines 42 to 55). Only its sparse configs set them.
+The training and the viewer share the GPU. The table shows how long one picture takes:
 
-Export a scene and check it in Isaac Sim (the check accepts the Isaac Sim license through `ACCEPT_EULA=Y`):
+<!-- table:viewer -->
+| Program | Scene | Gaussians | Time for one picture, median | GPU |
+| --- | --- | --- | --- | --- |
+| `view_splat.py` | kitchen, 779 x 520 pixels | 481,308 | 4.2 ms | NVIDIA A100-PCIE-40GB |
+| `train_3dgrut_live.py` | garden, during the training | 825,485 | 12.5 ms | NVIDIA A100-PCIE-40GB (shared with another job) |
+<!-- end:viewer -->
+
+Numbers from [`results/view_splat_kitchen.json`](../results/view_splat_kitchen.json) and [`results/live_3dgrut_garden.json`](../results/live_3dgrut_garden.json).
+
+3DGRUT has a window of its own (`with_gui=True`). It needs a screen on the same computer, and it waits for a click on "Train". The viewer here needs neither.
+
+## Take a scene to Isaac Sim
+
+The plugin `export.isaac_usd` writes a scene of the pipeline as files that Isaac Sim opens. It needs no GPU:
 
 ```bash
-IMV_DATA=${IMV_DATA:-$HOME/imv_data}
-SCENE=$IMV_DATA/real2sim2real/scenes/kitchen_vggt
-"$IMV_DATA/real2sim2real/envs/core/bin/python" -c "
+export IMV_DATA="${IMV_DATA:-$HOME/imv_data}"
+export SCENE=$IMV_DATA/real2sim2real/scenes/kitchen_vggt       # a scene folder with a splat and its objects
+$IMV_DATA/real2sim2real/envs/core/bin/python - <<'PYTHON'
+import os
 from real2sim2real.core import dispatch
 from real2sim2real.core.bundle import SceneBundle
-print(dispatch.run(SceneBundle('$SCENE'), 'export.isaac_usd', {'pixel_centre': 0.5}, select=False))"
-sbatch --export=ALL,ACCEPT_EULA=Y,SCENE=$SCENE,RESULT=real2sim2real/results/isaac_usd_kitchen.json real2sim2real/slurms/r2s_isaac_usd.sh
+
+scene = SceneBundle(os.environ["SCENE"])
+settings = {"pixel_centre": 0.5}                               # where the camera of this splat puts its first pixel
+print(dispatch.run(scene, "export.isaac_usd", settings, select=False))
+PYTHON
 ```
 
-`select=False` keeps `export.mujoco_urdf` as the export that the robot stage reads.
-`pixel_centre` tells where the camera matrix of the splat puts the first pixel. This kitchen splat needs 0.5. A splat that you train with `recon.gsplat` needs the default, 0.
+It prints what it wrote. For the kitchen that is:
+
+```text
+{'gaussians': 481308, 'sh_degree': 3, 'formats': ['particle_field', 'nurec'], 'cameras': 3, 'objects': 3, 'movable': 1, ...}
+```
+
+The files are in `$SCENE/export/export.isaac_usd/simulation_isaac_usd/`:
+
+| File | Content |
+|---|---|
+| `scene.usda` | The scene that you open in Isaac Sim, in metres with z up. It loads the other files and holds the ground and the hidden cameras. |
+| `objects.usdc` | The table and the things as rigid bodies |
+| `splat_nurec.usdz`, `splat_particle_field.usdc` | The splat in the two formats of Isaac Sim |
+
+- A splat that you train with `recon.gsplat` needs no `pixel_centre`: its default is 0. The kitchen splat needs 0.5.
+- `select=False` keeps the MuJoCo export as the one that the robot stage reads.
+- The splat does not move. When a thing moves under PhysX, you see only its mesh (`show_meshes`).
+
+## Does Isaac Sim show the same picture?
+
+Isaac Sim and gsplat draw the same splat from three hidden cameras. PSNR compares the two pictures ([how to read PSNR](comparisons.md#how-to-read-psnr-and-lpips)).
+The number in bold is the mean. The numbers in brackets belong to the single cameras.
+
+<!-- table:isaac_sim -->
+| Format of the splat | File | Size | NVIDIA L40S: mean (each camera) | NVIDIA A100-PCIE-40GB: mean (each camera) |
+| --- | --- | --- | --- | --- |
+| NuRec volume | `splat_nurec.usdz` | 57 MB | **23.1 dB** (no picture, 23.7, 22.5) | **24.9 dB** (28.1, 23.8, 22.7) |
+| ParticleField | `splat_particle_field.usdc` | 114 MB | **17.4 dB** (no picture, 19.5, 15.2) | **9.0 dB** (8.1, 9.9, 9.0) |
+<!-- end:isaac_sim -->
+
+Numbers from [`results/isaac_usd_kitchen.json`](../results/isaac_usd_kitchen.json) and [`results/isaac_usd_kitchen_a100.json`](../results/isaac_usd_kitchen_a100.json).
+
+Use the NuRec volume. It comes closer to gsplat on both GPUs. The ParticleField differs much more, above all on the A100, which has no ray tracing cores.
+On the L40S, Isaac Sim gave no picture for the first camera, so that mean has two cameras.
+The physics agrees: nothing moved by itself in 5 s. I also dropped the toy bulldozer from 5 cm, and it came to rest again.
+
+To repeat the check, accept the [license of Isaac Sim](https://www.nvidia.com/en-us/agreements/enterprise-software/isaac-sim-additional-software-and-materials-license/) with `ACCEPT_EULA=Y`:
+
+```bash
+export IMV_DATA="${IMV_DATA:-$HOME/imv_data}"
+SCENE=$IMV_DATA/real2sim2real/scenes/kitchen_vggt
+RESULT=real2sim2real/results/isaac_usd_kitchen.json            # the job writes its numbers here
+sbatch --export=ALL,ACCEPT_EULA=Y,SCENE=$SCENE,RESULT=$RESULT real2sim2real/slurms/r2s_isaac_usd.sh
+python3 real2sim2real/experiments/tables.py                    # after the job: the numbers -> the tables of this page
+```

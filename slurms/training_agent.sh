@@ -11,6 +11,7 @@
 #
 #   sbatch slurms/training_agent.sh                            # experiment 1, then random, tpe and agent, 8 searches each
 #   sbatch slurms/training_agent.sh agent --repeats 1          # one search of the agent
+#   sbatch slurms/training_agent.sh exchange.py                # only this experiment
 #
 # RUN=NAME goes on with an earlier run: trainings that have a result do not run again.
 # The language model needs a GPU with 80 GB or more. It shares GPU 0 with the trainings.
@@ -40,6 +41,10 @@ export CUDA_MPS_PIPE_DIRECTORY=/tmp/mps_${SLURM_JOB_ID:-local} CUDA_MPS_LOG_DIRE
 mkdir -p "$CUDA_MPS_PIPE_DIRECTORY" "$CUDA_MPS_LOG_DIRECTORY"
 nvidia-cuda-mps-control -d
 gpus=$(nvidia-smi -L | wc -l)
+if [[ $1 == *.py ]]; then
+  python "agents/training_agent/$1" --out "$out" --gpus "$gpus" --on-each "${ON_EACH:-6}"
+  exit
+fi
 ((luck == 0)) || python agents/training_agent/luck.py --out "$out" --gpus "$gpus" --on-each 4
 python agents/training_agent/search.py "$@" --out "$out" --gpus "$gpus" --on-each "${ON_EACH:-6}"
 echo "searches done after $SECONDS s"

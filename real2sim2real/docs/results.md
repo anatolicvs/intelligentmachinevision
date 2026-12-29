@@ -2,29 +2,32 @@
 
 Paths such as `results/...` start in the folder `real2sim2real/`. [Back to the start](../README.md)
 
-Each row answers one question and names the file with the numbers.
+Each row answers one question and links to the file or the page behind the answer.
+A range such as 88.6 to 95.8 % is a Wilson interval: the true share lies in it with 95 % confidence.
+[`tables.py`](../experiments/tables.py) writes this table from the result files. `python3 real2sim2real/experiments/tables.py --check` tests that both agree.
 
-| Question | Answer from the runs of this folder |
-|---|---|
-| Does the metric stage find the world? | Synthetic scan: table top at 0.7394 m against 0.74 m, floor tilt 0.01 degrees |
-| Does dense LiDAR depth help the splat? | Depth error 0.0304 to 0.0168 (AbsRel), image quality 35.45 to 35.15 dB (`results/recon_synthetic.json`) |
-| Does a public photo scan work without phone sensors? | 24 of 25 photos placed, 0.36 px error; the scene settles with 5 µm drift (`results/public_scan_kitchen.json`) |
-| How many photos does a scene need? | Real kitchen counter, `poses.vggt`: 17 photos give a stable scene in 3 of 3 sets. 9 photos do so in 1 of 3. COLMAP gives none (`results/photos_to_pick.json`, see [Your own photos](your_own_photos.md#how-many-photos-does-a-scene-need)) |
-| Can the G1 walk while its arms move? | 0 falls in 100 episodes of 20 s, also with 0.3 kg in one hand. Walking error 0.056 m/s (`results/g1_loco.json`) |
-| Can the G1 walk, grasp, carry and place? | The expert wins 50 of 50 recorded and 200 of 200 held-out seeds, 0 falls (`results/g1_expert_tabletop_r2s.json`) |
-| Is the G1 grasp friction alone? | Hand friction 0.01 or 0.02: the tin never lifts (0 of 20 each). At 0.05 it lifts 20 of 20 (`results/g1_expert_tabletop_r2s.json`) |
-| Can a scripted robot pick by friction alone? | TidyBot succeeds on 50 of 50 recorded and 200 of 200 held-out seeds (`results/tidybot_expert_synthetic.json`). The pads hold 65 to 86 N; the load is 2.45 N (`results/tidybot_grip_bench.json`) |
-| Does the scene load in Isaac Sim 6.2? | On an L40S both splat formats render; NuRec matches gsplat at 23.09 dB PSNR. Under PhysX the bulldozer moves 15 nm in 5 s (`results/isaac_usd_kitchen.json`) |
-| Can you watch a splat learn in a browser? | 3DGRUT trains the garden scene for 4000 steps in a live viser view. A frame takes 12 ms. A second run with a test pass reaches 27.14 dB PSNR (`results/live_3dgrut_garden.json`) |
-| Can TidyBot take a candle off a scanned counter and hold it? | Mip-NeRF 360 counter scene (see [Remove and hold on a scanned counter](robots.md#remove-and-hold-on-a-scanned-counter-mip-nerf-360)). Recorded seeds: 49 of 50. Held-out seeds: 186 of 200, Wilson 95 % 0.886 to 0.958. Pad friction 0.02 holds 0 of 20 (`results/mipnerf360_counter_tidybot.json`) |
-| Can the G1 take the same candle off and hold it standing? | 18 of 50 recorded and 87 of 200 held-out seeds, Wilson 95 % 0.368 to 0.504, 0 falls (`results/mipnerf360_counter_g1.json`) |
-| Can pi0.5 learn the tabletop task from the expert episodes? | TidyBot LoRA, 4 seeds: 62 of 400 held-out episodes, Wilson 95 % 0.123 to 0.194. G1 LoRA: 142 of 400, Wilson 95 % 0.310 to 0.403. Without training, pi0.5 DROID wins 0 of 100 for each robot (see [pi0.5 LoRA policies](robots.md#pi05-lora-policies)) |
-| Can pi0.5 learn remove and hold on the scanned counter? | G1 LoRA: 144 of 400, Wilson 95 % 0.314 to 0.408. Its expert wins 87 of 200 held-out seeds. TidyBot LoRA: 14 of 400, 0.021 to 0.058 (see [pi0.5 LoRA policies](robots.md#pi05-lora-policies)) |
-| Does a video fixer repair a sparse capture? | ArtiFixer3D raises test PSNR over the 3DGUT base. Eyeful kitchen, 160 photos: +1.29 to +1.48 dB. Mip-NeRF 360 counter, 9 photos: +1.59 to +1.87 dB. The per-view fixer alone can lower PSNR (see [ArtiFixer](comparisons.md#artifixer-when-a-generative-fixer-helps)) |
-| Does a soft-body simulator rank policies like the real robot? | Rope, 6 ACT checkpoints: Pearson r 0.909 against the real counts of the paper, bootstrap 95 % 0.533 to 0.975. T-block, 4 DP checkpoints: 0.982, 0.612 to 0.997 ([`softbody_eval/`](../softbody_eval/README.md)) |
-| Does a preview in a second physics engine choose better grasps? | OpenArm pick, 100 held-out seeds, scene from video: 99.0 %. The default plan gets 72 %. The paired gain is 27 points, 95 % 18 to 36. With a wrong pose, mass and friction: 98.3 % against 76 % (`results/openarm_preview_benchmark.json`, see [Preview before the motion](robots.md#preview-before-the-motion)) |
-| What does the robot do after a failed pick? | OpenArm, tin moved by 0 to 10 cm. The same motion again saves 17 of 133 failed picks. A recovery skill saves 91 of 133. A look before the first try gives 350 of 360 ([`recovery/`](../recovery/README.md)) |
-| Does practice help with a slippery hand? | OpenArm, friction 0.1 instead of 1.0, 200 new places. The script lifts the tin at 32, a planner that knows the friction at 80. Four policies trained in 8,192 copies of the scene lift it at 200 each ([`rl/`](../rl/README.md)) |
+<!-- table:questions -->
+| Question | Answer | Numbers |
+| --- | --- | --- |
+| Does dense depth help the splat? | Yes. The depth error falls from 3.0 to 1.7 % of the distance. PSNR falls a little, from 35.5 to 35.1 dB | [`recon_synthetic.json`](../results/recon_synthetic.json) |
+| Does a public photo scan work without phone sensors? | Yes. COLMAP places 24 of 25 photos, and the scene stays still: 5 µm in 5 s | [`public_scan_kitchen.json`](../results/public_scan_kitchen.json) |
+| How many photos does a scene need? | Of a real counter, 17. They give a stable scene in 3 of 3 tries, and 9 photos in 1 of 3 | [Your own photos](your_own_photos.md#how-many-photos-does-a-scene-need) |
+| Can the G1 walk while its arms move? | Yes. 0 falls in 100 walks of 20 s, and 0 with 0.3 kg in one hand | [`g1_loco.json`](../results/g1_loco.json) |
+| Can the G1 walk, grasp, carry and place? | The script succeeds in 200 of 200 (98.1 to 100.0 %) new layouts | [`g1_expert_tabletop_r2s.json`](../results/g1_expert_tabletop_r2s.json) |
+| Does friction alone hold the tin? | Yes. With hand friction 0.02 the G1 lifts it in 0 of 20 tries, with 0.05 in 20 of 20 | [`g1_expert_tabletop_r2s.json`](../results/g1_expert_tabletop_r2s.json) |
+| How firmly does TidyBot hold it? | Its pads hold 65 to 86 N before the tin slips. The tin weighs 2.5 N | [`tidybot_grip_bench.json`](../results/tidybot_grip_bench.json) |
+| Can TidyBot pick and place by a script? | Yes, in 200 of 200 (98.1 to 100.0 %) new layouts | [`tidybot_expert_synthetic.json`](../results/tidybot_expert_synthetic.json) |
+| Does the scene load in Isaac Sim 6.2? | Yes. The NuRec picture reaches 23.1 dB against gsplat | [Viewer and Isaac Sim](viewer_and_isaac_sim.md#does-isaac-sim-show-the-same-picture) |
+| Can I watch a splat learn? | Yes, in the browser. One picture takes 12 ms during the training | [Viewer and Isaac Sim](viewer_and_isaac_sim.md#watch-a-splat-learn) |
+| Can a robot take a candle off a scanned counter and hold it? | By a script: TidyBot in 186 of 200 (88.6 to 95.8 %), the G1 in 87 of 200 (36.8 to 50.4 %) | [Remove and hold](robots.md#remove-and-hold-on-a-scanned-counter-mip-nerf-360) |
+| Can pi0.5 learn pick and place from the script? | In part: TidyBot 62 of 400 (12.3 to 19.4 %), G1 142 of 400 (31.0 to 40.3 %). Without training: 0 of 100 | [pi0.5 LoRA policies](robots.md#pi05-lora-policies) |
+| Can pi0.5 learn to take the candle? | The G1 in 144 of 400 (31.4 to 40.8 %). TidyBot hardly: 14 of 400 (2.1 to 5.8 %) | [pi0.5 LoRA policies](robots.md#pi05-lora-policies) |
+| Does a video network repair a scan with few photos? | ArtiFixer3D does: +1.3 to +1.5 dB on the kitchen and +1.6 to +1.9 dB on the counter | [ArtiFixer](comparisons.md#artifixer-when-a-generative-fixer-helps) |
+| Does a soft-body simulator rank policies like the real robot? | Rope: correlation 0.91 (95 % range 0.53 to 0.97) over 6 policies. T-block: correlation 0.98 (95 % range 0.61 to 1.00) over 4 policies | [Soft bodies](../softbody_eval/README.md) |
+| Does a preview in a second simulator find better grasps? | Yes. 99 % of the picks succeed, and 72 % without it | [Preview before the motion](robots.md#preview-before-the-motion) |
+| What should the robot do after a failed pick? | Look again and plan anew. The same motion saves 17 of 133 failed picks, a recovery skill 91 | [Recovery](../recovery/README.md) |
+| Does practice help with slippery fingers? | Yes. At friction 0.1 the script lifts the tin in 32 of 200 tries. Four trained policies lift it in 800 of 800 | [Reinforcement learning](../rl/README.md) |
+<!-- end:questions -->
 
 ## Benchmark protocol
 
@@ -59,12 +62,14 @@ The stage `splat` trains the 3D Gaussians of the synthetic tabletop: 7,000 steps
 The stage `policy` asks the pi0.5 LoRA policy `phone_near_1000_seed0` for 30 answers (`experiments/policy_speed.py`).
 Each cell is the mean of three runs. `results/gpu_profile.json` holds every value with its smallest and largest run.
 
+<!-- table:gpu_time -->
 | GPU | Train the Gaussians | PSNR | GPU busy | Largest kernel | One answer, median | 95th percentile | GPU busy |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | H200 NVL | 45.7 s | 35.00 dB | 85 % | 36 % | 68.8 ms | 72.1 ms | 61 % |
 | H100 NVL | 61.3 s | 34.96 dB | 65 % | 36 % | 78.4 ms | 80.5 ms | 56 % |
-| A100 PCIe 40 GB | 87.2 s | 35.00 dB | 88 % | 27 % | 116.9 ms | 118.8 ms | 70 % |
+| A100-PCIE-40GB | 87.2 s | 35.00 dB | 88 % | 27 % | 116.9 ms | 118.8 ms | 70 % |
 | L40S | 74.3 s | 35.02 dB | 64 % | 28 % | 101.6 ms | 104.7 ms | 70 % |
+<!-- end:gpu_time -->
 
 How to read a column:
 
@@ -82,12 +87,14 @@ On the H200 and the A100 node the three runs lie within 0.7 s.
 
 NVIDIA Nsight Compute then read the counters of the GPU in a run of 300 steps. It looked at five calls of the two rasterizer kernels:
 
+<!-- table:gpu_kernels -->
 | GPU | Backward kernel: compute | Backward kernel: memory | Forward kernel: compute | Forward kernel: memory |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | H200 NVL | 59 % | 0.3 % | 45 % | 0.4 % |
 | H100 NVL | 58 % | 0.4 % | 45 % | 0.5 % |
-| A100 PCIe 40 GB | 62 % | 0.4 % | 52 % | 0.6 % |
+| A100-PCIE-40GB | 62 % | 0.4 % | 52 % | 0.6 % |
 | L40S | 79 % | 2.5 % | 56 % | 3.6 % |
+<!-- end:gpu_kernels -->
 
 "Compute" is the work of the compute units while the kernel runs, in percent of their peak rate (`sm__throughput`).
 "Memory" is the traffic of the GPU memory in percent of its peak rate (`gpu__dram_throughput`).
@@ -96,12 +103,18 @@ The backward kernel has two calls in each row and the forward kernel three.
 Measure it again, from the repository root:
 
 ```bash
-# once for each GPU type; CKPT is a checkpoint folder of the table in docs/hub.md
-sbatch --constraint=GPU_TYPE --export=ALL,CKPT=CHECKPOINT/STEP real2sim2real/slurms/r2s_gpu_profile.sh
-# the table results/gpu_profile.json, and event files for MLflow
-$IMV_DATA/real2sim2real/envs/gsplat/bin/python -m real2sim2real.experiments.gpu_profile
-# one MLflow run for each job: experiment real2sim2real, run gpu_profile_<GPU>_<job>
-${IMV_MLFLOW:-$IMV_DATA/mlflow}/venv/bin/python -m integrations.mlflow_tracking.track sync --match gpu_profile
+export IMV_DATA="${IMV_DATA:-$HOME/imv_data}"
+GPU=H100                                          # the name of a GPU type in your cluster: `sinfo -o "%f"` lists them
+POLICY=$IMV_DATA/pi05_tidybot                     # a pi0.5 policy for the TidyBot, from the Hub
+CKPT=$POLICY/main_seed0/9999                      # its first seed, after the last training step
+pixi global install huggingface_hub    # only once: the command hf
+hf download anatolicvs/pi05-r2s-tidybot-tabletop-lora --include "main_seed0/*" --local-dir $POLICY
+sbatch --constraint=$GPU --export=ALL,CKPT=$CKPT real2sim2real/slurms/r2s_gpu_profile.sh    # once for each GPU type
+
+# after the jobs
+$IMV_DATA/real2sim2real/envs/gsplat/bin/python -m real2sim2real.experiments.gpu_profile              # recordings -> results/gpu_profile.json
+python3 real2sim2real/experiments/tables.py                                                          # -> the two tables above
+${IMV_MLFLOW:-$IMV_DATA/mlflow}/venv/bin/python -m integrations.mlflow_tracking.track sync --match gpu_profile    # -> one MLflow run for each job
 ```
 
 On one computer with one GPU, `./start profile` runs the stage `splat` and prints the table.

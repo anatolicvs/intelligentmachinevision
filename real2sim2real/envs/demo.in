@@ -22,6 +22,9 @@ pillow>=12
 lpips==0.1.4                  # experiments/kitchen_methods.py compares pictures with it, nearly as a person would
 matplotlib>=3.11
 pandas>=3.1                   # the tables of the notebook
+plyfile>=1.1                  # scan_assets.py and tidy_up.py: reads a splat from a .ply file,
+trimesh>=4.5                  # makes the solid shape of a thing,
+av>=14.0                      # and writes the film
 imageio[ffmpeg]>=2.39         # writes the film of the live window
 ipykernel>=7.4
 ipywidgets>=8.1               # the form for the film

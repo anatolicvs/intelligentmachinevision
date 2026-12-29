@@ -104,15 +104,25 @@ cd intelligentmachinevision/real2sim2real
 | `./start check` | Tells what this computer can run |
 | `./start shell` | Opens a shell in which `python` knows all packages |
 
-One stage from Python, in `./start shell`:
+You can also run one stage of the pipeline from Python. First type `./start`, then `./start shell`, then `python`:
 
 ```python
 from real2sim2real.core import dispatch
 from real2sim2real.core.bundle import SceneBundle
 
-scene = SceneBundle("my_first_run/scene")
-print(dispatch.run(scene, "export.mujoco_urdf"))    # writes scene.xml again and lets it rest for 5 s
+scene = SceneBundle("my_first_run/scene")             # the scene folder that ./start made from 24 pictures
+print(dispatch.run(scene, "export.mujoco_urdf"))      # writes the MuJoCo scene again, then simulates 5 s without a touch
 ```
+
+It prints this:
+
+```text
+{'bodies': 4, 'all_stable': True, 'max_shift_m': 5.956678514551262e-06}
+```
+
+Four things can move, all of them stayed in place, and the largest shift was 0.006 mm.
+The scene is in `my_first_run/scene/export/export.mujoco_urdf/simulation_mujoco/scene.xml`.
+[Add your own tool](docs/add_a_tool.md) explains the call and writes a stage of your own.
 
 | Read more | |
 |---|---|

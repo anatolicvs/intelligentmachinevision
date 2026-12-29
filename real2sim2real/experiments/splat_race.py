@@ -256,7 +256,8 @@ def score(race: Path) -> list[dict]:
         if file.stem == "race":
             continue
         out = np.load(file.with_suffix(".npz"))["drawings"] / 255
-        rows.append({"method": file.stem, "psnr": float(np.mean([M.psnr(a, b) for a, b in zip(out, truth)])),
+        psnr = [M.psnr(picture, photo) for picture, photo in zip(out, truth)]            # one number for each hidden photo
+        rows.append({"method": file.stem, "psnr": float(np.mean(psnr)), "psnr_of_each_photo": [round(p, 2) for p in psnr],
                      "ssim": float(np.mean([M.ssim(a, b) for a, b in zip(out, truth)])),
                      "lpips": float(np.mean(net(gpu(out), gpu(truth)))), **json.loads(file.read_text())})
         print(rows[-1], flush=True)

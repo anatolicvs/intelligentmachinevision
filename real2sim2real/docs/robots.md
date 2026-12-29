@@ -7,15 +7,18 @@ Paths such as `results/...` start in the folder `real2sim2real/`. [Back to the s
 Each run trains 4 LoRA seeds of `pi05_base` on the successful expert episodes of one scene. Each seed then runs 100 held-out episodes (seeds 1000 to 1099) in closed loop under `GuardedSim`.
 The baseline is `pi05_droid` without training.
 
-| Robot, scene, task | Training data | Successes of seeds 0, 1, 2, 3 (of 100 each) | All seeds, Wilson 95 % | pi0.5 DROID |
-|---|---|---|---|---|
-| TidyBot, tabletop, pick and place | Expert episodes, 10,000 steps | 5, 18, 29, 10 | 62 of 400, 0.123 to 0.194 | 0 of 100 |
-| G1, tabletop, pick and place | Expert episodes, 10,000 steps | 20, 53, 35, 34 | 142 of 400, 0.310 to 0.403 | 0 of 100 |
-| TidyBot, counter, remove and hold | 283 episodes, 43,018 frames, 8,000 steps | 0, 2, 6, 6 | 14 of 400, 0.021 to 0.058 | 0 of 100 |
-| G1, counter, remove and hold | 148 episodes, 28,173 frames, 8,000 steps | 20, 63, 23, 38 | 144 of 400, 0.314 to 0.408 | 0 of 100 |
+<!-- table:pi05 -->
+| Robot, scene, task | Each seed, of 100 | All seeds | 95 % range | Without training |
+| --- | --- | --- | --- | --- |
+| TidyBot, table: pick and place | 5, 18, 29, 10 | 62 of 400 | 12.3 to 19.4 % | 0 of 100 |
+| G1, table: pick and place | 20, 53, 35, 34 | 142 of 400 | 31.0 to 40.3 % | 0 of 100 |
+| TidyBot, counter: remove and hold | 0, 2, 6, 6 | 14 of 400 | 2.1 to 5.8 % | 0 of 100 |
+| G1, counter: remove and hold | 20, 63, 23, 38 | 144 of 400 | 31.4 to 40.8 % | 0 of 100 |
+<!-- end:pi05 -->
 
-Sources: `results/pi05_<robot>_<tag>_seed<s>.json` and `results/pi05_droid_<robot>_<tag>.json`.
-`experiments/r2s_report.py` pools the seeds into `results/r2s_summary.json`.
+Numbers from [`results/r2s_summary.json`](../results/r2s_summary.json). [`r2s_report.py`](../experiments/r2s_report.py) collects them there from one file for each seed, `results/pi05_*_seed*.json`.
+The tabletop policies trained for 10,000 steps. The counter policies trained for 8,000 steps: TidyBot on 283 episodes, the G1 on 148.
+"Without training" is `pi05_droid` as published. The range is a Wilson interval: the true share lies in it with 95 % confidence.
 
 1. The training seed matters as much as the method. The G1 hold seeds range from 20 to 63 of 100.
    So the table gives every seed. The pooled Wilson interval treats all 400 episodes as independent and is too narrow for a new seed.
@@ -23,7 +26,7 @@ Sources: `results/pi05_<robot>_<tag>_seed<s>.json` and `results/pi05_droid_<robo
 3. The TidyBot hold policy stays at 0.035, far below its expert (283 of 300 recorded episodes, 0.94). In 385 of its 400 episodes the candle never lifts (`lifted` in the result rows).
 4. pi0.5 DROID never succeeds without training. The DROID data has another robot, other cameras and another action space.
 5. In the two tabletop LoRA rows, the success test could not tell a standing tin from one on its head. The stored files do not show whether that happened.
-   The test tells them apart now, but these runs are not repeated. The hold rows use another test, and 0 of 100 cannot get lower.
+   The test tells them apart now, but I did not repeat these runs. The hold rows use another test, and 0 of 100 cannot get lower.
 
 ## Policy
 
@@ -46,37 +49,51 @@ You need a Slurm cluster with GPUs. Three things must be there first:
 | Submodules | `git submodule update --init third_party/spz third_party/openpi third_party/mujoco_menagerie` |
 | openpi with the checkpoints `pi05_base` and `pi05_droid` | the head of `slurms/openpi_finetune.sh` tells how |
 
-Run the next commands from the root of the repository. First fetch the scene:
+Run the next commands from the root of the repository.
+
+1. Fetch the scene: a table with things on it, and the TidyBot in front of it.
 
 ```bash
-IMV_DATA=${IMV_DATA:-$HOME/imv_data}
+export IMV_DATA="${IMV_DATA:-$HOME/imv_data}"
+pixi global install huggingface_hub    # only once: the command hf
 hf download anatolicvs/r2s-tabletop-scene --repo-type dataset --local-dir $IMV_DATA/real2sim2real/scenes/tabletop_r2s
 ```
 
-Then record the demonstrations. This job needs no GPU:
+2. Record the demonstrations. A script picks up the tin 400 times, each time from another place. This job needs no GPU:
 
 ```bash
-IMV_DATA=${IMV_DATA:-$HOME/imv_data}
-sbatch --export=ALL,SCENE=$IMV_DATA/real2sim2real/scenes/tabletop_r2s,REPO_ID=r2s/tidybot_tabletop_r2s,N_DEMOS=400 real2sim2real/slurms/r2s_pi05_data.sh
+SCENE=$IMV_DATA/real2sim2real/scenes/tabletop_r2s    # the scene from step 1
+REPO_ID=r2s/tidybot_tabletop_r2s                     # the name of the new training data, in the LeRobot format
+sbatch --export=ALL,SCENE=$SCENE,REPO_ID=$REPO_ID,N_DEMOS=400 real2sim2real/slurms/r2s_pi05_data.sh
 ```
 
-Then train four seeds and test them:
+3. After this job, train four seeds, one on each GPU, and test each of them in 100 new layouts:
 
 ```bash
-IMV_DATA=${IMV_DATA:-$HOME/imv_data}
-sbatch --export=ALL,SCENE=$IMV_DATA/real2sim2real/scenes/tabletop_r2s,REPO_ID=r2s/tidybot_tabletop_r2s,STAGES="train eval droid" real2sim2real/slurms/r2s_pi05.sh
+sbatch --export=ALL,SCENE=$SCENE,REPO_ID=$REPO_ID,STAGES="train eval droid" real2sim2real/slurms/r2s_pi05.sh
+```
+
+`train` fits the LoRA weights, `eval` tests them, and `droid` tests `pi05_droid` without training.
+The job writes `results/pi05_tidybot_main_seed0.json` to `seed3.json`. Each file holds the number of successes and one row for each episode.
+
+4. Put the new numbers into the table at the top of this page:
+
+```bash
+python3 -m real2sim2real.experiments.r2s_report       # results/pi05_*.json -> results/r2s_summary.json
+python3 real2sim2real/experiments/tables.py           # results/r2s_summary.json -> the table
 ```
 
 ## Watch the training and its versions
 
-The job writes TensorBoard event files, and [MLflow tracking](../../integrations/mlflow_tracking/README.md) turns them into curves and versions. The experiment is `real2sim2real`. Read `train/loss` with all seeds in one plot. The success rate comes from the rollouts after the training, not from this curve.
+The training writes TensorBoard event files. [MLflow tracking](../../integrations/mlflow_tracking/README.md) turns them into curves and versions.
+Look at `train/loss` with all seeds in one plot. The curve shows whether the training runs well. Only the 100 test episodes show whether the robot can do the job.
 
 ```bash
-export IMV_DATA=${IMV_DATA:-$HOME/imv_data}
+export IMV_DATA="${IMV_DATA:-$HOME/imv_data}"
 PY=${IMV_MLFLOW:-$IMV_DATA/mlflow}/venv/bin/python
-$PY -m integrations.mlflow_tracking.track status --match real2sim2real/    # step, loss and remaining time in the terminal
-$PY -m integrations.mlflow_tracking.track versions pi05-r2s-tidybot-tabletop-lora    # weights with their download command
-bash integrations/mlflow_tracking/serve.sh    # curves in the browser; stays open until Ctrl+C
+$PY -m integrations.mlflow_tracking.track status --match real2sim2real/              # step, loss and remaining time of each run
+$PY -m integrations.mlflow_tracking.track versions pi05-r2s-tidybot-tabletop-lora    # all versions of the weights, with a download command
+bash integrations/mlflow_tracking/serve.sh                                           # the curves in the browser, until Ctrl+C
 ```
 
 ## Preview before the motion
@@ -90,11 +107,15 @@ The idea comes from the Metamorphysics paper ([arXiv 2612.29337](https://arxiv.o
 4. The approach with the best success rate wins. A tie goes to the approach that moves the neighbours least.
 5. MuJoCo executes this approach once, under GuardedSim.
 
-| Planner, 100 held-out seeds each | Scene from video | Same, perturbed | True scene | Same, perturbed |
-|---|---|---|---|---|
-| Default plan (`demos.openarm_pick`) | 72 % | 76 % | 80 % | 80 % |
-| First approach of the longer list | 77 % | 83 % | 100 % | 100 % |
-| Preview in Metamorphysics | 99.0 % | 98.3 % | 100 % | 100 % |
+<!-- table:preview -->
+| Planner, 100 new layouts | Scene from video | Scene from video, with errors | True scene | True scene, with errors |
+| --- | --- | --- | --- | --- |
+| Default plan (`demos.openarm_pick`) | 72.0 % | 76.0 % | 80.0 % | 80.0 % |
+| First approach of the longer list | 77.0 % | 83.0 % | 100.0 % | 100.0 % |
+| Preview in Metamorphysics | 99.0 % | 98.3 % | 100.0 % | 100.0 % |
+<!-- end:preview -->
+
+Numbers from [`results/openarm_preview_benchmark.json`](../results/openarm_preview_benchmark.json).
 
 "Scene from video" comes from an earlier version of the test room.
 "Perturbed" gives the planner a wrong pose, with a standard deviation of 5 mm and 0.05 rad. It also changes mass and friction by up to 30 %.
@@ -102,14 +123,19 @@ In the true scene the longer list alone gives the gain. In the scene from video 
 One pick needs about 104 core seconds of preview, so it fits a choice before the motion.
 Both engines are simulators and share the scanned shapes. The test shows a better choice in simulation, not on a real arm.
 
+To repeat the table, install the simulator, fetch the two scenes and run the 100 layouts:
+
 ```bash
+export IMV_DATA="${IMV_DATA:-$HOME/imv_data}"
+R=$IMV_DATA/real2sim2real
 bash real2sim2real/envs/mmp.sh
-export IMV_DATA=${IMV_DATA:-$HOME/imv_data}
-export R2S_ROOT=${R2S_ROOT:-$IMV_DATA/real2sim2real}
-OUT=$R2S_ROOT/openarm_preview
-$R2S_ROOT/envs/mmp/bin/python -m real2sim2real.openarm.preview_benchmark run --root $R2S_ROOT/openarm_release --out $OUT --seeds 100 200
-$R2S_ROOT/envs/mmp/bin/python -m real2sim2real.openarm.preview_benchmark report --out $OUT
+hf download anatolicvs/openarm-r2s-scenes --repo-type dataset --local-dir $R/openarm_release
+$R/envs/mmp/bin/python -m real2sim2real.openarm.preview_benchmark run --root $R/openarm_release --out $R/openarm_preview --seeds 100 200
+$R/envs/mmp/bin/python -m real2sim2real.openarm.preview_benchmark report --out $R/openarm_preview
 ```
+
+`--seeds 100 200` means the layouts 100 to 199. For a first look, take `--seeds 100 102`: two layouts took 16 minutes on a node with 4 V100 GPUs.
+`report` prints the success rate of each planner and writes `results/openarm_preview_benchmark.json`.
 
 ## G1 walking controller
 
@@ -123,9 +149,24 @@ A learned controller turns the walking command into leg and waist targets (`robo
 | Action | 15 targets: 12 leg joints and 3 waist joints, 50 Hz |
 | Training | PPO of MuJoCo Playground, 600 million steps, arms and fingers follow random targets, random hand load 0 to 0.5 kg |
 | Command range | Forward -0.5 to 0.8 m/s, sideways 0.3 m/s, turn 0.8 rad/s, 20 % standing |
-| Result | 4 seeds, 0 falls each; selected seed: walking error 0.056 m/s, turn error 0.027 rad/s (`results/g1_loco.json`) |
-| Pushes | 12 directions, 1.0 to 3.5 m/s, 2,880 pushes for each seed while walking. The selected seed 3 survives 71 %, seed 2 survives 77 % (`robots/g1_loco/push_test.py`, `results/g1_loco_push.json`) |
-| Pushes with a force | 0.05 s on the torso, 12 directions, 5 moments of the gait cycle, arms still. Strongest push before a fall while walking: 568, 581, 628 and 571 N for seeds 0 to 3. While standing: 652, 633, 642 and 642 N (`results/g1_loco_push_force.json`) |
+
+Four seeds learned to walk. Then each of them had to walk, and to take pushes from 12 sides:
+
+<!-- table:walking -->
+| Seed | Falls in walks of 20 s | Error of the walking speed | Pushes survived | Strongest push, walking | Strongest push, standing |
+| --- | --- | --- | --- | --- | --- |
+| 0 | 0 of 100 | 0.071 m/s | 74 % | 568 N | 652 N |
+| 1 | 0 of 100 | 0.067 m/s | 70 % | 581 N | 633 N |
+| 2 | 0 of 100 | 0.069 m/s | 77 % | 628 N | 642 N |
+| 3 | 0 of 100 | 0.056 m/s | 71 % | 571 N | 642 N |
+<!-- end:walking -->
+
+Numbers from [`g1_loco.json`](../results/g1_loco.json), [`g1_loco_push.json`](../results/g1_loco_push.json) and [`g1_loco_push_force.json`](../results/g1_loco_push_force.json).
+
+- "Pushes survived": a kick changes the speed of the walking robot by 1.0 to 3.5 m/s at once. Each seed gets 2,880 kicks.
+- "Strongest push": a force on the torso for 0.05 s. The robot still stands after it. The number is a mean over 12 directions and 5 moments of a step.
+
+I use seed 3, because it follows the walking command best. Seed 2 survives more pushes.
 
 The evaluation runs the same model in CPU MuJoCo without pushes or noise. It makes no claim about a real robot.
 
@@ -150,11 +191,14 @@ Its page states no license. So the photos, splat, meshes, demonstrations and tra
 | Removed | Outside the counter top, or carried 0.15 m | Off its support, not only above it |
 | Held | 3.0 s in a row, slip below 10 mm | A dropped candle falls 0.10 m in 0.14 s |
 
-| Robot | Scripted expert, held-out seeds | Friction test |
-|---|---|---|
-| TidyBot | 186 of 200, Wilson 95 % 0.886 to 0.958 | Pad friction 0.02: 0 of 20 |
-| G1 | 87 of 200, Wilson 95 % 0.368 to 0.504, 0 falls; most failures are in-hand slip above 10 mm | Hand friction 0.02: 0 of 20 |
+<!-- table:hold -->
+| Robot | Script, seeds for the training data | Script, new seeds | With friction 0.02 |
+| --- | --- | --- | --- |
+| TidyBot | 49 of 50 (89.5 to 99.6 %) | 186 of 200 (88.6 to 95.8 %) | 0 of 20 |
+| G1 | 18 of 50 (24.1 to 49.9 %) | 87 of 200 (36.8 to 50.4 %) | 0 of 20 |
+<!-- end:hold -->
 
-Sources: `results/mipnerf360_counter_tidybot.json`, `results/mipnerf360_counter_g1.json`, `results/mipnerf360_counter_scene.json`.
+Numbers from [`mipnerf360_counter_tidybot.json`](../results/mipnerf360_counter_tidybot.json) and [`mipnerf360_counter_g1.json`](../results/mipnerf360_counter_g1.json).
+The G1 never fell. Most of its failures are a candle that slips more than 10 mm in the hand. With almost no friction, neither robot can hold it, so nothing else carries the candle.
 The code is `experiments/mipnerf360_hold.py` (stages `prepare`, `feasibility`, `robot`, `expert`) and `robots/hold.py` (the success rules).
 Section [pi0.5 LoRA policies](#pi05-lora-policies) trains pi0.5 on the expert episodes of this scene.

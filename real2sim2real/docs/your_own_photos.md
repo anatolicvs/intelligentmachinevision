@@ -48,8 +48,9 @@ The rendered table has exact truth, and the kitchen counter has real photos (Mip
 "Cameras" counts the sets in which every photo got a camera. For the rendered table, the path must also be within 5 cm of the truth.
 "Settles" counts the scenes that pass the 5 s test. "Picks" gives the successes of 10 tries in each set.
 
+<!-- table:photo_sets -->
 | Photo set | Photos | COLMAP: cameras | settles | picks | VGGT: cameras | settles | picks |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | Real counter, all around | 5 | 0 of 3 | 0 of 3 | none | 3 of 3 | 0 of 3 | none |
 | Real counter, all around | 9 | 0 of 3 | 0 of 3 | none | 3 of 3 | 1 of 3 | 10, 0, 0 |
 | Real counter, all around | 17 | 0 of 3 | 0 of 3 | none | 3 of 3 | 3 of 3 | 6, 6, 10 |
@@ -59,9 +60,10 @@ The rendered table has exact truth, and the kitchen counter has real photos (Mip
 | Rendered table, walk of 220° | 5 | 0 of 3 | 0 of 3 | none | 0 of 3 | 0 of 3 | none |
 | Rendered table, walk of 220° | 9 | 0 of 3 | 3 of 3 | 10, 0, 4 | 0 of 3 | 0 of 3 | none |
 | Rendered table, walk of 220° | 17 | 3 of 3 | 3 of 3 | 10, 8, 8 | 0 of 3 | 0 of 3 | none |
+<!-- end:photo_sets -->
 
-Source: `results/photos_to_pick.json`. The rows with a rendered table use one measured length (`ruler`).
-These runs used depth maps that lie half a pixel beside the photos. The effect on this table is not measured.
+Numbers from [`results/photos_to_pick.json`](../results/photos_to_pick.json). The rows with a rendered table use one measured length (`ruler`).
+These runs used depth maps that lie half a pixel beside the photos. I did not measure the effect on this table.
 The program corrects this now. [The pipeline, stage by stage](pipeline.md) shows the effect on another scene.
 
 1. On the real counter VGGT places every photo, and COLMAP at most 5 of 17. All three VGGT scenes with 17 photos settle and allow picks.
@@ -72,14 +74,16 @@ The program corrects this now. [The pipeline, stage by stage](pipeline.md) shows
 
 The rendered table also shows the accuracy. In the 15 one-sided sets with a right path, the median errors are:
 
-| Quantity | Median error | Largest error |
-|---|---|---|
+<!-- table:photo_errors -->
+| Quantity, 15 photo sets | Median error | Largest error |
+| --- | --- | --- |
 | Up direction | 3.9° | 5.6° |
 | Distance between two objects | 1.1 cm | 2.5 cm |
 | Size of the tin | 1.3 cm | 8.6 cm |
-| Table height over the floor | 7.5 cm | 15 cm |
+| Table height over the floor | 7.5 cm | 15.0 cm |
 | Size of the camera path, with one measured length | 2.2 % | 10.5 % |
 | Size of the camera path, from the network alone | 8.6 % | 21.6 % |
+<!-- end:photo_errors -->
 
 The objects stand well relative to each other, but the height over the floor is weak.
 Only 1 of the 18 one-sided scenes meets all three limits of the script.
@@ -98,16 +102,19 @@ This example fetches one scene and repeats the picks without a GPU. Open the she
 Then, in that shell:
 
 ```bash
-cd ..
-S=photos_to_pick/work/side_17_0_poses.colmap
+cd ..                                            # the root of the repository
+CASE=side_17_0_poses.colmap                      # rendered table, one side, 17 photos, photo set 0, cameras from COLMAP
+S=photos_to_pick/work/$CASE                      # its photos and its finished scene
 uvx --from huggingface_hub hf download anatolicvs/r2s-photos-to-pick-scenes --repo-type dataset \
-  --include "cases/*" --include "work/side_17_0_poses.colmap/*" --local-dir photos_to_pick
-python -m real2sim2real.openarm.run --photos $S/photos --scene $S/scene \
-  --from-stage demos.openarm_pick --target tin --out photos_to_pick/picks.json \
-  --labels "wooden table" "red tin" "blue mug" "green box" "yellow block"
+  --include "cases/*" --include "work/$CASE/*" --local-dir photos_to_pick
+python -m real2sim2real.openarm.run --photos $S/photos --scene $S/scene --out photos_to_pick/picks.json \
+  --labels "wooden table" "red tin" "blue mug" "green box" "yellow block" \
+  --target tin --from-stage demos.openarm_pick
 ```
 
-The last line gives 10 of 10 picks, the same as `cases/side_17_0_poses.colmap.json`.
+`--labels` names the things in the photos, and `--target` names the one that the robot takes.
+`--from-stage` skips all stages before the pick, because their files are already in the scene folder.
+The robot picks up the tin in 10 of 10 tries, the same as in `cases/side_17_0_poses.colmap.json`.
 The folder `cases/` holds the numbers of all 54 cases. This command builds the table above from them:
 
 ```bash
