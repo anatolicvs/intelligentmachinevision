@@ -1819,7 +1819,7 @@ def _(mo):
             **Gap check.** If the eigenvector part did not come, reread section 2 and derivation 2.
             If the singular values did not come, reread section 3 and derivation 3.
             Then read Strang, *Introduction to Linear Algebra* (5th edition), sections 6.1 and 6.4 and chapter 7.
-            For the rotation $R(\theta)$, read deck `01-transformations` pages 2 and 3 of the Freiburg course (private copy).
+            For the rotation $R(\theta)$, read deck `01-transformations` pages 2 and 3 of the Freiburg course.
             To see derivations 4 and 5 at work, read the table "The exported file" in `integrations/exploy/README.md`.
             Then read `_inertia_problem` in `integrations/rp1/audit_models.py`.
             """),

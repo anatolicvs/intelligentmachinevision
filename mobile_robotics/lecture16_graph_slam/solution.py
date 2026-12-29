@@ -1,6 +1,6 @@
 """Lecture 16, graph-based SLAM: our reference solution.
 
-The course has no exercise sheet for this lecture. We wrote the tasks from the deck 16-graph-slam.pdf (private copy):
+The course has no exercise sheet for this lecture. We wrote the tasks from the deck 16-graph-slam.pdf:
   Task 1   The error of one edge and its Jacobians (deck p21, p26).
   Task 2   The sparse system H, b over all edges; the gauge; one Gauss-Newton step (deck p27, p28).
   Task 3   The Gauss-Newton and Levenberg-Marquardt loops with a stop rule (deck p27).

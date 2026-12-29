@@ -264,7 +264,7 @@ Run each command from the repository root.
 | [`card_snippet.py`](card_snippet.py) | The code of the model card: load the policy, run 10 episodes |
 | [`kaggle/build_notebook.py`](kaggle/build_notebook.py) | Builds [`kaggle/diffusion_pusht_rerun_hub_eval.ipynb`](kaggle/diffusion_pusht_rerun_hub_eval.ipynb). `--check` tests it, `--stage DIR` writes the Kaggle folder. The notebook downloads `anatolicvs/diffusion-pusht-rerun-20k` (or the folder in `DPR_MODEL`), plays 50 seeds, and saves a video and an `.rrd` file |
 | [`slurms/diffusion_pusht_rerun.sh`](../../slurms/diffusion_pusht_rerun.sh) | The job: stages `check train repeat eval report`. Variables `SMOKE`, `STAGES`, `RUN`, `RESULTS` |
-| [`lerobot07/`](lerobot07/README.md), [`slurms/diffusion_pusht_lerobot07.sh`](../../slurms/diffusion_pusht_lerobot07.sh) | LeRobot 0.7.0 continuation: multi-seed GPU packing, TensorBoard logging, quota-safe checkpointing, 87 tests |
+| [`lerobot07/`](lerobot07/README.md), [`slurms/diffusion_pusht_lerobot07.sh`](../../slurms/diffusion_pusht_lerobot07.sh) | LeRobot 0.7.0 continuation: multi-seed GPU packing, TensorBoard logging, small checkpoints, 87 tests |
 
 | Output in `results/` | Content |
 |---|---|

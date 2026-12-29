@@ -1,6 +1,6 @@
 """Sheet 00, Python setup: our reference solution.
 
-Tasks in our words (sheet00.pdf p1-2, private copy):
+Tasks in our words (sheet00.pdf p1-2):
   Ex 1   f(x) = cos(x) * exp(x) as a Python function.
   Ex 2   Plot f on [-2 pi, 2 pi]. Save the plot as a PNG file.
   Ex 3   Draw 100,000 normal samples (mean 5, std 2) and 100,000 uniform samples on [0, 10].

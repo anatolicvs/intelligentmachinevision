@@ -898,7 +898,7 @@ def _(mo):
     The residuals are vertical, because the laser measures $y$ at a known $t$.
     How can the robot find this $x$ without a search? At the lowest point every slope is zero (T1).
     So there the gradient $\nabla F = 2A^\top (A x - b)$ is zero. This gives the normal equations $A^\top A\, x = A^\top b$.
-    Source: Nocedal and Wright, Numerical Optimization (2006), section 10.2; deck `16-graph-slam` pages 23 to 26 (private copy).
+    Source: Nocedal and Wright, Numerical Optimization (2006), section 10.2; deck `16-graph-slam` pages 23 to 26.
 
     Drag the colored numbers sideways. Click a number to type a value.
     """)
@@ -1052,7 +1052,7 @@ def _(mo):
     The straightened problem is linear least squares, so section 1 solves it: $\Delta x = -(J^\top J)^{-1} J^\top e$.
     Each straightened range circle is a tangent line. The step jumps to the point that fits the tangent lines best.
     The straight lines hold only near the guess. So Gauss-Newton straightens again at the new point, and repeats.
-    Source: Nocedal and Wright (2006), section 10.3; deck `16-graph-slam` page 27 (private copy).
+    Source: Nocedal and Wright (2006), section 10.3; deck `16-graph-slam` page 27.
     """)
     return
 
@@ -1580,7 +1580,7 @@ def _(mo):
             mo.md(r"""
             **Gap check.** If the answer did not come, reread section 3 and the derivation of the rate.
             Then read Boyd and Vandenberghe (2004), section 9.3.
-            For the steps of the Gauss-Newton procedure, read deck `16-graph-slam` page 27 of the Freiburg course (private copy).
+            For the steps of the Gauss-Newton procedure, read deck `16-graph-slam` page 27 of the Freiburg course.
             """),
         ]
     )

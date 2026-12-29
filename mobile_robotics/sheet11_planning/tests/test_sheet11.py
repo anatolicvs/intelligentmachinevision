@@ -260,7 +260,7 @@ def test_dwa_reaches_the_goal_in_an_open_room(mod):
     assert run["outcome"] == "goal" and run["min_clearance"] > p.radius
 
 
-# ------------------------------------------------------------------------------- private course copy
+# ------------------------------------------------------------------------------- course copy
 
 
 @pytest.mark.private

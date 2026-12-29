@@ -1,7 +1,7 @@
 """Test setup of mobile_robotics/ (ours).
 
 - The fixture `mod` gives the module under test: solution.py, or exercise.py with MR_TARGET=exercise.
-- The marker `private` marks a test that reads the private course copy. Without the copy, the test is skipped.
+- The marker `private` marks a test that reads the course copy. Without the copy, the test is skipped.
 - With MR_TARGET=exercise, a test that stops at NotImplementedError is reported as skipped with the reason
   "OPEN: ...". check.py counts these tests as open tasks, not as failures.
 """
@@ -26,7 +26,7 @@ def pytest_configure(config):
 def pytest_collection_modifyitems(config, items):
     if course.have_private():
         return
-    skip = pytest.mark.skip(reason=f"private course copy missing: {course.COURSE}")
+    skip = pytest.mark.skip(reason=f"course copy missing: {course.COURSE}")
     for item in items:
         if "private" in item.keywords:
             item.add_marker(skip)

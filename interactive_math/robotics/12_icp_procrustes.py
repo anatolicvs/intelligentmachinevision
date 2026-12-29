@@ -1620,7 +1620,7 @@ def _(mo):
             Fix $R$ and look at $E(t) = \sum_i \lVert x_i - R\,p_i - t \rVert^2$. Its gradient in $t$ is $-2\sum_i (x_i - R\,p_i - t)$.
             Set it to zero: $N\,t = \sum_i x_i - R \sum_i p_i$, so $t = \mu_x - R\,\mu_p$.
             Insert this $t$. Each residual becomes $x_i - R\,p_i - t = x_i' - R\,p_i'$, so only the centred points remain.
-            Deck `18-icp` pages 6 to 10 of the Freiburg course (private copy) show this step and the next one.
+            Deck `18-icp` pages 6 to 10 of the Freiburg course show this step and the next one.
             `test_translation_is_a_stationary_point_by_finite_differences` checks the slope in $\theta$, $t_x$ and $t_y$ with central differences.
             """),
             "Derivation 2: the rotation from the SVD, and the guard": mo.md(r"""
@@ -1663,7 +1663,7 @@ def _(mo):
             The SVD step gives the least error for these fixed pairs. Doing nothing is one candidate, so the error cannot rise.
             Then each point picks its closest wall point again. A closer partner can only lower the distance.
             So $e_{k+1} \le e_k$ (Besl and McKay, 1992). The error falls to a local minimum, not always to the global one.
-            Deck `18-icp` pages 12 and 13 of the Freiburg course (private copy) show the loop.
+            Deck `18-icp` pages 12 and 13 of the Freiburg course show the loop.
             `test_icp_error_never_rises` checks this from several starts. `test_closest_wall_point_matches_a_dense_sampling` checks the pairing step.
             `test_basin_matches_an_independent_icp` repeats the basin starts with its own wall projection and the angle of derivation 3.
             `test_basin_budget_lets_every_start_settle` checks that the fixed budget of the basin sweep lets every start stop moving.
@@ -1710,7 +1710,7 @@ def _(mo):
             ),
             mo.md(r"""
             **Gap check.** If the answer did not come, reread sections 1 and 2 and derivations 1 to 3.
-            Then read deck `18-icp` pages 6 to 10 of the Freiburg course (private copy).
+            Then read deck `18-icp` pages 6 to 10 of the Freiburg course.
             Arun, Huang and Blostein (1987) give the same steps in 3D. Umeyama (1991) adds the guard.
             """),
         ]

@@ -82,7 +82,7 @@ def have_course_data() -> bool:
 
 
 def load_course_data():
-    """Landmarks (9, 2) in id order and the 331 steps with 0-based ids (private copy)."""
+    """Landmarks (9, 2) in id order and the 331 steps with 0-based ids."""
     return course_data.load_course(course_data_dir())
 
 

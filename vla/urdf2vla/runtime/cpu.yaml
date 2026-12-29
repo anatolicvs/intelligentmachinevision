@@ -1,0 +1,4 @@
+# urdf2vla runtime for the CPU level: no container. The host steps (inspect_robot, configure_robot, configure_task,
+# configure_camera, configure_vla_interface) run in the upstream venv. Paths are used as they are (mode: local).
+# Use it with: export URDF2VLA_RUNTIME=vla/urdf2vla/runtime/cpu.yaml
+mode: local

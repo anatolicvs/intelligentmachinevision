@@ -1,0 +1,1159 @@
+{
+ "kind": "urdf2vla_cpu_lab",
+ "upstream_commit": "78a6c1ee459399cab054748b01d70c039dd3b366",
+ "argv": [
+  "--robots",
+  "so101_raw,franka,dual_franka,crx3ia,openarm",
+  "--finger-rule-v2",
+  "--tag",
+  "cpu_lab_finger_rule_v2"
+ ],
+ "robots": [
+  {
+   "robot": "so101_raw",
+   "project": "so101_raw",
+   "seconds": 1.3,
+   "steps": [
+    {
+     "skill": "inspect_robot",
+     "exit": 2,
+     "status": "needs_input",
+     "questions": [
+      {
+       "key": "grippers.0.open_position",
+       "candidates": [
+        "lower",
+        "upper"
+       ],
+       "reason": "回転関節の指は URDF からは開閉の向きが分かりません"
+      }
+     ],
+     "inferred": [
+      {
+       "key": "root_link",
+       "value": "base_link",
+       "evidence": "親を持たない唯一の link"
+      },
+      {
+       "key": "robot.front_axis",
+       "value": "+x",
+       "evidence": "腕が +x 側に伸びている"
+      },
+      {
+       "key": "arms.0.joints",
+       "value": [
+        "shoulder_pan",
+        "shoulder_lift",
+        "elbow_flex",
+        "wrist_flex",
+        "wrist_roll"
+       ],
+       "evidence": "root から 'gripper_link' までの可動関節"
+      },
+      {
+       "key": "arms.0.ee_link",
+       "value": "gripper_link",
+       "evidence": "gripper の取付 link（候補が 1 つだけ）"
+      },
+      {
+       "key": "grippers.0.joints",
+       "value": [
+        "gripper"
+       ],
+       "evidence": "'gripper_link' に付く指関節（leader: gripper）"
+      }
+     ],
+     "warnings": [
+      "すべての関節のトルク上限が同じ値（10.0）です。仮の値かもしれません。実際の値が分かれば project.yaml の robot.effort_limits（関節名の正規表現 → N·m）で設定できます。"
+     ],
+     "errors": []
+    },
+    {
+     "skill": "configure_robot",
+     "exit": 2,
+     "status": "needs_input",
+     "questions": [
+      {
+       "key": "grippers.0.open_position",
+       "candidates": [
+        "lower",
+        "upper"
+       ],
+       "reason": "回転関節の指は URDF からは開閉の向きが分かりません"
+      }
+     ],
+     "inferred": [],
+     "warnings": [],
+     "errors": []
+    }
+   ],
+   "all_ok": false,
+   "config": {}
+  },
+  {
+   "robot": "franka",
+   "project": "franka",
+   "seconds": 2.4,
+   "steps": [
+    {
+     "skill": "inspect_robot",
+     "exit": 0,
+     "status": "ok",
+     "questions": [],
+     "inferred": [
+      {
+       "key": "root_link",
+       "value": "panda_link0",
+       "evidence": "親を持たない唯一の link"
+      },
+      {
+       "key": "robot.front_axis",
+       "value": "+x",
+       "evidence": "腕が +x 側に伸びている"
+      },
+      {
+       "key": "arms.0.joints",
+       "value": [
+        "panda_joint1",
+        "panda_joint2",
+        "panda_joint3",
+        "panda_joint4",
+        "panda_joint5",
+        "panda_joint6",
+        "panda_joint7"
+       ],
+       "evidence": "root から 'panda_link7' までの可動関節"
+      },
+      {
+       "key": "arms.0.ee_link",
+       "value": "panda_hand",
+       "evidence": "gripper の取付 link、End Effector を示す名前（候補が 1 つだけ）"
+      },
+      {
+       "key": "grippers.0.joints",
+       "value": [
+        "panda_finger_joint1",
+        "panda_finger_joint2"
+       ],
+       "evidence": "'panda_hand' に付く指関節（leader: panda_finger_joint1, mimic: panda_finger_joint2）"
+      },
+      {
+       "key": "grippers.0.open_position",
+       "value": "upper",
+       "evidence": "直動の指関節は値が大きいほど指が開く（panda_finger_joint1: 開=0.04, 閉=0.0）"
+      }
+     ],
+     "warnings": [],
+     "errors": []
+    },
+    {
+     "skill": "configure_robot",
+     "exit": 0,
+     "status": "ok",
+     "questions": [],
+     "inferred": [
+      {
+       "key": "root_link",
+       "value": "panda_link0",
+       "evidence": "親を持たない唯一の link"
+      },
+      {
+       "key": "robot.front_axis",
+       "value": "+x",
+       "evidence": "腕が +x 側に伸びている"
+      },
+      {
+       "key": "arms.0.joints",
+       "value": [
+        "panda_joint1",
+        "panda_joint2",
+        "panda_joint3",
+        "panda_joint4",
+        "panda_joint5",
+        "panda_joint6",
+        "panda_joint7"
+       ],
+       "evidence": "root から 'panda_link7' までの可動関節"
+      },
+      {
+       "key": "arms.0.ee_link",
+       "value": "panda_hand",
+       "evidence": "gripper の取付 link、End Effector を示す名前（候補が 1 つだけ）"
+      },
+      {
+       "key": "grippers.0.joints",
+       "value": [
+        "panda_finger_joint1",
+        "panda_finger_joint2"
+       ],
+       "evidence": "'panda_hand' に付く指関節（leader: panda_finger_joint1, mimic: panda_finger_joint2）"
+      },
+      {
+       "key": "grippers.0.open_position",
+       "value": "upper",
+       "evidence": "直動の指関節は値が大きいほど指が開く（panda_finger_joint1: 開=0.04, 閉=0.0）"
+      }
+     ],
+     "warnings": [],
+     "errors": []
+    },
+    {
+     "skill": "configure_task",
+     "exit": 0,
+     "status": "ok",
+     "questions": [],
+     "inferred": [],
+     "warnings": [
+      "台・物体・置き場所はロボットの腕の長さから自動配置しました（launch_sim の snapshot で確認してください）。変更は project.yaml の overrides.task に書きます。"
+     ],
+     "errors": []
+    },
+    {
+     "skill": "configure_camera",
+     "exit": 0,
+     "status": "ok",
+     "questions": [],
+     "inferred": [],
+     "warnings": [],
+     "errors": []
+    }
+   ],
+   "all_ok": true,
+   "config": {
+    "arms": [
+     {
+      "joints": [
+       "panda_joint1",
+       "panda_joint2",
+       "panda_joint3",
+       "panda_joint4",
+       "panda_joint5",
+       "panda_joint6",
+       "panda_joint7"
+      ],
+      "ee_link": "panda_hand",
+      "tcp_offset": [
+       0.0,
+       0.0,
+       0.1003
+      ],
+      "approach_axis": [
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "grippers": [
+     {
+      "joints": [
+       "panda_finger_joint1",
+       "panda_finger_joint2"
+      ],
+      "open": {
+       "panda_finger_joint1": 0.04,
+       "panda_finger_joint2": 0.04
+      },
+      "close": {
+       "panda_finger_joint1": 0.0,
+       "panda_finger_joint2": 0.0
+      },
+      "source": null
+     }
+    ],
+    "provenance": {
+     "grippers.0.open_position": "inferred",
+     "arms.0.joints": "inferred",
+     "arms.0.ee_link": "inferred",
+     "arms.0.approach_axis": "inferred",
+     "arms.0.tcp_offset": "inferred",
+     "default_pose": "user",
+     "actuators": "default",
+     "base_pose": "default"
+    },
+    "table": {
+     "center": [
+      0.464,
+      0.0
+     ],
+     "size": [
+      0.706,
+      1.13,
+      0.05
+     ],
+     "top_z": 0.0,
+     "material": "oak"
+    },
+    "objects": [
+     "apple",
+     "lime",
+     "pear",
+     "colored cube"
+    ],
+    "cameras": [
+     {
+      "name": "wrist_cam",
+      "mount": "link",
+      "parent": "panda_hand",
+      "source": null
+     },
+     {
+      "name": "left_cam",
+      "mount": "world",
+      "parent": null,
+      "source": null
+     },
+     {
+      "name": "right_cam",
+      "mount": "world",
+      "parent": null,
+      "source": null
+     }
+    ]
+   }
+  },
+  {
+   "robot": "dual_franka",
+   "project": "dual_franka",
+   "seconds": 2.5,
+   "steps": [
+    {
+     "skill": "inspect_robot",
+     "exit": 0,
+     "status": "ok",
+     "questions": [],
+     "inferred": [
+      {
+       "key": "root_link",
+       "value": "base",
+       "evidence": "親を持たない唯一の link"
+      },
+      {
+       "key": "robot.front_axis",
+       "value": "+x",
+       "evidence": "肩が y 方向に並び、腕は +x 側に伸びている"
+      },
+      {
+       "key": "arms.0.joints",
+       "value": [
+        "left_panda_joint1",
+        "left_panda_joint2",
+        "left_panda_joint3",
+        "left_panda_joint4",
+        "left_panda_joint5",
+        "left_panda_joint6",
+        "left_panda_joint7"
+       ],
+       "evidence": "root から 'left_panda_link7' までの可動関節"
+      },
+      {
+       "key": "arms.0.ee_link",
+       "value": "left_panda_hand",
+       "evidence": "gripper の取付 link、End Effector を示す名前（候補が 1 つだけ）"
+      },
+      {
+       "key": "arms.1.joints",
+       "value": [
+        "right_panda_joint1",
+        "right_panda_joint2",
+        "right_panda_joint3",
+        "right_panda_joint4",
+        "right_panda_joint5",
+        "right_panda_joint6",
+        "right_panda_joint7"
+       ],
+       "evidence": "root から 'right_panda_link7' までの可動関節"
+      },
+      {
+       "key": "arms.1.ee_link",
+       "value": "right_panda_hand",
+       "evidence": "gripper の取付 link、End Effector を示す名前（候補が 1 つだけ）"
+      },
+      {
+       "key": "grippers.0.joints",
+       "value": [
+        "left_panda_finger_joint1",
+        "left_panda_finger_joint2"
+       ],
+       "evidence": "'left_panda_hand' に付く指関節（leader: left_panda_finger_joint1, mimic: left_panda_finger_joint2）"
+      },
+      {
+       "key": "grippers.0.open_position",
+       "value": "upper",
+       "evidence": "直動の指関節は値が大きいほど指が開く（left_panda_finger_joint1: 開=0.04, 閉=0.0）"
+      },
+      {
+       "key": "grippers.1.joints",
+       "value": [
+        "right_panda_finger_joint1",
+        "right_panda_finger_joint2"
+       ],
+       "evidence": "'right_panda_hand' に付く指関節（leader: right_panda_finger_joint1, mimic: right_panda_finger_joint2）"
+      },
+      {
+       "key": "grippers.1.open_position",
+       "value": "upper",
+       "evidence": "直動の指関節は値が大きいほど指が開く（right_panda_finger_joint1: 開=0.04, 閉=0.0）"
+      }
+     ],
+     "warnings": [],
+     "errors": []
+    },
+    {
+     "skill": "configure_robot",
+     "exit": 0,
+     "status": "ok",
+     "questions": [],
+     "inferred": [
+      {
+       "key": "root_link",
+       "value": "base",
+       "evidence": "親を持たない唯一の link"
+      },
+      {
+       "key": "robot.front_axis",
+       "value": "+x",
+       "evidence": "肩が y 方向に並び、腕は +x 側に伸びている"
+      },
+      {
+       "key": "arms.0.joints",
+       "value": [
+        "left_panda_joint1",
+        "left_panda_joint2",
+        "left_panda_joint3",
+        "left_panda_joint4",
+        "left_panda_joint5",
+        "left_panda_joint6",
+        "left_panda_joint7"
+       ],
+       "evidence": "root から 'left_panda_link7' までの可動関節"
+      },
+      {
+       "key": "arms.0.ee_link",
+       "value": "left_panda_hand",
+       "evidence": "gripper の取付 link、End Effector を示す名前（候補が 1 つだけ）"
+      },
+      {
+       "key": "arms.1.joints",
+       "value": [
+        "right_panda_joint1",
+        "right_panda_joint2",
+        "right_panda_joint3",
+        "right_panda_joint4",
+        "right_panda_joint5",
+        "right_panda_joint6",
+        "right_panda_joint7"
+       ],
+       "evidence": "root から 'right_panda_link7' までの可動関節"
+      },
+      {
+       "key": "arms.1.ee_link",
+       "value": "right_panda_hand",
+       "evidence": "gripper の取付 link、End Effector を示す名前（候補が 1 つだけ）"
+      },
+      {
+       "key": "grippers.0.joints",
+       "value": [
+        "left_panda_finger_joint1",
+        "left_panda_finger_joint2"
+       ],
+       "evidence": "'left_panda_hand' に付く指関節（leader: left_panda_finger_joint1, mimic: left_panda_finger_joint2）"
+      },
+      {
+       "key": "grippers.0.open_position",
+       "value": "upper",
+       "evidence": "直動の指関節は値が大きいほど指が開く（left_panda_finger_joint1: 開=0.04, 閉=0.0）"
+      },
+      {
+       "key": "grippers.1.joints",
+       "value": [
+        "right_panda_finger_joint1",
+        "right_panda_finger_joint2"
+       ],
+       "evidence": "'right_panda_hand' に付く指関節（leader: right_panda_finger_joint1, mimic: right_panda_finger_joint2）"
+      },
+      {
+       "key": "grippers.1.open_position",
+       "value": "upper",
+       "evidence": "直動の指関節は値が大きいほど指が開く（right_panda_finger_joint1: 開=0.04, 閉=0.0）"
+      }
+     ],
+     "warnings": [],
+     "errors": []
+    },
+    {
+     "skill": "configure_task",
+     "exit": 0,
+     "status": "ok",
+     "questions": [],
+     "inferred": [],
+     "warnings": [
+      "台・物体・置き場所はロボットの腕の長さから自動配置しました（launch_sim の snapshot で確認してください）。変更は project.yaml の overrides.task に書きます。"
+     ],
+     "errors": []
+    },
+    {
+     "skill": "configure_camera",
+     "exit": 0,
+     "status": "ok",
+     "questions": [],
+     "inferred": [],
+     "warnings": [],
+     "errors": []
+    }
+   ],
+   "all_ok": true,
+   "config": {
+    "arms": [
+     {
+      "joints": [
+       "left_panda_joint1",
+       "left_panda_joint2",
+       "left_panda_joint3",
+       "left_panda_joint4",
+       "left_panda_joint5",
+       "left_panda_joint6",
+       "left_panda_joint7"
+      ],
+      "ee_link": "left_panda_hand",
+      "tcp_offset": [
+       0.0,
+       0.0,
+       0.1003
+      ],
+      "approach_axis": [
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     {
+      "joints": [
+       "right_panda_joint1",
+       "right_panda_joint2",
+       "right_panda_joint3",
+       "right_panda_joint4",
+       "right_panda_joint5",
+       "right_panda_joint6",
+       "right_panda_joint7"
+      ],
+      "ee_link": "right_panda_hand",
+      "tcp_offset": [
+       0.0,
+       0.0,
+       0.1003
+      ],
+      "approach_axis": [
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "grippers": [
+     {
+      "joints": [
+       "left_panda_finger_joint1",
+       "left_panda_finger_joint2"
+      ],
+      "open": {
+       "left_panda_finger_joint1": 0.04,
+       "left_panda_finger_joint2": 0.04
+      },
+      "close": {
+       "left_panda_finger_joint1": 0.0,
+       "left_panda_finger_joint2": 0.0
+      },
+      "source": null
+     },
+     {
+      "joints": [
+       "right_panda_finger_joint1",
+       "right_panda_finger_joint2"
+      ],
+      "open": {
+       "right_panda_finger_joint1": 0.04,
+       "right_panda_finger_joint2": 0.04
+      },
+      "close": {
+       "right_panda_finger_joint1": 0.0,
+       "right_panda_finger_joint2": 0.0
+      },
+      "source": null
+     }
+    ],
+    "provenance": {
+     "grippers.0.open_position": "inferred",
+     "grippers.1.open_position": "inferred",
+     "arms.0.joints": "inferred",
+     "arms.0.ee_link": "inferred",
+     "arms.0.approach_axis": "inferred",
+     "arms.0.tcp_offset": "inferred",
+     "arms.1.joints": "inferred",
+     "arms.1.ee_link": "inferred",
+     "arms.1.approach_axis": "inferred",
+     "arms.1.tcp_offset": "inferred",
+     "default_pose": "user",
+     "actuators": "default",
+     "base_pose": "default"
+    },
+    "table": {
+     "center": [
+      0.464,
+      0.0
+     ],
+     "size": [
+      0.706,
+      1.13,
+      0.05
+     ],
+     "top_z": 0.0,
+     "material": "oak"
+    },
+    "objects": [
+     "colored cube"
+    ],
+    "cameras": [
+     {
+      "name": "left_wrist_cam",
+      "mount": "link",
+      "parent": "left_panda_hand",
+      "source": null
+     },
+     {
+      "name": "right_wrist_cam",
+      "mount": "link",
+      "parent": "right_panda_hand",
+      "source": null
+     },
+     {
+      "name": "left_cam",
+      "mount": "world",
+      "parent": null,
+      "source": null
+     },
+     {
+      "name": "right_cam",
+      "mount": "world",
+      "parent": null,
+      "source": null
+     }
+    ]
+   }
+  },
+  {
+   "robot": "crx3ia",
+   "project": "crx3ia",
+   "seconds": 22.0,
+   "steps": [
+    {
+     "skill": "inspect_robot",
+     "exit": 0,
+     "status": "ok",
+     "questions": [],
+     "inferred": [
+      {
+       "key": "root_link",
+       "value": "world",
+       "evidence": "親を持たない唯一の link"
+      },
+      {
+       "key": "articulation_root",
+       "value": "base_link",
+       "evidence": "root link 'world' は質量も形状もない空 link なので、その子を articulation root にします"
+      },
+      {
+       "key": "robot.front_axis",
+       "value": "+x",
+       "evidence": "腕が +x 側に伸びている"
+      },
+      {
+       "key": "arms.0.joints",
+       "value": [
+        "J1",
+        "J2",
+        "J3",
+        "J4",
+        "J5",
+        "J6"
+       ],
+       "evidence": "root から 'J6_link' までの可動関節（グリッパ確定前）"
+      }
+     ],
+     "warnings": [],
+     "errors": []
+    },
+    {
+     "skill": "configure_robot",
+     "exit": 0,
+     "status": "ok",
+     "questions": [],
+     "inferred": [
+      {
+       "key": "root_link",
+       "value": "world",
+       "evidence": "親を持たない唯一の link"
+      },
+      {
+       "key": "articulation_root",
+       "value": "base_link",
+       "evidence": "root link 'world' は質量も形状もない空 link なので、その子を articulation root にします"
+      },
+      {
+       "key": "robot.front_axis",
+       "value": "+x",
+       "evidence": "腕が +x 側に伸びている"
+      },
+      {
+       "key": "arms.0.joints",
+       "value": [
+        "J1",
+        "J2",
+        "J3",
+        "J4",
+        "J5",
+        "J6"
+       ],
+       "evidence": "root から 'J6_link' までの可動関節（グリッパ確定前）"
+      }
+     ],
+     "warnings": [
+      "Robotiq 2F-85 を 'fanuc_flange' に、腕の外向き（最後の関節 J6 の軸のフランジ側、'fanuc_flange' の +z）に指が伸びる向きで取り付けます。",
+      "初期姿勢が指定されていないため、arm 関節は可動範囲の中央（範囲がなければ 0）にしました: J1, J2, J3, J4, J5, J6。作業しやすい姿勢を project.yaml の robot.default_pose に書くことを推奨します。"
+     ],
+     "errors": []
+    },
+    {
+     "skill": "configure_task",
+     "exit": 0,
+     "status": "ok",
+     "questions": [],
+     "inferred": [],
+     "warnings": [
+      "手先を真下に向けると作業域の奥・上に届かないので、台を 10 cm 手前に寄せました（作業域の中心 x = 0.352 m）。",
+      "台・物体・置き場所はロボットの腕の長さから自動配置しました（launch_sim の snapshot で確認してください）。変更は project.yaml の overrides.task に書きます。"
+     ],
+     "errors": []
+    },
+    {
+     "skill": "configure_camera",
+     "exit": 0,
+     "status": "ok",
+     "questions": [],
+     "inferred": [],
+     "warnings": [],
+     "errors": []
+    }
+   ],
+   "all_ok": true,
+   "config": {
+    "arms": [
+     {
+      "joints": [
+       "J1",
+       "J2",
+       "J3",
+       "J4",
+       "J5",
+       "J6"
+      ],
+      "ee_link": "fanuc_flange",
+      "tcp_offset": [
+       0.2594,
+       -0.0,
+       -0.0
+      ],
+      "approach_axis": [
+       1.0,
+       -0.0,
+       -0.0
+      ]
+     }
+    ],
+    "grippers": [
+     {
+      "joints": [
+       "finger_joint"
+      ],
+      "open": {
+       "finger_joint": 0.0
+      },
+      "close": {
+       "finger_joint": 0.785
+      },
+      "source": null
+     }
+    ],
+    "provenance": {
+     "grippers.0.mount": "user",
+     "grippers.0": "user",
+     "arms.0.joints": "inferred",
+     "arms.0.ee_link": "inferred",
+     "arms.0.approach_axis": "simready",
+     "arms.0.tcp_offset": "simready",
+     "default_pose": "default",
+     "actuators": "default",
+     "base_pose": "urdf",
+     "asset.solver_position_iterations": "simready"
+    },
+    "table": {
+     "center": [
+      0.352,
+      0.0
+     ],
+     "size": [
+      0.584,
+      0.968,
+      0.05
+     ],
+     "top_z": 0.0,
+     "material": "oak"
+    },
+    "objects": [
+     "apple",
+     "lime",
+     "pear",
+     "colored cube"
+    ],
+    "cameras": [
+     {
+      "name": "wrist_cam",
+      "mount": "link",
+      "parent": "fanuc_flange",
+      "source": null
+     },
+     {
+      "name": "left_cam",
+      "mount": "world",
+      "parent": null,
+      "source": null
+     },
+     {
+      "name": "right_cam",
+      "mount": "world",
+      "parent": null,
+      "source": null
+     }
+    ]
+   }
+  },
+  {
+   "robot": "openarm",
+   "project": "openarm",
+   "seconds": 2.6,
+   "steps": [
+    {
+     "skill": "inspect_robot",
+     "exit": 0,
+     "status": "ok",
+     "questions": [],
+     "inferred": [
+      {
+       "key": "root_link",
+       "value": "world",
+       "evidence": "親を持たない唯一の link"
+      },
+      {
+       "key": "articulation_root",
+       "value": "openarm_body_link0",
+       "evidence": "root link 'world' は質量も形状もない空 link なので、その子を articulation root にします"
+      },
+      {
+       "key": "robot.front_axis",
+       "value": "+x",
+       "evidence": "肩が y 方向に並び、腕は +x 側に伸びている"
+      },
+      {
+       "key": "arms.0.joints",
+       "value": [
+        "openarm_left_joint1",
+        "openarm_left_joint2",
+        "openarm_left_joint3",
+        "openarm_left_joint4",
+        "openarm_left_joint5",
+        "openarm_left_joint6",
+        "openarm_left_joint7"
+       ],
+       "evidence": "root から 'openarm_left_ee_base_link' までの可動関節"
+      },
+      {
+       "key": "arms.0.ee_link",
+       "value": "openarm_left_ee_base_link",
+       "evidence": "gripper の取付 link、End Effector を示す名前（候補が 1 つだけ）"
+      },
+      {
+       "key": "arms.1.joints",
+       "value": [
+        "openarm_right_joint1",
+        "openarm_right_joint2",
+        "openarm_right_joint3",
+        "openarm_right_joint4",
+        "openarm_right_joint5",
+        "openarm_right_joint6",
+        "openarm_right_joint7"
+       ],
+       "evidence": "root から 'openarm_right_ee_base_link' までの可動関節"
+      },
+      {
+       "key": "arms.1.ee_link",
+       "value": "openarm_right_ee_base_link",
+       "evidence": "gripper の取付 link、End Effector を示す名前（候補が 1 つだけ）"
+      },
+      {
+       "key": "grippers.0.joints",
+       "value": [
+        "openarm_left_finger_joint1",
+        "openarm_left_finger_joint2"
+       ],
+       "evidence": "'openarm_left_ee_base_link' に付く指関節（leader: openarm_left_finger_joint1, mimic: openarm_left_finger_joint2）"
+      },
+      {
+       "key": "grippers.1.joints",
+       "value": [
+        "openarm_right_finger_joint1",
+        "openarm_right_finger_joint2"
+       ],
+       "evidence": "'openarm_right_ee_base_link' に付く指関節（leader: openarm_right_finger_joint1, mimic: openarm_right_finger_joint2）"
+      }
+     ],
+     "warnings": [
+      "URDF にカメラの frame が 3 個あります（openarm_left_camera_view_frame, openarm_right_camera_view_frame, openarm_body_zed_left_camera_frame_optical）。configure_camera は既定でこれらを使います（向き・視野は `urdf2vla view` で確認・調整できます）。",
+      "腕・グリッパ以外の部品（openarm_body_zed_camera_center）のメッシュ 1 件が見つからないので、その部品は形なしで取り込みます（例: package://zed_description/meshes/zedm.stl）。形が必要なら、ROS パッケージの場所を project.yaml の robot.package_paths に追加してください。"
+     ],
+     "errors": []
+    },
+    {
+     "skill": "configure_robot",
+     "exit": 0,
+     "status": "ok",
+     "questions": [],
+     "inferred": [
+      {
+       "key": "root_link",
+       "value": "world",
+       "evidence": "親を持たない唯一の link"
+      },
+      {
+       "key": "articulation_root",
+       "value": "openarm_body_link0",
+       "evidence": "root link 'world' は質量も形状もない空 link なので、その子を articulation root にします"
+      },
+      {
+       "key": "robot.front_axis",
+       "value": "+x",
+       "evidence": "肩が y 方向に並び、腕は +x 側に伸びている"
+      },
+      {
+       "key": "arms.0.joints",
+       "value": [
+        "openarm_left_joint1",
+        "openarm_left_joint2",
+        "openarm_left_joint3",
+        "openarm_left_joint4",
+        "openarm_left_joint5",
+        "openarm_left_joint6",
+        "openarm_left_joint7"
+       ],
+       "evidence": "root から 'openarm_left_ee_base_link' までの可動関節"
+      },
+      {
+       "key": "arms.0.ee_link",
+       "value": "openarm_left_ee_base_link",
+       "evidence": "gripper の取付 link、End Effector を示す名前（候補が 1 つだけ）"
+      },
+      {
+       "key": "arms.1.joints",
+       "value": [
+        "openarm_right_joint1",
+        "openarm_right_joint2",
+        "openarm_right_joint3",
+        "openarm_right_joint4",
+        "openarm_right_joint5",
+        "openarm_right_joint6",
+        "openarm_right_joint7"
+       ],
+       "evidence": "root から 'openarm_right_ee_base_link' までの可動関節"
+      },
+      {
+       "key": "arms.1.ee_link",
+       "value": "openarm_right_ee_base_link",
+       "evidence": "gripper の取付 link、End Effector を示す名前（候補が 1 つだけ）"
+      },
+      {
+       "key": "grippers.0.joints",
+       "value": [
+        "openarm_left_finger_joint1",
+        "openarm_left_finger_joint2"
+       ],
+       "evidence": "'openarm_left_ee_base_link' に付く指関節（leader: openarm_left_finger_joint1, mimic: openarm_left_finger_joint2）"
+      },
+      {
+       "key": "grippers.1.joints",
+       "value": [
+        "openarm_right_finger_joint1",
+        "openarm_right_finger_joint2"
+       ],
+       "evidence": "'openarm_right_ee_base_link' に付く指関節（leader: openarm_right_finger_joint1, mimic: openarm_right_finger_joint2）"
+      }
+     ],
+     "warnings": [],
+     "errors": []
+    },
+    {
+     "skill": "configure_task",
+     "exit": 0,
+     "status": "ok",
+     "questions": [],
+     "inferred": [],
+     "warnings": [
+      "台・物体・置き場所はロボットの腕の長さから自動配置しました（launch_sim の snapshot で確認してください）。変更は project.yaml の overrides.task に書きます。"
+     ],
+     "errors": []
+    },
+    {
+     "skill": "configure_camera",
+     "exit": 0,
+     "status": "ok",
+     "questions": [],
+     "inferred": [],
+     "warnings": [
+      "URDF のカメラを使います: left_wrist_cam（openarm_left_camera_view_frame）, right_wrist_cam（openarm_right_camera_view_frame）, head_cam（openarm_body_zed_left_camera_frame_optical）。視野角は left_wrist_cam 80°, right_wrist_cam 80°, head_cam 70°（URDF に書かれていなければ既定値）。`urdf2vla view` で向きと写る範囲を確認・調整できます。DROID の配置にするには project.yaml に cameras: [{preset: wrist}, {preset: left}, {preset: right}] と書きます。"
+     ],
+     "errors": []
+    }
+   ],
+   "all_ok": true,
+   "config": {
+    "arms": [
+     {
+      "joints": [
+       "openarm_left_joint1",
+       "openarm_left_joint2",
+       "openarm_left_joint3",
+       "openarm_left_joint4",
+       "openarm_left_joint5",
+       "openarm_left_joint6",
+       "openarm_left_joint7"
+      ],
+      "ee_link": "openarm_left_ee_base_link",
+      "tcp_offset": [
+       -0.0015,
+       0.0,
+       -0.1401
+      ],
+      "approach_axis": [
+       0.0,
+       0.0,
+       -1.0
+      ]
+     },
+     {
+      "joints": [
+       "openarm_right_joint1",
+       "openarm_right_joint2",
+       "openarm_right_joint3",
+       "openarm_right_joint4",
+       "openarm_right_joint5",
+       "openarm_right_joint6",
+       "openarm_right_joint7"
+      ],
+      "ee_link": "openarm_right_ee_base_link",
+      "tcp_offset": [
+       -0.0015,
+       0.0,
+       -0.1401
+      ],
+      "approach_axis": [
+       0.0,
+       0.0,
+       -1.0
+      ]
+     }
+    ],
+    "grippers": [
+     {
+      "joints": [
+       "openarm_left_finger_joint1",
+       "openarm_left_finger_joint2"
+      ],
+      "open": {
+       "openarm_left_finger_joint1": 0.7854,
+       "openarm_left_finger_joint2": 0.7854
+      },
+      "close": {
+       "openarm_left_finger_joint1": 0.0,
+       "openarm_left_finger_joint2": 0.0
+      },
+      "source": null
+     },
+     {
+      "joints": [
+       "openarm_right_finger_joint1",
+       "openarm_right_finger_joint2"
+      ],
+      "open": {
+       "openarm_right_finger_joint1": -0.7854,
+       "openarm_right_finger_joint2": -0.7854
+      },
+      "close": {
+       "openarm_right_finger_joint1": 0.0,
+       "openarm_right_finger_joint2": 0.0
+      },
+      "source": null
+     }
+    ],
+    "provenance": {
+     "grippers.0.open_position": "user",
+     "grippers.1.open_position": "user",
+     "arms.0.joints": "inferred",
+     "arms.0.ee_link": "inferred",
+     "arms.0.approach_axis": "inferred",
+     "arms.0.tcp_offset": "inferred",
+     "arms.1.joints": "inferred",
+     "arms.1.ee_link": "inferred",
+     "arms.1.approach_axis": "inferred",
+     "arms.1.tcp_offset": "inferred",
+     "default_pose": "user",
+     "actuators": "user",
+     "base_pose": "urdf"
+    },
+    "table": {
+     "center": [
+      0.245,
+      0.0
+     ],
+     "size": [
+      0.29,
+      0.7,
+      0.05
+     ],
+     "top_z": 0.17,
+     "material": "oak"
+    },
+    "objects": [
+     "colored cube"
+    ],
+    "cameras": [
+     {
+      "name": "left_wrist_cam",
+      "mount": "link",
+      "parent": "openarm_left_camera_view_frame",
+      "source": null
+     },
+     {
+      "name": "right_wrist_cam",
+      "mount": "link",
+      "parent": "openarm_right_camera_view_frame",
+      "source": null
+     },
+     {
+      "name": "head_cam",
+      "mount": "link",
+      "parent": "openarm_body_zed_left_camera_frame_optical",
+      "source": null
+     }
+    ]
+   }
+  }
+ ]
+}

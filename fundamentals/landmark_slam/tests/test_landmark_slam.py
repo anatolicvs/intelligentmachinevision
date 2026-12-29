@@ -2,7 +2,7 @@
 
 Run from the repository root (about 10 s):
   pixi run --frozen -e pora python -m pytest -q fundamentals/landmark_slam
-NumPy, SciPy and Matplotlib only. The course data tests skip when the private course files are absent.
+NumPy, SciPy and Matplotlib only. The course data tests skip when the course files are absent.
 """
 
 from __future__ import annotations
@@ -256,7 +256,7 @@ def test_simulated_readings_have_the_configured_noise():
     assert np.all(true_range < cfg.max_range)  # the noisy range may exceed it, as in the course data (5.29 m)
 
 
-@pytest.mark.skipif(not course_data.course_data_available(), reason="private course files are absent")
+@pytest.mark.skipif(not course_data.course_data_available(), reason="course files are absent")
 def test_course_data_port_reads_9_landmarks_331_steps_1212_readings():
     lms, steps = course_data.load_course()
     assert lms.shape == (9, 2)
@@ -265,7 +265,7 @@ def test_course_data_port_reads_9_landmarks_331_steps_1212_readings():
     assert all(s.ids.min() >= 0 and s.ids.max() <= 8 for s in steps if len(s.ids))
 
 
-@pytest.mark.skipif(not course_data.course_data_available(), reason="private course files are absent")
+@pytest.mark.skipif(not course_data.course_data_available(), reason="course files are absent")
 def test_sheet09_noise_is_too_large_for_the_course_data():
     """Mean NIS far below 2 with Q_t = diag(1.0, 0.1); close to 2 with std 0.1 m and 0.05 rad."""
     lms, steps = course_data.load_course()

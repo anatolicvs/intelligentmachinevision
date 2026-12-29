@@ -6,7 +6,8 @@
 # FOLDER: default $R2S_ROOT/envs/tokengs. The pipeline looks only in $IMV_DATA/real2sim2real/envs/tokengs.
 # Needs third_party/TokenGS (git submodule update --init third_party/TokenGS) and a CUDA 12 toolkit for one small extension.
 set -euo pipefail
-source "$(git rev-parse --show-toplevel)/tools/env.sh"
+REPO=$(git rev-parse --show-toplevel)
+export IMV_DATA=${IMV_DATA:-$HOME/imv_data}
 OUT=${1:-${R2S_ROOT:-$IMV_DATA/real2sim2real}/envs/tokengs}; : "${CUDA_HOME:?set CUDA_HOME to a CUDA 12 toolkit}"
 export PATH=$CUDA_HOME/bin:$PATH TORCH_CUDA_ARCH_LIST="8.0;8.6;8.9;9.0" UV_CACHE_DIR=$OUT/uv_cache
 mkdir -p "$OUT"

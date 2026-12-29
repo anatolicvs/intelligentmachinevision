@@ -1,6 +1,6 @@
 """Sheet 09, FastSLAM 1.0 with known correspondences: our reference solution.
 
-Tasks in our words (sheet09.pdf p1-2, private copy; algorithm listing fastSLAM_algorithm.pdf p2-4):
+Tasks in our words (sheet09.pdf p1-2; algorithm listing fastSLAM_algorithm.pdf p2-4):
   (a) Move each particle by the odometry plus its own noise, alpha = (0.1, 0.1, 0.05, 0.05).
   (b) For each reading: start the 2x2 EKF of a new landmark, or update the EKF of a known landmark and
       multiply the weight of the particle by the likelihood of the reading. Measurement noise Q_t = diag(1.0, 0.1).

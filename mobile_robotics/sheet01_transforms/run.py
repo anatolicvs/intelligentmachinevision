@@ -3,7 +3,7 @@
 Usage (from the repository root):
   pixi run --frozen -e pora python mobile_robotics/sheet01_transforms/run.py                     # our solution
   pixi run --frozen -e pora python mobile_robotics/sheet01_transforms/run.py --target exercise   # your exercise.py
-Without the private course copy, the parts with laserscan.dat are skipped; the synthetic parts still run.
+Without the course copy, the parts with laserscan.dat are skipped; the synthetic parts still run.
 """
 
 from __future__ import annotations
@@ -78,7 +78,7 @@ def fence_study(m, H) -> dict:
 
 
 def real_scan(m, H, out, suffix) -> dict:
-    """Ex 2a, 2b, 2c on laserscan.dat (private copy)."""
+    """Ex 2a, 2b, 2c on laserscan.dat."""
     ranges = H.load_scan()
     angles = m.beam_angles(len(ranges))
     pts = m.scan_to_points(ranges, angles)

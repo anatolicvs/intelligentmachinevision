@@ -769,7 +769,7 @@ Consequences, from the table:
 4. Memory: 16 views need 8.9 GB on the H200. An Orin NX 16GB shares its 16 GB with the CPU, so 16 views do not fit there. The AGX Orin 64GB has room for 64 views by memory.
 5. Speed: the AGX Orin has 4 % of the memory bandwidth of one H200 (204.8 / 4800).
 
-## 11. Interview questions, answered with the measurements
+## 11. Questions, answered with the measurements
 
 ### 11.1 Why does the pose comparison need a Sim(3)?
 

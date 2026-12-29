@@ -1,6 +1,6 @@
 """Lecture 15, grid-based SLAM with Rao-Blackwellized particle filters: our reference solution.
 
-The course has no exercise sheet for lecture 15. We wrote 5 tasks from the deck 15-slam-gridrbpf.pdf (private copy):
+The course has no exercise sheet for lecture 15. We wrote 5 tasks from the deck 15-slam-gridrbpf.pdf:
   Task 1  The weight of a particle: the likelihood of a scan in the particle's own map (p8, p29).
   Task 2  The RBPF with the motion proposal: sample, weigh, map with known poses (p5-9, p21).
   Task 3  Scan matching: the most likely pose in the map of a particle (p12-14). It calls scan_match of sheet 10.

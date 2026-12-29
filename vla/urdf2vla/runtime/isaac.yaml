@@ -1,0 +1,14 @@
+# urdf2vla runtime for the Isaac Sim level: the whole CLI runs INSIDE the Arena image (singularity), so every skill
+# runs locally there. This file is a template: vla/urdf2vla/isaac/run_project.sh writes the data folder into a copy,
+# <project>/runtime.yaml, and points URDF2VLA_RUNTIME to that copy.
+# Upstream runtime.yaml uses Docker (docker exec into urdf2vla-sim and urdf2vla-gr00t); a cluster without Docker uses
+# mode: local, and the container environment variables come from the singularity command line instead.
+mode: local
+python: /workspaces/isaaclab_arena/submodules/IsaacLab/isaaclab.sh -p   # loads the Isaac Sim environment (upstream default)
+
+# GR00T side (convert_dataset, train_vla, the inference server of evaluate_vla): the uv venv of
+# vla/urdf2vla/gr00t_track/install_env.sh, seen inside the container through the bind of URDF2VLA_DATA.
+gr00t:
+  python: ${URDF2VLA_DATA}/gr00t_venv/bin/python
+  gr00t_root: ${URDF2VLA_DATA}/external/Isaac-GR00T
+  setup: export LD_LIBRARY_PATH=${URDF2VLA_DATA}/ffmpeg7/.pixi/envs/default/lib:${LD_LIBRARY_PATH:-}

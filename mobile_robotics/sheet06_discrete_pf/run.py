@@ -4,7 +4,7 @@ Usage (from the repository root):
   pixi run --frozen -e pora python mobile_robotics/sheet06_discrete_pf/run.py                     # our solution
   pixi run --frozen -e pora python mobile_robotics/sheet06_discrete_pf/run.py --target exercise   # your exercise.py
   pixi run --frozen -e pora python mobile_robotics/sheet06_discrete_pf/run.py --quick --workers 8
-The study runs the particle filter 30 times per row (about 3 CPU minutes). Without the private course copy,
+The study runs the particle filter 30 times per row (about 3 CPU minutes). Without the course copy,
 the rows of the course data are skipped; the simulated rows still run.
 """
 

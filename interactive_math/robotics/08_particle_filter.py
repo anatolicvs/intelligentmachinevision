@@ -1316,7 +1316,7 @@ def _(mo):
             mo.md(r"""
             **Gap check.** If the answer did not come, reread section 2 and the derivation of the range of $n_{\text{eff}}$.
             For the copies, reread section 3 and the derivation of the floor and ceiling counts.
-            Then read deck `09-pf-mcl` p22-25 and deck `15-slam-gridrbpf` p32-35 of the Freiburg course (private copy).
+            Then read deck `09-pf-mcl` p22-25 and deck `15-slam-gridrbpf` p32-35 of the Freiburg course.
             Thrun et al. 2005, section 4.3, covers the same ground.
             """),
         ]

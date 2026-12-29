@@ -1766,7 +1766,7 @@ def _(mo):
             mo.md(r"""
             **Gap check.** If the answer did not come, reread sections 2 and 3 and their derivations.
             Then read Thrun, Burgard and Fox, Probabilistic Robotics, sections 3.3 and 3.4.
-            The Freiburg deck `11-ekf` p12 to p15 and p18 shows the same linearization (private copy).
+            The Freiburg deck `11-ekf` p12 to p15 and p18 shows the same linearization.
             For the camera, read Task 1 of `integrations/vlsplat/README.md`. It checks $J\,W\,\Sigma\,W^\top J^\top$ against projected samples.
             """),
         ]

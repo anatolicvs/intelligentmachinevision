@@ -1,5 +1,7 @@
 # openpi: the Model Behind pi0 and pi0.5, Opened Up
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/anatolicvs/intelligentmachinevision/blob/main/integrations/openpi/colab/openpi_three_models.ipynb)
+
 A robot policy of the pi0 family reads camera images, one sentence and the robot state.
 It writes the next actions as one block, the action chunk.
 It does not write the chunk in one pass. It starts with random numbers and improves them in 10 small steps.
@@ -17,6 +19,7 @@ Then it builds a small model with the same structure that trains on one CPU core
 | Real observations | 32 frames of the LIBERO demonstrations, LeRobot dataset `physical-intelligence/libero` |
 | One call | 968 prefix tokens, 10 suffix tokens, 10 denoising steps |
 | Time of one call | Prefix pass 18.6 ms, then 2.17 ms for each step (NVIDIA H200 NVL) |
+| Notebook | [`colab/openpi_three_models.ipynb`](colab/openpi_three_models.ipynb): trains small versions of pi0, pi0-FAST and pi0.5 in the browser. Our test run took 6 minutes on a Tesla V100 with 2 CPU threads |
 | Small model | [`tiny_pi.py`](tiny_pi.py): 207,330 weights, PyTorch, 505 s of training on one CPU core |
 | GPU run | [`slurms/openpi_lesson.sh`](../../slurms/openpi_lesson.sh), Slurm job 26172379 on 2026-12-08 |
 | Tests | 28 in [`tests/`](tests/test_openpi_lesson.py); section 13 gives the counts for each environment |
@@ -125,7 +128,7 @@ This lesson uses the time of the code in each formula.
   <img src="assets/flow_int-openpi-files.png" alt="The GPU job slurms/openpi_lesson.sh runs scripts on the classes and methods of third_party/openpi: real_model.py runs one call in steps and the experiments, data_path.py sends one frame through each transform, finetune_probe.py runs 200 LoRA steps with two schedules. One CPU core runs the small model: toy_task.py gives the picture, sentence, state and chunk, tiny_pi.py is the small model built on fundamentals/flow_matching (time draw, block mask, Euler), and train_tiny.py trains and tests it. Each script writes one JSON file in results/; figures.py draws 5 figures from real_model.json, finetune_probe.json and tiny_pi.json." width="650">
 </p>
 
-*Read from left to right: the upper frame is the GPU job, the lower frame runs on one CPU core, and figures.py reads the result files of the real model, the probe and the small model.*
+*Read from left to right. The upper frame is the GPU job, and the lower frame runs on one CPU core. `figures.py` reads the result files of the real model, the probe and the small model.*
 
 | File | Role |
 |---|---|

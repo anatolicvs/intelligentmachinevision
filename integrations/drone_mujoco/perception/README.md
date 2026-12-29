@@ -758,7 +758,7 @@ hf download anatolicvs/drone-gate-keypoints-mujoco --repo-type dataset --revisio
 
 The check prints the number of files and `0 problems`. The `--include` option gets one part only. Without it, drop `--partial`.
 
-## 13. Interview questions, answered by the runs
+## 13. Questions, answered by the runs
 
 Each answer names the section with the measurement.
 

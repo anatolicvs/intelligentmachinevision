@@ -65,6 +65,6 @@ def test_ex3_histograms_write_a_png(mod, tmp_path):
 
 @pytest.mark.private
 def test_official_solution_script_exists():
-    """The official solution of sheet 00 is one script in the private copy. We only check that it is there."""
+    """The official solution of sheet 00 is one script in the course copy. We only check that it is there."""
     from mobile_robotics import course
     assert (course.official_solution_dir(0) / "myfirstscript.py").is_file()

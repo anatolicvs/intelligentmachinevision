@@ -1436,7 +1436,7 @@ def _(mo):
     When $q$ misses $p$, a few samples take almost all the weight. How many samples still matter then?
     The effective sample size $n_{\text{eff}} = 1/\sum_i \tilde w_i^2$ counts the samples that still matter.
     Here the target has standard deviation 1 and the proposal has mean 0.
-    Sources: deck `09-pf-mcl`, pages 8 and 22, and deck `15-slam-gridrbpf`, page 34, of the Freiburg course (private copy).
+    Sources: deck `09-pf-mcl`, pages 8 and 22, and deck `15-slam-gridrbpf`, page 34, of the Freiburg course.
     """)
     return
 
@@ -1759,7 +1759,7 @@ def _(mo):
             mo.md(r"""
             **Gap check.** If the answer did not come, reread section 3 and the last derivation.
             The posterior is the product of two Gaussians, as in the notebook `robotics/06_kalman_1d.py`.
-            Then read deck `09-pf-mcl`, pages 8 and 22, and deck `15-slam-gridrbpf`, page 34, of the Freiburg course (private copy).
+            Then read deck `09-pf-mcl`, pages 8 and 22, and deck `15-slam-gridrbpf`, page 34, of the Freiburg course.
             Thrun, Burgard and Fox, *Probabilistic Robotics*, chapter 4.3, covers the same ground.
             """),
         ]

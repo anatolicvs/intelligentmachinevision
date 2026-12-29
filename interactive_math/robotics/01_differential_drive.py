@@ -611,7 +611,7 @@ def _(mo):
     The pose $(x, y, \theta)$ belongs to the middle of the axle, and $\theta = 0$ faces along $+x$.
     A positive $\omega$ turns the robot counterclockwise. A positive $R$ puts the ICC on its left.
 
-    Sources: deck `03-locomotion` pages 4 to 6 of the Freiburg course (private copy).
+    Sources: deck `03-locomotion` pages 4 to 6 of the Freiburg course.
     Siegwart et al. derive the rates in *Introduction to Autonomous Mobile Robots*, section 3.2.
     Their $l$ is half of our wheel distance.
     Thrun et al. use the same circle centre with $R = v/\omega$ in *Probabilistic Robotics*, section 5.3.
@@ -1325,7 +1325,7 @@ def _(mo):
             ),
             mo.md(r"""
             **Gap check.** If the answer did not come, reread section 2 and the first two derivations.
-            Then read deck `03-locomotion` pages 4 to 6 of the Freiburg course (private copy), or Thrun et al., section 5.3.
+            Then read deck `03-locomotion` pages 4 to 6 of the Freiburg course, or Thrun et al., section 5.3.
             Then solve Ex 2a of sheet 02 in `mobile_robotics/sheet02_locomotion/exercise.py`.
             For wheel speeds at the motor limit, read `limit_wheel_speeds` in [`integrations/turtlebot3_lime/diffdrive.py`](../../integrations/turtlebot3_lime/diffdrive.py).
             """),

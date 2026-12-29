@@ -2,7 +2,7 @@
 
 This folder holds lessons on vision-language-action (VLA) models. Each lesson has its own README with tests and measured numbers.
 
-- `urdf2vla/`: from the URDF of a robot arm to a fine-tuned NVIDIA GR00T N1.7, with upstream
+- [`urdf2vla/`](urdf2vla/README.md): from the URDF of a robot arm to a fine-tuned NVIDIA GR00T N1.7, with upstream
   [urdf2vla](https://github.com/momoiorg-repository/urdf2vla). Level A runs on a CPU. Level B needs Isaac Sim (Isaac Lab Arena) and an RTX GPU,
   and level C fine-tunes GR00T on H200 GPUs. See [Section 1](#1-urdf2vla-from-a-urdf-to-a-fine-tuned-gr00t-n17).
 - [`integrations/openpi/`](../integrations/openpi/README.md): the openpi model itself, opened up step by step: tokens, mask, denoising steps, cache, data path, LoRA probe.
@@ -35,10 +35,11 @@ This folder holds lessons on vision-language-action (VLA) models. Each lesson ha
 
 ## 1. urdf2vla: from a URDF to a fine-tuned GR00T N1.7
 
-The lesson `urdf2vla/README.md` follows the upstream pipeline in ten stages.
+The lesson [`urdf2vla/README.md`](urdf2vla/README.md) follows the upstream pipeline in ten stages.
 The first five are the URDF, the questions about it, the reach check, the change to USD, and scripted demonstrations.
 The other five are data checks, the GR00T format, the GR00T N1.7 model, the fine-tuning, and the closed-loop evaluation.
 Each stage has a command that you can run and change, and tests (`pytest vla/urdf2vla/tests`).
+The notebook [`from_urdf_to_gr00t.ipynb`](urdf2vla/colab/from_urdf_to_gr00t.ipynb) shows the main ideas in Google Colab, on a free CPU runtime.
 Upstream runs in Docker; this lesson runs the same software as a Singularity image and as uv environments on Slurm.
 
 ## 2. Concept tutorials (`tutorials/`, NumPy on a CPU)

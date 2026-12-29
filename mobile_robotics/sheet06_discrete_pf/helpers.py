@@ -42,7 +42,7 @@ def have_course_data() -> bool:
 
 
 def load_course() -> Data:
-    """The course data (private copy): 9 landmarks, 331 steps, no ground truth."""
+    """The course data: 9 landmarks, 331 steps, no ground truth."""
     return Data(ls_data.read_world(course.data_file("pf_framework", "world.dat")),
                 ls_data.read_sensor_data(course.data_file("pf_framework", "sensor_data.dat")))
 

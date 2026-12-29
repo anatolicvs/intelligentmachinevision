@@ -28,9 +28,7 @@ cd interactive_math
 | start a new chapter | `./book new perception "Stereo vision"` |
 | write or change a chapter in the browser | `./book edit perception/09` |
 | run a chapter and its tests | `./book check perception/09` |
-| look at the web site on your computer | `./book preview perception/09` |
 | refresh the generated files | `./book update` |
-| publish the web site | `./book deploy` |
 
 A chapter has a short name: its folder and its number.
 
@@ -39,8 +37,7 @@ A chapter has a short name: its folder and its number.
 1. Run `./book new perception "Stereo vision"`. This writes `perception/09_stereo_vision.py` from a template.
 2. Run `./book edit perception/09`. Replace the text, the formula and the plot. The page saves as you work.
 3. Run `./book check perception/09`.
-4. Run `./book preview perception/09` and open the address that it prints.
-5. Commit the file.
+4. Commit the file.
 
 The site finds the chapter without a list. The number gives its place, and the first heading gives its title.
 A file without a number is a draft, and the site does not show it.
@@ -52,8 +49,6 @@ A file without a number is a draft, and the site does not show it.
 |---|---|
 | title, introduction, author, links, areas, projects, key figures, names of the GPU types | [`content/site.toml`](content/site.toml) |
 | models and datasets on the benchmarks page | [`content/models.toml`](content/models.toml) |
-
-Run `./book preview`, change the file, save it and reload the page.
 
 To add an area, copy an `[[area]]` block in `content/site.toml`. Then run `./book new` with its folder name.
 
@@ -87,10 +82,7 @@ The benchmarks page draws a group as bars. Rows with `x` make a line chart.
 | several lines in one curve | `series="batched"` in each `row(...)` |
 | a logarithmic axis | `log="x"` or `log="xy"` in the group |
 | a dashed line to compare with | `limit=full_share(rows, "higher", "each GPU adds one full share")` in the group |
-| a new GPU type | its name at the end of `[gpus]` in [`content/site.toml`](content/site.toml), and its color in `deploy/style/site.css`: copy the three lines of `--gpu-5` |
-
-`deploy/style/evidence.js` draws the charts and runs the buttons of the page.
-Its chart code follows the charts of the "Interactive Data Dashboard Template" of Google AI Studio, cut to this page.
+| a new GPU type | its name at the end of `[gpus]` in [`content/site.toml`](content/site.toml) |
 
 ## What is where
 

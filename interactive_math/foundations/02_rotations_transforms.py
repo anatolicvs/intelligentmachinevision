@@ -629,7 +629,7 @@ def _(mo):
 
     Notation: $T_{AB}$ takes the coordinates of a point in frame $B$ to its coordinates in frame $A$.
     Angles are in degrees in this notebook. Sheet 01 and PoRA take angles in radians.
-    Sources: Lynch and Park, *Modern Robotics*, sections 3.2.1, 3.2.3.3 and 3.3.1; Freiburg deck `01-transformations`, pages 2 to 7 (private copy).
+    Sources: Lynch and Park, *Modern Robotics*, sections 3.2.1, 3.2.3.3 and 3.3.1; Freiburg deck `01-transformations`, pages 2 to 7.
     """)
     return
 

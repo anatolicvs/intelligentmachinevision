@@ -7,7 +7,7 @@ Usage (from the repository root):
 
 Parts:
   1. Cross-check: the three tasks in a loop against FastSLAM1 of fundamentals/landmark_slam/fastslam.py (same seed).
-  2. Course data (private copy, fastSLAM_framework), N = 100: landmark error against world.dat, with the sheet noise
+  2. Course data (fastSLAM_framework), N = 100: landmark error against world.dat, with the sheet noise
      and with the noise of the framework stub. The data has no true poses.
   3. Simulated runs with true poses (fundamentals/landmark_slam/simulator.py), N = 100: ATE and landmark error.
 The deep lesson fundamentals/landmark_slam/ has the studies (particles, noise, degeneracy, cost, data association).
@@ -118,7 +118,7 @@ def main() -> None:
                   f"{r['landmark_rmse']['mean']:.3f} +- {r['landmark_rmse']['std']:.3f} m over {course_seeds} seeds")
     else:
         results["course"] = {"available": False}
-        print("course data: private copy missing, part 2 skipped")
+        print("course data: course copy missing, part 2 skipped")
     results["simulated"], panel = sim_part(m, h, sim_seeds)
     panels.append(panel)
     s = results["simulated"]

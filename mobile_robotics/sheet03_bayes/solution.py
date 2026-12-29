@@ -1,6 +1,6 @@
 """Sheet 03, Bayes rule: our reference solution.
 
-Tasks in our words (sheet03.pdf p1-2, private copy):
+Tasks in our words (sheet03.pdf p1-2):
   Ex 1   A witness says that the taxi of a hit-and-run accident was blue. In dim light the witness names the right
          colour in 75 % of the cases. (a) P(blue | "blue") when 1 of 10 taxis is blue. (b) The same when 3 of 10 are
          blue. (c) A second witness, right in only 50 % of the cases, says "green". How does (b) change?

@@ -1389,7 +1389,7 @@ def _(mo):
             ),
             mo.md(r"""
             **Gap check.** If the answer did not come, reread sections 1 and 2 and the derivations.
-            Then read deck `08-discrete` page 4 and deck `05-prob-intro` pages 30 to 35 of the Freiburg course (private copy).
+            Then read deck `08-discrete` page 4 and deck `05-prob-intro` pages 30 to 35 of the Freiburg course.
             Thrun, Burgard and Fox, *Probabilistic Robotics*, covers the same in Sections 2.4 and 4.1.
             """),
         ]

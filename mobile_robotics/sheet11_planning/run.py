@@ -7,7 +7,7 @@ Usage (from the repository root):
   pixi run --frozen -e pora python mobile_robotics/sheet11_planning/run.py --target exercise   # your exercise.py
 The full study needs several CPU minutes (the DWA sweep). On a Slurm cluster:
   sbatch --export=ALL,SHEETS="11" slurms/mobile_robotics.sh
-The course map (map.txt, private) gives numbers only. The figures show synthetic maps: the course data has no license.
+The course map (map.txt, not in this repository) gives numbers only. The figures show synthetic maps: the course data has no license.
 Outputs: no suffix for the full run of our solution, "_quick" for --quick, "_exercise" for your exercise.py.
 """
 

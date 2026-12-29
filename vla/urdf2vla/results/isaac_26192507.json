@@ -1,0 +1,36 @@
+{
+ "kind": "urdf2vla_isaac_run",
+ "run": "26192507",
+ "plan": [
+  "franka@c0: import_robot --timeout 3600 | launch_sim --timeout 3600 | configure_vla_interface | setup_teleoperation --timeout 3600 | collect_dataset --device scripted --num-demos 600 --seed 1000 --timeout 72000"
+ ],
+ "peak_gpu_memory_mib": {
+  "0": 0
+ },
+ "robots": [
+  {
+   "robot": "franka@c0",
+   "steps": [
+    {
+     "skill": "01_import_robot",
+     "status": null,
+     "seconds": 2,
+     "errors": [],
+     "warnings": 0,
+     "checks": null
+    },
+    {
+     "skill": "02_convert_dataset",
+     "status": null,
+     "seconds": 0,
+     "errors": [],
+     "warnings": 0,
+     "checks": null
+    }
+   ],
+   "reports": {},
+   "evaluations": [],
+   "gpu": 0
+  }
+ ]
+}

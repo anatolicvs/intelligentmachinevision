@@ -1483,7 +1483,7 @@ def _(mo):
             mo.md(r"""
             **Gap check.** If the answer did not come, reread sections 1 to 3 and the first and third derivations.
             Then read Probabilistic Robotics by Thrun, Burgard and Fox, Sections 4.2 and 9.2.
-            The Freiburg deck `12-occupancy-mapping` covers the same steps on p27 to p31 (private copy).
+            The Freiburg deck `12-occupancy-mapping` covers the same steps on p27 to p31.
             Sheet 08 Ex 2 runs the same update with a wider inverse model. Ex 3 proves the order result.
             For labels in place of obstacles, read the last derivation. Then read Task 5 of `integrations/vlsplat/README.md`.
             """),

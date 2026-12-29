@@ -1,6 +1,6 @@
 """Sheet 02, differential drive and control paradigms: our reference solution.
 
-Tasks in our words (sheet02.pdf p1-2, private copy):
+Tasks in our words (sheet02.pdf p1-2):
   Ex 1   A differential-drive robot must go from (1.0 m, 2.0 m, pi/2) to (1.5 m, 2.0 m, pi/2). One command is
          (v_l, v_r, t). (a) The smallest number of commands. (b) The shortest path length with that number.
          (c) The commands of the shortest path when any number of commands is allowed (wheel speed limit v,

@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Stand-in for "docker" inside the singularity container (no Docker on the cluster).
+# Upstream evaluate_vla stops its GR00T server with: docker exec <container> bash -c "pkill -f ..." even in local mode.
+# This shim runs that command locally and ignores every other docker call.
+if [[ ${1:-} == exec ]]; then
+    shift
+    while [[ ${1:-} == -* ]]; do [[ $1 == -u || $1 == -e ]] && shift; shift; done   # drop options such as -u USER
+    shift                                                                            # the container name
+    exec "$@"
+fi
+exit 0

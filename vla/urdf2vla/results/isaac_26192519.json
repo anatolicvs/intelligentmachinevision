@@ -1,0 +1,551 @@
+{
+ "kind": "urdf2vla_isaac_run",
+ "run": "26192519",
+ "plan": [
+  "franka@c0: import_robot --timeout 3600 | launch_sim --timeout 3600 | configure_vla_interface | setup_teleoperation --timeout 3600 | collect_dataset --device scripted --num-demos 150 --seed 1000 --timeout 22500",
+  "franka@c1: import_robot --timeout 3600 | launch_sim --timeout 3600 | configure_vla_interface | setup_teleoperation --timeout 3600 | collect_dataset --device scripted --num-demos 150 --seed 2000 --timeout 22500",
+  "franka@c2: import_robot --timeout 3600 | launch_sim --timeout 3600 | configure_vla_interface | setup_teleoperation --timeout 3600 | collect_dataset --device scripted --num-demos 150 --seed 3000 --timeout 22500",
+  "franka@c3: import_robot --timeout 3600 | launch_sim --timeout 3600 | configure_vla_interface | setup_teleoperation --timeout 3600 | collect_dataset --device scripted --num-demos 150 --seed 4000 --timeout 22500"
+ ],
+ "peak_gpu_memory_mib": {
+  "0": 8782
+ },
+ "robots": [
+  {
+   "robot": "franka@c0",
+   "steps": [
+    {
+     "skill": "03_import_robot",
+     "status": null,
+     "seconds": 110,
+     "errors": [],
+     "warnings": 0,
+     "checks": null
+    },
+    {
+     "skill": "04_convert_dataset",
+     "status": null,
+     "seconds": 1,
+     "errors": [],
+     "warnings": 0,
+     "checks": null
+    }
+   ],
+   "reports": {
+    "import_report": {
+     "usd_path": "$URDF2VLA_DATA/projects/isaac/franka@c0/build/usd/robot/robot.usda",
+     "checks": [
+      {
+       "name": "articulation_root",
+       "ok": true,
+       "detail": [
+        "Geometry/panda_link0"
+       ]
+      },
+      {
+       "name": "all_joints_driven",
+       "ok": true,
+       "detail": {
+        "undriven": []
+       }
+      },
+      {
+       "name": "mimic_constraints_off",
+       "ok": true,
+       "detail": {
+        "active": [],
+        "disabled": [
+         "panda_finger_joint2"
+        ],
+        "simready_followers": []
+       }
+      },
+      {
+       "name": "joint_name_match",
+       "ok": true,
+       "detail": {
+        "missing_in_usd": [],
+        "extra_in_usd": []
+       }
+      },
+      {
+       "name": "bodies_exist",
+       "ok": true,
+       "detail": {
+        "required": [
+         "panda_hand"
+        ],
+        "missing": []
+       }
+      },
+      {
+       "name": "no_nan",
+       "ok": true,
+       "detail": "joint_pos / body_pos が有限"
+      },
+      {
+       "name": "default_pose_tracking",
+       "ok": true,
+       "detail": {
+        "max_error": 0.0,
+        "over_tolerance": []
+       }
+      },
+      {
+       "name": "within_limits",
+       "ok": true,
+       "detail": []
+      },
+      {
+       "name": "gripper_motion:main_gripper",
+       "ok": true,
+       "detail": {
+        "main_gripper.close": 0.0,
+        "main_gripper.open": 0.0
+       }
+      },
+      {
+       "name": "joint_limits_hold:main_gripper",
+       "ok": true,
+       "detail": {
+        "over_limit": [],
+        "joints": {
+         "panda_finger_joint1.push_lower": {
+          "value": -0.0,
+          "range": [
+           0.0,
+           0.04
+          ],
+          "over": 0.0
+         },
+         "panda_finger_joint2.push_lower": {
+          "value": -0.0,
+          "range": [
+           0.0,
+           0.04
+          ],
+          "over": 0.0
+         },
+         "panda_finger_joint1.push_upper": {
+          "value": 0.04,
+          "range": [
+           0.0,
+           0.04
+          ],
+          "over": 0.0
+         },
+         "panda_finger_joint2.push_upper": {
+          "value": 0.04,
+          "range": [
+           0.0,
+           0.04
+          ],
+          "over": 0.0
+         }
+        }
+       }
+      }
+     ]
+    }
+   },
+   "evaluations": [],
+   "gpu": 0
+  },
+  {
+   "robot": "franka@c1",
+   "steps": [
+    {
+     "skill": "01_import_robot",
+     "status": null,
+     "seconds": 111,
+     "errors": [],
+     "warnings": 0,
+     "checks": null
+    }
+   ],
+   "reports": {
+    "import_report": {
+     "usd_path": "$URDF2VLA_DATA/projects/isaac/franka@c1/build/usd/robot/robot.usda",
+     "checks": [
+      {
+       "name": "articulation_root",
+       "ok": true,
+       "detail": [
+        "Geometry/panda_link0"
+       ]
+      },
+      {
+       "name": "all_joints_driven",
+       "ok": true,
+       "detail": {
+        "undriven": []
+       }
+      },
+      {
+       "name": "mimic_constraints_off",
+       "ok": true,
+       "detail": {
+        "active": [],
+        "disabled": [
+         "panda_finger_joint2"
+        ],
+        "simready_followers": []
+       }
+      },
+      {
+       "name": "joint_name_match",
+       "ok": true,
+       "detail": {
+        "missing_in_usd": [],
+        "extra_in_usd": []
+       }
+      },
+      {
+       "name": "bodies_exist",
+       "ok": true,
+       "detail": {
+        "required": [
+         "panda_hand"
+        ],
+        "missing": []
+       }
+      },
+      {
+       "name": "no_nan",
+       "ok": true,
+       "detail": "joint_pos / body_pos が有限"
+      },
+      {
+       "name": "default_pose_tracking",
+       "ok": true,
+       "detail": {
+        "max_error": 0.0,
+        "over_tolerance": []
+       }
+      },
+      {
+       "name": "within_limits",
+       "ok": true,
+       "detail": []
+      },
+      {
+       "name": "gripper_motion:main_gripper",
+       "ok": true,
+       "detail": {
+        "main_gripper.close": 0.0,
+        "main_gripper.open": 0.0
+       }
+      },
+      {
+       "name": "joint_limits_hold:main_gripper",
+       "ok": true,
+       "detail": {
+        "over_limit": [],
+        "joints": {
+         "panda_finger_joint1.push_lower": {
+          "value": -0.0,
+          "range": [
+           0.0,
+           0.04
+          ],
+          "over": 0.0
+         },
+         "panda_finger_joint2.push_lower": {
+          "value": -0.0,
+          "range": [
+           0.0,
+           0.04
+          ],
+          "over": 0.0
+         },
+         "panda_finger_joint1.push_upper": {
+          "value": 0.04,
+          "range": [
+           0.0,
+           0.04
+          ],
+          "over": 0.0
+         },
+         "panda_finger_joint2.push_upper": {
+          "value": 0.04,
+          "range": [
+           0.0,
+           0.04
+          ],
+          "over": 0.0
+         }
+        }
+       }
+      }
+     ]
+    }
+   },
+   "evaluations": [],
+   "gpu": 0
+  },
+  {
+   "robot": "franka@c2",
+   "steps": [
+    {
+     "skill": "01_import_robot",
+     "status": null,
+     "seconds": 112,
+     "errors": [],
+     "warnings": 0,
+     "checks": null
+    }
+   ],
+   "reports": {
+    "import_report": {
+     "usd_path": "$URDF2VLA_DATA/projects/isaac/franka@c2/build/usd/robot/robot.usda",
+     "checks": [
+      {
+       "name": "articulation_root",
+       "ok": true,
+       "detail": [
+        "Geometry/panda_link0"
+       ]
+      },
+      {
+       "name": "all_joints_driven",
+       "ok": true,
+       "detail": {
+        "undriven": []
+       }
+      },
+      {
+       "name": "mimic_constraints_off",
+       "ok": true,
+       "detail": {
+        "active": [],
+        "disabled": [
+         "panda_finger_joint2"
+        ],
+        "simready_followers": []
+       }
+      },
+      {
+       "name": "joint_name_match",
+       "ok": true,
+       "detail": {
+        "missing_in_usd": [],
+        "extra_in_usd": []
+       }
+      },
+      {
+       "name": "bodies_exist",
+       "ok": true,
+       "detail": {
+        "required": [
+         "panda_hand"
+        ],
+        "missing": []
+       }
+      },
+      {
+       "name": "no_nan",
+       "ok": true,
+       "detail": "joint_pos / body_pos が有限"
+      },
+      {
+       "name": "default_pose_tracking",
+       "ok": true,
+       "detail": {
+        "max_error": 0.0,
+        "over_tolerance": []
+       }
+      },
+      {
+       "name": "within_limits",
+       "ok": true,
+       "detail": []
+      },
+      {
+       "name": "gripper_motion:main_gripper",
+       "ok": true,
+       "detail": {
+        "main_gripper.close": 0.0,
+        "main_gripper.open": 0.0
+       }
+      },
+      {
+       "name": "joint_limits_hold:main_gripper",
+       "ok": true,
+       "detail": {
+        "over_limit": [],
+        "joints": {
+         "panda_finger_joint1.push_lower": {
+          "value": -0.0,
+          "range": [
+           0.0,
+           0.04
+          ],
+          "over": 0.0
+         },
+         "panda_finger_joint2.push_lower": {
+          "value": -0.0,
+          "range": [
+           0.0,
+           0.04
+          ],
+          "over": 0.0
+         },
+         "panda_finger_joint1.push_upper": {
+          "value": 0.04,
+          "range": [
+           0.0,
+           0.04
+          ],
+          "over": 0.0
+         },
+         "panda_finger_joint2.push_upper": {
+          "value": 0.04,
+          "range": [
+           0.0,
+           0.04
+          ],
+          "over": 0.0
+         }
+        }
+       }
+      }
+     ]
+    }
+   },
+   "evaluations": [],
+   "gpu": 0
+  },
+  {
+   "robot": "franka@c3",
+   "steps": [
+    {
+     "skill": "01_import_robot",
+     "status": null,
+     "seconds": 107,
+     "errors": [],
+     "warnings": 0,
+     "checks": null
+    }
+   ],
+   "reports": {
+    "import_report": {
+     "usd_path": "$URDF2VLA_DATA/projects/isaac/franka@c3/build/usd/robot/robot.usda",
+     "checks": [
+      {
+       "name": "articulation_root",
+       "ok": true,
+       "detail": [
+        "Geometry/panda_link0"
+       ]
+      },
+      {
+       "name": "all_joints_driven",
+       "ok": true,
+       "detail": {
+        "undriven": []
+       }
+      },
+      {
+       "name": "mimic_constraints_off",
+       "ok": true,
+       "detail": {
+        "active": [],
+        "disabled": [
+         "panda_finger_joint2"
+        ],
+        "simready_followers": []
+       }
+      },
+      {
+       "name": "joint_name_match",
+       "ok": true,
+       "detail": {
+        "missing_in_usd": [],
+        "extra_in_usd": []
+       }
+      },
+      {
+       "name": "bodies_exist",
+       "ok": true,
+       "detail": {
+        "required": [
+         "panda_hand"
+        ],
+        "missing": []
+       }
+      },
+      {
+       "name": "no_nan",
+       "ok": true,
+       "detail": "joint_pos / body_pos が有限"
+      },
+      {
+       "name": "default_pose_tracking",
+       "ok": true,
+       "detail": {
+        "max_error": 0.0,
+        "over_tolerance": []
+       }
+      },
+      {
+       "name": "within_limits",
+       "ok": true,
+       "detail": []
+      },
+      {
+       "name": "gripper_motion:main_gripper",
+       "ok": true,
+       "detail": {
+        "main_gripper.close": 0.0,
+        "main_gripper.open": 0.0
+       }
+      },
+      {
+       "name": "joint_limits_hold:main_gripper",
+       "ok": true,
+       "detail": {
+        "over_limit": [],
+        "joints": {
+         "panda_finger_joint1.push_lower": {
+          "value": -0.0,
+          "range": [
+           0.0,
+           0.04
+          ],
+          "over": 0.0
+         },
+         "panda_finger_joint2.push_lower": {
+          "value": -0.0,
+          "range": [
+           0.0,
+           0.04
+          ],
+          "over": 0.0
+         },
+         "panda_finger_joint1.push_upper": {
+          "value": 0.04,
+          "range": [
+           0.0,
+           0.04
+          ],
+          "over": 0.0
+         },
+         "panda_finger_joint2.push_upper": {
+          "value": 0.04,
+          "range": [
+           0.0,
+           0.04
+          ],
+          "over": 0.0
+         }
+        }
+       }
+      }
+     ]
+    }
+   },
+   "evaluations": [],
+   "gpu": 0
+  }
+ ]
+}

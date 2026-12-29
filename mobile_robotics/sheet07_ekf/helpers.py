@@ -45,7 +45,7 @@ wrap_angle = models.wrap_angle        # to [-pi, pi)
 Step = course_data.Step               # one time step: odometry (3,), ids (k,), z (k, 2) = (range, bearing)
 
 
-# ---------------------------------------------------------------- course data (private copy)
+# ---------------------------------------------------------------- course data
 def course_data_dir() -> pathlib.Path:
     """Folder of world.dat and sensor_data.dat of the EKF framework (private, git-ignored)."""
     return course.data_file("kf_framework", "world.dat").parent

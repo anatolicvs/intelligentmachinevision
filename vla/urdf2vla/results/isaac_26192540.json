@@ -1,0 +1,4343 @@
+{
+ "kind": "urdf2vla_isaac_run",
+ "run": "26192540",
+ "plan": [
+  "franka@c0: import_robot --timeout 3600 | launch_sim --timeout 3600 | configure_vla_interface | setup_teleoperation --timeout 3600 | collect_dataset --device scripted --num-demos 75 --seed 1000 --timeout 11250",
+  "franka@c1: import_robot --timeout 3600 | launch_sim --timeout 3600 | configure_vla_interface | setup_teleoperation --timeout 3600 | collect_dataset --device scripted --num-demos 75 --seed 2000 --timeout 11250",
+  "franka@c2: import_robot --timeout 3600 | launch_sim --timeout 3600 | configure_vla_interface | setup_teleoperation --timeout 3600 | collect_dataset --device scripted --num-demos 75 --seed 3000 --timeout 11250",
+  "franka@c3: import_robot --timeout 3600 | launch_sim --timeout 3600 | configure_vla_interface | setup_teleoperation --timeout 3600 | collect_dataset --device scripted --num-demos 75 --seed 4000 --timeout 11250",
+  "franka@c4: import_robot --timeout 3600 | launch_sim --timeout 3600 | configure_vla_interface | setup_teleoperation --timeout 3600 | collect_dataset --device scripted --num-demos 75 --seed 5000 --timeout 11250",
+  "franka@c5: import_robot --timeout 3600 | launch_sim --timeout 3600 | configure_vla_interface | setup_teleoperation --timeout 3600 | collect_dataset --device scripted --num-demos 75 --seed 6000 --timeout 11250",
+  "franka@c6: import_robot --timeout 3600 | launch_sim --timeout 3600 | configure_vla_interface | setup_teleoperation --timeout 3600 | collect_dataset --device scripted --num-demos 75 --seed 7000 --timeout 11250",
+  "franka@c7: import_robot --timeout 3600 | launch_sim --timeout 3600 | configure_vla_interface | setup_teleoperation --timeout 3600 | collect_dataset --device scripted --num-demos 75 --seed 8000 --timeout 11250"
+ ],
+ "peak_gpu_memory_mib": {
+  "0": 48721
+ },
+ "robots": [
+  {
+   "robot": "franka@c0",
+   "steps": [
+    {
+     "skill": "05_import_robot",
+     "status": "ok",
+     "seconds": 107,
+     "errors": [],
+     "warnings": 0,
+     "checks": [
+      "articulation_root: OK",
+      "all_joints_driven: OK",
+      "mimic_constraints_off: OK",
+      "joint_name_match: OK",
+      "bodies_exist: OK",
+      "no_nan: OK",
+      "default_pose_tracking: OK",
+      "within_limits: OK",
+      "gripper_motion:main_gripper: OK",
+      "joint_limits_hold:main_gripper: OK"
+     ]
+    },
+    {
+     "skill": "06_launch_sim",
+     "status": "ok",
+     "seconds": 271,
+     "errors": [],
+     "warnings": 0,
+     "checks": [
+      "camera_alive:wrist_cam: OK",
+      "camera_not_black:wrist_cam: OK",
+      "camera_alive:left_cam: OK",
+      "camera_not_black:left_cam: OK",
+      "camera_alive:right_cam: OK",
+      "camera_not_black:right_cam: OK",
+      "camera_mount:wrist_cam: OK",
+      "no_nan: OK",
+      "object_on_table:apple: OK",
+      "asset_size:apple: OK",
+      "object_on_table:lime: OK",
+      "asset_size:lime: OK",
+      "object_on_table:pear: OK",
+      "asset_size:pear: OK",
+      "object_on_table:color_cube: OK",
+      "asset_size:color_cube: OK",
+      "asset_size:klt_bin: OK",
+      "grasp_hold:main_gripper:apple: OK",
+      "grasp_hold:main_gripper:lime: OK",
+      "grasp_hold:main_gripper:pear: OK",
+      "grasp_hold:main_gripper:color_cube: OK",
+      "grasp_opening:main_gripper:color_cube: OK"
+     ]
+    },
+    {
+     "skill": "07_configure_vla_interface",
+     "status": "ok",
+     "seconds": 1,
+     "errors": [],
+     "warnings": 0,
+     "checks": null
+    },
+    {
+     "skill": "08_setup_teleoperation",
+     "status": "ok",
+     "seconds": 114,
+     "errors": [],
+     "warnings": 0,
+     "checks": [
+      "ik_direction:main:+x: OK",
+      "ik_direction:main:+z: OK",
+      "ik_direction:main:-y: OK",
+      "action_label:main: OK"
+     ]
+    },
+    {
+     "skill": "09_collect_dataset",
+     "status": "ok",
+     "seconds": 9587,
+     "errors": [],
+     "warnings": 0,
+     "checks": [
+      "camera_frames_updated: OK",
+      "first_frame_fresh: OK",
+      "label_replay: OK"
+     ]
+    },
+    {
+     "skill": "10_convert_dataset",
+     "status": "error",
+     "seconds": 4,
+     "errors": [
+      "convert_dataset が結果を出さずに終了しました（exit 1）。"
+     ],
+     "warnings": 0,
+     "checks": null
+    }
+   ],
+   "reports": {
+    "import_report": {
+     "usd_path": "$URDF2VLA_DATA/projects/isaac/franka@c0/build/usd/robot/robot.usda",
+     "checks": [
+      {
+       "name": "articulation_root",
+       "ok": true,
+       "detail": [
+        "Geometry/panda_link0"
+       ]
+      },
+      {
+       "name": "all_joints_driven",
+       "ok": true,
+       "detail": {
+        "undriven": []
+       }
+      },
+      {
+       "name": "mimic_constraints_off",
+       "ok": true,
+       "detail": {
+        "active": [],
+        "disabled": [],
+        "simready_followers": []
+       }
+      },
+      {
+       "name": "joint_name_match",
+       "ok": true,
+       "detail": {
+        "missing_in_usd": [],
+        "extra_in_usd": []
+       }
+      },
+      {
+       "name": "bodies_exist",
+       "ok": true,
+       "detail": {
+        "required": [
+         "panda_hand"
+        ],
+        "missing": []
+       }
+      },
+      {
+       "name": "no_nan",
+       "ok": true,
+       "detail": "joint_pos / body_pos が有限"
+      },
+      {
+       "name": "default_pose_tracking",
+       "ok": true,
+       "detail": {
+        "max_error": 0.0,
+        "over_tolerance": []
+       }
+      },
+      {
+       "name": "within_limits",
+       "ok": true,
+       "detail": []
+      },
+      {
+       "name": "gripper_motion:main_gripper",
+       "ok": true,
+       "detail": {
+        "main_gripper.close": 0.0,
+        "main_gripper.open": 0.0
+       }
+      },
+      {
+       "name": "joint_limits_hold:main_gripper",
+       "ok": true,
+       "detail": {
+        "over_limit": [],
+        "joints": {
+         "panda_finger_joint1.push_lower": {
+          "value": -0.0,
+          "range": [
+           0.0,
+           0.04
+          ],
+          "over": 0.0
+         },
+         "panda_finger_joint2.push_lower": {
+          "value": -0.0,
+          "range": [
+           0.0,
+           0.04
+          ],
+          "over": 0.0
+         },
+         "panda_finger_joint1.push_upper": {
+          "value": 0.04,
+          "range": [
+           0.0,
+           0.04
+          ],
+          "over": 0.0
+         },
+         "panda_finger_joint2.push_upper": {
+          "value": 0.04,
+          "range": [
+           0.0,
+           0.04
+          ],
+          "over": 0.0
+         }
+        }
+       }
+      }
+     ]
+    },
+    "launch_report": {
+     "env_id": "Urdf2Vla-Franka-PickPlace-Policy",
+     "action_dim": 8,
+     "control_hz": 20.0,
+     "checks": [
+      {
+       "name": "camera_alive:wrist_cam",
+       "ok": true,
+       "detail": {
+        "mean_abs_diff": 56.217,
+        "frozen_steps": 0,
+        "steps": 60
+       }
+      },
+      {
+       "name": "camera_not_black:wrist_cam",
+       "ok": true,
+       "detail": {
+        "mean_intensity": 146.28
+       }
+      },
+      {
+       "name": "camera_alive:left_cam",
+       "ok": true,
+       "detail": {
+        "mean_abs_diff": 27.937,
+        "frozen_steps": 0,
+        "steps": 60
+       }
+      },
+      {
+       "name": "camera_not_black:left_cam",
+       "ok": true,
+       "detail": {
+        "mean_intensity": 166.06
+       }
+      },
+      {
+       "name": "camera_alive:right_cam",
+       "ok": true,
+       "detail": {
+        "mean_abs_diff": 27.039,
+        "frozen_steps": 0,
+        "steps": 60
+       }
+      },
+      {
+       "name": "camera_not_black:right_cam",
+       "ok": true,
+       "detail": {
+        "mean_intensity": 163.95
+       }
+      },
+      {
+       "name": "camera_mount:wrist_cam",
+       "ok": true,
+       "detail": {
+        "position_error_m": 0.0,
+        "rotation_error_deg": 0.0
+       }
+      },
+      {
+       "name": "no_nan",
+       "ok": true,
+       "detail": "関節角が有限"
+      },
+      {
+       "name": "object_on_table:apple",
+       "ok": true,
+       "detail": {
+        "object_center": [
+         0.3973,
+         0.0549,
+         0.0296
+        ],
+        "expected_z": [
+         0.0171,
+         0.0434
+        ],
+        "moved_while_settling_m": 0.0878
+       }
+      },
+      {
+       "name": "asset_size:apple",
+       "ok": true,
+       "detail": {
+        "measured_m": [
+         0.0543,
+         0.0567,
+         0.0668
+        ],
+        "catalog_m": [
+         0.0543,
+         0.0567,
+         0.0668
+        ]
+       }
+      },
+      {
+       "name": "object_on_table:lime",
+       "ok": true,
+       "detail": {
+        "object_center": [
+         0.4803,
+         0.1075,
+         0.0304
+        ],
+        "expected_z": [
+         0.0206,
+         0.0474
+        ],
+        "moved_while_settling_m": 0.0109
+       }
+      },
+      {
+       "name": "asset_size:lime",
+       "ok": true,
+       "detail": {
+        "measured_m": [
+         0.0636,
+         0.0748,
+         0.0612
+        ],
+        "catalog_m": [
+         0.0636,
+         0.0748,
+         0.0612
+        ]
+       }
+      },
+      {
+       "name": "object_on_table:pear",
+       "ok": true,
+       "detail": {
+        "object_center": [
+         0.4219,
+         0.0848,
+         0.0217
+        ],
+        "expected_z": [
+         0.0205,
+         0.0767
+        ],
+        "moved_while_settling_m": 0.0351
+       }
+      },
+      {
+       "name": "asset_size:pear",
+       "ok": true,
+       "detail": {
+        "measured_m": [
+         0.0609,
+         0.1335,
+         0.0622
+        ],
+        "catalog_m": [
+         0.0609,
+         0.1335,
+         0.0622
+        ]
+       }
+      },
+      {
+       "name": "object_on_table:color_cube",
+       "ok": true,
+       "detail": {
+        "object_center": [
+         0.464,
+         0.11,
+         0.025
+        ],
+        "expected_z": [
+         0.015,
+         0.035
+        ],
+        "moved_while_settling_m": 0.0
+       }
+      },
+      {
+       "name": "asset_size:color_cube",
+       "ok": true,
+       "detail": {
+        "measured_m": [
+         0.05,
+         0.05,
+         0.05
+        ],
+        "catalog_m": [
+         0.0501,
+         0.0501,
+         0.0501
+        ]
+       }
+      },
+      {
+       "name": "asset_size:klt_bin",
+       "ok": true,
+       "detail": {
+        "measured_m": [
+         0.1978,
+         0.2966,
+         0.1464
+        ],
+        "catalog_m": [
+         0.198,
+         0.297,
+         0.146
+        ]
+       }
+      },
+      {
+       "name": "grasp_hold:main_gripper:apple",
+       "ok": true,
+       "detail": {
+        "object_offset_from_tcp_m": 0.013,
+        "tolerance_m": 0.02
+       }
+      },
+      {
+       "name": "grasp_hold:main_gripper:lime",
+       "ok": true,
+       "detail": {
+        "object_offset_from_tcp_m": 0.0086,
+        "tolerance_m": 0.02
+       }
+      },
+      {
+       "name": "grasp_hold:main_gripper:pear",
+       "ok": true,
+       "detail": {
+        "object_offset_from_tcp_m": 0.0025,
+        "tolerance_m": 0.02
+       }
+      },
+      {
+       "name": "grasp_hold:main_gripper:color_cube",
+       "ok": true,
+       "detail": {
+        "object_offset_from_tcp_m": 0.0021,
+        "tolerance_m": 0.02
+       }
+      },
+      {
+       "name": "grasp_opening:main_gripper:color_cube",
+       "ok": true,
+       "detail": {
+        "finger_opening_m": 0.0498,
+        "object_width_m": 0.0501,
+        "tolerance_m": 0.004
+       }
+      }
+     ]
+    },
+    "teleop_report": {
+     "env_id": "Urdf2Vla-Franka-PickPlace-Teleop",
+     "checks": [
+      {
+       "name": "ik_direction:main:+x",
+       "ok": true,
+       "detail": {
+        "commanded_m": 0.064,
+        "moved_along_m": 0.064,
+        "off_axis_m": 0.0
+       }
+      },
+      {
+       "name": "ik_direction:main:+z",
+       "ok": true,
+       "detail": {
+        "commanded_m": 0.064,
+        "moved_along_m": 0.064,
+        "off_axis_m": 0.0
+       }
+      },
+      {
+       "name": "ik_direction:main:-y",
+       "ok": true,
+       "detail": {
+        "commanded_m": 0.064,
+        "moved_along_m": 0.064,
+        "off_axis_m": 0.0
+       }
+      },
+      {
+       "name": "action_label:main",
+       "ok": true,
+       "detail": {
+        "action_dim": 8,
+        "max_target_minus_state": 0.0001
+       }
+      }
+     ]
+    },
+    "collect_report": {
+     "dataset": "datasets/demos.hdf5",
+     "device": "scripted",
+     "saved": 75,
+     "attempts": 92,
+     "success_rate": 0.815,
+     "fps": 20.0,
+     "elapsed_s": 9545.1,
+     "size_mb": 6602.2,
+     "checks": [
+      {
+       "name": "camera_frames_updated",
+       "ok": true,
+       "detail": {
+        "frozen_frames": 0
+       }
+      },
+      {
+       "name": "first_frame_fresh",
+       "ok": true,
+       "detail": {
+        "max_jump_ratio": 1.02
+       }
+      },
+      {
+       "name": "label_replay",
+       "ok": true,
+       "detail": {
+        "arm_tracking_max_error_rad": 0.001,
+        "free_motion_max_error_rad": 0.001,
+        "task_success": true,
+        "final_object_pos": [
+         0.4554,
+         -0.2199,
+         0.0292
+        ]
+       }
+      }
+     ]
+    }
+   },
+   "evaluations": [],
+   "gpu": 0
+  },
+  {
+   "robot": "franka@c1",
+   "steps": [
+    {
+     "skill": "02_import_robot",
+     "status": "ok",
+     "seconds": 117,
+     "errors": [],
+     "warnings": 0,
+     "checks": [
+      "articulation_root: OK",
+      "all_joints_driven: OK",
+      "mimic_constraints_off: OK",
+      "joint_name_match: OK",
+      "bodies_exist: OK",
+      "no_nan: OK",
+      "default_pose_tracking: OK",
+      "within_limits: OK",
+      "gripper_motion:main_gripper: OK",
+      "joint_limits_hold:main_gripper: OK"
+     ]
+    },
+    {
+     "skill": "03_launch_sim",
+     "status": "ok",
+     "seconds": 245,
+     "errors": [],
+     "warnings": 0,
+     "checks": [
+      "camera_alive:wrist_cam: OK",
+      "camera_not_black:wrist_cam: OK",
+      "camera_alive:left_cam: OK",
+      "camera_not_black:left_cam: OK",
+      "camera_alive:right_cam: OK",
+      "camera_not_black:right_cam: OK",
+      "camera_mount:wrist_cam: OK",
+      "no_nan: OK",
+      "object_on_table:apple: OK",
+      "asset_size:apple: OK",
+      "object_on_table:lime: OK",
+      "asset_size:lime: OK",
+      "object_on_table:pear: OK",
+      "asset_size:pear: OK",
+      "object_on_table:color_cube: OK",
+      "asset_size:color_cube: OK",
+      "asset_size:klt_bin: OK",
+      "grasp_hold:main_gripper:apple: OK",
+      "grasp_hold:main_gripper:lime: OK",
+      "grasp_hold:main_gripper:pear: OK",
+      "grasp_hold:main_gripper:color_cube: OK",
+      "grasp_opening:main_gripper:color_cube: OK"
+     ]
+    },
+    {
+     "skill": "04_configure_vla_interface",
+     "status": "ok",
+     "seconds": 1,
+     "errors": [],
+     "warnings": 0,
+     "checks": null
+    },
+    {
+     "skill": "05_setup_teleoperation",
+     "status": "ok",
+     "seconds": 114,
+     "errors": [],
+     "warnings": 0,
+     "checks": [
+      "ik_direction:main:+x: OK",
+      "ik_direction:main:+z: OK",
+      "ik_direction:main:-y: OK",
+      "action_label:main: OK"
+     ]
+    },
+    {
+     "skill": "06_collect_dataset",
+     "status": "ok",
+     "seconds": 10755,
+     "errors": [],
+     "warnings": 0,
+     "checks": [
+      "camera_frames_updated: OK",
+      "first_frame_fresh: OK",
+      "label_replay: OK"
+     ]
+    }
+   ],
+   "reports": {
+    "import_report": {
+     "usd_path": "$URDF2VLA_DATA/projects/isaac/franka@c1/build/usd/robot/robot.usda",
+     "checks": [
+      {
+       "name": "articulation_root",
+       "ok": true,
+       "detail": [
+        "Geometry/panda_link0"
+       ]
+      },
+      {
+       "name": "all_joints_driven",
+       "ok": true,
+       "detail": {
+        "undriven": []
+       }
+      },
+      {
+       "name": "mimic_constraints_off",
+       "ok": true,
+       "detail": {
+        "active": [],
+        "disabled": [],
+        "simready_followers": []
+       }
+      },
+      {
+       "name": "joint_name_match",
+       "ok": true,
+       "detail": {
+        "missing_in_usd": [],
+        "extra_in_usd": []
+       }
+      },
+      {
+       "name": "bodies_exist",
+       "ok": true,
+       "detail": {
+        "required": [
+         "panda_hand"
+        ],
+        "missing": []
+       }
+      },
+      {
+       "name": "no_nan",
+       "ok": true,
+       "detail": "joint_pos / body_pos が有限"
+      },
+      {
+       "name": "default_pose_tracking",
+       "ok": true,
+       "detail": {
+        "max_error": 0.0,
+        "over_tolerance": []
+       }
+      },
+      {
+       "name": "within_limits",
+       "ok": true,
+       "detail": []
+      },
+      {
+       "name": "gripper_motion:main_gripper",
+       "ok": true,
+       "detail": {
+        "main_gripper.close": 0.0,
+        "main_gripper.open": 0.0
+       }
+      },
+      {
+       "name": "joint_limits_hold:main_gripper",
+       "ok": true,
+       "detail": {
+        "over_limit": [],
+        "joints": {
+         "panda_finger_joint1.push_lower": {
+          "value": -0.0,
+          "range": [
+           0.0,
+           0.04
+          ],
+          "over": 0.0
+         },
+         "panda_finger_joint2.push_lower": {
+          "value": -0.0,
+          "range": [
+           0.0,
+           0.04
+          ],
+          "over": 0.0
+         },
+         "panda_finger_joint1.push_upper": {
+          "value": 0.04,
+          "range": [
+           0.0,
+           0.04
+          ],
+          "over": 0.0
+         },
+         "panda_finger_joint2.push_upper": {
+          "value": 0.04,
+          "range": [
+           0.0,
+           0.04
+          ],
+          "over": 0.0
+         }
+        }
+       }
+      }
+     ]
+    },
+    "launch_report": {
+     "env_id": "Urdf2Vla-Franka-PickPlace-Policy",
+     "action_dim": 8,
+     "control_hz": 20.0,
+     "checks": [
+      {
+       "name": "camera_alive:wrist_cam",
+       "ok": true,
+       "detail": {
+        "mean_abs_diff": 56.217,
+        "frozen_steps": 0,
+        "steps": 60
+       }
+      },
+      {
+       "name": "camera_not_black:wrist_cam",
+       "ok": true,
+       "detail": {
+        "mean_intensity": 146.28
+       }
+      },
+      {
+       "name": "camera_alive:left_cam",
+       "ok": true,
+       "detail": {
+        "mean_abs_diff": 27.937,
+        "frozen_steps": 0,
+        "steps": 60
+       }
+      },
+      {
+       "name": "camera_not_black:left_cam",
+       "ok": true,
+       "detail": {
+        "mean_intensity": 166.06
+       }
+      },
+      {
+       "name": "camera_alive:right_cam",
+       "ok": true,
+       "detail": {
+        "mean_abs_diff": 27.039,
+        "frozen_steps": 0,
+        "steps": 60
+       }
+      },
+      {
+       "name": "camera_not_black:right_cam",
+       "ok": true,
+       "detail": {
+        "mean_intensity": 163.95
+       }
+      },
+      {
+       "name": "camera_mount:wrist_cam",
+       "ok": true,
+       "detail": {
+        "position_error_m": 0.0,
+        "rotation_error_deg": 0.0
+       }
+      },
+      {
+       "name": "no_nan",
+       "ok": true,
+       "detail": "関節角が有限"
+      },
+      {
+       "name": "object_on_table:apple",
+       "ok": true,
+       "detail": {
+        "object_center": [
+         0.3973,
+         0.0549,
+         0.0296
+        ],
+        "expected_z": [
+         0.0171,
+         0.0434
+        ],
+        "moved_while_settling_m": 0.0878
+       }
+      },
+      {
+       "name": "asset_size:apple",
+       "ok": true,
+       "detail": {
+        "measured_m": [
+         0.0543,
+         0.0567,
+         0.0668
+        ],
+        "catalog_m": [
+         0.0543,
+         0.0567,
+         0.0668
+        ]
+       }
+      },
+      {
+       "name": "object_on_table:lime",
+       "ok": true,
+       "detail": {
+        "object_center": [
+         0.4803,
+         0.1075,
+         0.0304
+        ],
+        "expected_z": [
+         0.0206,
+         0.0474
+        ],
+        "moved_while_settling_m": 0.0109
+       }
+      },
+      {
+       "name": "asset_size:lime",
+       "ok": true,
+       "detail": {
+        "measured_m": [
+         0.0636,
+         0.0748,
+         0.0612
+        ],
+        "catalog_m": [
+         0.0636,
+         0.0748,
+         0.0612
+        ]
+       }
+      },
+      {
+       "name": "object_on_table:pear",
+       "ok": true,
+       "detail": {
+        "object_center": [
+         0.4219,
+         0.0848,
+         0.0217
+        ],
+        "expected_z": [
+         0.0205,
+         0.0767
+        ],
+        "moved_while_settling_m": 0.0351
+       }
+      },
+      {
+       "name": "asset_size:pear",
+       "ok": true,
+       "detail": {
+        "measured_m": [
+         0.0609,
+         0.1335,
+         0.0622
+        ],
+        "catalog_m": [
+         0.0609,
+         0.1335,
+         0.0622
+        ]
+       }
+      },
+      {
+       "name": "object_on_table:color_cube",
+       "ok": true,
+       "detail": {
+        "object_center": [
+         0.464,
+         0.11,
+         0.025
+        ],
+        "expected_z": [
+         0.015,
+         0.035
+        ],
+        "moved_while_settling_m": 0.0
+       }
+      },
+      {
+       "name": "asset_size:color_cube",
+       "ok": true,
+       "detail": {
+        "measured_m": [
+         0.05,
+         0.05,
+         0.05
+        ],
+        "catalog_m": [
+         0.0501,
+         0.0501,
+         0.0501
+        ]
+       }
+      },
+      {
+       "name": "asset_size:klt_bin",
+       "ok": true,
+       "detail": {
+        "measured_m": [
+         0.1978,
+         0.2966,
+         0.1464
+        ],
+        "catalog_m": [
+         0.198,
+         0.297,
+         0.146
+        ]
+       }
+      },
+      {
+       "name": "grasp_hold:main_gripper:apple",
+       "ok": true,
+       "detail": {
+        "object_offset_from_tcp_m": 0.013,
+        "tolerance_m": 0.02
+       }
+      },
+      {
+       "name": "grasp_hold:main_gripper:lime",
+       "ok": true,
+       "detail": {
+        "object_offset_from_tcp_m": 0.0086,
+        "tolerance_m": 0.02
+       }
+      },
+      {
+       "name": "grasp_hold:main_gripper:pear",
+       "ok": true,
+       "detail": {
+        "object_offset_from_tcp_m": 0.0025,
+        "tolerance_m": 0.02
+       }
+      },
+      {
+       "name": "grasp_hold:main_gripper:color_cube",
+       "ok": true,
+       "detail": {
+        "object_offset_from_tcp_m": 0.0021,
+        "tolerance_m": 0.02
+       }
+      },
+      {
+       "name": "grasp_opening:main_gripper:color_cube",
+       "ok": true,
+       "detail": {
+        "finger_opening_m": 0.0498,
+        "object_width_m": 0.0501,
+        "tolerance_m": 0.004
+       }
+      }
+     ]
+    },
+    "teleop_report": {
+     "env_id": "Urdf2Vla-Franka-PickPlace-Teleop",
+     "checks": [
+      {
+       "name": "ik_direction:main:+x",
+       "ok": true,
+       "detail": {
+        "commanded_m": 0.064,
+        "moved_along_m": 0.064,
+        "off_axis_m": 0.0
+       }
+      },
+      {
+       "name": "ik_direction:main:+z",
+       "ok": true,
+       "detail": {
+        "commanded_m": 0.064,
+        "moved_along_m": 0.064,
+        "off_axis_m": 0.0
+       }
+      },
+      {
+       "name": "ik_direction:main:-y",
+       "ok": true,
+       "detail": {
+        "commanded_m": 0.064,
+        "moved_along_m": 0.064,
+        "off_axis_m": 0.0
+       }
+      },
+      {
+       "name": "action_label:main",
+       "ok": true,
+       "detail": {
+        "action_dim": 8,
+        "max_target_minus_state": 0.0001
+       }
+      }
+     ]
+    },
+    "collect_report": {
+     "dataset": "datasets/demos.hdf5",
+     "device": "scripted",
+     "saved": 75,
+     "attempts": 101,
+     "success_rate": 0.743,
+     "fps": 20.0,
+     "elapsed_s": 10713.3,
+     "size_mb": 6963.4,
+     "checks": [
+      {
+       "name": "camera_frames_updated",
+       "ok": true,
+       "detail": {
+        "frozen_frames": 0
+       }
+      },
+      {
+       "name": "first_frame_fresh",
+       "ok": true,
+       "detail": {
+        "max_jump_ratio": 1.02
+       }
+      },
+      {
+       "name": "label_replay",
+       "ok": true,
+       "detail": {
+        "arm_tracking_max_error_rad": 0.0016,
+        "free_motion_max_error_rad": 0.0013,
+        "task_success": true,
+        "final_object_pos": [
+         0.4808,
+         -0.1485,
+         0.0265
+        ]
+       }
+      }
+     ]
+    }
+   },
+   "evaluations": [],
+   "gpu": 0
+  },
+  {
+   "robot": "franka@c2",
+   "steps": [
+    {
+     "skill": "02_import_robot",
+     "status": "ok",
+     "seconds": 118,
+     "errors": [],
+     "warnings": 0,
+     "checks": [
+      "articulation_root: OK",
+      "all_joints_driven: OK",
+      "mimic_constraints_off: OK",
+      "joint_name_match: OK",
+      "bodies_exist: OK",
+      "no_nan: OK",
+      "default_pose_tracking: OK",
+      "within_limits: OK",
+      "gripper_motion:main_gripper: OK",
+      "joint_limits_hold:main_gripper: OK"
+     ]
+    },
+    {
+     "skill": "03_launch_sim",
+     "status": "ok",
+     "seconds": 253,
+     "errors": [],
+     "warnings": 0,
+     "checks": [
+      "camera_alive:wrist_cam: OK",
+      "camera_not_black:wrist_cam: OK",
+      "camera_alive:left_cam: OK",
+      "camera_not_black:left_cam: OK",
+      "camera_alive:right_cam: OK",
+      "camera_not_black:right_cam: OK",
+      "camera_mount:wrist_cam: OK",
+      "no_nan: OK",
+      "object_on_table:apple: OK",
+      "asset_size:apple: OK",
+      "object_on_table:lime: OK",
+      "asset_size:lime: OK",
+      "object_on_table:pear: OK",
+      "asset_size:pear: OK",
+      "object_on_table:color_cube: OK",
+      "asset_size:color_cube: OK",
+      "asset_size:klt_bin: OK",
+      "grasp_hold:main_gripper:apple: OK",
+      "grasp_hold:main_gripper:lime: OK",
+      "grasp_hold:main_gripper:pear: OK",
+      "grasp_hold:main_gripper:color_cube: OK",
+      "grasp_opening:main_gripper:color_cube: OK"
+     ]
+    },
+    {
+     "skill": "04_configure_vla_interface",
+     "status": "ok",
+     "seconds": 1,
+     "errors": [],
+     "warnings": 0,
+     "checks": null
+    },
+    {
+     "skill": "05_setup_teleoperation",
+     "status": "ok",
+     "seconds": 105,
+     "errors": [],
+     "warnings": 0,
+     "checks": [
+      "ik_direction:main:+x: OK",
+      "ik_direction:main:+z: OK",
+      "ik_direction:main:-y: OK",
+      "action_label:main: OK"
+     ]
+    },
+    {
+     "skill": "06_collect_dataset",
+     "status": "ok",
+     "seconds": 10576,
+     "errors": [],
+     "warnings": 0,
+     "checks": [
+      "camera_frames_updated: OK",
+      "first_frame_fresh: OK",
+      "label_replay: OK"
+     ]
+    }
+   ],
+   "reports": {
+    "import_report": {
+     "usd_path": "$URDF2VLA_DATA/projects/isaac/franka@c2/build/usd/robot/robot.usda",
+     "checks": [
+      {
+       "name": "articulation_root",
+       "ok": true,
+       "detail": [
+        "Geometry/panda_link0"
+       ]
+      },
+      {
+       "name": "all_joints_driven",
+       "ok": true,
+       "detail": {
+        "undriven": []
+       }
+      },
+      {
+       "name": "mimic_constraints_off",
+       "ok": true,
+       "detail": {
+        "active": [],
+        "disabled": [],
+        "simready_followers": []
+       }
+      },
+      {
+       "name": "joint_name_match",
+       "ok": true,
+       "detail": {
+        "missing_in_usd": [],
+        "extra_in_usd": []
+       }
+      },
+      {
+       "name": "bodies_exist",
+       "ok": true,
+       "detail": {
+        "required": [
+         "panda_hand"
+        ],
+        "missing": []
+       }
+      },
+      {
+       "name": "no_nan",
+       "ok": true,
+       "detail": "joint_pos / body_pos が有限"
+      },
+      {
+       "name": "default_pose_tracking",
+       "ok": true,
+       "detail": {
+        "max_error": 0.0,
+        "over_tolerance": []
+       }
+      },
+      {
+       "name": "within_limits",
+       "ok": true,
+       "detail": []
+      },
+      {
+       "name": "gripper_motion:main_gripper",
+       "ok": true,
+       "detail": {
+        "main_gripper.close": 0.0,
+        "main_gripper.open": 0.0
+       }
+      },
+      {
+       "name": "joint_limits_hold:main_gripper",
+       "ok": true,
+       "detail": {
+        "over_limit": [],
+        "joints": {
+         "panda_finger_joint1.push_lower": {
+          "value": -0.0,
+          "range": [
+           0.0,
+           0.04
+          ],
+          "over": 0.0
+         },
+         "panda_finger_joint2.push_lower": {
+          "value": -0.0,
+          "range": [
+           0.0,
+           0.04
+          ],
+          "over": 0.0
+         },
+         "panda_finger_joint1.push_upper": {
+          "value": 0.04,
+          "range": [
+           0.0,
+           0.04
+          ],
+          "over": 0.0
+         },
+         "panda_finger_joint2.push_upper": {
+          "value": 0.04,
+          "range": [
+           0.0,
+           0.04
+          ],
+          "over": 0.0
+         }
+        }
+       }
+      }
+     ]
+    },
+    "launch_report": {
+     "env_id": "Urdf2Vla-Franka-PickPlace-Policy",
+     "action_dim": 8,
+     "control_hz": 20.0,
+     "checks": [
+      {
+       "name": "camera_alive:wrist_cam",
+       "ok": true,
+       "detail": {
+        "mean_abs_diff": 56.217,
+        "frozen_steps": 0,
+        "steps": 60
+       }
+      },
+      {
+       "name": "camera_not_black:wrist_cam",
+       "ok": true,
+       "detail": {
+        "mean_intensity": 146.28
+       }
+      },
+      {
+       "name": "camera_alive:left_cam",
+       "ok": true,
+       "detail": {
+        "mean_abs_diff": 27.937,
+        "frozen_steps": 0,
+        "steps": 60
+       }
+      },
+      {
+       "name": "camera_not_black:left_cam",
+       "ok": true,
+       "detail": {
+        "mean_intensity": 166.06
+       }
+      },
+      {
+       "name": "camera_alive:right_cam",
+       "ok": true,
+       "detail": {
+        "mean_abs_diff": 27.039,
+        "frozen_steps": 0,
+        "steps": 60
+       }
+      },
+      {
+       "name": "camera_not_black:right_cam",
+       "ok": true,
+       "detail": {
+        "mean_intensity": 163.95
+       }
+      },
+      {
+       "name": "camera_mount:wrist_cam",
+       "ok": true,
+       "detail": {
+        "position_error_m": 0.0,
+        "rotation_error_deg": 0.0
+       }
+      },
+      {
+       "name": "no_nan",
+       "ok": true,
+       "detail": "関節角が有限"
+      },
+      {
+       "name": "object_on_table:apple",
+       "ok": true,
+       "detail": {
+        "object_center": [
+         0.3973,
+         0.0549,
+         0.0296
+        ],
+        "expected_z": [
+         0.0171,
+         0.0434
+        ],
+        "moved_while_settling_m": 0.0878
+       }
+      },
+      {
+       "name": "asset_size:apple",
+       "ok": true,
+       "detail": {
+        "measured_m": [
+         0.0543,
+         0.0567,
+         0.0668
+        ],
+        "catalog_m": [
+         0.0543,
+         0.0567,
+         0.0668
+        ]
+       }
+      },
+      {
+       "name": "object_on_table:lime",
+       "ok": true,
+       "detail": {
+        "object_center": [
+         0.4803,
+         0.1075,
+         0.0304
+        ],
+        "expected_z": [
+         0.0206,
+         0.0474
+        ],
+        "moved_while_settling_m": 0.0109
+       }
+      },
+      {
+       "name": "asset_size:lime",
+       "ok": true,
+       "detail": {
+        "measured_m": [
+         0.0636,
+         0.0748,
+         0.0612
+        ],
+        "catalog_m": [
+         0.0636,
+         0.0748,
+         0.0612
+        ]
+       }
+      },
+      {
+       "name": "object_on_table:pear",
+       "ok": true,
+       "detail": {
+        "object_center": [
+         0.4219,
+         0.0848,
+         0.0217
+        ],
+        "expected_z": [
+         0.0205,
+         0.0767
+        ],
+        "moved_while_settling_m": 0.0351
+       }
+      },
+      {
+       "name": "asset_size:pear",
+       "ok": true,
+       "detail": {
+        "measured_m": [
+         0.0609,
+         0.1335,
+         0.0622
+        ],
+        "catalog_m": [
+         0.0609,
+         0.1335,
+         0.0622
+        ]
+       }
+      },
+      {
+       "name": "object_on_table:color_cube",
+       "ok": true,
+       "detail": {
+        "object_center": [
+         0.464,
+         0.11,
+         0.025
+        ],
+        "expected_z": [
+         0.015,
+         0.035
+        ],
+        "moved_while_settling_m": 0.0
+       }
+      },
+      {
+       "name": "asset_size:color_cube",
+       "ok": true,
+       "detail": {
+        "measured_m": [
+         0.05,
+         0.05,
+         0.05
+        ],
+        "catalog_m": [
+         0.0501,
+         0.0501,
+         0.0501
+        ]
+       }
+      },
+      {
+       "name": "asset_size:klt_bin",
+       "ok": true,
+       "detail": {
+        "measured_m": [
+         0.1978,
+         0.2966,
+         0.1464
+        ],
+        "catalog_m": [
+         0.198,
+         0.297,
+         0.146
+        ]
+       }
+      },
+      {
+       "name": "grasp_hold:main_gripper:apple",
+       "ok": true,
+       "detail": {
+        "object_offset_from_tcp_m": 0.013,
+        "tolerance_m": 0.02
+       }
+      },
+      {
+       "name": "grasp_hold:main_gripper:lime",
+       "ok": true,
+       "detail": {
+        "object_offset_from_tcp_m": 0.0086,
+        "tolerance_m": 0.02
+       }
+      },
+      {
+       "name": "grasp_hold:main_gripper:pear",
+       "ok": true,
+       "detail": {
+        "object_offset_from_tcp_m": 0.0025,
+        "tolerance_m": 0.02
+       }
+      },
+      {
+       "name": "grasp_hold:main_gripper:color_cube",
+       "ok": true,
+       "detail": {
+        "object_offset_from_tcp_m": 0.0021,
+        "tolerance_m": 0.02
+       }
+      },
+      {
+       "name": "grasp_opening:main_gripper:color_cube",
+       "ok": true,
+       "detail": {
+        "finger_opening_m": 0.0498,
+        "object_width_m": 0.0501,
+        "tolerance_m": 0.004
+       }
+      }
+     ]
+    },
+    "teleop_report": {
+     "env_id": "Urdf2Vla-Franka-PickPlace-Teleop",
+     "checks": [
+      {
+       "name": "ik_direction:main:+x",
+       "ok": true,
+       "detail": {
+        "commanded_m": 0.064,
+        "moved_along_m": 0.064,
+        "off_axis_m": 0.0
+       }
+      },
+      {
+       "name": "ik_direction:main:+z",
+       "ok": true,
+       "detail": {
+        "commanded_m": 0.064,
+        "moved_along_m": 0.064,
+        "off_axis_m": 0.0
+       }
+      },
+      {
+       "name": "ik_direction:main:-y",
+       "ok": true,
+       "detail": {
+        "commanded_m": 0.064,
+        "moved_along_m": 0.064,
+        "off_axis_m": 0.0
+       }
+      },
+      {
+       "name": "action_label:main",
+       "ok": true,
+       "detail": {
+        "action_dim": 8,
+        "max_target_minus_state": 0.0001
+       }
+      }
+     ]
+    },
+    "collect_report": {
+     "dataset": "datasets/demos.hdf5",
+     "device": "scripted",
+     "saved": 75,
+     "attempts": 101,
+     "success_rate": 0.743,
+     "fps": 20.0,
+     "elapsed_s": 10534.5,
+     "size_mb": 6646.8,
+     "checks": [
+      {
+       "name": "camera_frames_updated",
+       "ok": true,
+       "detail": {
+        "frozen_frames": 0
+       }
+      },
+      {
+       "name": "first_frame_fresh",
+       "ok": true,
+       "detail": {
+        "max_jump_ratio": 1.02
+       }
+      },
+      {
+       "name": "label_replay",
+       "ok": true,
+       "detail": {
+        "arm_tracking_max_error_rad": 0.0013,
+        "free_motion_max_error_rad": 0.0009,
+        "task_success": true,
+        "final_object_pos": [
+         0.459,
+         -0.1661,
+         0.0309
+        ]
+       }
+      }
+     ]
+    }
+   },
+   "evaluations": [],
+   "gpu": 0
+  },
+  {
+   "robot": "franka@c3",
+   "steps": [
+    {
+     "skill": "02_import_robot",
+     "status": "ok",
+     "seconds": 132,
+     "errors": [],
+     "warnings": 0,
+     "checks": [
+      "articulation_root: OK",
+      "all_joints_driven: OK",
+      "mimic_constraints_off: OK",
+      "joint_name_match: OK",
+      "bodies_exist: OK",
+      "no_nan: OK",
+      "default_pose_tracking: OK",
+      "within_limits: OK",
+      "gripper_motion:main_gripper: OK",
+      "joint_limits_hold:main_gripper: OK"
+     ]
+    },
+    {
+     "skill": "03_launch_sim",
+     "status": "ok",
+     "seconds": 281,
+     "errors": [],
+     "warnings": 0,
+     "checks": [
+      "camera_alive:wrist_cam: OK",
+      "camera_not_black:wrist_cam: OK",
+      "camera_alive:left_cam: OK",
+      "camera_not_black:left_cam: OK",
+      "camera_alive:right_cam: OK",
+      "camera_not_black:right_cam: OK",
+      "camera_mount:wrist_cam: OK",
+      "no_nan: OK",
+      "object_on_table:apple: OK",
+      "asset_size:apple: OK",
+      "object_on_table:lime: OK",
+      "asset_size:lime: OK",
+      "object_on_table:pear: OK",
+      "asset_size:pear: OK",
+      "object_on_table:color_cube: OK",
+      "asset_size:color_cube: OK",
+      "asset_size:klt_bin: OK",
+      "grasp_hold:main_gripper:apple: OK",
+      "grasp_hold:main_gripper:lime: OK",
+      "grasp_hold:main_gripper:pear: OK",
+      "grasp_hold:main_gripper:color_cube: OK",
+      "grasp_opening:main_gripper:color_cube: OK"
+     ]
+    },
+    {
+     "skill": "04_configure_vla_interface",
+     "status": "ok",
+     "seconds": 0,
+     "errors": [],
+     "warnings": 0,
+     "checks": null
+    },
+    {
+     "skill": "05_setup_teleoperation",
+     "status": "ok",
+     "seconds": 81,
+     "errors": [],
+     "warnings": 0,
+     "checks": [
+      "ik_direction:main:+x: OK",
+      "ik_direction:main:+z: OK",
+      "ik_direction:main:-y: OK",
+      "action_label:main: OK"
+     ]
+    },
+    {
+     "skill": "06_collect_dataset",
+     "status": "ok",
+     "seconds": 10980,
+     "errors": [],
+     "warnings": 0,
+     "checks": [
+      "camera_frames_updated: OK",
+      "first_frame_fresh: OK",
+      "label_replay: OK"
+     ]
+    }
+   ],
+   "reports": {
+    "import_report": {
+     "usd_path": "$URDF2VLA_DATA/projects/isaac/franka@c3/build/usd/robot/robot.usda",
+     "checks": [
+      {
+       "name": "articulation_root",
+       "ok": true,
+       "detail": [
+        "Geometry/panda_link0"
+       ]
+      },
+      {
+       "name": "all_joints_driven",
+       "ok": true,
+       "detail": {
+        "undriven": []
+       }
+      },
+      {
+       "name": "mimic_constraints_off",
+       "ok": true,
+       "detail": {
+        "active": [],
+        "disabled": [],
+        "simready_followers": []
+       }
+      },
+      {
+       "name": "joint_name_match",
+       "ok": true,
+       "detail": {
+        "missing_in_usd": [],
+        "extra_in_usd": []
+       }
+      },
+      {
+       "name": "bodies_exist",
+       "ok": true,
+       "detail": {
+        "required": [
+         "panda_hand"
+        ],
+        "missing": []
+       }
+      },
+      {
+       "name": "no_nan",
+       "ok": true,
+       "detail": "joint_pos / body_pos が有限"
+      },
+      {
+       "name": "default_pose_tracking",
+       "ok": true,
+       "detail": {
+        "max_error": 0.0,
+        "over_tolerance": []
+       }
+      },
+      {
+       "name": "within_limits",
+       "ok": true,
+       "detail": []
+      },
+      {
+       "name": "gripper_motion:main_gripper",
+       "ok": true,
+       "detail": {
+        "main_gripper.close": 0.0,
+        "main_gripper.open": 0.0
+       }
+      },
+      {
+       "name": "joint_limits_hold:main_gripper",
+       "ok": true,
+       "detail": {
+        "over_limit": [],
+        "joints": {
+         "panda_finger_joint1.push_lower": {
+          "value": -0.0,
+          "range": [
+           0.0,
+           0.04
+          ],
+          "over": 0.0
+         },
+         "panda_finger_joint2.push_lower": {
+          "value": -0.0,
+          "range": [
+           0.0,
+           0.04
+          ],
+          "over": 0.0
+         },
+         "panda_finger_joint1.push_upper": {
+          "value": 0.04,
+          "range": [
+           0.0,
+           0.04
+          ],
+          "over": 0.0
+         },
+         "panda_finger_joint2.push_upper": {
+          "value": 0.04,
+          "range": [
+           0.0,
+           0.04
+          ],
+          "over": 0.0
+         }
+        }
+       }
+      }
+     ]
+    },
+    "launch_report": {
+     "env_id": "Urdf2Vla-Franka-PickPlace-Policy",
+     "action_dim": 8,
+     "control_hz": 20.0,
+     "checks": [
+      {
+       "name": "camera_alive:wrist_cam",
+       "ok": true,
+       "detail": {
+        "mean_abs_diff": 56.217,
+        "frozen_steps": 0,
+        "steps": 60
+       }
+      },
+      {
+       "name": "camera_not_black:wrist_cam",
+       "ok": true,
+       "detail": {
+        "mean_intensity": 146.28
+       }
+      },
+      {
+       "name": "camera_alive:left_cam",
+       "ok": true,
+       "detail": {
+        "mean_abs_diff": 27.937,
+        "frozen_steps": 0,
+        "steps": 60
+       }
+      },
+      {
+       "name": "camera_not_black:left_cam",
+       "ok": true,
+       "detail": {
+        "mean_intensity": 166.06
+       }
+      },
+      {
+       "name": "camera_alive:right_cam",
+       "ok": true,
+       "detail": {
+        "mean_abs_diff": 27.039,
+        "frozen_steps": 0,
+        "steps": 60
+       }
+      },
+      {
+       "name": "camera_not_black:right_cam",
+       "ok": true,
+       "detail": {
+        "mean_intensity": 163.95
+       }
+      },
+      {
+       "name": "camera_mount:wrist_cam",
+       "ok": true,
+       "detail": {
+        "position_error_m": 0.0,
+        "rotation_error_deg": 0.0
+       }
+      },
+      {
+       "name": "no_nan",
+       "ok": true,
+       "detail": "関節角が有限"
+      },
+      {
+       "name": "object_on_table:apple",
+       "ok": true,
+       "detail": {
+        "object_center": [
+         0.3973,
+         0.0549,
+         0.0296
+        ],
+        "expected_z": [
+         0.0171,
+         0.0434
+        ],
+        "moved_while_settling_m": 0.0878
+       }
+      },
+      {
+       "name": "asset_size:apple",
+       "ok": true,
+       "detail": {
+        "measured_m": [
+         0.0543,
+         0.0567,
+         0.0668
+        ],
+        "catalog_m": [
+         0.0543,
+         0.0567,
+         0.0668
+        ]
+       }
+      },
+      {
+       "name": "object_on_table:lime",
+       "ok": true,
+       "detail": {
+        "object_center": [
+         0.4803,
+         0.1075,
+         0.0304
+        ],
+        "expected_z": [
+         0.0206,
+         0.0474
+        ],
+        "moved_while_settling_m": 0.0109
+       }
+      },
+      {
+       "name": "asset_size:lime",
+       "ok": true,
+       "detail": {
+        "measured_m": [
+         0.0636,
+         0.0748,
+         0.0612
+        ],
+        "catalog_m": [
+         0.0636,
+         0.0748,
+         0.0612
+        ]
+       }
+      },
+      {
+       "name": "object_on_table:pear",
+       "ok": true,
+       "detail": {
+        "object_center": [
+         0.4219,
+         0.0848,
+         0.0217
+        ],
+        "expected_z": [
+         0.0205,
+         0.0767
+        ],
+        "moved_while_settling_m": 0.0351
+       }
+      },
+      {
+       "name": "asset_size:pear",
+       "ok": true,
+       "detail": {
+        "measured_m": [
+         0.0609,
+         0.1335,
+         0.0622
+        ],
+        "catalog_m": [
+         0.0609,
+         0.1335,
+         0.0622
+        ]
+       }
+      },
+      {
+       "name": "object_on_table:color_cube",
+       "ok": true,
+       "detail": {
+        "object_center": [
+         0.464,
+         0.11,
+         0.025
+        ],
+        "expected_z": [
+         0.015,
+         0.035
+        ],
+        "moved_while_settling_m": 0.0
+       }
+      },
+      {
+       "name": "asset_size:color_cube",
+       "ok": true,
+       "detail": {
+        "measured_m": [
+         0.05,
+         0.05,
+         0.05
+        ],
+        "catalog_m": [
+         0.0501,
+         0.0501,
+         0.0501
+        ]
+       }
+      },
+      {
+       "name": "asset_size:klt_bin",
+       "ok": true,
+       "detail": {
+        "measured_m": [
+         0.1978,
+         0.2966,
+         0.1464
+        ],
+        "catalog_m": [
+         0.198,
+         0.297,
+         0.146
+        ]
+       }
+      },
+      {
+       "name": "grasp_hold:main_gripper:apple",
+       "ok": true,
+       "detail": {
+        "object_offset_from_tcp_m": 0.013,
+        "tolerance_m": 0.02
+       }
+      },
+      {
+       "name": "grasp_hold:main_gripper:lime",
+       "ok": true,
+       "detail": {
+        "object_offset_from_tcp_m": 0.0086,
+        "tolerance_m": 0.02
+       }
+      },
+      {
+       "name": "grasp_hold:main_gripper:pear",
+       "ok": true,
+       "detail": {
+        "object_offset_from_tcp_m": 0.0025,
+        "tolerance_m": 0.02
+       }
+      },
+      {
+       "name": "grasp_hold:main_gripper:color_cube",
+       "ok": true,
+       "detail": {
+        "object_offset_from_tcp_m": 0.0021,
+        "tolerance_m": 0.02
+       }
+      },
+      {
+       "name": "grasp_opening:main_gripper:color_cube",
+       "ok": true,
+       "detail": {
+        "finger_opening_m": 0.0498,
+        "object_width_m": 0.0501,
+        "tolerance_m": 0.004
+       }
+      }
+     ]
+    },
+    "teleop_report": {
+     "env_id": "Urdf2Vla-Franka-PickPlace-Teleop",
+     "checks": [
+      {
+       "name": "ik_direction:main:+x",
+       "ok": true,
+       "detail": {
+        "commanded_m": 0.064,
+        "moved_along_m": 0.064,
+        "off_axis_m": 0.0
+       }
+      },
+      {
+       "name": "ik_direction:main:+z",
+       "ok": true,
+       "detail": {
+        "commanded_m": 0.064,
+        "moved_along_m": 0.064,
+        "off_axis_m": 0.0
+       }
+      },
+      {
+       "name": "ik_direction:main:-y",
+       "ok": true,
+       "detail": {
+        "commanded_m": 0.064,
+        "moved_along_m": 0.064,
+        "off_axis_m": 0.0
+       }
+      },
+      {
+       "name": "action_label:main",
+       "ok": true,
+       "detail": {
+        "action_dim": 8,
+        "max_target_minus_state": 0.0001
+       }
+      }
+     ]
+    },
+    "collect_report": {
+     "dataset": "datasets/demos.hdf5",
+     "device": "scripted",
+     "saved": 75,
+     "attempts": 109,
+     "success_rate": 0.688,
+     "fps": 20.0,
+     "elapsed_s": 10938.1,
+     "size_mb": 6539.5,
+     "checks": [
+      {
+       "name": "camera_frames_updated",
+       "ok": true,
+       "detail": {
+        "frozen_frames": 0
+       }
+      },
+      {
+       "name": "first_frame_fresh",
+       "ok": true,
+       "detail": {
+        "max_jump_ratio": 1.02
+       }
+      },
+      {
+       "name": "label_replay",
+       "ok": true,
+       "detail": {
+        "arm_tracking_max_error_rad": 0.001,
+        "free_motion_max_error_rad": 0.001,
+        "task_success": true,
+        "final_object_pos": [
+         0.5061,
+         -0.2255,
+         0.0342
+        ]
+       }
+      }
+     ]
+    }
+   },
+   "evaluations": [],
+   "gpu": 0
+  },
+  {
+   "robot": "franka@c4",
+   "steps": [
+    {
+     "skill": "01_import_robot",
+     "status": "ok",
+     "seconds": 145,
+     "errors": [],
+     "warnings": 0,
+     "checks": [
+      "articulation_root: OK",
+      "all_joints_driven: OK",
+      "mimic_constraints_off: OK",
+      "joint_name_match: OK",
+      "bodies_exist: OK",
+      "no_nan: OK",
+      "default_pose_tracking: OK",
+      "within_limits: OK",
+      "gripper_motion:main_gripper: OK",
+      "joint_limits_hold:main_gripper: OK"
+     ]
+    },
+    {
+     "skill": "02_launch_sim",
+     "status": "ok",
+     "seconds": 282,
+     "errors": [],
+     "warnings": 0,
+     "checks": [
+      "camera_alive:wrist_cam: OK",
+      "camera_not_black:wrist_cam: OK",
+      "camera_alive:left_cam: OK",
+      "camera_not_black:left_cam: OK",
+      "camera_alive:right_cam: OK",
+      "camera_not_black:right_cam: OK",
+      "camera_mount:wrist_cam: OK",
+      "no_nan: OK",
+      "object_on_table:apple: OK",
+      "asset_size:apple: OK",
+      "object_on_table:lime: OK",
+      "asset_size:lime: OK",
+      "object_on_table:pear: OK",
+      "asset_size:pear: OK",
+      "object_on_table:color_cube: OK",
+      "asset_size:color_cube: OK",
+      "asset_size:klt_bin: OK",
+      "grasp_hold:main_gripper:apple: OK",
+      "grasp_hold:main_gripper:lime: OK",
+      "grasp_hold:main_gripper:pear: OK",
+      "grasp_hold:main_gripper:color_cube: OK",
+      "grasp_opening:main_gripper:color_cube: OK"
+     ]
+    },
+    {
+     "skill": "03_configure_vla_interface",
+     "status": "ok",
+     "seconds": 1,
+     "errors": [],
+     "warnings": 0,
+     "checks": null
+    },
+    {
+     "skill": "04_setup_teleoperation",
+     "status": "ok",
+     "seconds": 74,
+     "errors": [],
+     "warnings": 0,
+     "checks": [
+      "ik_direction:main:+x: OK",
+      "ik_direction:main:+z: OK",
+      "ik_direction:main:-y: OK",
+      "action_label:main: OK"
+     ]
+    },
+    {
+     "skill": "05_collect_dataset",
+     "status": "ok",
+     "seconds": 10050,
+     "errors": [],
+     "warnings": 0,
+     "checks": [
+      "camera_frames_updated: OK",
+      "first_frame_fresh: OK",
+      "label_replay: OK"
+     ]
+    }
+   ],
+   "reports": {
+    "import_report": {
+     "usd_path": "$URDF2VLA_DATA/projects/isaac/franka@c4/build/usd/robot/robot.usda",
+     "checks": [
+      {
+       "name": "articulation_root",
+       "ok": true,
+       "detail": [
+        "Geometry/panda_link0"
+       ]
+      },
+      {
+       "name": "all_joints_driven",
+       "ok": true,
+       "detail": {
+        "undriven": []
+       }
+      },
+      {
+       "name": "mimic_constraints_off",
+       "ok": true,
+       "detail": {
+        "active": [],
+        "disabled": [
+         "panda_finger_joint2"
+        ],
+        "simready_followers": []
+       }
+      },
+      {
+       "name": "joint_name_match",
+       "ok": true,
+       "detail": {
+        "missing_in_usd": [],
+        "extra_in_usd": []
+       }
+      },
+      {
+       "name": "bodies_exist",
+       "ok": true,
+       "detail": {
+        "required": [
+         "panda_hand"
+        ],
+        "missing": []
+       }
+      },
+      {
+       "name": "no_nan",
+       "ok": true,
+       "detail": "joint_pos / body_pos が有限"
+      },
+      {
+       "name": "default_pose_tracking",
+       "ok": true,
+       "detail": {
+        "max_error": 0.0,
+        "over_tolerance": []
+       }
+      },
+      {
+       "name": "within_limits",
+       "ok": true,
+       "detail": []
+      },
+      {
+       "name": "gripper_motion:main_gripper",
+       "ok": true,
+       "detail": {
+        "main_gripper.close": 0.0,
+        "main_gripper.open": 0.0
+       }
+      },
+      {
+       "name": "joint_limits_hold:main_gripper",
+       "ok": true,
+       "detail": {
+        "over_limit": [],
+        "joints": {
+         "panda_finger_joint1.push_lower": {
+          "value": -0.0,
+          "range": [
+           0.0,
+           0.04
+          ],
+          "over": 0.0
+         },
+         "panda_finger_joint2.push_lower": {
+          "value": -0.0,
+          "range": [
+           0.0,
+           0.04
+          ],
+          "over": 0.0
+         },
+         "panda_finger_joint1.push_upper": {
+          "value": 0.04,
+          "range": [
+           0.0,
+           0.04
+          ],
+          "over": 0.0
+         },
+         "panda_finger_joint2.push_upper": {
+          "value": 0.04,
+          "range": [
+           0.0,
+           0.04
+          ],
+          "over": 0.0
+         }
+        }
+       }
+      }
+     ]
+    },
+    "launch_report": {
+     "env_id": "Urdf2Vla-Franka-PickPlace-Policy",
+     "action_dim": 8,
+     "control_hz": 20.0,
+     "checks": [
+      {
+       "name": "camera_alive:wrist_cam",
+       "ok": true,
+       "detail": {
+        "mean_abs_diff": 56.217,
+        "frozen_steps": 0,
+        "steps": 60
+       }
+      },
+      {
+       "name": "camera_not_black:wrist_cam",
+       "ok": true,
+       "detail": {
+        "mean_intensity": 146.28
+       }
+      },
+      {
+       "name": "camera_alive:left_cam",
+       "ok": true,
+       "detail": {
+        "mean_abs_diff": 27.937,
+        "frozen_steps": 0,
+        "steps": 60
+       }
+      },
+      {
+       "name": "camera_not_black:left_cam",
+       "ok": true,
+       "detail": {
+        "mean_intensity": 166.06
+       }
+      },
+      {
+       "name": "camera_alive:right_cam",
+       "ok": true,
+       "detail": {
+        "mean_abs_diff": 27.039,
+        "frozen_steps": 0,
+        "steps": 60
+       }
+      },
+      {
+       "name": "camera_not_black:right_cam",
+       "ok": true,
+       "detail": {
+        "mean_intensity": 163.95
+       }
+      },
+      {
+       "name": "camera_mount:wrist_cam",
+       "ok": true,
+       "detail": {
+        "position_error_m": 0.0,
+        "rotation_error_deg": 0.0
+       }
+      },
+      {
+       "name": "no_nan",
+       "ok": true,
+       "detail": "関節角が有限"
+      },
+      {
+       "name": "object_on_table:apple",
+       "ok": true,
+       "detail": {
+        "object_center": [
+         0.3973,
+         0.0549,
+         0.0296
+        ],
+        "expected_z": [
+         0.0171,
+         0.0434
+        ],
+        "moved_while_settling_m": 0.0878
+       }
+      },
+      {
+       "name": "asset_size:apple",
+       "ok": true,
+       "detail": {
+        "measured_m": [
+         0.0543,
+         0.0567,
+         0.0668
+        ],
+        "catalog_m": [
+         0.0543,
+         0.0567,
+         0.0668
+        ]
+       }
+      },
+      {
+       "name": "object_on_table:lime",
+       "ok": true,
+       "detail": {
+        "object_center": [
+         0.4803,
+         0.1075,
+         0.0304
+        ],
+        "expected_z": [
+         0.0206,
+         0.0474
+        ],
+        "moved_while_settling_m": 0.0109
+       }
+      },
+      {
+       "name": "asset_size:lime",
+       "ok": true,
+       "detail": {
+        "measured_m": [
+         0.0636,
+         0.0748,
+         0.0612
+        ],
+        "catalog_m": [
+         0.0636,
+         0.0748,
+         0.0612
+        ]
+       }
+      },
+      {
+       "name": "object_on_table:pear",
+       "ok": true,
+       "detail": {
+        "object_center": [
+         0.4219,
+         0.0848,
+         0.0217
+        ],
+        "expected_z": [
+         0.0205,
+         0.0767
+        ],
+        "moved_while_settling_m": 0.0351
+       }
+      },
+      {
+       "name": "asset_size:pear",
+       "ok": true,
+       "detail": {
+        "measured_m": [
+         0.0609,
+         0.1335,
+         0.0622
+        ],
+        "catalog_m": [
+         0.0609,
+         0.1335,
+         0.0622
+        ]
+       }
+      },
+      {
+       "name": "object_on_table:color_cube",
+       "ok": true,
+       "detail": {
+        "object_center": [
+         0.464,
+         0.11,
+         0.025
+        ],
+        "expected_z": [
+         0.015,
+         0.035
+        ],
+        "moved_while_settling_m": 0.0
+       }
+      },
+      {
+       "name": "asset_size:color_cube",
+       "ok": true,
+       "detail": {
+        "measured_m": [
+         0.05,
+         0.05,
+         0.05
+        ],
+        "catalog_m": [
+         0.0501,
+         0.0501,
+         0.0501
+        ]
+       }
+      },
+      {
+       "name": "asset_size:klt_bin",
+       "ok": true,
+       "detail": {
+        "measured_m": [
+         0.1978,
+         0.2966,
+         0.1464
+        ],
+        "catalog_m": [
+         0.198,
+         0.297,
+         0.146
+        ]
+       }
+      },
+      {
+       "name": "grasp_hold:main_gripper:apple",
+       "ok": true,
+       "detail": {
+        "object_offset_from_tcp_m": 0.013,
+        "tolerance_m": 0.02
+       }
+      },
+      {
+       "name": "grasp_hold:main_gripper:lime",
+       "ok": true,
+       "detail": {
+        "object_offset_from_tcp_m": 0.0086,
+        "tolerance_m": 0.02
+       }
+      },
+      {
+       "name": "grasp_hold:main_gripper:pear",
+       "ok": true,
+       "detail": {
+        "object_offset_from_tcp_m": 0.0025,
+        "tolerance_m": 0.02
+       }
+      },
+      {
+       "name": "grasp_hold:main_gripper:color_cube",
+       "ok": true,
+       "detail": {
+        "object_offset_from_tcp_m": 0.0021,
+        "tolerance_m": 0.02
+       }
+      },
+      {
+       "name": "grasp_opening:main_gripper:color_cube",
+       "ok": true,
+       "detail": {
+        "finger_opening_m": 0.0498,
+        "object_width_m": 0.0501,
+        "tolerance_m": 0.004
+       }
+      }
+     ]
+    },
+    "teleop_report": {
+     "env_id": "Urdf2Vla-Franka-PickPlace-Teleop",
+     "checks": [
+      {
+       "name": "ik_direction:main:+x",
+       "ok": true,
+       "detail": {
+        "commanded_m": 0.064,
+        "moved_along_m": 0.064,
+        "off_axis_m": 0.0
+       }
+      },
+      {
+       "name": "ik_direction:main:+z",
+       "ok": true,
+       "detail": {
+        "commanded_m": 0.064,
+        "moved_along_m": 0.064,
+        "off_axis_m": 0.0
+       }
+      },
+      {
+       "name": "ik_direction:main:-y",
+       "ok": true,
+       "detail": {
+        "commanded_m": 0.064,
+        "moved_along_m": 0.064,
+        "off_axis_m": 0.0
+       }
+      },
+      {
+       "name": "action_label:main",
+       "ok": true,
+       "detail": {
+        "action_dim": 8,
+        "max_target_minus_state": 0.0001
+       }
+      }
+     ]
+    },
+    "collect_report": {
+     "dataset": "datasets/demos.hdf5",
+     "device": "scripted",
+     "saved": 75,
+     "attempts": 96,
+     "success_rate": 0.781,
+     "fps": 20.0,
+     "elapsed_s": 10007.4,
+     "size_mb": 6532.2,
+     "checks": [
+      {
+       "name": "camera_frames_updated",
+       "ok": true,
+       "detail": {
+        "frozen_frames": 0
+       }
+      },
+      {
+       "name": "first_frame_fresh",
+       "ok": true,
+       "detail": {
+        "max_jump_ratio": 1.02
+       }
+      },
+      {
+       "name": "label_replay",
+       "ok": true,
+       "detail": {
+        "arm_tracking_max_error_rad": 0.001,
+        "free_motion_max_error_rad": 0.001,
+        "task_success": true,
+        "final_object_pos": [
+         0.4722,
+         -0.1405,
+         0.0292
+        ]
+       }
+      }
+     ]
+    }
+   },
+   "evaluations": [],
+   "gpu": 0
+  },
+  {
+   "robot": "franka@c5",
+   "steps": [
+    {
+     "skill": "01_import_robot",
+     "status": "ok",
+     "seconds": 154,
+     "errors": [],
+     "warnings": 0,
+     "checks": [
+      "articulation_root: OK",
+      "all_joints_driven: OK",
+      "mimic_constraints_off: OK",
+      "joint_name_match: OK",
+      "bodies_exist: OK",
+      "no_nan: OK",
+      "default_pose_tracking: OK",
+      "within_limits: OK",
+      "gripper_motion:main_gripper: OK",
+      "joint_limits_hold:main_gripper: OK"
+     ]
+    },
+    {
+     "skill": "02_launch_sim",
+     "status": "ok",
+     "seconds": 279,
+     "errors": [],
+     "warnings": 0,
+     "checks": [
+      "camera_alive:wrist_cam: OK",
+      "camera_not_black:wrist_cam: OK",
+      "camera_alive:left_cam: OK",
+      "camera_not_black:left_cam: OK",
+      "camera_alive:right_cam: OK",
+      "camera_not_black:right_cam: OK",
+      "camera_mount:wrist_cam: OK",
+      "no_nan: OK",
+      "object_on_table:apple: OK",
+      "asset_size:apple: OK",
+      "object_on_table:lime: OK",
+      "asset_size:lime: OK",
+      "object_on_table:pear: OK",
+      "asset_size:pear: OK",
+      "object_on_table:color_cube: OK",
+      "asset_size:color_cube: OK",
+      "asset_size:klt_bin: OK",
+      "grasp_hold:main_gripper:apple: OK",
+      "grasp_hold:main_gripper:lime: OK",
+      "grasp_hold:main_gripper:pear: OK",
+      "grasp_hold:main_gripper:color_cube: OK",
+      "grasp_opening:main_gripper:color_cube: OK"
+     ]
+    },
+    {
+     "skill": "03_configure_vla_interface",
+     "status": "ok",
+     "seconds": 1,
+     "errors": [],
+     "warnings": 0,
+     "checks": null
+    },
+    {
+     "skill": "04_setup_teleoperation",
+     "status": "ok",
+     "seconds": 88,
+     "errors": [],
+     "warnings": 0,
+     "checks": [
+      "ik_direction:main:+x: OK",
+      "ik_direction:main:+z: OK",
+      "ik_direction:main:-y: OK",
+      "action_label:main: OK"
+     ]
+    },
+    {
+     "skill": "05_collect_dataset",
+     "status": "error",
+     "seconds": 7244,
+     "errors": [
+      "カメラ画像が更新されていない step が 1 回ありました（腕は動いていた）。このまま学習すると画像を使えないモデルになります。overrides.task.render_fix: true を試してください。"
+     ],
+     "warnings": 0,
+     "checks": [
+      "camera_frames_updated: FAIL",
+      "first_frame_fresh: OK",
+      "label_replay: OK"
+     ]
+    }
+   ],
+   "reports": {
+    "import_report": {
+     "usd_path": "$URDF2VLA_DATA/projects/isaac/franka@c5/build/usd/robot/robot.usda",
+     "checks": [
+      {
+       "name": "articulation_root",
+       "ok": true,
+       "detail": [
+        "Geometry/panda_link0"
+       ]
+      },
+      {
+       "name": "all_joints_driven",
+       "ok": true,
+       "detail": {
+        "undriven": []
+       }
+      },
+      {
+       "name": "mimic_constraints_off",
+       "ok": true,
+       "detail": {
+        "active": [],
+        "disabled": [
+         "panda_finger_joint2"
+        ],
+        "simready_followers": []
+       }
+      },
+      {
+       "name": "joint_name_match",
+       "ok": true,
+       "detail": {
+        "missing_in_usd": [],
+        "extra_in_usd": []
+       }
+      },
+      {
+       "name": "bodies_exist",
+       "ok": true,
+       "detail": {
+        "required": [
+         "panda_hand"
+        ],
+        "missing": []
+       }
+      },
+      {
+       "name": "no_nan",
+       "ok": true,
+       "detail": "joint_pos / body_pos が有限"
+      },
+      {
+       "name": "default_pose_tracking",
+       "ok": true,
+       "detail": {
+        "max_error": 0.0,
+        "over_tolerance": []
+       }
+      },
+      {
+       "name": "within_limits",
+       "ok": true,
+       "detail": []
+      },
+      {
+       "name": "gripper_motion:main_gripper",
+       "ok": true,
+       "detail": {
+        "main_gripper.close": 0.0,
+        "main_gripper.open": 0.0
+       }
+      },
+      {
+       "name": "joint_limits_hold:main_gripper",
+       "ok": true,
+       "detail": {
+        "over_limit": [],
+        "joints": {
+         "panda_finger_joint1.push_lower": {
+          "value": -0.0,
+          "range": [
+           0.0,
+           0.04
+          ],
+          "over": 0.0
+         },
+         "panda_finger_joint2.push_lower": {
+          "value": -0.0,
+          "range": [
+           0.0,
+           0.04
+          ],
+          "over": 0.0
+         },
+         "panda_finger_joint1.push_upper": {
+          "value": 0.04,
+          "range": [
+           0.0,
+           0.04
+          ],
+          "over": 0.0
+         },
+         "panda_finger_joint2.push_upper": {
+          "value": 0.04,
+          "range": [
+           0.0,
+           0.04
+          ],
+          "over": 0.0
+         }
+        }
+       }
+      }
+     ]
+    },
+    "launch_report": {
+     "env_id": "Urdf2Vla-Franka-PickPlace-Policy",
+     "action_dim": 8,
+     "control_hz": 20.0,
+     "checks": [
+      {
+       "name": "camera_alive:wrist_cam",
+       "ok": true,
+       "detail": {
+        "mean_abs_diff": 56.217,
+        "frozen_steps": 0,
+        "steps": 60
+       }
+      },
+      {
+       "name": "camera_not_black:wrist_cam",
+       "ok": true,
+       "detail": {
+        "mean_intensity": 146.28
+       }
+      },
+      {
+       "name": "camera_alive:left_cam",
+       "ok": true,
+       "detail": {
+        "mean_abs_diff": 27.937,
+        "frozen_steps": 0,
+        "steps": 60
+       }
+      },
+      {
+       "name": "camera_not_black:left_cam",
+       "ok": true,
+       "detail": {
+        "mean_intensity": 166.06
+       }
+      },
+      {
+       "name": "camera_alive:right_cam",
+       "ok": true,
+       "detail": {
+        "mean_abs_diff": 27.039,
+        "frozen_steps": 0,
+        "steps": 60
+       }
+      },
+      {
+       "name": "camera_not_black:right_cam",
+       "ok": true,
+       "detail": {
+        "mean_intensity": 163.95
+       }
+      },
+      {
+       "name": "camera_mount:wrist_cam",
+       "ok": true,
+       "detail": {
+        "position_error_m": 0.0,
+        "rotation_error_deg": 0.0
+       }
+      },
+      {
+       "name": "no_nan",
+       "ok": true,
+       "detail": "関節角が有限"
+      },
+      {
+       "name": "object_on_table:apple",
+       "ok": true,
+       "detail": {
+        "object_center": [
+         0.3973,
+         0.0549,
+         0.0296
+        ],
+        "expected_z": [
+         0.0171,
+         0.0434
+        ],
+        "moved_while_settling_m": 0.0878
+       }
+      },
+      {
+       "name": "asset_size:apple",
+       "ok": true,
+       "detail": {
+        "measured_m": [
+         0.0543,
+         0.0567,
+         0.0668
+        ],
+        "catalog_m": [
+         0.0543,
+         0.0567,
+         0.0668
+        ]
+       }
+      },
+      {
+       "name": "object_on_table:lime",
+       "ok": true,
+       "detail": {
+        "object_center": [
+         0.4803,
+         0.1075,
+         0.0304
+        ],
+        "expected_z": [
+         0.0206,
+         0.0474
+        ],
+        "moved_while_settling_m": 0.0109
+       }
+      },
+      {
+       "name": "asset_size:lime",
+       "ok": true,
+       "detail": {
+        "measured_m": [
+         0.0636,
+         0.0748,
+         0.0612
+        ],
+        "catalog_m": [
+         0.0636,
+         0.0748,
+         0.0612
+        ]
+       }
+      },
+      {
+       "name": "object_on_table:pear",
+       "ok": true,
+       "detail": {
+        "object_center": [
+         0.4219,
+         0.0848,
+         0.0217
+        ],
+        "expected_z": [
+         0.0205,
+         0.0767
+        ],
+        "moved_while_settling_m": 0.0351
+       }
+      },
+      {
+       "name": "asset_size:pear",
+       "ok": true,
+       "detail": {
+        "measured_m": [
+         0.0609,
+         0.1335,
+         0.0622
+        ],
+        "catalog_m": [
+         0.0609,
+         0.1335,
+         0.0622
+        ]
+       }
+      },
+      {
+       "name": "object_on_table:color_cube",
+       "ok": true,
+       "detail": {
+        "object_center": [
+         0.464,
+         0.11,
+         0.025
+        ],
+        "expected_z": [
+         0.015,
+         0.035
+        ],
+        "moved_while_settling_m": 0.0
+       }
+      },
+      {
+       "name": "asset_size:color_cube",
+       "ok": true,
+       "detail": {
+        "measured_m": [
+         0.05,
+         0.05,
+         0.05
+        ],
+        "catalog_m": [
+         0.0501,
+         0.0501,
+         0.0501
+        ]
+       }
+      },
+      {
+       "name": "asset_size:klt_bin",
+       "ok": true,
+       "detail": {
+        "measured_m": [
+         0.1978,
+         0.2966,
+         0.1464
+        ],
+        "catalog_m": [
+         0.198,
+         0.297,
+         0.146
+        ]
+       }
+      },
+      {
+       "name": "grasp_hold:main_gripper:apple",
+       "ok": true,
+       "detail": {
+        "object_offset_from_tcp_m": 0.013,
+        "tolerance_m": 0.02
+       }
+      },
+      {
+       "name": "grasp_hold:main_gripper:lime",
+       "ok": true,
+       "detail": {
+        "object_offset_from_tcp_m": 0.0086,
+        "tolerance_m": 0.02
+       }
+      },
+      {
+       "name": "grasp_hold:main_gripper:pear",
+       "ok": true,
+       "detail": {
+        "object_offset_from_tcp_m": 0.0025,
+        "tolerance_m": 0.02
+       }
+      },
+      {
+       "name": "grasp_hold:main_gripper:color_cube",
+       "ok": true,
+       "detail": {
+        "object_offset_from_tcp_m": 0.0021,
+        "tolerance_m": 0.02
+       }
+      },
+      {
+       "name": "grasp_opening:main_gripper:color_cube",
+       "ok": true,
+       "detail": {
+        "finger_opening_m": 0.0498,
+        "object_width_m": 0.0501,
+        "tolerance_m": 0.004
+       }
+      }
+     ]
+    },
+    "teleop_report": {
+     "env_id": "Urdf2Vla-Franka-PickPlace-Teleop",
+     "checks": [
+      {
+       "name": "ik_direction:main:+x",
+       "ok": true,
+       "detail": {
+        "commanded_m": 0.064,
+        "moved_along_m": 0.064,
+        "off_axis_m": 0.0
+       }
+      },
+      {
+       "name": "ik_direction:main:+z",
+       "ok": true,
+       "detail": {
+        "commanded_m": 0.064,
+        "moved_along_m": 0.064,
+        "off_axis_m": 0.0
+       }
+      },
+      {
+       "name": "ik_direction:main:-y",
+       "ok": true,
+       "detail": {
+        "commanded_m": 0.064,
+        "moved_along_m": 0.064,
+        "off_axis_m": 0.0
+       }
+      },
+      {
+       "name": "action_label:main",
+       "ok": true,
+       "detail": {
+        "action_dim": 8,
+        "max_target_minus_state": 0.0001
+       }
+      }
+     ]
+    },
+    "collect_report": {
+     "dataset": "datasets/demos.hdf5",
+     "device": "scripted",
+     "saved": 52,
+     "attempts": 68,
+     "success_rate": 0.765,
+     "fps": 20.0,
+     "elapsed_s": 7201.2,
+     "size_mb": 4540.5,
+     "checks": [
+      {
+       "name": "camera_frames_updated",
+       "ok": false,
+       "detail": {
+        "frozen_frames": 1
+       }
+      },
+      {
+       "name": "first_frame_fresh",
+       "ok": true,
+       "detail": {
+        "max_jump_ratio": 1.02
+       }
+      },
+      {
+       "name": "label_replay",
+       "ok": true,
+       "detail": {
+        "arm_tracking_max_error_rad": 0.0015,
+        "free_motion_max_error_rad": 0.0015,
+        "task_success": true,
+        "final_object_pos": [
+         0.4812,
+         -0.1439,
+         0.0301
+        ]
+       }
+      }
+     ]
+    }
+   },
+   "evaluations": [],
+   "gpu": 0
+  },
+  {
+   "robot": "franka@c6",
+   "steps": [
+    {
+     "skill": "01_import_robot",
+     "status": "ok",
+     "seconds": 158,
+     "errors": [],
+     "warnings": 0,
+     "checks": [
+      "articulation_root: OK",
+      "all_joints_driven: OK",
+      "mimic_constraints_off: OK",
+      "joint_name_match: OK",
+      "bodies_exist: OK",
+      "no_nan: OK",
+      "default_pose_tracking: OK",
+      "within_limits: OK",
+      "gripper_motion:main_gripper: OK",
+      "joint_limits_hold:main_gripper: OK"
+     ]
+    },
+    {
+     "skill": "02_launch_sim",
+     "status": "ok",
+     "seconds": 267,
+     "errors": [],
+     "warnings": 0,
+     "checks": [
+      "camera_alive:wrist_cam: OK",
+      "camera_not_black:wrist_cam: OK",
+      "camera_alive:left_cam: OK",
+      "camera_not_black:left_cam: OK",
+      "camera_alive:right_cam: OK",
+      "camera_not_black:right_cam: OK",
+      "camera_mount:wrist_cam: OK",
+      "no_nan: OK",
+      "object_on_table:apple: OK",
+      "asset_size:apple: OK",
+      "object_on_table:lime: OK",
+      "asset_size:lime: OK",
+      "object_on_table:pear: OK",
+      "asset_size:pear: OK",
+      "object_on_table:color_cube: OK",
+      "asset_size:color_cube: OK",
+      "asset_size:klt_bin: OK",
+      "grasp_hold:main_gripper:apple: OK",
+      "grasp_hold:main_gripper:lime: OK",
+      "grasp_hold:main_gripper:pear: OK",
+      "grasp_hold:main_gripper:color_cube: OK",
+      "grasp_opening:main_gripper:color_cube: OK"
+     ]
+    },
+    {
+     "skill": "03_configure_vla_interface",
+     "status": "ok",
+     "seconds": 1,
+     "errors": [],
+     "warnings": 0,
+     "checks": null
+    },
+    {
+     "skill": "04_setup_teleoperation",
+     "status": "ok",
+     "seconds": 93,
+     "errors": [],
+     "warnings": 0,
+     "checks": [
+      "ik_direction:main:+x: OK",
+      "ik_direction:main:+z: OK",
+      "ik_direction:main:-y: OK",
+      "action_label:main: OK"
+     ]
+    },
+    {
+     "skill": "05_collect_dataset",
+     "status": "ok",
+     "seconds": 10235,
+     "errors": [],
+     "warnings": 0,
+     "checks": [
+      "camera_frames_updated: OK",
+      "first_frame_fresh: OK",
+      "label_replay: OK"
+     ]
+    }
+   ],
+   "reports": {
+    "import_report": {
+     "usd_path": "$URDF2VLA_DATA/projects/isaac/franka@c6/build/usd/robot/robot.usda",
+     "checks": [
+      {
+       "name": "articulation_root",
+       "ok": true,
+       "detail": [
+        "Geometry/panda_link0"
+       ]
+      },
+      {
+       "name": "all_joints_driven",
+       "ok": true,
+       "detail": {
+        "undriven": []
+       }
+      },
+      {
+       "name": "mimic_constraints_off",
+       "ok": true,
+       "detail": {
+        "active": [],
+        "disabled": [
+         "panda_finger_joint2"
+        ],
+        "simready_followers": []
+       }
+      },
+      {
+       "name": "joint_name_match",
+       "ok": true,
+       "detail": {
+        "missing_in_usd": [],
+        "extra_in_usd": []
+       }
+      },
+      {
+       "name": "bodies_exist",
+       "ok": true,
+       "detail": {
+        "required": [
+         "panda_hand"
+        ],
+        "missing": []
+       }
+      },
+      {
+       "name": "no_nan",
+       "ok": true,
+       "detail": "joint_pos / body_pos が有限"
+      },
+      {
+       "name": "default_pose_tracking",
+       "ok": true,
+       "detail": {
+        "max_error": 0.0,
+        "over_tolerance": []
+       }
+      },
+      {
+       "name": "within_limits",
+       "ok": true,
+       "detail": []
+      },
+      {
+       "name": "gripper_motion:main_gripper",
+       "ok": true,
+       "detail": {
+        "main_gripper.close": 0.0,
+        "main_gripper.open": 0.0
+       }
+      },
+      {
+       "name": "joint_limits_hold:main_gripper",
+       "ok": true,
+       "detail": {
+        "over_limit": [],
+        "joints": {
+         "panda_finger_joint1.push_lower": {
+          "value": -0.0,
+          "range": [
+           0.0,
+           0.04
+          ],
+          "over": 0.0
+         },
+         "panda_finger_joint2.push_lower": {
+          "value": -0.0,
+          "range": [
+           0.0,
+           0.04
+          ],
+          "over": 0.0
+         },
+         "panda_finger_joint1.push_upper": {
+          "value": 0.04,
+          "range": [
+           0.0,
+           0.04
+          ],
+          "over": 0.0
+         },
+         "panda_finger_joint2.push_upper": {
+          "value": 0.04,
+          "range": [
+           0.0,
+           0.04
+          ],
+          "over": 0.0
+         }
+        }
+       }
+      }
+     ]
+    },
+    "launch_report": {
+     "env_id": "Urdf2Vla-Franka-PickPlace-Policy",
+     "action_dim": 8,
+     "control_hz": 20.0,
+     "checks": [
+      {
+       "name": "camera_alive:wrist_cam",
+       "ok": true,
+       "detail": {
+        "mean_abs_diff": 56.217,
+        "frozen_steps": 0,
+        "steps": 60
+       }
+      },
+      {
+       "name": "camera_not_black:wrist_cam",
+       "ok": true,
+       "detail": {
+        "mean_intensity": 146.28
+       }
+      },
+      {
+       "name": "camera_alive:left_cam",
+       "ok": true,
+       "detail": {
+        "mean_abs_diff": 27.937,
+        "frozen_steps": 0,
+        "steps": 60
+       }
+      },
+      {
+       "name": "camera_not_black:left_cam",
+       "ok": true,
+       "detail": {
+        "mean_intensity": 166.06
+       }
+      },
+      {
+       "name": "camera_alive:right_cam",
+       "ok": true,
+       "detail": {
+        "mean_abs_diff": 27.039,
+        "frozen_steps": 0,
+        "steps": 60
+       }
+      },
+      {
+       "name": "camera_not_black:right_cam",
+       "ok": true,
+       "detail": {
+        "mean_intensity": 163.95
+       }
+      },
+      {
+       "name": "camera_mount:wrist_cam",
+       "ok": true,
+       "detail": {
+        "position_error_m": 0.0,
+        "rotation_error_deg": 0.0
+       }
+      },
+      {
+       "name": "no_nan",
+       "ok": true,
+       "detail": "関節角が有限"
+      },
+      {
+       "name": "object_on_table:apple",
+       "ok": true,
+       "detail": {
+        "object_center": [
+         0.3973,
+         0.0549,
+         0.0296
+        ],
+        "expected_z": [
+         0.0171,
+         0.0434
+        ],
+        "moved_while_settling_m": 0.0878
+       }
+      },
+      {
+       "name": "asset_size:apple",
+       "ok": true,
+       "detail": {
+        "measured_m": [
+         0.0543,
+         0.0567,
+         0.0668
+        ],
+        "catalog_m": [
+         0.0543,
+         0.0567,
+         0.0668
+        ]
+       }
+      },
+      {
+       "name": "object_on_table:lime",
+       "ok": true,
+       "detail": {
+        "object_center": [
+         0.4803,
+         0.1075,
+         0.0304
+        ],
+        "expected_z": [
+         0.0206,
+         0.0474
+        ],
+        "moved_while_settling_m": 0.0109
+       }
+      },
+      {
+       "name": "asset_size:lime",
+       "ok": true,
+       "detail": {
+        "measured_m": [
+         0.0636,
+         0.0748,
+         0.0612
+        ],
+        "catalog_m": [
+         0.0636,
+         0.0748,
+         0.0612
+        ]
+       }
+      },
+      {
+       "name": "object_on_table:pear",
+       "ok": true,
+       "detail": {
+        "object_center": [
+         0.4219,
+         0.0848,
+         0.0217
+        ],
+        "expected_z": [
+         0.0205,
+         0.0767
+        ],
+        "moved_while_settling_m": 0.0351
+       }
+      },
+      {
+       "name": "asset_size:pear",
+       "ok": true,
+       "detail": {
+        "measured_m": [
+         0.0609,
+         0.1335,
+         0.0622
+        ],
+        "catalog_m": [
+         0.0609,
+         0.1335,
+         0.0622
+        ]
+       }
+      },
+      {
+       "name": "object_on_table:color_cube",
+       "ok": true,
+       "detail": {
+        "object_center": [
+         0.464,
+         0.11,
+         0.025
+        ],
+        "expected_z": [
+         0.015,
+         0.035
+        ],
+        "moved_while_settling_m": 0.0
+       }
+      },
+      {
+       "name": "asset_size:color_cube",
+       "ok": true,
+       "detail": {
+        "measured_m": [
+         0.05,
+         0.05,
+         0.05
+        ],
+        "catalog_m": [
+         0.0501,
+         0.0501,
+         0.0501
+        ]
+       }
+      },
+      {
+       "name": "asset_size:klt_bin",
+       "ok": true,
+       "detail": {
+        "measured_m": [
+         0.1978,
+         0.2966,
+         0.1464
+        ],
+        "catalog_m": [
+         0.198,
+         0.297,
+         0.146
+        ]
+       }
+      },
+      {
+       "name": "grasp_hold:main_gripper:apple",
+       "ok": true,
+       "detail": {
+        "object_offset_from_tcp_m": 0.013,
+        "tolerance_m": 0.02
+       }
+      },
+      {
+       "name": "grasp_hold:main_gripper:lime",
+       "ok": true,
+       "detail": {
+        "object_offset_from_tcp_m": 0.0086,
+        "tolerance_m": 0.02
+       }
+      },
+      {
+       "name": "grasp_hold:main_gripper:pear",
+       "ok": true,
+       "detail": {
+        "object_offset_from_tcp_m": 0.0025,
+        "tolerance_m": 0.02
+       }
+      },
+      {
+       "name": "grasp_hold:main_gripper:color_cube",
+       "ok": true,
+       "detail": {
+        "object_offset_from_tcp_m": 0.0021,
+        "tolerance_m": 0.02
+       }
+      },
+      {
+       "name": "grasp_opening:main_gripper:color_cube",
+       "ok": true,
+       "detail": {
+        "finger_opening_m": 0.0498,
+        "object_width_m": 0.0501,
+        "tolerance_m": 0.004
+       }
+      }
+     ]
+    },
+    "teleop_report": {
+     "env_id": "Urdf2Vla-Franka-PickPlace-Teleop",
+     "checks": [
+      {
+       "name": "ik_direction:main:+x",
+       "ok": true,
+       "detail": {
+        "commanded_m": 0.064,
+        "moved_along_m": 0.064,
+        "off_axis_m": 0.0
+       }
+      },
+      {
+       "name": "ik_direction:main:+z",
+       "ok": true,
+       "detail": {
+        "commanded_m": 0.064,
+        "moved_along_m": 0.064,
+        "off_axis_m": 0.0
+       }
+      },
+      {
+       "name": "ik_direction:main:-y",
+       "ok": true,
+       "detail": {
+        "commanded_m": 0.064,
+        "moved_along_m": 0.064,
+        "off_axis_m": 0.0
+       }
+      },
+      {
+       "name": "action_label:main",
+       "ok": true,
+       "detail": {
+        "action_dim": 8,
+        "max_target_minus_state": 0.0001
+       }
+      }
+     ]
+    },
+    "collect_report": {
+     "dataset": "datasets/demos.hdf5",
+     "device": "scripted",
+     "saved": 75,
+     "attempts": 99,
+     "success_rate": 0.758,
+     "fps": 20.0,
+     "elapsed_s": 10193.1,
+     "size_mb": 6548.2,
+     "checks": [
+      {
+       "name": "camera_frames_updated",
+       "ok": true,
+       "detail": {
+        "frozen_frames": 0
+       }
+      },
+      {
+       "name": "first_frame_fresh",
+       "ok": true,
+       "detail": {
+        "max_jump_ratio": 1.02
+       }
+      },
+      {
+       "name": "label_replay",
+       "ok": true,
+       "detail": {
+        "arm_tracking_max_error_rad": 0.0009,
+        "free_motion_max_error_rad": 0.0009,
+        "task_success": true,
+        "final_object_pos": [
+         0.4636,
+         -0.1667,
+         0.0176
+        ]
+       }
+      }
+     ]
+    }
+   },
+   "evaluations": [],
+   "gpu": 0
+  },
+  {
+   "robot": "franka@c7",
+   "steps": [
+    {
+     "skill": "01_import_robot",
+     "status": "ok",
+     "seconds": 153,
+     "errors": [],
+     "warnings": 0,
+     "checks": [
+      "articulation_root: OK",
+      "all_joints_driven: OK",
+      "mimic_constraints_off: OK",
+      "joint_name_match: OK",
+      "bodies_exist: OK",
+      "no_nan: OK",
+      "default_pose_tracking: OK",
+      "within_limits: OK",
+      "gripper_motion:main_gripper: OK",
+      "joint_limits_hold:main_gripper: OK"
+     ]
+    },
+    {
+     "skill": "02_launch_sim",
+     "status": "ok",
+     "seconds": 259,
+     "errors": [],
+     "warnings": 0,
+     "checks": [
+      "camera_alive:wrist_cam: OK",
+      "camera_not_black:wrist_cam: OK",
+      "camera_alive:left_cam: OK",
+      "camera_not_black:left_cam: OK",
+      "camera_alive:right_cam: OK",
+      "camera_not_black:right_cam: OK",
+      "camera_mount:wrist_cam: OK",
+      "no_nan: OK",
+      "object_on_table:apple: OK",
+      "asset_size:apple: OK",
+      "object_on_table:lime: OK",
+      "asset_size:lime: OK",
+      "object_on_table:pear: OK",
+      "asset_size:pear: OK",
+      "object_on_table:color_cube: OK",
+      "asset_size:color_cube: OK",
+      "asset_size:klt_bin: OK",
+      "grasp_hold:main_gripper:apple: OK",
+      "grasp_hold:main_gripper:lime: OK",
+      "grasp_hold:main_gripper:pear: OK",
+      "grasp_hold:main_gripper:color_cube: OK",
+      "grasp_opening:main_gripper:color_cube: OK"
+     ]
+    },
+    {
+     "skill": "03_configure_vla_interface",
+     "status": "ok",
+     "seconds": 0,
+     "errors": [],
+     "warnings": 0,
+     "checks": null
+    },
+    {
+     "skill": "04_setup_teleoperation",
+     "status": "ok",
+     "seconds": 94,
+     "errors": [],
+     "warnings": 0,
+     "checks": [
+      "ik_direction:main:+x: OK",
+      "ik_direction:main:+z: OK",
+      "ik_direction:main:-y: OK",
+      "action_label:main: OK"
+     ]
+    },
+    {
+     "skill": "05_collect_dataset",
+     "status": "ok",
+     "seconds": 10513,
+     "errors": [],
+     "warnings": 0,
+     "checks": [
+      "camera_frames_updated: OK",
+      "first_frame_fresh: OK",
+      "label_replay: OK"
+     ]
+    }
+   ],
+   "reports": {
+    "import_report": {
+     "usd_path": "$URDF2VLA_DATA/projects/isaac/franka@c7/build/usd/robot/robot.usda",
+     "checks": [
+      {
+       "name": "articulation_root",
+       "ok": true,
+       "detail": [
+        "Geometry/panda_link0"
+       ]
+      },
+      {
+       "name": "all_joints_driven",
+       "ok": true,
+       "detail": {
+        "undriven": []
+       }
+      },
+      {
+       "name": "mimic_constraints_off",
+       "ok": true,
+       "detail": {
+        "active": [],
+        "disabled": [
+         "panda_finger_joint2"
+        ],
+        "simready_followers": []
+       }
+      },
+      {
+       "name": "joint_name_match",
+       "ok": true,
+       "detail": {
+        "missing_in_usd": [],
+        "extra_in_usd": []
+       }
+      },
+      {
+       "name": "bodies_exist",
+       "ok": true,
+       "detail": {
+        "required": [
+         "panda_hand"
+        ],
+        "missing": []
+       }
+      },
+      {
+       "name": "no_nan",
+       "ok": true,
+       "detail": "joint_pos / body_pos が有限"
+      },
+      {
+       "name": "default_pose_tracking",
+       "ok": true,
+       "detail": {
+        "max_error": 0.0,
+        "over_tolerance": []
+       }
+      },
+      {
+       "name": "within_limits",
+       "ok": true,
+       "detail": []
+      },
+      {
+       "name": "gripper_motion:main_gripper",
+       "ok": true,
+       "detail": {
+        "main_gripper.close": 0.0,
+        "main_gripper.open": 0.0
+       }
+      },
+      {
+       "name": "joint_limits_hold:main_gripper",
+       "ok": true,
+       "detail": {
+        "over_limit": [],
+        "joints": {
+         "panda_finger_joint1.push_lower": {
+          "value": -0.0,
+          "range": [
+           0.0,
+           0.04
+          ],
+          "over": 0.0
+         },
+         "panda_finger_joint2.push_lower": {
+          "value": -0.0,
+          "range": [
+           0.0,
+           0.04
+          ],
+          "over": 0.0
+         },
+         "panda_finger_joint1.push_upper": {
+          "value": 0.04,
+          "range": [
+           0.0,
+           0.04
+          ],
+          "over": 0.0
+         },
+         "panda_finger_joint2.push_upper": {
+          "value": 0.04,
+          "range": [
+           0.0,
+           0.04
+          ],
+          "over": 0.0
+         }
+        }
+       }
+      }
+     ]
+    },
+    "launch_report": {
+     "env_id": "Urdf2Vla-Franka-PickPlace-Policy",
+     "action_dim": 8,
+     "control_hz": 20.0,
+     "checks": [
+      {
+       "name": "camera_alive:wrist_cam",
+       "ok": true,
+       "detail": {
+        "mean_abs_diff": 56.217,
+        "frozen_steps": 0,
+        "steps": 60
+       }
+      },
+      {
+       "name": "camera_not_black:wrist_cam",
+       "ok": true,
+       "detail": {
+        "mean_intensity": 146.28
+       }
+      },
+      {
+       "name": "camera_alive:left_cam",
+       "ok": true,
+       "detail": {
+        "mean_abs_diff": 27.937,
+        "frozen_steps": 0,
+        "steps": 60
+       }
+      },
+      {
+       "name": "camera_not_black:left_cam",
+       "ok": true,
+       "detail": {
+        "mean_intensity": 166.06
+       }
+      },
+      {
+       "name": "camera_alive:right_cam",
+       "ok": true,
+       "detail": {
+        "mean_abs_diff": 27.039,
+        "frozen_steps": 0,
+        "steps": 60
+       }
+      },
+      {
+       "name": "camera_not_black:right_cam",
+       "ok": true,
+       "detail": {
+        "mean_intensity": 163.95
+       }
+      },
+      {
+       "name": "camera_mount:wrist_cam",
+       "ok": true,
+       "detail": {
+        "position_error_m": 0.0,
+        "rotation_error_deg": 0.0
+       }
+      },
+      {
+       "name": "no_nan",
+       "ok": true,
+       "detail": "関節角が有限"
+      },
+      {
+       "name": "object_on_table:apple",
+       "ok": true,
+       "detail": {
+        "object_center": [
+         0.3973,
+         0.0549,
+         0.0296
+        ],
+        "expected_z": [
+         0.0171,
+         0.0434
+        ],
+        "moved_while_settling_m": 0.0878
+       }
+      },
+      {
+       "name": "asset_size:apple",
+       "ok": true,
+       "detail": {
+        "measured_m": [
+         0.0543,
+         0.0567,
+         0.0668
+        ],
+        "catalog_m": [
+         0.0543,
+         0.0567,
+         0.0668
+        ]
+       }
+      },
+      {
+       "name": "object_on_table:lime",
+       "ok": true,
+       "detail": {
+        "object_center": [
+         0.4803,
+         0.1075,
+         0.0304
+        ],
+        "expected_z": [
+         0.0206,
+         0.0474
+        ],
+        "moved_while_settling_m": 0.0109
+       }
+      },
+      {
+       "name": "asset_size:lime",
+       "ok": true,
+       "detail": {
+        "measured_m": [
+         0.0636,
+         0.0748,
+         0.0612
+        ],
+        "catalog_m": [
+         0.0636,
+         0.0748,
+         0.0612
+        ]
+       }
+      },
+      {
+       "name": "object_on_table:pear",
+       "ok": true,
+       "detail": {
+        "object_center": [
+         0.4219,
+         0.0848,
+         0.0217
+        ],
+        "expected_z": [
+         0.0205,
+         0.0767
+        ],
+        "moved_while_settling_m": 0.0351
+       }
+      },
+      {
+       "name": "asset_size:pear",
+       "ok": true,
+       "detail": {
+        "measured_m": [
+         0.0609,
+         0.1335,
+         0.0622
+        ],
+        "catalog_m": [
+         0.0609,
+         0.1335,
+         0.0622
+        ]
+       }
+      },
+      {
+       "name": "object_on_table:color_cube",
+       "ok": true,
+       "detail": {
+        "object_center": [
+         0.464,
+         0.11,
+         0.025
+        ],
+        "expected_z": [
+         0.015,
+         0.035
+        ],
+        "moved_while_settling_m": 0.0
+       }
+      },
+      {
+       "name": "asset_size:color_cube",
+       "ok": true,
+       "detail": {
+        "measured_m": [
+         0.05,
+         0.05,
+         0.05
+        ],
+        "catalog_m": [
+         0.0501,
+         0.0501,
+         0.0501
+        ]
+       }
+      },
+      {
+       "name": "asset_size:klt_bin",
+       "ok": true,
+       "detail": {
+        "measured_m": [
+         0.1978,
+         0.2966,
+         0.1464
+        ],
+        "catalog_m": [
+         0.198,
+         0.297,
+         0.146
+        ]
+       }
+      },
+      {
+       "name": "grasp_hold:main_gripper:apple",
+       "ok": true,
+       "detail": {
+        "object_offset_from_tcp_m": 0.013,
+        "tolerance_m": 0.02
+       }
+      },
+      {
+       "name": "grasp_hold:main_gripper:lime",
+       "ok": true,
+       "detail": {
+        "object_offset_from_tcp_m": 0.0086,
+        "tolerance_m": 0.02
+       }
+      },
+      {
+       "name": "grasp_hold:main_gripper:pear",
+       "ok": true,
+       "detail": {
+        "object_offset_from_tcp_m": 0.0025,
+        "tolerance_m": 0.02
+       }
+      },
+      {
+       "name": "grasp_hold:main_gripper:color_cube",
+       "ok": true,
+       "detail": {
+        "object_offset_from_tcp_m": 0.0021,
+        "tolerance_m": 0.02
+       }
+      },
+      {
+       "name": "grasp_opening:main_gripper:color_cube",
+       "ok": true,
+       "detail": {
+        "finger_opening_m": 0.0498,
+        "object_width_m": 0.0501,
+        "tolerance_m": 0.004
+       }
+      }
+     ]
+    },
+    "teleop_report": {
+     "env_id": "Urdf2Vla-Franka-PickPlace-Teleop",
+     "checks": [
+      {
+       "name": "ik_direction:main:+x",
+       "ok": true,
+       "detail": {
+        "commanded_m": 0.064,
+        "moved_along_m": 0.064,
+        "off_axis_m": 0.0
+       }
+      },
+      {
+       "name": "ik_direction:main:+z",
+       "ok": true,
+       "detail": {
+        "commanded_m": 0.064,
+        "moved_along_m": 0.064,
+        "off_axis_m": 0.0
+       }
+      },
+      {
+       "name": "ik_direction:main:-y",
+       "ok": true,
+       "detail": {
+        "commanded_m": 0.064,
+        "moved_along_m": 0.064,
+        "off_axis_m": 0.0
+       }
+      },
+      {
+       "name": "action_label:main",
+       "ok": true,
+       "detail": {
+        "action_dim": 8,
+        "max_target_minus_state": 0.0001
+       }
+      }
+     ]
+    },
+    "collect_report": {
+     "dataset": "datasets/demos.hdf5",
+     "device": "scripted",
+     "saved": 75,
+     "attempts": 103,
+     "success_rate": 0.728,
+     "fps": 20.0,
+     "elapsed_s": 10471.1,
+     "size_mb": 6551.2,
+     "checks": [
+      {
+       "name": "camera_frames_updated",
+       "ok": true,
+       "detail": {
+        "frozen_frames": 0
+       }
+      },
+      {
+       "name": "first_frame_fresh",
+       "ok": true,
+       "detail": {
+        "max_jump_ratio": 1.02
+       }
+      },
+      {
+       "name": "label_replay",
+       "ok": true,
+       "detail": {
+        "arm_tracking_max_error_rad": 0.0014,
+        "free_motion_max_error_rad": 0.0014,
+        "task_success": true,
+        "final_object_pos": [
+         0.4784,
+         -0.1551,
+         0.0304
+        ]
+       }
+      }
+     ]
+    }
+   },
+   "evaluations": [],
+   "gpu": 0
+  }
+ ]
+}

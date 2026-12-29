@@ -1,6 +1,6 @@
 """Sheet 06, discrete filter and particle filter: our reference solution.
 
-Tasks in our words (sheet06.pdf p1-2, private copy):
+Tasks in our words (sheet06.pdf p1-2):
   Ex 1   A robot lives in a bounded 1D world of 20 cells. It starts in the 10th cell (index 9).
          A forward command moves it 0 cells (0.25), 1 cell (0.5) or 2 cells (0.25). Backward is the mirror image.
          At the wall: from the last cell it stays (1.0). From the cell before it, it stays (0.25) or moves 1 cell (0.75).

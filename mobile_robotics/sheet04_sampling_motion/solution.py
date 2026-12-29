@@ -1,6 +1,6 @@
 """Sheet 04, sampling and the odometry motion model: our reference solution.
 
-Tasks in our words (sheet04.pdf p1-3, private copy):
+Tasks in our words (sheet04.pdf p1-3):
   Ex 1   Three samplers of N(mu, sigma^2). Their inputs are the mean and the VARIANCE. Their only source of
          randomness is uniform samples. (a) Sum of 12 uniforms (L06 p22). (b) Rejection sampling (L06 p42-43).
          (c) Box-Muller: x = cos(2 pi u1) sqrt(-2 log u2). Time all three with timeit, and numpy.random.normal too.

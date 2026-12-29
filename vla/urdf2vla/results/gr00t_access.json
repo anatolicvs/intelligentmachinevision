@@ -1,0 +1,60 @@
+{
+ "kind": "urdf2vla_gr00t_access",
+ "all_ok": true,
+ "models": [
+  {
+   "repo": "nvidia/GR00T-N1.7-3B",
+   "purpose": "base model of the fine-tune for two arms (upstream train.py DEFAULT_BASE_MODEL)",
+   "ok": true,
+   "http": 200,
+   "gated": false,
+   "license": "nvidia-open-model-license",
+   "sha": "373d34e2723d928870157d07dc216a19a624b5bb",
+   "size_gb": 6.93,
+   "message": "",
+   "n_files": 28
+  },
+  {
+   "repo": "nvidia/GR00T-N1.7-DROID",
+   "purpose": "base model for one arm (upstream train.py SINGLE_ARM_BASE_MODEL)",
+   "ok": true,
+   "http": 200,
+   "gated": false,
+   "license": "nvidia-open-model-license",
+   "sha": "113eb584e6b4a0c3214483c53bce132cd0ddf5e7",
+   "size_gb": 6.91,
+   "message": "",
+   "n_files": 19
+  },
+  {
+   "repo": "nvidia/Cosmos-Reason2-2B",
+   "purpose": "vision-language backbone that GR00T N1.7 loads by name (config.json model_name)",
+   "ok": true,
+   "http": 200,
+   "gated": "auto",
+   "license": "nvidia-open-model-license",
+   "sha": "9ce19a195e423419c349abfc86fd07178b230561",
+   "size_gb": 4.89,
+   "message": "",
+   "n_files": 15
+  },
+  {
+   "repo": "umegan/urdf2vla-franka-gr00t-n1.7",
+   "purpose": "the Franka checkpoint that upstream trained (19/20 in upstream docs/models.md)",
+   "ok": true,
+   "http": 200,
+   "gated": false,
+   "license": "nvidia-open-model-license",
+   "sha": "86cae367f909ec83bbb14befb61a095e72c124bb",
+   "size_gb": 12.58,
+   "message": "",
+   "n_files": 22
+  }
+ ],
+ "downloaded": [
+  "nvidia/Cosmos-Reason2-2B",
+  "nvidia/GR00T-N1.7-3B",
+  "nvidia/GR00T-N1.7-DROID",
+  "umegan/urdf2vla-franka-gr00t-n1.7"
+ ]
+}

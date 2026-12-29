@@ -481,7 +481,7 @@ The X2 of this lesson comes from Menagerie. Menagerie commit `9bac002` fixed the
 
 The comparison has 3 seeds per arm. The t intervals are wide: B from scratch spans 79.2 to 92.7 %.
 
-## 12. Interview angle
+## 12. Questions and short answers
 
 | Question | Short answer from this lesson |
 |---|---|

@@ -329,7 +329,7 @@ def test_ext_scan_match_checks_its_input(mod):
         mod.scan_match(good, good, metric="point_to_plane")
 
 
-# ------------------------------------------------------------------------------- private course copy
+# ------------------------------------------------------------------------------- course copy
 
 
 @pytest.mark.private

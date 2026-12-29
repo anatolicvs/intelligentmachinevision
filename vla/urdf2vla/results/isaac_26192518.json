@@ -1,0 +1,80 @@
+{
+ "kind": "urdf2vla_isaac_run",
+ "run": "26192518",
+ "plan": [
+  "franka: import_robot --timeout 3600 | launch_sim --timeout 3600 | configure_vla_interface | setup_teleoperation --timeout 3600 | collect_dataset --device scripted --num-demos 10 | convert_dataset | evaluate_vla --replay --episodes 10 --video | link_gr00t_dataset $URDF2VLA_DATA/datasets/franka_pickplace_08294ab up | evaluate_vla --model $URDF2VLA_DATA/hf_home/hub/models--umegan--urdf2vla-franka-gr00t-n1.7/snapshots/86cae367f909ec83bbb14befb61a095e72c124bb --dataset up --episodes 50",
+  "so101: import_robot --timeout 3600 | launch_sim --timeout 3600 | configure_vla_interface | setup_teleoperation --timeout 3600 | collect_dataset --device scripted --num-demos 4",
+  "crx3ia: import_robot --timeout 3600 | answer robot.default_pose=suggested | configure_robot | configure_task | configure_camera | import_robot --timeout 3600 | launch_sim --timeout 3600",
+  "dual_franka: import_robot --timeout 3600 | launch_sim --timeout 3600 | configure_vla_interface | setup_teleoperation --timeout 3600 | collect_dataset --device scripted --num-demos 4"
+ ],
+ "peak_gpu_memory_mib": {
+  "0": 0,
+  "1": 3
+ },
+ "robots": [
+  {
+   "robot": "crx3ia",
+   "steps": [
+    {
+     "skill": "02_import_robot",
+     "status": null,
+     "seconds": 18,
+     "errors": [],
+     "warnings": 0,
+     "checks": null
+    }
+   ],
+   "reports": {},
+   "evaluations": [],
+   "gpu": 0
+  },
+  {
+   "robot": "dual_franka",
+   "steps": [
+    {
+     "skill": "02_import_robot",
+     "status": null,
+     "seconds": 18,
+     "errors": [],
+     "warnings": 0,
+     "checks": null
+    }
+   ],
+   "reports": {},
+   "evaluations": [],
+   "gpu": 1
+  },
+  {
+   "robot": "franka",
+   "steps": [
+    {
+     "skill": "02_import_robot",
+     "status": null,
+     "seconds": 19,
+     "errors": [],
+     "warnings": 0,
+     "checks": null
+    }
+   ],
+   "reports": {},
+   "evaluations": [],
+   "gpu": 0
+  },
+  {
+   "robot": "so101",
+   "steps": [
+    {
+     "skill": "02_import_robot",
+     "status": null,
+     "seconds": 18,
+     "errors": [],
+     "warnings": 0,
+     "checks": null
+    }
+   ],
+   "reports": {},
+   "evaluations": [],
+   "gpu": 1
+  }
+ ]
+}

@@ -813,7 +813,7 @@ def _(mo):
 
     | Formula | Source |
     |---|---|
-    | $e_{ij}$ and $F(x)$ | Grisetti et al. 2010, "A Tutorial on Graph-Based SLAM", eq. 3 and 4. Deck `16-graph-slam` of the Freiburg course (private copy): page 26 for $e_{ij}$, page 21 for $F$ |
+    | $e_{ij}$ and $F(x)$ | Grisetti et al. 2010, "A Tutorial on Graph-Based SLAM", eq. 3 and 4. Deck `16-graph-slam` of the Freiburg course: page 26 for $e_{ij}$, page 21 for $F$ |
     | $H\,\Delta x = -b$ and the fixed $x_0$ | Grisetti et al. 2010, eq. 15 and Algorithm 1. Deck `16-graph-slam`, page 27, lists the Gauss-Newton steps |
     | $\rho_{\text{Huber}}$ | g2o `robust_kernel_impl.cpp`. This form is twice the $\rho$ of Huber 1964, "Robust Estimation of a Location Parameter" |
     | Shares of a loop, step size, gauge | Our derivations below; a test checks each one |
@@ -1526,7 +1526,7 @@ def _(mo):
             mo.md(r"""
             **Gap check.** If the answer did not come, reread section 1 and the derivation "who absorbs the gap".
             Then work through Task 1 and Task 2 of [lecture 16](../../mobile_robotics/lecture16_graph_slam/README.md).
-            In deck `16-graph-slam` of the Freiburg course (private copy), page 8 shows the springs. Pages 21 to 26 show the error.
+            In deck `16-graph-slam` of the Freiburg course, page 8 shows the springs. Pages 21 to 26 show the error.
             """),
         ]
     )

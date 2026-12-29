@@ -11,7 +11,7 @@ An exported page is one HTML file. It has no repository around it, so this link 
 - A link to another file of the repository becomes its plain label.
 - A link with a scheme (`https://...`), a link to an anchor (`#...`) and all other text stay.
 
-`check.py --wasm` and `deploy/build_site.py` export this copy. `repository_links` lists the links
+`check.py --wasm` and the build of the web site export this copy. `repository_links` lists the links
 that a page cannot serve; both callers stop when the copy still holds one.
 
 Standard library only: the Docker build of the web site imports this file.

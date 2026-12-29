@@ -13,6 +13,9 @@ summary = [
   "Marie Skłodowska-Curie Fellow with peer-reviewed publications and open-source releases.",
   "Google-certified Professional ML Engineer and NVIDIA-certified Associate in Generative AI.",
 ]
+# Under "The open book": where the ideas of the chapters come from, with a link to the list of the sources.
+sources = "The ideas in these chapters come from courses, books and papers of other people. Two of them are courses: Introduction to Mobile Robotics (University of Freiburg) and the robot learning course of ETH Zurich. Two more are the NVIDIA Physical AI learning paths and the book Principles of Robot Autonomy. I worked through them to understand each idea, and a chapter explains one idea in my own words."
+sources_link = "https://github.com/anatolicvs/intelligentmachinevision#references"
 donate_text = "The book is free to read. A donation supports the next chapters."
 donate_link = "https://www.paypal.com/donate/?hosted_button_id=K3RMRGC9W4ZMC"
 repository = "https://github.com/anatolicvs/intelligentmachinevision/tree/main/"
@@ -106,14 +109,14 @@ text = "From photos of a real room to a simulation, and to a policy that trains 
 # The projects on the start page, in this order. `areas` names folders from above. A link that starts with "code:" opens the repository.
 # Each sentence of a card needs its proof behind one of the links: a file of the repository, or a public Hub or Kaggle page.
 [[project]]
-title = "A served vision-language policy for construction machines"
-text = "A camera stream of a construction site goes to a served vision-language model. Each answer gives the work phase, four object boxes and the next target pixel. Geometry puts that pixel on the ground. No command reaches a machine."
+title = "The next move for a robot that drives a construction machine"
+text = "The goal: a robot drives a wheel loader or an excavator, with no operator in the cab. This pipeline tells it what to do next. A fine-tuned vision-language model watches the site camera. It names the work phase and finds the machine, its bucket, the pile and the unloading place. Geometry turns the next target into meters on the ground. In tests on site video, one service keeps 24 camera streams in real time on four GPUs."
 areas = ["mlsys", "post_training"]
 links = { Model = "https://huggingface.co/anatolicvs/qwen3-vl-2b-construction-policy-lora", Benchmarks = "benchmarks.html#tensorrt-encoder", Code = "code:integrations/policy_api" }
 
 [[project]]
-title = "From photos of a table to a robot that picks things up"
-text = "Photos of a table become a physics scene, and a robot picks things up in it. In such a scene the robot TidyBot puts a tea tin in a goal area: pi0.5 with LoRA fine-tuning, four training seeds. The robots are simulated."
+title = "Real to sim: photos of a table become a robot's training ground"
+text = "Photos or a video of a table go in, and a MuJoCo scene comes out. The steps: camera poses, metric scale, 3D Gaussians for the look, and convex meshes with mass and friction. In such a scene, a scripted expert moves a tea tin into a goal area with the TidyBot: 390 successes. The policy pi0.5 learns the task from these episodes with LoRA: four training seeds, 100 held-out episodes each."
 areas = ["real2sim2real", "perception"]
 links = { Policy = "https://huggingface.co/anatolicvs/pi05-r2s-tidybot-tabletop-lora", Data = "https://huggingface.co/datasets/anatolicvs/r2s-tidybot-tabletop-demos", Code = "code:real2sim2real" }
 
@@ -150,34 +153,8 @@ title = "Stereo visual odometry and gate corners for a drone in simulation"
 links = { Models = "https://huggingface.co/anatolicvs/drone-gate-keypoint-nets", Data = "https://huggingface.co/datasets/anatolicvs/drone-stereo-flights-160", Code = "code:integrations/stereo_vo" }
 
 
-# The figures on the start page. The value comes from evidence/evidence.json: `group` and `row` name it.
-# With `compare_with`, the figure is that row divided by `row`.
-[[figure]]
-name = "Latency"
-group = "groot-latency"
-row = "4 denoising steps"
-unit = "ms"
-text = "for the next actions of a robot foundation model"
-
-[[figure]]
-name = "Speedup"
-group = "tensorrt-encoder"
-row = "TensorRT, FP16"
-compare_with = "PyTorch, FP32"
-unit = "times"
-text = "as fast: the image encoder with TensorRT and FP16"
-
-[[figure]]
-name = "Scale"
-group = "kubernetes-scale"
-row = "64 pods at a time"
-compare_with = "1 pod at a time"
-unit = "times"
-text = "as fast: the robot benchmark on 64 pods"
-
-
 # The GPU types of the evidence page, with their short names. The place in this list gives the color:
-# --gpu-1, --gpu-2, ... in deploy/style/site.css. Add a new type at the end, so that the others keep their color.
+# --gpu-1, --gpu-2, ... in the style of the web site. Add a new type at the end, so that the others keep their color.
 [gpus]
 "NVIDIA H200 NVL" = "H200"
 "NVIDIA H100 NVL" = "H100"

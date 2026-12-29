@@ -531,7 +531,7 @@ A second data set from our scripted gate pilot (job 26188110, 1,000,256 transiti
 
 Details, the sweep and the checks: [drone page, section 6](../../integrations/drone_mujoco/safe_offline/README.md#6-verification).
 
-## 11. Interview angle
+## 11. Questions and short answers
 
 | Question | Short answer from this lesson |
 |---|---|

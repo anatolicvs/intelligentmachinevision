@@ -1,6 +1,6 @@
 """Sheet 10, ICP: our reference solution.
 
-Tasks in our words (sheet10.pdf p1, private copy):
+Tasks in our words (sheet10.pdf p1):
   Ex 1   Essay: why robots need ICP, and one choice for each of the four ICP stages (deck 18-icp p15). See README.md.
   Ex 2   Closest-point matching: re-order the points of P so that they match the points of X. Test on the shuffled sets.
   Ex 3   Proof: if the centred sets are equal (X' = P'), the SVD solution gives R = I. See README.md; the tests check it.

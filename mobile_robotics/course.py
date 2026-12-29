@@ -29,7 +29,7 @@ FRAMEWORKS = ("pf_framework", "kf_framework", "fastSLAM_framework", "icp_framewo
 
 
 def have_private() -> bool:
-    """True if the private course copy is on this machine."""
+    """True if the course copy is on this machine."""
     return (FILES / "exercises").is_dir()
 
 

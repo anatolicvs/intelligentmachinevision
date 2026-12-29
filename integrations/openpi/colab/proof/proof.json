@@ -1,0 +1,122 @@
+{
+ "what": "Local runs of the notebook with jupyter nbconvert --execute in an empty folder",
+ "runs": [
+  {
+   "name": "gpu_user",
+   "exit_status": 0,
+   "minutes": 5.8,
+   "code_cells": 15,
+   "code_cells_that_ran": 15,
+   "errors": 0,
+   "user_is_root": false,
+   "python": "3.12.16",
+   "torch": "2.9.1+cu126",
+   "device": "cuda",
+   "gpu": "Tesla V100-SXM2-32GB",
+   "cpu_threads": 2,
+   "updates": 5000,
+   "train_minutes": 5.25,
+   "total_minutes": 5.79,
+   "success": {
+    "pi0": 1.0,
+    "pi0_fast": 0.99687,
+    "pi05_joint": 0.999
+   },
+   "success_500_scenes": {
+    "pi0": 100.0,
+    "pi0_fast": 99.45,
+    "pi05_joint": 100.0
+   },
+   "both_sides": {
+    "pi0": 0.996,
+    "pi0_fast": 0.992,
+    "pi05_joint": 0.997
+   },
+   "answer_ms": {
+    "pi0": 31.497,
+    "pi0_fast": 23.288,
+    "pi05_joint": 30.893
+   },
+   "tests": "26 passed, 2 skipped in 9.95s",
+   "real_models_section": true
+  },
+  {
+   "name": "gpu_root",
+   "exit_status": 0,
+   "minutes": 5.6,
+   "code_cells": 15,
+   "code_cells_that_ran": 15,
+   "errors": 0,
+   "user_is_root": true,
+   "python": "3.12.16",
+   "torch": "2.9.1+cu126",
+   "device": "cuda",
+   "gpu": "Tesla V100-SXM2-32GB",
+   "cpu_threads": 2,
+   "updates": 5000,
+   "train_minutes": 4.98,
+   "total_minutes": 5.51,
+   "success": {
+    "pi0": 1.0,
+    "pi0_fast": 0.99687,
+    "pi05_joint": 0.999
+   },
+   "success_500_scenes": {
+    "pi0": 100.0,
+    "pi0_fast": 99.45,
+    "pi05_joint": 100.0
+   },
+   "both_sides": {
+    "pi0": 0.996,
+    "pi0_fast": 0.992,
+    "pi05_joint": 0.997
+   },
+   "answer_ms": {
+    "pi0": 24.228,
+    "pi0_fast": 18.151,
+    "pi05_joint": 23.78
+   },
+   "tests": "26 passed, 2 skipped in 9.00s",
+   "real_models_section": true
+  },
+  {
+   "name": "cpu_user",
+   "exit_status": 0,
+   "minutes": 6.2,
+   "code_cells": 15,
+   "code_cells_that_ran": 15,
+   "errors": 0,
+   "user_is_root": false,
+   "python": "3.12.16",
+   "torch": "2.9.1+cu126",
+   "device": "cpu",
+   "gpu": null,
+   "cpu_threads": 4,
+   "updates": 2000,
+   "train_minutes": 5.65,
+   "total_minutes": 6.14,
+   "success": {
+    "pi0": 0.73475,
+    "pi0_fast": 0.03825,
+    "pi05_joint": 0.06438
+   },
+   "success_500_scenes": {
+    "pi0": 71.85,
+    "pi0_fast": 3.6,
+    "pi05_joint": 6.2
+   },
+   "both_sides": {
+    "pi0": 0.9,
+    "pi0_fast": 0.016,
+    "pi05_joint": 0.039
+   },
+   "answer_ms": {
+    "pi0": 23.541,
+    "pi0_fast": 15.679,
+    "pi05_joint": 23.054
+   },
+   "tests": "26 passed, 2 skipped in 8.52s",
+   "real_models_section": true
+  }
+ ]
+}

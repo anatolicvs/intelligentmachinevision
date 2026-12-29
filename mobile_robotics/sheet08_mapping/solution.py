@@ -1,6 +1,6 @@
 """Sheet 08, mapping with known poses: our reference solution, and a small log-odds grid library.
 
-Tasks in our words (sheet08.pdf p1-2, private copy):
+Tasks in our words (sheet08.pdf p1-2):
   Ex 1   Counting model, 4 cells, robot in c0: three readings end in c1, c2, c3. Which fourth reading gives
          the beliefs (0, 1/4, 2/3, 1)?
   Ex 2   1D occupancy grid, cells at 0 to 200 cm in steps of 10 cm, prior 0.5. Inverse sensor model: 0.3 before the

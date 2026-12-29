@@ -901,7 +901,7 @@ Runtime and GPU use, key `gpu_phases`. The runner first runs one video on each G
 The flights: the PPO policy passed all gates in 32 of 48 tries. 15 tries ended in a contact, 1 missed a gate (`flights.json` of the render stage).
 The test uses only the 32 good flights. Rendering the 160 videos took 89.8 s on CPU cores.
 
-What you learn here, as interview questions with the measured answer:
+What you learn here, as questions with the measured answer:
 
 | Question | Answer from this task |
 |---|---|

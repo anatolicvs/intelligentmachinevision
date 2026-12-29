@@ -426,7 +426,7 @@ def test_task5_the_fill_of_H_falls_with_the_graph_size(mod):
 
 
 # ---------------------------------------------------------------------------------------------------------------
-# Public data sets (skip without the download) and the private course copy
+# Public data sets (skip without the download) and the course copy
 # ---------------------------------------------------------------------------------------------------------------
 
 def test_data_files_match_their_checksums():

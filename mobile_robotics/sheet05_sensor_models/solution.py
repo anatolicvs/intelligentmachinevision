@@ -1,6 +1,6 @@
 """Sheet 05, sensor models: our reference solution.
 
-Tasks in our words (sheet05.pdf p1-2, private copy):
+Tasks in our words (sheet05.pdf p1-2):
   Ex 1   Two cell towers at x0 = (12, 4) and x1 = (5, 7) measure the distance to a phone: d0 = 3.9, d1 = 4.5.
          The noise is Gaussian with the VARIANCES 1 (tower 0) and 1.5 (tower 1), independent.
          (a) Is the phone more likely at the university m0 = (10, 8) or at home m1 = (6, 3)?

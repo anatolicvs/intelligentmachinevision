@@ -1,18 +1,6 @@
-[submodule "third_party/awesome-robotics-projects"]
-	path = third_party/awesome-robotics-projects
-	url = https://github.com/mjyc/awesome-robotics-projects.git
-	branch = master
-[submodule "third_party/examples-monorepo"]
-	path = third_party/examples-monorepo
-	url = https://github.com/rerun-io/examples-monorepo.git
-	branch = main
 [submodule "third_party/GLASS"]
 	path = third_party/GLASS
 	url = https://github.com/A2R-Lab/GLASS.git
-	branch = main
-[submodule "third_party/isaaclab-microduck"]
-	path = third_party/isaaclab-microduck
-	url = https://github.com/kabilankb/isaaclab-microduck.git
 	branch = main
 [submodule "third_party/lerobot-rerun-train-viz"]
 	path = third_party/lerobot-rerun-train-viz
@@ -90,10 +78,6 @@
 	path = third_party/xsoma
 	url = https://github.com/nico-bohlinger/xsoma.git
 	branch = main
-[submodule "third_party/splat_analyzer"]
-	path = third_party/splat_analyzer
-	url = https://github.com/nigelhartman/splat_analyzer.git
-	branch = main
 [submodule "third_party/VABAR"]
 	path = third_party/VABAR
 	url = https://github.com/BerkeleyAutomation/VABAR
@@ -128,18 +112,9 @@
 	path = third_party/isaac_ros_nvblox
 	url = https://github.com/NVIDIA-ISAAC-ROS/isaac_ros_nvblox.git
 	branch = main
-[submodule "third_party/microduck-simulator"]
-	path = third_party/microduck-simulator
-	url = https://huggingface.co/spaces/pollen-robotics/microduck-simulator
 [submodule "third_party/exploy"]
 	path = third_party/exploy
 	url = https://github.com/rai-opensource/exploy.git
-[submodule "third_party/Awesome-RL-VLA"]
-	path = third_party/Awesome-RL-VLA
-	url = https://github.com/Denghaoyuan123/Awesome-RL-VLA.git
-[submodule "third_party/SmallRobotArm"]
-	path = third_party/SmallRobotArm
-	url = https://github.com/SkyentificGit/SmallRobotArm.git
 [submodule "third_party/turtlebot3-lime-isaac-sim"]
 	path = third_party/turtlebot3-lime-isaac-sim
 	url = https://github.com/an-robotics/turtlebot3-lime-isaac-sim.git
@@ -263,9 +238,6 @@
 [submodule "third_party/spz"]
 	path = third_party/spz
 	url = https://github.com/nianticlabs/spz.git
-[submodule "third_party/LichtFeld-Studio"]
-	path = third_party/LichtFeld-Studio
-	url = https://github.com/MrNeRF/LichtFeld-Studio.git
 [submodule "third_party/nerfstudio"]
 	path = third_party/nerfstudio
 	url = https://github.com/nerfstudio-project/nerfstudio.git
@@ -287,9 +259,6 @@
 [submodule "third_party/cs249r_book"]
 	path = third_party/cs249r_book
 	url = https://github.com/harvard-edge/cs249r_book.git
-[submodule "third_party/learnharness"]
-	path = third_party/learnharness
-	url = https://github.com/amosblomqvist/learnharness.git
 [submodule "third_party/openarm"]
 	path = third_party/openarm
 	url = https://github.com/enactic/openarm.git

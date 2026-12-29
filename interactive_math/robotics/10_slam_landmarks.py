@@ -1411,7 +1411,7 @@ def _(mo):
             **Gap check.** If the answer did not come, reread the gain in section 1 and the weights in section 2.
             Then reread section 3.2 and stage 2 of the lesson [`fundamentals/landmark_slam/`](../../fundamentals/landmark_slam/README.md).
             Task (b) of [sheet 09](../../mobile_robotics/sheet09_fastslam/README.md) computes the same weights.
-            The sources are deck `13-slam` p22-27 and deck `14-slam-landmark_fastslam` p12-20 of the Freiburg course (private copy).
+            The sources are deck `13-slam` p22-27 and deck `14-slam-landmark_fastslam` p12-20 of the Freiburg course.
             Thrun, Burgard and Fox (2005) treat both filters in chapters 10 and 13.
             """),
         ]

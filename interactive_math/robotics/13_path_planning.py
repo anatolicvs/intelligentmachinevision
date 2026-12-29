@@ -1350,7 +1350,7 @@ def _(mo):
             mo.md(r"""
             **Gap check.** If the answer did not come, reread section 2 and the derivation of the bound.
             Then read [Ex 2 (c)](../../mobile_robotics/sheet11_planning/README.md#ex-2-c-inflate-the-heuristic) of the sheet 11 README.
-            Also read deck `19-pathplanning` p37-38 of the Freiburg course (private copy).
+            Also read deck `19-pathplanning` p37-38 of the Freiburg course.
             """),
         ]
     )

@@ -51,7 +51,7 @@ def wrap(theta):
 
 
 def load_scan() -> np.ndarray:
-    """The 361 ranges [m] of laserscan.dat from the private copy (sheet01.pdf p1). The file holds one line."""
+    """The 361 ranges [m] of laserscan.dat from the course copy (sheet01.pdf p1). The file holds one line."""
     return np.loadtxt(course.laserscan_file())
 
 

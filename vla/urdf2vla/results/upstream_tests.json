@@ -1,0 +1,47 @@
+{
+ "kind": "urdf2vla_upstream_tests",
+ "runs": [
+  {
+   "label": "pinned commit",
+   "commit": "78a6c1e",
+   "exit": 0,
+   "counts": {
+    "passed": 101,
+    "skipped": 3
+   },
+   "summary": "101 passed, 3 skipped in 49.90s",
+   "skip_reasons": [
+    "set URDF2VLA_CRX_URDF to a CRX-3iA URDF to run"
+   ],
+   "seconds": 50.5
+  },
+  {
+   "label": "pinned commit + finger rule v2",
+   "commit": "78a6c1e",
+   "exit": 0,
+   "counts": {
+    "passed": 101,
+    "skipped": 3
+   },
+   "summary": "101 passed, 3 skipped in 48.09s",
+   "skip_reasons": [
+    "set URDF2VLA_CRX_URDF to a CRX-3iA URDF to run"
+   ],
+   "seconds": 48.8
+  },
+  {
+   "label": "submodule commit",
+   "commit": "5aff381",
+   "exit": 0,
+   "counts": {
+    "passed": 87,
+    "skipped": 3
+   },
+   "summary": "87 passed, 3 skipped in 49.05s",
+   "skip_reasons": [
+    "set URDF2VLA_CRX_URDF to a CRX-3iA URDF to run"
+   ],
+   "seconds": 49.6
+  }
+ ]
+}

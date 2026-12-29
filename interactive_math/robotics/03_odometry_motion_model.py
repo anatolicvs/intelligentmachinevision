@@ -677,7 +677,7 @@ def _(mo):
       \theta' = \theta + \delta_{rot1} + \delta_{rot2}.$$
 
     Sources: Thrun, Burgard and Fox, *Probabilistic Robotics* (2005), section 5.4 and table 5.6.
-    Freiburg deck `06-motion-models`, pages 11 and 24 (private copy), shows the same model.
+    Freiburg deck `06-motion-models`, pages 11 and 24, shows the same model.
     The widget puts the odometry start at $\bar x = \bar y = 0$. The plot replays the move from a filter pose too.
     Drag the colored numbers sideways. Click a number, type a value and press Enter.
     """)
@@ -863,7 +863,7 @@ def _(mo):
     \end{aligned}$$
 
     Here $\varepsilon(b)$ draws one sample of $\mathcal N(0, b^2)$, so $b$ is a standard deviation.
-    Source: Freiburg deck `06-motion-models` (private copy), page 13.
+    Source: Freiburg deck `06-motion-models`, page 13.
     The deck's algorithms on pages 15, 22 and 24 use $b$ as a standard deviation.
     Page 14 writes the subscript of $\varepsilon$ as a variance $\sigma^2$, so the deck does not agree with itself.
     This notebook, the official solution of sheet 04 and `solution.py` use the standard deviation. Thrun's table 5.6 uses a variance.

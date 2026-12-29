@@ -1385,7 +1385,7 @@ def _(mo):
             mo.md(r"""
             **Gap check.** If the answer did not come, reread section 1 and the first derivation.
             Then read section 3.3.2 of "Probabilistic Robotics" by Thrun, Burgard and Fox.
-            Deck `11-ekf` page 9 of the Freiburg course (private copy) shows the same expansion.
+            Deck `11-ekf` page 9 of the Freiburg course shows the same expansion.
             """),
         ]
     )

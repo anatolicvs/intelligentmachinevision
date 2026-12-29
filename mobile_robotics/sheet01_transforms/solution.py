@@ -1,6 +1,6 @@
 """Sheet 01, homogeneous transforms and a laser scan: our reference solution.
 
-Tasks in our words (sheet01.pdf p1-2, private copy):
+Tasks in our words (sheet01.pdf p1-2):
   Ex 1   A robot at pose x1 senses a landmark l in its own frame. (a) Express l in the global frame with T1.
          (b) Go back from the global frame to the frame of x1. (c) Find T12, the pose x2 seen from x1.
          (d) Express l in the frame of x2. The sheet gives symbols only; README.md uses our example numbers.

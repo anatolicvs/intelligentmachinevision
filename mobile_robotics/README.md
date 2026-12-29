@@ -86,7 +86,6 @@ Work order for one sheet:
 | Command | Effect |
 |---|---|
 | `pixi run --frozen -e pora python mobile_robotics/check.py status` | Lists the open functions of each `exercise.py`. |
-| `pixi run --frozen -e pora python mobile_robotics/check.py run [--sheet NN]` | Tests your `exercise.py` files. Writes `mobile_robotics/STATUS.md`. |
 | `pixi run --frozen -e pora python mobile_robotics/check.py run --solution` | Tests our solutions. Writes `STATUS_solution.md`. |
 | `pixi run --frozen -e pora python mobile_robotics/check.py show NN [function]` | Prints our solution of one sheet or one function. |
 | `pixi run --frozen -e pora python mobile_robotics/sheetNN_topic/run.py [--target exercise]` | Figures and `results.json` of one lesson. With `--target exercise` it stops at the first open task. Lessons with a long study take `--quick`. Sheets 04, 06, 07, 09 and lectures 15 and 16 then write to `figures/quick/`. Sheets 10 and 11 add `_quick` to each file name. Git ignores both. A quick run never changes the numbers that a README cites. |

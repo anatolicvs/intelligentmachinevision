@@ -641,7 +641,7 @@ def _(mo):
             mo.accordion({"Answer": mo.md(r"You trust the prediction more. $K = 1/(1+4) = 0.2$: the mean moves 20 % towards the GPS.")}),
             mo.md(r"""
             **Gap check.** If the answer did not come, reread section 1 and the first derivation.
-            Then read deck `10-kalman` pages 12 to 14 of the Freiburg course (private copy) or Thrun's book, chapter 3.2.
+            Then read deck `10-kalman` pages 12 to 14 of the Freiburg course or Thrun's book, chapter 3.2.
             """),
         ]
     )

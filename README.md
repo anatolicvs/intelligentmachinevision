@@ -43,7 +43,7 @@ To run the notebooks and the lessons that need no GPU in your browser, open a [G
 | `integrations/robodojo/` | RoboDojo policy server for our policies and an SO-101 MuJoCo client. |
 | `integrations/ros2/` | ROS 2 lab: the simulated SO-101 behind ROS topics. |
 | `isaac-sim/` | TurtleBot3 Lime lab: 6 tutorials on control, bias-aware EKF fusion, EKF-SLAM, TSDF mapping and PPO. They run on a NumPy twin of the robot, on the CPU. |
-| `vla/` | VLA lessons. Tutorials 01 to 06, adapted from `third_party/urdf2vla`, run on the CPU with a NumPy tabletop simulator. Small policies in 8 closed-loop episodes: flow matching over ZeroMQ 6 of 8, ACT 8 of 8. The public `pi05_libero` checkpoint solved 1,933 of 2,000 LIBERO trials (`vla/libero_eval/`). |
+| `vla/` | VLA lessons. Tutorials 01 to 06, adapted from `third_party/urdf2vla`, run on the CPU with a NumPy tabletop simulator. Small policies in 8 closed-loop episodes: flow matching over ZeroMQ 6 of 8, ACT 8 of 8. |
 | `third_party/` | Upstream repositories as git submodules (including `turtlebot3-lime-isaac-sim` and `urdf2vla`). |
 
 ## Prerequisites

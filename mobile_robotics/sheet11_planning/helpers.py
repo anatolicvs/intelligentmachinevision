@@ -31,7 +31,7 @@ SERIES = ("#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a
 
 
 def course_map_file():
-    """map.txt of the planning framework in the private copy. It sits at the top of the framework folder."""
+    """map.txt of the planning framework in the course copy. It sits at the top of the framework folder."""
     return course.framework_dir("planning_framework") / "map.txt"
 
 

@@ -7,7 +7,7 @@ Usage (from the repository root):
 
 Parts:
   1. Jacobian check: G_t and H_t against central differences at 1000 random points.
-  2. Course data (private copy, kf_framework): the EKF with the sheet noise and with noise fitted to the data.
+  2. Course data (kf_framework): the EKF with the sheet noise and with noise fitted to the data.
      The course data has no true poses, so this part reports the innovation statistics (NIS, log likelihood).
   3. Simulated runs with true poses (fundamentals/landmark_slam/simulator.py): error and pose NEES of the EKF
      with the sheet noise, with matched noise, and of the odometry alone, over many seeds.
@@ -169,7 +169,7 @@ def main() -> None:
               f"log likelihood {b['loglik']:.1f} (sheet noise: {s['loglik']:.1f})")
     else:
         results["course"] = {"available": False}
-        print("course data: private copy missing, part 2 skipped")
+        print("course data: course copy missing, part 2 skipped")
 
     st = study_part(m, h, seeds)
     curves, band = st.pop("_plot")

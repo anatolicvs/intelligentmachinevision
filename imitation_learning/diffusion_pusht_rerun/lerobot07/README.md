@@ -2,7 +2,7 @@
 
 This folder trains and evaluates the PushT diffusion policy of [the fork lesson](../README.md) with LeRobot 0.7.0.
 It keeps the recipe of the July 2024 fork and runs multiple training seeds on every GPU of a node.
-Four 1,000-step pilots verified the pipeline, decoder fix, packing throughput, and quota controls.
+Four 1,000-step pilots verified the pipeline, decoder fix, packing throughput, and storage use.
 The full run then trained 26 seeds for 20,000 steps each (Slurm job `26245194`).
 The 26 policies reach 33.1 % [31.6, 34.5] success on 500 episodes for each seed.
 The fork run reached 33.8 % with one seed, so the LeRobot 0.7 port repeats the fork result.
@@ -58,7 +58,7 @@ Each pilot then evaluated 100 episodes per policy.
 | 1 | `26235822` | `1 2 1 2` (`4`) | 500 s | 0.386-0.388 s / 0.387-0.391 s | 64.0 % [54.2, 72.7] | Stock PyAV threads choked CPU (load 101.7, `dataloading_s` 0.351 s). `report07.py` failed on negative `yerr` rounding at 0.0 %; fixed. |
 | 2 | `26236144` | `1 2 1 2` (`12`) | 203 s | 0.0320 s / 0.0696-0.0705 s | 64.0 % [54.2, 72.7] | `OneThreadAv` cut step time 12x (31.3 vs 28.4-28.7 steps/s/GPU). VRAM: 6,147 MiB (1 run), 12,290 MiB (2 runs). Completed. |
 | 3 | `26236306` | `1 2 1 2` (`12`) | 224 s | 0.0319 s / 0.0701-0.0703 s | 61.0 % [51.2, 70.0] | Full 50-episode in-training evals took 37.2-37.8 s (1 run) and 44.8-56.7 s (2 runs). Wall throughput rose from 6.2 to 9.0 steps/s/GPU. Completed. |
-| 4 | `26236569` | `4 8 16 21` (`2`) | 1,740 s | 0.147 s / 0.315 s / 0.581 s / 0.764 s | 61.0 % [51.2, 70.0] | 47 of 49 seeds finished. GPU 3 (21 runs) hit 128,997 MiB (89.7 % VRAM) and 96.3 % util. Two seeds hit filesystem quota during optimizer save; fixed. |
+| 4 | `26236569` | `4 8 16 21` (`2`) | 1,740 s | 0.147 s / 0.315 s / 0.581 s / 0.764 s | 61.0 % [51.2, 70.0] | 47 of 49 seeds finished. GPU 3 (21 runs) hit 128,997 MiB (89.7 % VRAM) and 96.3 % util. |
 
 Pilot 4 packing throughput on 4 NVIDIA H200 NVL GPUs (`smoke_26236569/report/summary.json`):
 
@@ -146,11 +146,10 @@ It applies three in-memory patches before calling `runpy.run_module("lerobot.scr
 2. Replaces `lerobot.datasets.video_utils.av` with `OneThreadAv` so every spawned DataLoader worker (`__mp_main__`) decodes AV1 with `thread_count = 1`.
 3. With `--no-optimizer-state`, replaces `save_optimizer_state` in `lerobot.common.train_utils` and `lerobot.optim.optimizers` with a no-op.
 
-### Quota and cache isolation
+### Storage and cache isolation
 
-Pilot 4 exposed two disk-quota hazards.
-Forty-nine concurrent 2.10 GB optimizer saves wrote 103 GB before post-stage cleanup, and `--export=ALL` passed network-home `TMPDIR`.
-The pipeline isolates all writes:
+The optimizer state of one seed takes 2.10 GB, so 49 seeds write 103 GB at the same time.
+The pipeline keeps these writes small and away from the home folder:
 
 - `pool07.py` passes `--no-optimizer-state` by default so each seed writes only `pretrained_model/` (1.05 GB) and tiny metadata.
 - `slurms/diffusion_pusht_lerobot07.sh` sets `TMPDIR`, `TEMP`, `TMP`, `MPLCONFIGDIR`, `TRITON_CACHE_DIR`, and XDG state/config/data folders to node-local storage (`$SLURM_TMPDIR` or `/tmp/imv_l07_<job>_<pid>`, deleted on exit).

@@ -1,6 +1,6 @@
 """Sheet 07, extended Kalman filter: our reference solution.
 
-Tasks in our words (sheet07.pdf p1-2, private copy):
+Tasks in our words (sheet07.pdf p1-2):
   Ex 1   Name the three Gaussians of the EKF, explain mu, Sigma, g, G, h, H, Q, R, K, and compare KF and EKF.
          Answer in README.md. Code: `kalman_correct`, the correction that both filters share.
   Ex 2   (a) Derive the Jacobian G_t of the noise-free odometry motion g. (b) Write the prediction step

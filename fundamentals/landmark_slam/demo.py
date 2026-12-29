@@ -5,7 +5,7 @@ Run from the repository root (about 5 s):
   pixi run --frozen -e pora python -m fundamentals.landmark_slam.demo --fitted        # noise fitted to the data
   pixi run --frozen -e pora python -m fundamentals.landmark_slam.demo --sim 0         # simulated run, seed 0
 
-The course data (private, gitignored) has true landmarks (world.dat) but no true poses.
+The course data (a local copy) has true landmarks (world.dat) but no true poses.
 Without the course files the demo uses the simulator. The figure goes to figures/00_<name>.png.
 """
 
