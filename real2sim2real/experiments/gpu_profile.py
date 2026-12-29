@@ -58,6 +58,12 @@ def rows(folder: Path) -> list[dict]:
     return out
 
 
+def conditions(folder: Path) -> dict:
+    """What every job of the stage `splat` shares: the scene, the training and the versions."""
+    machine, run = (json.loads((folder / name).read_text()) for name in ("machine.json", "splat_1.result.json"))
+    return {k: run[k] for k in ("scene", "frames", "image", "steps")} | {k: machine[k].split("+")[0] for k in ("torch", "gsplat")}
+
+
 def events(folder: Path, table: list[dict], root: Path) -> None:
     """The same numbers as scalars, one step for each repeat, and the machine as settings."""
     from torch.utils.tensorboard import SummaryWriter
@@ -75,10 +81,14 @@ def events(folder: Path, table: list[dict], root: Path) -> None:
 if __name__ == "__main__":
     table = []
     board = Path(os.environ.get("TENSORBOARD_ROOT") or Path(os.environ.get("IMV_DATA", Path.home() / "imv_data")) / "tensorboard")
-    for folder in sorted(p for p in RAW.iterdir() if (p / "machine.json").is_file()):
+    folders = sorted(p for p in RAW.iterdir() if (p / "machine.json").is_file())
+    shared = conditions(folders[0])
+    if any(conditions(f) != shared for f in folders):
+        raise SystemExit("the jobs differ in the scene, the training or the versions: do not compare them")
+    for folder in folders:
         table += (mine := rows(folder))
         events(folder, mine, board)
     how = {metric: {"unit": unit, "read": text} for metric, (unit, text) in READ.items()}
-    (HERE / "results" / "gpu_profile.json").write_text(json.dumps({"how_to_read": how, "rows": table}, indent=1) + "\n")
+    (HERE / "results" / "gpu_profile.json").write_text(json.dumps({"how_to_read": how, "splat_conditions": shared, "rows": table}, indent=1) + "\n")
     for r in table:
         print(f"{r['workload']:7}{r['gpu']:24}{r['metric']:25}{r['mean']:9.2f} {r['unit']:3}({r['min']:.2f} to {r['max']:.2f}, {r['repeats']} values) {r.get('kernel', '')}")

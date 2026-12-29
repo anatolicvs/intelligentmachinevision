@@ -23,6 +23,7 @@
   "interactive_math/evidence/results/nvidia_h200_nvl.json",
   "interactive_math/evidence/results/nvidia_l40s.json",
   "interactive_math/evidence/results/tesla_v100_pcie_32gb.json",
+  "real2sim2real/results/gpu_profile.json",
   "vla/gr00t_n1/results/latency.json"
  ],
  "groups": [
@@ -662,6 +663,109 @@
    "sources": [
     "integrations/policy_api/results/gpu_runs/nvidia_h100_nvl.json",
     "integrations/policy_api/results/gpu_runs/nvidia_h200_nvl.json"
+   ]
+  },
+  {
+   "id": "splat-training",
+   "kind": "gpu_scale",
+   "command": "sbatch real2sim2real/slurms/r2s_gpu_profile.sh",
+   "title": "The same 3D Gaussian training takes 1.9 times as long on the A100 as on the H200",
+   "question": "How long does the training of 3D Gaussians take on each GPU type?",
+   "reasons": [
+    [
+     "The GPU computed for 85 % of the time on the H200 and 88 % on the A100, but only for 65 % on the H100 and 64 % on the L40S. In the rest it waited.",
+     "rows[2].mean, rows[15].mean, rows[41].mean, rows[28].mean"
+    ],
+    [
+     "On every GPU, the backward pass of the rasterizer takes the largest share of the computing time: 27 to 36 %.",
+     "rows[4].mean, rows[17].mean, rows[43].mean, rows[30].mean"
+    ],
+    [
+     "The three runs on the L40S differ most: 69 to 82 s.",
+     "rows[39].min, rows[39].max"
+    ]
+   ],
+   "conditions": [
+    [
+     "Synthetic tabletop, 48 pictures of 640 x 480 pixels, 7,000 training steps.",
+     "splat_conditions.scene, splat_conditions.frames, splat_conditions.image, splat_conditions.steps"
+    ],
+    [
+     "The value is the mean of three runs (n). PyTorch 2.4.1 and gsplat 1.5.3 on every node.",
+     "splat_conditions.torch, splat_conditions.gsplat"
+    ],
+    [
+     "The image quality on hidden views differs by at most 0.06 dB between the GPUs.",
+     "rows[1].mean, rows[14].mean, rows[40].mean, rows[27].mean"
+    ]
+   ],
+   "unit": "s",
+   "better": "lower",
+   "rows": [
+    {
+     "label": "3D Gaussian training",
+     "gpu": "NVIDIA H200 NVL",
+     "value": 45.688,
+     "text": "45.7",
+     "n": 3,
+     "from": [
+      [
+       "real2sim2real/results/gpu_profile.json",
+       "rows[0].mean"
+      ]
+     ],
+     "combine": "value"
+    },
+    {
+     "label": "3D Gaussian training",
+     "gpu": "NVIDIA H100 NVL",
+     "value": 61.312,
+     "text": "61.3",
+     "n": 3,
+     "from": [
+      [
+       "real2sim2real/results/gpu_profile.json",
+       "rows[13].mean"
+      ]
+     ],
+     "combine": "value"
+    },
+    {
+     "label": "3D Gaussian training",
+     "gpu": "NVIDIA L40S",
+     "value": 74.334,
+     "text": "74.3",
+     "n": 3,
+     "from": [
+      [
+       "real2sim2real/results/gpu_profile.json",
+       "rows[39].mean"
+      ]
+     ],
+     "combine": "value"
+    },
+    {
+     "label": "3D Gaussian training",
+     "gpu": "NVIDIA A100-PCIE-40GB",
+     "value": 87.21,
+     "text": "87.2",
+     "n": 3,
+     "from": [
+      [
+       "real2sim2real/results/gpu_profile.json",
+       "rows[26].mean"
+      ]
+     ],
+     "combine": "value"
+    }
+   ],
+   "lesson": "real2sim2real",
+   "chapters": [
+    "interactive_math/real2sim2real/30_gaussian_splatting.py",
+    "interactive_math/mlsys/01_iron_law_roofline.py"
+   ],
+   "sources": [
+    "real2sim2real/results/gpu_profile.json"
    ]
   },
   {

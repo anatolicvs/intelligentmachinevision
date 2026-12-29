@@ -11,6 +11,7 @@ The robots and the scenes are simulated where the text says so. The column n giv
 | [A PPO update on images runs 1.6 to 2.6 times as fast on the H200 as on the L40S](#rl-learner) | Work in one second |
 | [Finding one object takes 1.6 times as long on the H100 node as on the H200 node](#grounding-latency) | One task on different GPUs |
 | [The same LoRA fine-tuning runs 1.6 times as fast on the H200 node](#lora-training) | One task on different GPUs |
+| [The same 3D Gaussian training takes 1.9 times as long on the A100 as on the H200](#splat-training) | One task on different GPUs |
 | [GR00T N1 plans its next actions in 30 ms with four denoising steps](#groot-latency) | Time for one answer |
 | [FP16 and TensorRT make the image encoder 7.6 times as fast as plain PyTorch](#tensorrt-encoder) | Time for one answer |
 | [Kubernetes with 64 pods finishes the robot benchmark 39 times as fast as with one](#kubernetes-scale) | Deployment |
@@ -124,6 +125,27 @@ The model is Florence-2-large. (`integrations/policy_api/pins.py`) 827 training 
 Make it again, from the repository root: `sbatch slurms/policy_api_notebook.sh`.
 
 Lesson: [integrations/policy_api](../../integrations/policy_api). Chapters: [post_training/02_lora.py](../../interactive_math/post_training/02_lora.py), [mlsys/02_training_memory.py](../../interactive_math/mlsys/02_training_memory.py). Data: [nvidia_h100_nvl.json](../../integrations/policy_api/results/gpu_runs/nvidia_h100_nvl.json), [nvidia_h200_nvl.json](../../integrations/policy_api/results/gpu_runs/nvidia_h200_nvl.json).
+
+<a id="splat-training"></a>
+
+### The same 3D Gaussian training takes 1.9 times as long on the A100 as on the H200
+
+How long does the training of 3D Gaussians take on each GPU type?
+
+| Case | GPU | s | n |
+|---|---|---|---|
+| 3D Gaussian training | NVIDIA H200 NVL | 45.7 | 3 |
+| 3D Gaussian training | NVIDIA H100 NVL | 61.3 | 3 |
+| 3D Gaussian training | NVIDIA L40S | 74.3 | 3 |
+| 3D Gaussian training | NVIDIA A100-PCIE-40GB | 87.2 | 3 |
+
+A lower value is better. The GPU computed for 85 % of the time on the H200 and 88 % on the A100, but only for 65 % on the H100 and 64 % on the L40S. In the rest it waited. (`rows[2].mean, rows[15].mean, rows[41].mean, rows[28].mean`) On every GPU, the backward pass of the rasterizer takes the largest share of the computing time: 27 to 36 %. (`rows[4].mean, rows[17].mean, rows[43].mean, rows[30].mean`) The three runs on the L40S differ most: 69 to 82 s. (`rows[39].min, rows[39].max`)
+
+Synthetic tabletop, 48 pictures of 640 x 480 pixels, 7,000 training steps. (`splat_conditions.scene, splat_conditions.frames, splat_conditions.image, splat_conditions.steps`) The value is the mean of three runs (n). PyTorch 2.4.1 and gsplat 1.5.3 on every node. (`splat_conditions.torch, splat_conditions.gsplat`) The image quality on hidden views differs by at most 0.06 dB between the GPUs. (`rows[1].mean, rows[14].mean, rows[40].mean, rows[27].mean`)
+
+Make it again, from the repository root: `sbatch real2sim2real/slurms/r2s_gpu_profile.sh`.
+
+Lesson: [real2sim2real](../../real2sim2real). Chapters: [real2sim2real/30_gaussian_splatting.py](../../interactive_math/real2sim2real/30_gaussian_splatting.py), [mlsys/01_iron_law_roofline.py](../../interactive_math/mlsys/01_iron_law_roofline.py). Data: [gpu_profile.json](../../real2sim2real/results/gpu_profile.json).
 
 ## Time for one answer
 

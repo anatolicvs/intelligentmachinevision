@@ -156,6 +156,35 @@ def raster():
         chapters=["perception/03_visibility_z_buffer.py", "perception/01_pinhole_camera.py", "mlsys/01_iron_law_roofline.py"])
 
 
+def splats():
+    """3D Gaussian training on four GPU types, three runs each, watched by Nsight Systems."""
+    f = "real2sim2real/results/gpu_profile.json"
+    d, gpus = load(f), ("NVIDIA H200 NVL", "NVIDIA H100 NVL", "NVIDIA L40S", "NVIDIA A100-PCIE-40GB")
+    at = {(g, m): where(f, "rows", workload="splat", gpu=g, metric=m) for g in gpus for m in ("fit_seconds", "gpu_busy_percent", "psnr_db", "top_kernel_percent")}
+    rows = [row("3D Gaussian training", g, f, at[g, "fit_seconds"] + ".mean", n=3) for g in gpus]
+    of = lambda m: [lookup(d, at[g, m]) for g in gpus]  # noqa: E731
+    keys = lambda m, k="mean": ", ".join(f"{at[g, m]}.{k}" for g in gpus)  # noqa: E731
+    busy, kernel, quality = ([r["mean"] for r in of(m)] for m in ("gpu_busy_percent", "top_kernel_percent", "psnr_db"))
+    spread, c = [r["max"] - r["min"] for r in of("fit_seconds")], d["splat_conditions"]
+    assert {r["kernel"] for r in of("top_kernel_percent")} == {"rasterize_to_pixels_3dgs_bwd_kernel"} and max(spread) == spread[2]
+    l40s = at["NVIDIA L40S", "fit_seconds"]
+    return dict(
+        id="splat-training", kind="gpu_scale", command="sbatch real2sim2real/slurms/r2s_gpu_profile.sh",
+        title=f"The same 3D Gaussian training takes {times(rows[3]['value'], rows[0]['value'])} times as long on the A100 as on the H200",
+        question="How long does the training of 3D Gaussians take on each GPU type?",
+        reasons=[(f"The GPU computed for {busy[0]:.0f} % of the time on the H200 and {busy[3]:.0f} % on the A100, but only for {busy[1]:.0f} % on the H100 "
+                  f"and {busy[2]:.0f} % on the L40S. In the rest it waited.", keys("gpu_busy_percent")),
+                 (f"On every GPU, the backward pass of the rasterizer takes the largest share of the computing time: {min(kernel):.0f} to {max(kernel):.0f} %.",
+                  keys("top_kernel_percent")),
+                 (f"The three runs on the L40S differ most: {lookup(d, l40s)['min']:.0f} to {lookup(d, l40s)['max']:.0f} s.", f"{l40s}.min, {l40s}.max")],
+        conditions=[(f"{c['scene'].capitalize()}, {c['frames']} pictures of {c['image'][0]} x {c['image'][1]} pixels, {c['steps']:,} training steps.",
+                     "splat_conditions.scene, splat_conditions.frames, splat_conditions.image, splat_conditions.steps"),
+                    (f"The value is the mean of three runs (n). PyTorch {c['torch']} and gsplat {c['gsplat']} on every node.", "splat_conditions.torch, splat_conditions.gsplat"),
+                    (f"The image quality on hidden views differs by at most {max(quality) - min(quality):.2f} dB between the GPUs.", keys("psnr_db"))],
+        unit="s", better="lower", rows=rows, lesson="real2sim2real",
+        chapters=["real2sim2real/30_gaussian_splatting.py", "mlsys/01_iron_law_roofline.py"])
+
+
 def learner():
     rows = []
     for label, enc in (("Small image network", "nature_cnn"), ("Deep residual network", "impala_cnn")):
@@ -388,7 +417,7 @@ def groot():
 
 def groups() -> list[dict]:
     made = [raster(), *([perception(k) for k in PERCEPTION] if perception_files() else []), learner(), grounding(), lora(),
-            groot(), tensorrt(), k8s_scale(), k8s_recovery(), roofline()]
+            splats(), groot(), tensorrt(), k8s_scale(), k8s_recovery(), roofline()]
     for g in made:
         g["chapters"] = [BOOK + c for c in g["chapters"]]
         g["sources"] = sorted({f for r in g["rows"] for f, _ in r["from"]})

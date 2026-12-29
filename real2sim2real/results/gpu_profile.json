@@ -37,6 +37,17 @@
    "read": "Nsight Compute: traffic of the GPU memory while this kernel runs, in percent of its peak rate."
   }
  },
+ "splat_conditions": {
+  "scene": "synthetic tabletop",
+  "frames": 48,
+  "image": [
+   640,
+   480
+  ],
+  "steps": 7000,
+  "torch": "2.4.1",
+  "gsplat": "1.5.3"
+ },
  "rows": [
   {
    "workload": "splat",
