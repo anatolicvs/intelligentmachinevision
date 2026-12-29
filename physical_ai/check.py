@@ -7,7 +7,7 @@ Commands (from the repository root; check.py runs in the pixi environment pora):
   pixi run --frozen -e pora python physical_ai/check.py run --solution --gpu     # only the gpu tests
   pixi run --frozen -e pora python physical_ai/check.py show NN [function]       # print our solution
   pixi run --frozen -e pora python physical_ai/check.py figures [--lesson NN]    # run.py: figures, results.json
-  pixi run --frozen -e pora python physical_ai/check.py cite [--lesson NN]       # refs.toml against the private copy
+  pixi run --frozen -e pora python physical_ai/check.py cite [--lesson NN]       # refs.toml against the local copy
   pixi run --frozen -e pora python physical_ai/check.py copycheck [--lesson NN]  # no copied NVIDIA text or code
   pixi run --frozen -e pora python physical_ai/check.py audit [--lesson NN]      # results.json, keys, links
   pixi run --frozen -e pora python physical_ai/check.py fetch [--lesson NN]      # downloads into $IMV_DATA
@@ -429,7 +429,7 @@ def cmd_copycheck(args) -> int:
         for line in found:
             print("    " + line)
     print(f"copycheck: {len(files)} files, {total} findings (runs of {args.words} words, code lines of "
-          f"{args.chars} characters; {len(shingles)} word runs and {len(lines)} code lines in the private copy)")
+          f"{args.chars} characters; {len(shingles)} word runs and {len(lines)} code lines in the local copy)")
     return 1 if total else 0
 
 
@@ -440,10 +440,6 @@ def known_envs() -> set[str]:
 
 def cmd_audit(args) -> int:
     bad = 0
-    curriculum = REPO / "interactive_math" / "curriculum.json"
-    status = {}
-    if curriculum.is_file():
-        status = {n["path"]: n.get("status") for n in json.loads(curriculum.read_text())["notebooks"]}
     logs = [REPO / "logs"] + ([pathlib.Path(os.environ["IMV_LOGS"])] if os.environ.get("IMV_LOGS") else [])
     for lesson in selected(args.lesson):
         errors, warnings = [], []
@@ -518,9 +514,6 @@ def cmd_audit(args) -> int:
             if not target.exists():
                 errors.append(f"README link {link} does not exist")
                 continue
-            rel = target.relative_to(REPO.resolve()).as_posix() if target.is_relative_to(REPO.resolve()) else ""
-            if rel.startswith("interactive_math/") and rel.endswith(".py") and status.get(rel) != "done":
-                errors.append(f"README links the notebook {rel}, whose status is {status.get(rel)!r}, not 'done'")
         for m in META_LABELS.finditer(readme):
             errors.append(f"README uses the meta label {m.group(0)!r}")
         for job in sorted(set(re.findall(r"\b[Jj]obs?\s+(\d{7,9})\b", readme))):
@@ -617,14 +610,14 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--target", choices=course.TARGETS)
     p.add_argument("--quick", action="store_true")
     p.add_argument("--gpu", action="store_true")
-    p = sub.add_parser("cite", help="check refs.toml against the private copy")
+    p = sub.add_parser("cite", help="check refs.toml against the local copy")
     p.add_argument("--lesson")
-    p.add_argument("--strict", action="store_true", help="fail without the private copy")
-    p = sub.add_parser("copycheck", help="find text or code lines shared with the private copy")
+    p.add_argument("--strict", action="store_true", help="fail without the local copy")
+    p = sub.add_parser("copycheck", help="find text or code lines shared with the local copy")
     p.add_argument("--lesson")
     p.add_argument("--words", type=int, default=12, help="length of a shared word run (default 12)")
     p.add_argument("--chars", type=int, default=50, help="minimum length of an equal code line (default 50)")
-    p.add_argument("--strict", action="store_true", help="fail without the private copy")
+    p.add_argument("--strict", action="store_true", help="fail without the local copy")
     p.add_argument("--verbose", action="store_true", help="also list files without findings")
     p.add_argument("paths", nargs="*", help="files to check instead of the lesson files")
     p = sub.add_parser("audit", help="check results.json, README keys, links and lesson.toml")

@@ -129,8 +129,6 @@ The cost $`J`$ of a policy sums the task cost of each step over the $`T`$ steps 
 \end{aligned}
 ```
 
-Drag the numbers in [`interactive_math/learning/01_compounding_error.py`](../../../interactive_math/learning/01_compounding_error.py).
-
 DAgger (S32, the sequential learning reduction, verbatim):
 
 ```text
@@ -164,8 +162,6 @@ DAgger trains on expert labels for the learner's own states. Then each mistake c
 \\ \textcolor{#7d6cc4}{T} &\quad \textcolor{#7d6cc4}{\textbf{horizon}\text{: number of steps in one episode}}
 \end{aligned}
 ```
-
-Drag the numbers in [`interactive_math/learning/01_compounding_error.py`](../../../interactive_math/learning/01_compounding_error.py).
 
 ## Prerequisites
 

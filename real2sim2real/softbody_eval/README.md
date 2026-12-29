@@ -250,17 +250,9 @@ They also check Pearson r against NumPy, MMRV on hand-worked cases, and the deco
 | 16 or 27 episodes for each checkpoint | One rate is uncertain by about 0.15 to 0.2 to each side |
 | One policy for each task: ACT for the rope, DP for the T-block | The other policies and the toy task remain to run |
 | The splat rasterizer has a non-commercial license from Inria and MPII | Use this stage for research only. A product needs another rasterizer |
-| The splat centres follow the springs, but the splats do not turn | A strongly bent rope can look slightly wrong ([notebook 71](../../interactive_math/real2sim2real/71_splats_follow_the_springs.py)) |
+| The splat centres follow the springs, but the splats do not turn | A strongly bent rope can look slightly wrong |
 
-### 6.4 Learn the theory
-
-| Notebook | Idea |
-|---|---|
-| [70 Spring-mass soft body](../../interactive_math/real2sim2real/70_spring_mass_soft_body.py) | A rope as small masses and springs |
-| [71 Splats follow the springs](../../interactive_math/real2sim2real/71_splats_follow_the_springs.py) | How the picture bends with the physics |
-| [72 Sim-real rank agreement](../../interactive_math/real2sim2real/72_sim_real_rank_agreement.py) | When you may trust a simulator to pick a policy |
-
-### 6.5 Sources
+### 6.4 Sources
 
 | Source | License |
 |---|---|

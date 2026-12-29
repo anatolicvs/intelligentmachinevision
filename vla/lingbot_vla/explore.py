@@ -241,7 +241,7 @@ def _():
     import marimo as mo
     from wigglystuff import ObservablePlot, TangleLatex
 
-    # One color for each role (interactive_math/AUTHORING.md).
+    # One color for each role.
     STATE = {"light": "#246bce", "dark": "#75a7ff"}
     UNCERTAINTY = {"light": "#b45b1b", "dark": "#ffad66"}
     DATA = {"light": "#147a68", "dark": "#5ed5bd"}

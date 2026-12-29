@@ -55,7 +55,7 @@ The Digital Twins page adds that a scene with an asset in it proves nothing abou
 |---|---|
 | Environment | `newton`: pxr 26.8, Newton 1.8.0, Warp 1.19.0 and MuJoCo 3.17.0 in one interpreter. `check.py` itself runs in `pora`. |
 | Working directory | The repository root |
-| Private copy of the NVIDIA pages | Not needed. Only `check.py cite` and `check.py copycheck` read it. |
+| Local copy of the NVIDIA pages | Not needed. Only `check.py cite` and `check.py copycheck` read it. |
 | GPU | Not needed. The tests marked `gpu` run in `slurms/physical_ai_gpu.sh`. |
 | Background | [Lesson 00](../lesson00_setup/README.md): the device pin and the kernel cache. Python and NumPy. |
 

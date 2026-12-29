@@ -64,8 +64,6 @@ Keep the usual TD error small.
 \end{aligned}
 ```
 
-Drag the numbers in [`interactive_math/rl/10_offline_rl.py`](../../interactive_math/rl/10_offline_rl.py).
-
 | Variant | Term | Guarantee (S55) | Code |
 |---|---|---|---|
 | CQL-v1 | Only push down $`\log\sum_a e^{Q}`$ | Every $`Q(s,a)`$ is a lower bound. "Can be too conservative!" | `algorithms.py` `project_qvalues_cql(variant="v1")`, the notebook default (C10) |

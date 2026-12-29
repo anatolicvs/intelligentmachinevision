@@ -20,10 +20,10 @@ ASSETS = HERE / "assets"
 def pipeline():
     return ff.Figure(
         slug="mlsysbook-pipeline",
-        title="The mlsysbook lesson from the book repository to the notebooks",
+        title="The mlsysbook lesson from the book repository to the result tables",
         desc=("The pinned book repository gives TinyTorch and MLSys·im. A CPU job exports and tests TinyTorch and times "
               "a small policy; a GPU job measures roofline, memory, quantization, serving and AllReduce. Both write "
-              "results files. A check copies their numbers into the six notebooks."),
+              "results files. report.py writes their numbers into the tables of the README."),
         stages=(
             ff.Stage("book", ("Book repository",), "input", "book", "pinned commit", col=0, row=0),
             ff.Stage("tiny", ("TinyTorch",), "step", "network", "20 modules, MIT", col=1, row=0),
@@ -32,13 +32,12 @@ def pipeline():
             ff.Stage("sim", ("MLSys·im",), "step", "chart", "datasheets, Apache-2.0", col=1, row=1),
             ff.Stage("gpu", ("GPU job",), "step", "gear", "five measurements", gpu=True, col=2, row=1),
             ff.Stage("res_gpu", ("results/",), "data", "doc", "roofline, serving", col=3, row=1),
-            ff.Stage("check", ("Constants check",), "guard", "shield", "notebook_constants", col=4, row=0),
-            ff.Stage("nb", ("Six notebooks",), "step", "exercise", "interactive_math/mlsys", col=5, row=0),
+            ff.Stage("tables", ("README tables",), "target", "doc", "report.py", col=4, row=0),
         ),
         edges=(
             ff.Edge("book", "tiny"), ff.Edge("tiny", "cpu"), ff.Edge("cpu", "res_cpu"),
             ff.Edge("book", "sim", bend="src"), ff.Edge("sim", "gpu"), ff.Edge("gpu", "res_gpu"),
-            ff.Edge("res_cpu", "check"), ff.Edge("res_gpu", "check"), ff.Edge("check", "nb"),
+            ff.Edge("res_cpu", "tables"), ff.Edge("res_gpu", "tables"),
         ),
         groups=(ff.Group(("cpu", "gpu"), "Slurm jobs"),),
         gpu_legend="runs on a GPU",

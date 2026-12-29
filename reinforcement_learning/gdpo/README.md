@@ -26,7 +26,6 @@ A big exam with large marks then cannot drown a small exam. The cost: the size o
 | GSM8K result | The training curves are within 0.033 of the upstream figure. GDPO ends higher on the integer (+0.020) and format (+0.009) rewards. On the test set (greedy), GRPO and GDPO do not differ: correctness 0.725 and 0.723, base 0.567 (section 10.2) |
 | Live notebook | [`explore.py`](explore.py), marimo: drag the rewards of 4 rollouts and see both advantages |
 | Trained models | [`anatolicvs/qwen2.5-1.5b-gsm8k-grpo-gdpo`](https://huggingface.co/anatolicvs/qwen2.5-1.5b-gsm8k-grpo-gdpo/tree/dadeeea85e89b571dcca1f108b184ed1424b7164) on Hugging Face: folders `grpo/` and `gdpo/`, the final weights of job 26183138 (section 5, "Use the trained models") |
-| Course notebook | [`interactive_math/post_training/09_gdpo_multi_reward.py`](../../interactive_math/post_training/09_gdpo_multi_reward.py): collapse, effective weight $`w_k / s_k`$, live GRPO and GDPO training, the gate of Eq. 8 |
 
 ### 1.2 Quick reference
 
@@ -104,7 +103,7 @@ Three facts follow from the equations. The tests check each one.
 | Item | Value |
 |---|---|
 | CPU parts | The pixi environment `pora` of the repository: numpy, scipy, matplotlib, torch (for one test), pytest |
-| Notebook | The `interactive_math` environment: marimo, wigglystuff ([`interactive_math/AUTHORING.md`](../../interactive_math/AUTHORING.md)) |
+| Notebook | marimo 0.26.0 through `uv`. The header of [`explore.py`](explore.py) names its packages, and `--sandbox` installs them |
 | GPU part | 1, 2, 4 or 8 GPUs with 40 GB or more. A uv environment from [`env/uv.lock`](env/uv.lock) with 219 packages. Main pins: CPython 3.11, torch 2.6.0, vLLM `0.8.5.post1`, transformers 4.52.3, DeepSpeed 0.16.8. [`install_gsm8k_env.sh`](install_gsm8k_env.sh) builds it under `$IMV_DATA/gdpo` |
 | Upstream source | `third_party/GDPO` at commit `4ad86b4`. The install script copies it with `git archive` |
 | Model and data | `Qwen/Qwen2.5-1.5B-Instruct` revision `989aa79` (Apache-2.0); `openai/gsm8k` config `main`, revision `740312a` (MIT), 7,473 train and 1,319 test questions. Both are public, not gated |
@@ -121,9 +120,8 @@ pixi run --frozen -e pora python -m gdpo.collapse
 pixi run --frozen -e pora python -m gdpo.experiment --workers 8
 cd ..
 
-# the notebook (interactive_math environment)
-IM=${IMV_DATA:-$HOME/imv_data}/interactive_math
-$IM/venv/bin/marimo edit reinforcement_learning/gdpo/explore.py
+# the notebook
+pixi exec uv tool run marimo@0.26.0 edit --sandbox reinforcement_learning/gdpo/explore.py
 
 # GPU: install one time, then a smoke run, then the full run
 bash reinforcement_learning/gdpo/install_gsm8k_env.sh
@@ -434,7 +432,6 @@ The three facts apply to GRPO and GDPO in the same way. We keep them: the task i
 | Tests | `pixi run --frozen -e pora python -m pytest -q reinforcement_learning/gdpo` | 77 passed, about 17 s |
 | Figure 3 | `python -m gdpo.collapse` | 59 of 59 points equal; the decoded points equal `PAPER_FIGURE3` (`--decode`) |
 | Arm experiment | `python -m gdpo.experiment --workers 8` | 480 runs, 66 s. Deterministic: the same seeds give the same file |
-| Notebook | `interactive_math/check.py --drag reinforcement_learning/gdpo/explore.py` | 7 times PASS: script, lint, 5 tests, structure, labels, prose, 13 of 13 drags |
 | GPU smoke | `sbatch --export=ALL,MODE=smoke slurms/gdpo_gsm8k.sh` | Job 26181208: all 6 stages exit 0 in 11 min 23 s |
 | GPU full | `sbatch slurms/gdpo_gsm8k.sh` | Job 26183138: all 6 stages exit 0 in 4 h 41 min; 233 steps for each method |
 | GPU evaluation B | `MODE=eval FROM_JOB=26183138 EXTRA_STOP='<\|endoftext\|>' SAMPLES=16 SEED_CHECK=1 sbatch slurms/gdpo_gsm8k.sh` | Job 26188241: all 5 stages exit 0 in 7 min 17 s on 2 x H100 NVL |

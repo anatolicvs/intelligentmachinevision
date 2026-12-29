@@ -64,10 +64,3 @@ The likely cause is the jaw geometry: the two jaws meet at an angle. A wide ball
 
 The motion is a script with fixed waypoints. Contact in MuJoCo is a soft model.
 The apple shape and its skin are our own approximations.
-
-## The book cover
-
-[`interactive_math/assets/cover.jpg`](../../interactive_math/assets/cover.jpg) shows this picture on a book.
-The same scene fills the format of the cover: the arm stands in the center, and the light is a little brighter.
-The scripts are in [`interactive_math/assets/cover/`](../../interactive_math/assets/cover/).
-The letters are Barlow and Barlow Condensed by The Barlow Project Authors, with the SIL Open Font License 1.1.

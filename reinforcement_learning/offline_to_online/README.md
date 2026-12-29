@@ -6,8 +6,6 @@ A policy first learns from a fixed offline dataset for 500k updates.
 Then the policy acts in MuJoCo for 100k online steps.
 At step 500k, the data distribution shifts from offline demonstrations to online rollouts.
 This shift causes a sharp drop in success rate, called the unlearning dip.
-The notebook [`interactive_math/rl/13_offline_to_online.py`](../../interactive_math/rl/13_offline_to_online.py) derives the unlearning dip, the chunk backup and best-of-N selection in exact small models.
-
 The 112 policies of Part III are on the Hugging Face Hub: [`anatolicvs/ogbench-offline-to-online`](https://huggingface.co/anatolicvs/ogbench-offline-to-online). The notebook [`../kaggle/offline_to_online_ogbench_hub.ipynb`](../kaggle/offline_to_online_ogbench_hub.ipynb) evaluates them.
 
 This lesson compares eight offline-to-online methods on three OGBench MuJoCo tasks.

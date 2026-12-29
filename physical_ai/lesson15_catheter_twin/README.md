@@ -48,7 +48,7 @@ The phantom is our own: analytic shapes, no patient data.
 |---|---|
 | Environment | `pai`: scikit-image, trimesh, pxr 26.8, Newton 1.8.0 and Warp 1.19.0 in one interpreter. Install it once with `pixi install --frozen -e pai` (needs internet). |
 | Working directory | The repository root |
-| Private copy of the NVIDIA pages | Not needed. Only `check.py cite` and `check.py copycheck` read it. |
+| Local copy of the NVIDIA pages | Not needed. Only `check.py cite` and `check.py copycheck` read it. |
 | Data | None to download. `run.py` writes the stage to `$IMV_DATA/physical_ai/lesson15/phantom.usda` (default `~/imv_data`). |
 | GPU | Not needed. The test marked `gpu` runs in `slurms/physical_ai_gpu.sh`. |
 | Background | [Lesson 07](../lesson07_sensors/README.md) (rays). Matrices, cross products. |
@@ -98,8 +98,6 @@ The affine turns a voxel index into millimetres. Its columns are the index axes,
 \\ \textcolor{#168874}{\mathbf{i}} &\quad \textcolor{#168874}{\textbf{voxel index}\text{: (i, j, k)}}
 \end{aligned}
 ```
-
-Drag the entries of a matrix and watch the sign of its determinant in [`interactive_math/foundations/01_linear_maps.py`](../../interactive_math/foundations/01_linear_maps.py).
 
 **Analogy.** A seating chart. Seat numbers belong to sections, and the hall plan says where each seat stands.
 

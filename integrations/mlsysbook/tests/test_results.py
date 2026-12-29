@@ -1,4 +1,4 @@
-"""Checks of the results files and of the measured numbers that the notebooks hold.
+"""Checks of the results files.
 
 Each test skips when its results file does not exist yet (a fresh clone, or before the cluster jobs ran).
 """
@@ -8,8 +8,7 @@ import pathlib
 
 import pytest
 
-from integrations.mlsysbook import models, notebook_constants
-
+from integrations.mlsysbook import models
 RES = pathlib.Path(__file__).resolve().parents[1] / "results"
 
 
@@ -19,23 +18,6 @@ def load(name):
         pytest.skip(f"{name} not written yet")
     return json.loads(p.read_text())
 
-
-@pytest.mark.parametrize("nb", sorted(notebook_constants.TABLE))
-def test_notebook_numbers_equal_the_results(nb):
-    path = notebook_constants.NB / nb
-    if not path.exists():
-        pytest.skip(f"{nb} not written")
-    src = path.read_text()
-    checked = 0
-    for func, build in notebook_constants.TABLE[nb].items():
-        try:
-            want = build(RES)
-        except FileNotFoundError:
-            continue
-        assert notebook_constants.current_value(src, func) == want, f"{nb}:{func} differs; run notebook_constants --write"
-        checked += 1
-    if not checked:
-        pytest.skip("no results file for this notebook yet")
 
 
 def test_roofline_points_stay_under_the_measured_roofline():

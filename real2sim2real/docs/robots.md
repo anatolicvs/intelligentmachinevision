@@ -124,7 +124,7 @@ A learned controller turns the walking command into leg and waist targets (`robo
 | Training | PPO of MuJoCo Playground, 600 million steps, arms and fingers follow random targets, random hand load 0 to 0.5 kg |
 | Command range | Forward -0.5 to 0.8 m/s, sideways 0.3 m/s, turn 0.8 rad/s, 20 % standing |
 | Result | 4 seeds, 0 falls each; selected seed: walking error 0.056 m/s, turn error 0.027 rad/s (`results/g1_loco.json`) |
-| Pushes | 12 directions, 1.0 to 3.5 m/s, 2,880 pushes for each seed while walking. The selected seed 3 survives 71 %, seed 2 survives 77 % (`robots/g1_loco/push_test.py`, `results/g1_loco_push.json`; [how to choose a seed](../../interactive_math/learning/06_choosing_a_policy.py)) |
+| Pushes | 12 directions, 1.0 to 3.5 m/s, 2,880 pushes for each seed while walking. The selected seed 3 survives 71 %, seed 2 survives 77 % (`robots/g1_loco/push_test.py`, `results/g1_loco_push.json`) |
 | Pushes with a force | 0.05 s on the torso, 12 directions, 5 moments of the gait cycle, arms still. Strongest push before a fall while walking: 568, 581, 628 and 571 N for seeds 0 to 3. While standing: 652, 633, 642 and 642 N (`results/g1_loco_push_force.json`) |
 
 The evaluation runs the same model in CPU MuJoCo without pushes or noise. It makes no claim about a real robot.

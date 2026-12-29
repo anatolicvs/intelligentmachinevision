@@ -179,7 +179,7 @@ $PY -m integrations.mlflow_tracking.track sync --root "$IMV_DATA/rp1/runs/logs/r
 
 A new version appears only when a weight file changes. A corrected model card on the Hub gives a new commit but the same version.
 
-`track.py catalog` registers all models of [`models.toml`](../../interactive_math/content/models.toml) and moves the alias `published` to the weights of today. These versions have no link to a run, because the catalog does not name the run.
+`track.py catalog FILE.toml` registers each `[[model]]` block of a TOML file. A block has the keys `repo`, `title` and `text`. The command moves the alias `published` to the weights of today. These versions have no link to a run, because the catalog does not name the run.
 
 ### Add tracking to a new training
 
@@ -279,7 +279,7 @@ For weights that are in no repository, it names the training script.
 | `sync --root DIR --experiment NAME` | The same for event files in another folder |
 | `register --run RUN --repo REPO [--path DIR] [--data DATASET] [--alias NAME] [--best METRIC]` | A model version that points to the run. `--best` moves the alias `best` here when this metric of the run is higher |
 | `rerun RUN METRIC [--set NAME=VALUE]` | The job of the run again, then the metric of the old and the new runs |
-| `catalog` | One entry for each published model |
+| `catalog FILE.toml` | One entry for each published model of the file |
 | `versions [NAME]` | Versions with their download command |
 
 | Variable | Default | Content |

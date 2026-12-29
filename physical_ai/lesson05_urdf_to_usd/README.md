@@ -52,7 +52,7 @@ The SAGE page lists conversion errors from CAD to URDF to USD as one source of t
 |---|---|
 | Environment | `newton`: pxr 26.8, Newton 1.8.0, SciPy and trimesh in one interpreter. `check.py` itself runs in `pora`. |
 | Working directory | The repository root |
-| Private copy of the NVIDIA pages | Not needed. Only `check.py cite` and `check.py copycheck` read it. |
+| Local copy of the NVIDIA pages | Not needed. Only `check.py cite` and `check.py copycheck` read it. |
 | Assets | The submodule `third_party/turtlebot3-lime-isaac-sim` for the Lime test. Newton ships the cartpole. |
 | Background | [Lesson 04](../lesson04_drop_test/README.md): rigid bodies and colliders. Quaternions as in [`mobile_robotics/sheet01_transforms`](../../mobile_robotics/sheet01_transforms/README.md). |
 

@@ -1,7 +1,7 @@
 """Tests of the frame of physical_ai/ (ours): course.py, conftest.py and check.py.
 
 A fake course in a temporary folder holds copies of the frame files, two fake lessons and, for some tests, a fake
-private copy, a data file and an extra interpreter. check.py runs there in a child process with this interpreter
+local copy, a data file and an extra interpreter. check.py runs there in a child process with this interpreter
 (lesson environment "current"). The unit tests at the end call course.py directly.
 Run: pixi run --frozen -e pora python -m pytest -q physical_ai/tests
 """
@@ -161,7 +161,7 @@ def check(root: pathlib.Path, *args: str, env: dict | None = None) -> tuple[int,
 
 
 def resources(root: pathlib.Path) -> dict:
-    """Give the fake lessons every resource: private copy, data file and the extra interpreter."""
+    """Give the fake lessons every resource: local copy, data file and the extra interpreter."""
     add_mirror(root)
     data = root / "data" / "physical_ai" / "lesson98"
     data.mkdir(parents=True, exist_ok=True)
@@ -247,7 +247,7 @@ def test_status_lists_the_open_functions(fake):
 def test_cite_checks_page_section_facts_and_url(tmp_path):
     root = make_course(tmp_path / "repo")
     code, out, _ = check(root, "cite", "--lesson", "98")
-    assert code == 0 and "SKIP" in out                                   # no private copy: skip
+    assert code == 0 and "SKIP" in out                                   # no local copy: skip
     assert check(root, "cite", "--strict", "--lesson", "98")[0] == 1
     add_mirror(root)
     code, out, _ = check(root, "cite", "--lesson", "98")

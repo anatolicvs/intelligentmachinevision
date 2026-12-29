@@ -381,11 +381,11 @@ def _private_names() -> tuple[str, ...]:
     return tuple(dict.fromkeys(names))
 
 
-# ----------------------------------------------------------------------------------------------- private copy
+# ----------------------------------------------------------------------------------------------- local copy
 
 
 def have_private() -> bool:
-    """True if the private copy of the learning paths is on this machine."""
+    """True if the local copy of the learning paths is on this machine."""
     return MIRROR.is_dir() and any(MIRROR.glob("*/manifest.json"))
 
 
@@ -396,7 +396,7 @@ def path_folder(path: str) -> str:
 
 @functools.lru_cache(maxsize=None)
 def manifest(path: str) -> dict[str, Any]:
-    """manifest.json of one path of the private copy: site, base, mirrored, pages."""
+    """manifest.json of one path of the local copy: site, base, mirrored, pages."""
     file = MIRROR / path_folder(path) / "manifest.json"
     return json.loads(file.read_text(encoding="utf-8"))
 
@@ -415,7 +415,7 @@ def page_path(path: str, page: str) -> pathlib.Path:
 
 
 def page_url(path: str, page: str) -> str:
-    """The public URL of a page. From manifest.json when the private copy exists, else from the URL pattern."""
+    """The public URL of a page. From manifest.json when the local copy exists, else from the URL pattern."""
     if have_private():
         try:
             return page_entry(path, page)["url"]

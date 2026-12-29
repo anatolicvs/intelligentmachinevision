@@ -64,30 +64,3 @@ def test_no_signal_share_by_enumeration():
             assert abs(report.no_signal_share(right, n, size) - same / len(groups)) < 1e-12
 
 
-def test_notebook_08_shows_the_numbers_of_the_summary():
-    # interactive_math/post_training/08_sampling_temperature.py copies the stage temperature, rounded to 3 decimals.
-    import ast
-    import json
-    import pathlib
-
-    repo = pathlib.Path(report.__file__).resolve().parents[2]
-    summary = repo / "reinforcement_learning/post_training/results/summary.json"
-    notebook = repo / "interactive_math/post_training/08_sampling_temperature.py"
-    if not (summary.exists() and notebook.exists()):
-        pytest.skip("results/summary.json or notebook 08 is missing")
-    tree = ast.parse(notebook.read_text())
-    function = next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == "measured_runs")
-    function.decorator_list = []
-    space: dict = {}
-    exec(compile(ast.Module(body=[function], type_ignores=[]), str(notebook), "exec"), space)
-    shown, stored = space["measured_runs"](), json.loads(summary.read_text())["temperature"]
-    assert set(shown) == set(stored)
-    for arm, run in shown.items():
-        truth = stored[arm]
-        assert (run["temperature"], run["penalty"]) == (truth["temperature"], truth["penalty"])
-        assert np.allclose(run["test_accuracy"], truth["test_accuracy"]["values"], atol=5e-4 + 1e-9, rtol=0)
-        for key in ("logprob", "val_accuracy"):
-            table = {row[0]: row[1:] for row in truth[key]}
-            for step, *values in run[key]:
-                assert np.allclose(values, table[step], atol=5e-4 + 1e-9, rtol=0), (arm, key, step)
-        assert [row[0] for row in run["val_accuracy"]] == [row[0] for row in truth["val_accuracy"]]

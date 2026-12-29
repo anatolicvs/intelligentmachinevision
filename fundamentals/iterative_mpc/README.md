@@ -490,8 +490,6 @@ The limits of the QP:
 \end{aligned}
 ```
 
-Change the weights and the horizon of a linear MPC by hand in [`interactive_math/robotics/16_mpc.py`](../../interactive_math/robotics/16_mpc.py).
-
 The controller plans in the ego frame (upstream notebook `2.2`, `utils.py` 79).
 There the measured state is `[0, 0, v, 0]`, and the reference heading starts between -180 and 180 degrees.
 

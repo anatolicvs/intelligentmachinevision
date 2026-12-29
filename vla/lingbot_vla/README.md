@@ -136,7 +136,7 @@ Numbers of the paper carry their table or section. Numbers of a config carry the
 | Need | Value |
 |---|---|
 | Small model, tests | The pixi environment `pora`: NumPy, PyTorch, SciPy, Matplotlib, pytest |
-| Notebook | The interactive_math environment: marimo 0.26.0, wigglystuff 0.6.2, NumPy, SciPy. No PyTorch |
+| Notebook | marimo 0.26.0 through `uv`. The header of [`explore.py`](explore.py) names its packages, and `--sandbox` installs them. No PyTorch |
 | Real model | A uv environment from [`install_real_model.sh`](install_real_model.sh): CPython 3.12, torch 2.8.0, transformers 4.51.3, flash-attn 2.8.3, lerobot 0.4.2 |
 | GPU | One GPU with 16 GB or more, Ampere or newer (flash-attn). The runs used an L40S: 9,721 MiB at the peak |
 | Disk | 16.8 GB for the checkpoint, 23 MB for the RoboTwin task, 9.6 GB for the environment |
@@ -146,8 +146,8 @@ Numbers of the paper carry their table or section. Numbers of a config carry the
 ```bash
 # tests of the lesson (pora environment)
 PYTHONNOUSERSITE=1 .pixi/envs/pora/bin/python -m pytest -q vla/lingbot_vla
-# the notebook (interactive_math environment)
-marimo edit vla/lingbot_vla/explore.py
+# the notebook
+pixi exec uv tool run marimo@0.26.0 edit --sandbox vla/lingbot_vla/explore.py
 # small model: one call and the numbers of the real model
 python -m vla.lingbot_vla.demo
 # real model: install one time, then submit

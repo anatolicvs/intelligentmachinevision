@@ -5,8 +5,6 @@ PPO adds a critic, a second network that predicts the return of each token.
 GRPO drops the critic and compares each episode with other episodes from the same start.
 This lesson trains `Qwen/Qwen2.5-0.5B-Instruct` on 5 x 5 and 7 x 7 multi-turn grid tasks with both methods.
 The notebook [`llm_agent_rl.ipynb`](llm_agent_rl.ipynb) explains both advantage estimators with sliders and real token outputs.
-The notebook [`interactive_math/rl/14_llm_agent_rl.py`](../../interactive_math/rl/14_llm_agent_rl.py) compares the credit, noise and bias of PPO with a critic and GRPO on an exact walk.
-
 The seed-0 PPO and GRPO models are on the Hub: [`anatolicvs/qwen2.5-0.5b-grid-agent-rl`](https://huggingface.co/anatolicvs/qwen2.5-0.5b-grid-agent-rl). Twelve new seeds with `--deterministic` agree with the table above. The notebook [`../kaggle/grid_agent_ppo_grpo_hub.ipynb`](../kaggle/grid_agent_ppo_grpo_hub.ipynb) runs them.
 
 ## Overview
@@ -70,8 +68,6 @@ L = -\frac{1}{N}\sum_{t} \min\big(\textcolor{#c05192}{\rho_t}\,\textcolor{#16887
 \\ \textcolor{#bd601c}{e^{\Delta_t} - \Delta_t - 1} &\quad \textcolor{#bd601c}{\textbf{KL estimate}\text{: distance from the reference model}}
 \end{aligned}
 ```
-
-Drag the clip range in [`interactive_math/rl/08_ppo_clip.py`](../../interactive_math/rl/08_ppo_clip.py).
 
 Here $`\rho_t = \pi_\theta(a_t\mid s_t)/\pi_{\text{old}}(a_t\mid s_t)`$ and $`\Delta_t = \log\pi_{\text{ref}}(a_t\mid s_t) - \log\pi_\theta(a_t\mid s_t)`$.
 The second term is the $`k_3`$ KL estimator to the reference model. Only the advantage $`A_t`$ differs:
@@ -305,5 +301,4 @@ All 8 runs of `grid7` wrote TensorBoard event logs to `$TENSORBOARD_ROOT/llm_age
 
 Related lessons:
 - Offline actor-critic agents: [`../offline_actor_critic/README.md`](../offline_actor_critic/README.md).
-- Interactive GAE and PPO clip notebooks: [`../../interactive_math/rl/07_gae.py`](../../interactive_math/rl/07_gae.py), [`../../interactive_math/rl/08_ppo_clip.py`](../../interactive_math/rl/08_ppo_clip.py).
 - OpenRLHF reference code: [`../openrlhf/README.md`](../openrlhf/README.md).

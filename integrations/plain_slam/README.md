@@ -60,8 +60,6 @@ What we found (measured, details in the section Verification):
 | [`integrations/ros2/`](../ros2/smoke_test.sh) | Topics, MCAP bags, the pixi environment `ros`. | A C++ package built with colcon, and a bag player that waits for the node. |
 | New here | | Drift as a number (RPE), global consistency as a number (ATE), loop closure that can also break a map. |
 
-Drag the numbers in [`interactive_math/robotics/21_lidar_inertial_odometry.py`](../../interactive_math/robotics/21_lidar_inertial_odometry.py): IMU drift, the information of one scan and the corridor where the scan cannot fix the drift.
-
 ### Quick reference
 
 Run each command from the repository root. Set `IMV_DATA`, the folder for large data, first (for example `export IMV_DATA=~/imv_data`).

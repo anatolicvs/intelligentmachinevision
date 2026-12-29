@@ -52,7 +52,7 @@ The healthcare page drives each joint by hand in the Physics Inspector. Here a t
 |---|---|
 | Environment | `newton`: pxr 26.8, Newton 1.8.0 and MuJoCo 3.17.0 in one interpreter. `check.py` itself runs in `pora`. |
 | Working directory | The repository root |
-| Private copy of the NVIDIA pages | Not needed. Only `check.py cite` and `check.py copycheck` read it. |
+| Local copy of the NVIDIA pages | Not needed. Only `check.py cite` and `check.py copycheck` read it. |
 | Background | [Lesson 05](../lesson05_urdf_to_usd/README.md) for the robot, [lesson 04](../lesson04_drop_test/README.md) for the Euler step. A spring-damper and its eigenvalues. |
 
 ## Quickstart

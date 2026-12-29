@@ -2,7 +2,7 @@
 
 Each function names its source in "Machine Learning Systems" (Janapa Reddi, harvard-edge/cs249r_book at the pinned
 commit, books/vol1 and books/vol2). The text of the book is CC BY-NC-ND 4.0: this file copies no text, only the
-standard formulas, written as own code. The notebooks in interactive_math/mlsys/ hold the same formulas.
+standard formulas, written as own code.
 """
 
 import math

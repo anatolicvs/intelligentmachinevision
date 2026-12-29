@@ -50,7 +50,7 @@ The NVIDIA pages have no open license. This lesson states their ideas in its own
 |---|---|
 | Environment | `pora`. It renders with the NumPy API of the lesson 07 solution and needs no Newton and no pxr. SciPy, scikit-learn and Ultralytics serve as oracles in the same interpreter. |
 | Working directory | The repository root |
-| Private copy of the NVIDIA pages | Not needed. Only `check.py cite` and `check.py copycheck` read it. |
+| Local copy of the NVIDIA pages | Not needed. Only `check.py cite` and `check.py copycheck` read it. |
 | Background | [Lesson 07](../lesson07_sensors/README.md) (ID images). Probability: the normal and the uniform distribution. |
 
 ## Quickstart
@@ -88,8 +88,6 @@ The share of a normal distribution below zero follows from its two parameters.
 \\ \textcolor{#bd601c}{\sigma} &\quad \textcolor{#bd601c}{\textbf{standard deviation}\text{: its spread}}
 \end{aligned}
 ```
-
-Drag the numbers in [`interactive_math/foundations/05_gaussians.py`](../../interactive_math/foundations/05_gaussians.py).
 
 **Analogy.** Shuffle a deck and look at it before the game. A missing ace spoils every hand that follows.
 

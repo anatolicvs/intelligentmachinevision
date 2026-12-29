@@ -216,7 +216,7 @@ def child_env(data: str | os.PathLike, target: str = "solution", gpu: bool = Fal
 
     PYTHONHASHSEED=0: Python changes hash() of text and bytes in each process. A lesson that seeds a random
     generator from hash() then gives other numbers in each run (helpers.reach of lesson 09 does this).
-    IMV_SOURCES points to an empty folder: a notebook reads no private copy of course pages or course data, even on a
+    IMV_SOURCES points to an empty folder: a notebook reads no local copy of course pages or course data, even on a
     machine that has one, so a proof run sees what a Kaggle machine sees.
     """
     data = pathlib.Path(data).resolve()

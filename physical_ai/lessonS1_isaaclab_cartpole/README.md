@@ -55,7 +55,7 @@ The NVIDIA pages have no open license. This lesson states their ideas in its own
 | Isaac Lab venv | `$IMV_DATA/rp1/train_ws/roboparty_train/.venv`: Isaac Lab 3.0.0, Newton 1.6.1, MuJoCo Warp 3.12.0, RSL-RL 5.5.1, 13 GB. Install it once with `bash integrations/rp1/install_upstream_train.sh`. The `oracle` tests use it on the CPU. |
 | GPU | Only for the training: compute capability 8.0 or higher. The Slurm script carries the class marker `default`. |
 | Data | `$IMV_DATA/physical_ai/lessonS1/`: runs, rollouts and the asset layer (276 MB). The Slurm script writes them. The `data` tests read them. |
-| Private copy of the NVIDIA pages | Not needed. Only `run.py --cite` and `check.py copycheck` read it. |
+| Local copy of the NVIDIA pages | Not needed. Only `run.py --cite` and `check.py copycheck` read it. |
 | Working directory | The repository root |
 | Background | Lesson 00 (wheels, the GPU rule); Newton's equations of motion; PPO at the level of `reinforcement_learning/` |
 
@@ -158,8 +158,6 @@ The mass matrix couples the two accelerations; gravity and the cart force drive 
 \\ \textcolor{#7d6cc4}{mgl} &\quad \textcolor{#7d6cc4}{\textbf{gravity torque}\text{: largest with the pole horizontal}}
 \end{aligned}
 ```
-
-Drag the entries of a 2 x 2 matrix and watch its determinant in [`interactive_math/foundations/01_linear_maps.py`](../../interactive_math/foundations/01_linear_maps.py).
 
 **Analogy.** Balance a broom upright on your palm. You can only move your hand, and the broom answers each push of it.
 

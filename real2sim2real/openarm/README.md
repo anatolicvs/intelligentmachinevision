@@ -308,11 +308,6 @@ One setting of the chain matters for a room video:
 |---|---|---|
 | `floor_plane: lowest` of `metric.mono_depth` | The floor is the largest plane, so the stage can take it for the table. In an earlier run the table top landed at 1.39 m (job 26326894) | The lowest plane is the floor; the table top lands at 0.742 m |
 
-### 6.3 Checks
-
-| Check | Command | Expected |
-|---|---|---|
-
 ## 7. Limits
 
 | Limit | Effect |

@@ -3,7 +3,7 @@ id = "lesson13_lerobot_data"
 title = "The SO-101 data contract: LeRobot v3.0 layout, contract, schema diff"
 env = "pai"                       # pyarrow; the data tests need `check.py fetch --lesson 13`
 tier = 2
-markers = ["data", "private"]     # private: two course datasets without a license tag live in the private copy
+markers = ["data", "private"]     # private: two course datasets without a license tag live in the local copy
 budget_tests_s = 120
 
 [forbid]                          # the second reader of the tests

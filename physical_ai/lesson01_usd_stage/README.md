@@ -47,7 +47,7 @@ The NVIDIA pages have no open license. This lesson states their ideas in its own
 |---|---|
 | Environment | `newton` of `pixi.toml`: `usd-core` 26.8 (the module `pxr`), NumPy, Newton 1.8.0. Install it once with `pixi install --frozen -e newton`. |
 | Working directory | The repository root |
-| Private copy of the NVIDIA pages | Not needed. Only `check.py cite` and `check.py copycheck` read it. |
+| Local copy of the NVIDIA pages | Not needed. Only `check.py cite` and `check.py copycheck` read it. |
 | Submodule `third_party/RoboLab` | Optional. Ex 1 and Ex 3 read its scene files. Without it, one test skips. |
 | Background | [Lesson 00](../lesson00_setup/README.md). Python. No USD knowledge. |
 

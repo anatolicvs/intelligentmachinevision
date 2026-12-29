@@ -438,11 +438,11 @@ def part_gpu(p, runs: list[str], figdir: pathlib.Path) -> tuple[dict, dict]:
 
 
 def cite() -> int:
-    """The rule of `check.py cite` for this lesson (check.py lists only lessonNN folders). Needs the private copy."""
+    """The rule of `check.py cite` for this lesson (check.py lists only lessonNN folders). Needs the local copy."""
     import tomllib
     from physical_ai import check
     if not course.have_private():
-        print("[lessonS1] SKIP: no private copy of the NVIDIA pages")
+        print("[lessonS1] SKIP: no local copy of the NVIDIA pages")
         return 1
     readme = (HERE / "README.md").read_text(encoding="utf-8")
     bad = 0
@@ -472,7 +472,7 @@ def cite() -> int:
 
 def main() -> int:
     parser = course.run_parser(__doc__, gpu=True)
-    parser.add_argument("--cite", action="store_true", help="check refs.toml against the private copy and exit")
+    parser.add_argument("--cite", action="store_true", help="check refs.toml against the local copy and exit")
     args = parser.parse_args()
     if args.cite:
         return cite()

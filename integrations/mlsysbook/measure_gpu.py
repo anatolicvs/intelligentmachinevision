@@ -1,4 +1,4 @@
-"""Single-GPU measurements that back the interactive_math/mlsys notebooks.
+"""Single-GPU measurements of the laws of the book.
 
     python -m integrations.mlsysbook.measure_gpu roofline --out results/roofline.json
     python -m integrations.mlsysbook.measure_gpu memory   --out results/train_memory.json

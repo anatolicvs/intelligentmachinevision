@@ -53,7 +53,7 @@ The NVIDIA pages have no open license. This lesson states their ideas in its own
 | Environment | `newton` of `pixi.toml`: NumPy for the tasks; SciPy, `usd-core` 26.8 and MuJoCo 3.17.0 as oracles. Install it once with `pixi install --frozen -e newton`. |
 | Oracle interpreter | Optional: the Isaac Lab 3.0 venv (isaaclab 28.0.0) of [`integrations/rp1/`](../../integrations/rp1/README.md) below `$IMV_DATA`. Without it, 3 tests skip. |
 | Working directory | The repository root |
-| Private copy of the NVIDIA pages | Not needed. Only `check.py cite` and `check.py copycheck` read it. |
+| Local copy of the NVIDIA pages | Not needed. Only `check.py cite` and `check.py copycheck` read it. |
 | Background | [Lesson 01](../lesson01_usd_stage/README.md) (up axes). Matrices and vectors. |
 
 ## Quickstart
@@ -153,8 +153,6 @@ Libraries that read the letters "XYZ" disagree on fixed or moving axes. In SciPy
 \end{aligned}
 ```
 
-Drag the numbers in [`interactive_math/foundations/02_rotations_transforms.py`](../../interactive_math/foundations/02_rotations_transforms.py).
-
 **Analogy.** Directions to a house. "Turn left, then go 100 m" and "go 100 m, then turn left" use the same words. They end at different doors.
 
 **Do.** Fill in `euler_to_matrix(angles_deg, order)` and `camera_axes(R)`.
@@ -211,8 +209,6 @@ A turn in the tool frame keeps the TCP in place. The same turn in the world fram
 \\ \textcolor{#3078db}{T_{\mathrm{world}}} &\quad \textcolor{#3078db}{\textbf{moved pose}\text{: D in the world frame}}
 \end{aligned}
 ```
-
-Drag the numbers in [`interactive_math/foundations/02_rotations_transforms.py`](../../interactive_math/foundations/02_rotations_transforms.py).
 
 A world turn by the angle $`\theta`$ about a unit axis moves a point by a chord.
 

@@ -49,7 +49,7 @@ The NVIDIA pages have no open license. This lesson states their ideas in its own
 |---|---|
 | Environment | `newton`: Newton 1.8.0, MuJoCo 3.17.0, pxr 26.8 and NumPy in one interpreter. Install it once with `pixi install --frozen -e newton` (needs internet). |
 | Working directory | The repository root |
-| Private copy of the NVIDIA pages | Not needed. Only `check.py cite` and `check.py copycheck` read it. |
+| Local copy of the NVIDIA pages | Not needed. Only `check.py cite` and `check.py copycheck` read it. |
 | GPU | Not needed. The test marked `gpu` runs in `slurms/physical_ai_gpu.sh`. |
 | Background | [Lesson 00](../lesson00_setup/README.md) (environments). Vectors, dot products and the pinhole camera. |
 

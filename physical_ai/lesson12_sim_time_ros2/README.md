@@ -52,7 +52,7 @@ The NVIDIA pages have no open license. This lesson states their ideas in its own
 |---|---|
 | Environment | `ros` (ROS 2 Jazzy from RoboStack: rclpy, tf2_ros, rosbag2 with MCAP). `check.py` starts it with `pixi run`. One test also starts `pora`. |
 | Working directory | The repository root |
-| Private copy of the NVIDIA pages | Not needed. Only `check.py cite` and `check.py copycheck` read it. |
+| Local copy of the NVIDIA pages | Not needed. Only `check.py cite` and `check.py copycheck` read it. |
 | Network | Each run draws a ROS domain from 1 to 101 and uses LOCALHOST discovery. Two runs on one machine meet only when they draw the same domain. |
 | Background | [`mobile_robotics/sheet02_locomotion`](../../mobile_robotics/sheet02_locomotion/README.md) (diff drive), lesson 00 (records of runs) |
 
@@ -97,8 +97,6 @@ x' &= x + \textcolor{#3078db}{v}\,\textcolor{#7d6cc4}{\Delta t}\,\frac{\sin(\tex
 \\ \textcolor{#3078db}{\omega} &\quad \textcolor{#3078db}{\textbf{turn rate}\text{: the clamped turn command in rad/s}}
 \end{aligned}
 ```
-
-Drag the numbers in [`interactive_math/robotics/01_differential_drive.py`](../../interactive_math/robotics/01_differential_drive.py).
 
 **Analogy.** A referee with a whistle. The game time runs only on the referee's watch, never on the watches of the players.
 

@@ -1,19 +1,16 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Tile figures of the Stereo_VO integration and of interactive_math/robotics/23_stereo_depth.py (own code).
+"""Tile figures of the Stereo_VO integration (own code).
 
 The figures use shared/flow_figure.py (colored tiles, white icons, dashed groups). Regenerate from the repository root:
 
     python integrations/stereo_vo/figures.py          # writes integrations/stereo_vo/assets/*.svg and *.png
-    python integrations/stereo_vo/figures.py --check  # fails if the SVG text inside notebook 23 is out of date
 
-The PNG needs rsvg-convert (librsvg). Notebook 23 holds the pipeline SVG as a string constant (PIPELINE_SVG),
-because a notebook in the browser reads no files; the test test_notebook_pipeline_svg_is_current compares the two.
+The PNG needs rsvg-convert (librsvg).
 """
 from __future__ import annotations
 
 import argparse
 import pathlib
-import re
 import shutil
 import subprocess
 import sys
@@ -24,7 +21,6 @@ sys.path.insert(0, str(ROOT / "shared"))
 import flow_figure as ff  # noqa: E402
 
 ASSETS = HERE / "assets"
-NOTEBOOK = ROOT / "interactive_math" / "robotics" / "23_stereo_depth.py"
 _LINE = '<g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">'
 
 
@@ -118,24 +114,9 @@ def write(fig: ff.Figure, name: str, scale: float = 2.0) -> pathlib.Path:
     return svg
 
 
-def notebook_svg() -> str:
-    """The pipeline SVG as notebook 23 embeds it: one line, no XML declaration."""
-    text = ff.render(pipeline())
-    text = re.sub(r"<\?xml[^>]*\?>\s*", "", text)
-    # Scale with the notebook column: drop the fixed size of the root element, keep its viewBox.
-    text = re.sub(r"^<svg([^>]*?) width=\"[0-9.]+\" height=\"[0-9.]+\"", r'<svg\1 style="width:100%;height:auto"', text)
-    return " ".join(text.split())
-
-
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--check", action="store_true", help="only compare the SVG of notebook 23 with a fresh one")
     args = ap.parse_args()
-    if args.check:
-        text = NOTEBOOK.read_text(encoding="utf-8")
-        ok = repr(notebook_svg()) in text
-        print("notebook 23 pipeline SVG is", "current" if ok else "OUT OF DATE")
-        raise SystemExit(0 if ok else 1)
     for name, fig in (("pipeline", pipeline()), ("study", study())):
         print(write(fig, name))
 

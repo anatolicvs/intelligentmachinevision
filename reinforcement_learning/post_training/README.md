@@ -13,25 +13,23 @@ The loops of the cookbook then run unchanged on your own GPUs. They need no acco
 | Question | What does each post-training method change in a model, and how do you see it in the log? |
 | Upstream | Submodule [`third_party/post-training-cookbook`](https://github.com/togethercomputer/post-training-cookbook/tree/2c14662349b2487a4f369ee4176f2729a9e989d8), commit `2c14662` (2026-12-15), Apache-2.0 |
 | Concepts | The [post-training documentation](https://docs.together.ai/docs/post-training/overview), read on 2026-12-16 |
-| Ours | The local session, the losses in PyTorch, the runs, the tests and eight interactive notebooks |
+| Ours | The local session, the losses in PyTorch, the runs and the tests |
 | Models | `Qwen/Qwen3.5-2B`, `Qwen/Qwen3.5-0.8B` and its base version, Apache-2.0, pinned in [`pins.py`](pins.py) |
 | Hardware | One node with 4 NVIDIA H200 NVL GPUs and 128 CPU cores. Up to two runs share one GPU. 97 runs in 8 Slurm jobs |
 | Results | [`results/summary.json`](results/summary.json). Each number of this page comes from this file, a test or the log of a named job |
 
 ### The methods
 
-| Method | You have | The model learns | Interactive notebook |
-|---|---|---|---|
-| Supervised fine-tuning (SFT) | Good answers | To write such answers | [The loss mask and next-token cross-entropy](../../interactive_math/post_training/01_sft_masked_cross_entropy.py) |
-| LoRA, the adapter under every method | Little memory | Through two small matrices beside each frozen one | [A low-rank correction of frozen weights](../../interactive_math/post_training/02_lora.py) |
-| Direct preference optimization (DPO) | Pairs: answer A is better than answer B | To raise A relative to B | [The preference margin](../../interactive_math/post_training/03_dpo_preference_margin.py) |
-| Group relative policy optimization (GRPO) | A function that scores an answer | To prefer its own better answers | [The group mean as baseline](../../interactive_math/post_training/04_grpo_group_advantage.py) |
-| Policy losses | Answers of a slightly older model | How far one update may go | [One ratio, six policy losses](../../interactive_math/post_training/05_policy_loss_variants.py) |
-| Distillation | A stronger model | To copy its choices, token by token | [Forward KL, reverse KL and the teacher signal](../../interactive_math/post_training/06_distillation_kl.py) |
-| Multi-turn GRPO | An environment that answers tool calls | To act over several turns | [Episodes and stale policies](../../interactive_math/post_training/07_multi_turn_stale_policies.py) |
-| The sampling temperature, a trap under every GRPO method | Samples at a temperature below 1 | A push toward random text that grows with the length of wrong answers | [A push that comes from the length of the answers](../../interactive_math/post_training/08_sampling_temperature.py) |
-
-The notebooks also run in the browser: <https://intelligentmachinevision.xyz>, area "LLM post-training".
+| Method | You have | The model learns |
+|---|---|---|
+| Supervised fine-tuning (SFT) | Good answers | To write such answers |
+| LoRA, the adapter under every method | Little memory | Through two small matrices beside each frozen one |
+| Direct preference optimization (DPO) | Pairs: answer A is better than answer B | To raise A relative to B |
+| Group relative policy optimization (GRPO) | A function that scores an answer | To prefer its own better answers |
+| Policy losses | Answers of a slightly older model | How far one update may go |
+| Distillation | A stronger model | To copy its choices, token by token |
+| Multi-turn GRPO | An environment that answers tool calls | To act over several turns |
+| The sampling temperature, a trap under every GRPO method | Samples at a temperature below 1 | A push toward random text that grows with the length of wrong answers |
 
 ### Terms
 
@@ -183,7 +181,6 @@ The cookbook samples GRPO answers at temperature 0.7.
 The loss of this lesson takes the log-probabilities of the model itself, at temperature 1.
 The stage temperature trains GRPO on GSM8K with both temperatures, with and without the penalty on long answers.
 Each run: Qwen3.5-2B, 50 steps, learning rate 2e-5, 2 seeds for each arm.
-[Notebook 08](../../interactive_math/post_training/08_sampling_temperature.py) derives the push that this mismatch causes.
 
 | Temperature | Length penalty | Validation accuracy, step 50: mean (seeds) | Test accuracy of each seed | Mean log-probability of a sampled token, step 50: mean (seeds) |
 |---:|---|---|---|---|
@@ -216,7 +213,7 @@ Then it counts the groups of G answers in which all answers get the same reward.
 | 0.7 | 74.0 | 22 | 4 | 79.6 | 62.8 | 48.0 | 34.7 | 9.0 |
 | 1.0 | 65.8 | 2 | 6 | 73.4 | 51.6 | 33.4 | 19.4 | 3.5 |
 
-The formula $`p^G + (1-p)^G`$ of [notebook 04](../../interactive_math/post_training/04_grpo_group_advantage.py) gives every question the same accuracy $`p`$.
+The formula $`p^G + (1-p)^G`$ gives every question the same accuracy $`p`$.
 It predicts 3.5 % at G = 8 and temperature 1.0. The measurement gives 33.4 %.
 Most questions are easy or hard for the model, and few lie between.
 A higher temperature spreads the answers. At 1.0 only 2 of 200 questions are always right; at 0.5, 45 are.
@@ -468,15 +465,14 @@ with local_session.LocalResources("Qwen/Qwen3.5-0.8B", with_generator=True) as r
 
 ### Tests
 
-The 72 tests in [`tests/`](tests) run on a CPU in 152 seconds. A tiny random Qwen3.5 model stands in for the real one.
+The tests in [`tests/`](tests) run on a CPU in about 3 minutes. A tiny random Qwen3.5 model stands in for the real one.
 
 | File | What it checks |
 |---|---|
 | [`tests/test_losses.py`](tests/test_losses.py) | Each policy loss against finite differences and hand-made cases. On fresh samples, every loss gives the advantage |
 | [`tests/test_local_session.py`](tests/test_local_session.py) | The local session: forward pass, micro-batches, custom loss, ratio 1 on fresh samples, weight sync, checkpoints. One step each of DPO, GRPO and distillation |
-| [`tests/test_notebook_math.py`](tests/test_notebook_math.py) | The formulas of the notebooks against `losses.py` and the cookbook |
 | [`tests/test_recipes.py`](tests/test_recipes.py) | A wrong tool call gets an error text |
-| [`tests/test_report.py`](tests/test_report.py) | The t table and the coverage of both intervals. The share of groups without a signal. The numbers of notebook 08 against `results/summary.json` |
+| [`tests/test_report.py`](tests/test_report.py) | The t table and the coverage of both intervals. The share of groups without a signal. |
 
 ### Runs
 

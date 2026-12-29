@@ -19,7 +19,7 @@ Read the tiles from left to right: one frame of twin_vo. The dashed frame is the
 |---|---|
 | What is it? | A stereo visual odometry in C++ for ROS 2. Two calibrated cameras give the motion of the robot in metres, with no GPS and no IMU. A sliding window of 10 frames refines each pose with GTSAM. |
 | What do you learn? | How each stage turns pixels into metres. How to build and run the ROS 2 package without root and without a display. How to score it against exact ground truth. |
-| What do you need first? | The cuVSLAM lesson ([`integrations/cuvslam/`](../cuvslam/README.md)): its drone flights and room loops are the data here. Notebooks 23 to 27 of [`interactive_math/robotics/`](../../interactive_math/robotics/) teach the mathematics of each stage. |
+| What do you need first? | The cuVSLAM lesson ([`integrations/cuvslam/`](../cuvslam/README.md)): its drone flights and room loops are the data here. |
 | How long does it take? | 15 minutes to install and build. The full study takes about one hour on one CPU node. |
 | How do you know it is right? | Every run is scored with the protocol of the cuVSLAM lesson. The same scoring code reproduces the published cuVSLAM numbers to 1e-15 m. An own NumPy copy of the pipeline has tests for each stage. |
 | What does it add to the repository? | An open stereo VO whose every stage you can read, next to the closed cuVSLAM library, on the same frames. |
@@ -69,10 +69,10 @@ Read the figure from left to right. Three trackers read the same stereo frames; 
 
 | Stage | twin_vo | NumPy VO | Why |
 |---|---|---|---|
-| Corners | FAST, threshold 20 | Shi-Tomasi: the smaller eigenvalue of the gradient matrix | No FAST in NumPy; the eigenvalue is the quantity that notebook 24 teaches |
+| Corners | FAST, threshold 20 | Shi-Tomasi: the smaller eigenvalue of the gradient matrix | No FAST in NumPy; the eigenvalue is large only where the image changes in both directions |
 | Minimal sample of RANSAC | 5 points, EPnP (OpenCV `SOLVEPNP_ITERATIVE`) | 3 points with depth in both frames, Kabsch fit in 3D | Three points need fewer samples; each hypothesis is still scored by the 2D reprojection error |
 | Order in a frame | Motion first, then stereo matching | Stereo matching of the tracked features first | The 3-point sample needs the depth of frame k |
-| Old frames of the window | Marginalized into a linear prior (GTSAM) | Dropped; the oldest frame of the window is held fixed | A dense marginal prior costs much more in NumPy; notebook 26 compares both on a linear toy |
+| Old frames of the window | Marginalized into a linear prior (GTSAM) | Dropped; the oldest frame of the window is held fixed | A dense marginal prior costs much more in NumPy |
 
 | File | What it does |
 |---|---|
@@ -96,7 +96,7 @@ Read the figure from left to right. Three trackers read the same stereo frames; 
 | [`run_numpy_vo.py`](run_numpy_vo.py) | The NumPy VO on many sequences | environment |
 | [`evaluate.py`](evaluate.py) | Scores every run with `integrations/cuvslam/track.py` `score()`; writes `results/*.json` | environment |
 | [`report.py`](report.py) | The tables of this README from `results/*.json` | environment |
-| [`figures.py`](figures.py) | The two tile figures, and the SVG text inside notebook 23 | `pora` or any Python with `rsvg-convert` |
+| [`figures.py`](figures.py) | The two tile figures | `pora` or any Python with `rsvg-convert` |
 | [`../../slurms/stereo_vo.sh`](../../slurms/stereo_vo.sh) | All stages as one job on one CPU node | CPU node |
 
 ---
@@ -278,14 +278,14 @@ source integrations/stereo_vo/env.sh
 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python -m pytest -q -p no:cacheprovider integrations/stereo_vo/tests
 ```
 
-It prints `26 passed`. The tests need no compiled program and no GPU. They check these parts:
+It prints `25 passed`. The tests need no compiled program and no GPU. They check these parts:
 
 - Geometry: rotation round trips, back-projection against projection, the stereo Jacobians against central differences.
 - Front end: Lucas-Kanade finds known sub-pixel and large shifts. The round trip drops a changed patch. Stereo matching gives the depth of a plane. Corners keep their spacing.
 - RANSAC: the sample count against the Fischler-Bolles example and a Monte Carlo run; the motion under 30 % gross errors.
 - Window: the Schur solve equals the dense solve, a window converges to the truth, the landmark book-keeping keeps 11 frames.
 - End to end: the NumPy VO tracks a camera in front of a rendered wall to under 1 cm.
-- Tools: the KITTI pose files and the scores of a perfect and a scaled path. Also the SVG text inside notebook 23.
+- Tools: the KITTI pose files and the scores of a perfect and a scaled path.
 
 ### Scoring check
 
@@ -301,7 +301,3 @@ It prints `26 passed`. The tests need no compiled program and no GPU. They check
 
 The deterministic stages (twin_vo offline, the NumPy VO) give the same file in every job. The study folder `$STEREO_VO_WS/runs/study_2026-12-18` links each stage once. So each number of the tables comes from one run.
 
-### Notebooks
-
-Notebooks 23 to 27 of `interactive_math/robotics/` teach the stages. They cover stereo depth, Lucas-Kanade tracking, RANSAC and PnP, the sliding window and the error measures.
-Each one passes the 10 checks of `interactive_math/check.py --drag --wasm`.

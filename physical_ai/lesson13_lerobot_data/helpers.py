@@ -41,7 +41,7 @@ SO101_CONTRACT = {
 }
 
 # The five course datasets of S2R "Datasets and Models" and S2R 04, plus real_2 (the 5 real episodes of
-# sim_and_real) and lerobot/pusht. Open: in $IMV_DATA. Private: no license tag, in the private copy (fetch.py).
+# sim_and_real) and lerobot/pusht. Open: in $IMV_DATA. Private: no license tag, in the local copy (fetch.py).
 COURSE = ["rack_left", "sim_and_real", "real_50", "augment_02", "cosmos_70"]
 PRIVATE = {"rack_left", "sim_and_real"}
 

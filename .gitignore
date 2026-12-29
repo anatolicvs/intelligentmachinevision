@@ -52,8 +52,6 @@ __marimo__/
 
 # verl writes its file logger output into the current folder when VERL_FILE_LOGGER_PATH is unset.
 /verl_gsm8k/
-# interactive_math/check.py --wasm writes the notebook pages here.
-interactive_math/pages/
 # A film straight from a phone can hold the place where it was taken.
 real2sim2real/assets/*.mov
 real2sim2real/assets/*.MOV

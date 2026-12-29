@@ -299,8 +299,6 @@ This formula turns a body velocity into two wheel speeds. Each `/cmd_vel` messag
 \end{aligned}
 ```
 
-Drag the numbers in [`interactive_math/robotics/01_differential_drive.py`](../../interactive_math/robotics/01_differential_drive.py).
-
 **Analogy (ours).** A rowing boat has two oars. Pull both and it goes straight.
 Pull the right oar harder and the boat turns left.
 
@@ -320,8 +318,6 @@ This formula gives the length and the turn of one small move.
 \\ \textcolor{#7d6cc4}{b} &\quad \textcolor{#7d6cc4}{\textbf{wheel base}\text{: turns a length difference into an angle}}
 \end{aligned}
 ```
-
-Drag the numbers in [`interactive_math/robotics/03_odometry_motion_model.py`](../../interactive_math/robotics/03_odometry_motion_model.py).
 
 `integrate` in [`diffdrive.py`](diffdrive.py) moves the pose along the circle arc of these two numbers.
 The numbers `r`, `b` and the largest wheel speed of 8.063 rad/s come from the URDF. Upstream types them in `isaac/common/lime.py:9-11`.
@@ -402,8 +398,6 @@ This formula gives the elbow angle from the distance and the height. The wrist a
 \\ \textcolor{#3078db}{q_5} &\quad \textcolor{#3078db}{\textbf{wrist angle}\text{: makes the gripper point down}}
 \end{aligned}
 ```
-
-Drag the numbers of a two-link arm in [`interactive_math/robotics/02_arm_kinematics.py`](../../interactive_math/robotics/02_arm_kinematics.py).
 
 `top_down_ik` in [`arm.py`](arm.py) follows upstream `scripts/mission.py:52-71`. The wrist is 0.1625 m above the gripper point.
 The function returns no angles when the point is out of reach or a joint limit is in the way.
@@ -532,8 +526,6 @@ Recall is the share of true wall faces that the map has. Both rules are from ups
 - `locate` in [`perception.py`](perception.py) takes the pixels of an object from the simulator. This tests the geometry, not a detector.
 - The maps use known poses. SLAM must also find the poses: [`integrations/plain_slam/README.md`](../plain_slam/README.md) and [`fundamentals/landmark_slam/README.md`](../../fundamentals/landmark_slam/README.md).
 - The lidar here has no noise, and all beams of a scan leave at the same moment.
-- Drag the numbers of a grid map in [`interactive_math/robotics/09_occupancy_grid.py`](../../interactive_math/robotics/09_occupancy_grid.py).
-
 ## 11. Stage 6: navigation
 
 Navigation answers one question many times each second: which wheel command brings me nearer to the goal?

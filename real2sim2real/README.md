@@ -125,7 +125,6 @@ print(dispatch.run(scene, "export.mujoco_urdf"))    # writes scene.xml again and
 | [Weights, data, browser playground](docs/hub.md) | What is on the Hugging Face Hub |
 | [Viewer and Isaac Sim](docs/viewer_and_isaac_sim.md) | Look at a splat, export to USD |
 | [Add your own tool](docs/add_a_tool.md) | One function and one entry in `plugins.yaml` |
-| [Learn the theory](docs/theory.md) | Interactive chapters with a formula to drag |
 
 | Lesson in its own folder | |
 |---|---|

@@ -3,7 +3,7 @@
 Oracles: the generator of the synthetic dataset (helpers.scripted_episode with the same seed), pyarrow.dataset as a
 second reader, the meta/stats.json files that LeRobot wrote, the metadata of the downloaded course datasets, and
 the camera maps of the course pages S2R 10 and S2R 11.
-Data: `check.py fetch --lesson 13`. Two datasets have no license tag; they live in the private copy (marker private).
+Data: `check.py fetch --lesson 13`. Two datasets have no license tag; they live in the local copy (marker private).
 """
 
 import json

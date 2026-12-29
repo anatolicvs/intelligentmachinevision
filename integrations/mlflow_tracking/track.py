@@ -5,7 +5,7 @@
     $PY -m integrations.mlflow_tracking.track status                        # live runs in the terminal, no server
     $PY -m integrations.mlflow_tracking.track sync [--match TEXT] [--watch 60]
     $PY -m integrations.mlflow_tracking.track sync --root DIR --experiment NAME   # event files in another folder
-    $PY -m integrations.mlflow_tracking.track catalog                       # published models -> model registry
+    $PY -m integrations.mlflow_tracking.track catalog FILE.toml             # published models -> model registry
     $PY -m integrations.mlflow_tracking.track register --run RUN --repo OWNER/NAME [--path seed0] [--data OWNER/DATA]
     $PY -m integrations.mlflow_tracking.track versions [NAME]
     $PY -m integrations.mlflow_tracking.track rerun RUN METRIC [--set NAME=VALUE]   # the same job again, both results side by side
@@ -45,7 +45,6 @@ import urllib.error
 import urllib.request
 
 REPO = pathlib.Path(__file__).resolve().parents[2]
-CATALOG = REPO / "interactive_math" / "content" / "models.toml"
 DATA = pathlib.Path(os.environ.get("IMV_DATA", pathlib.Path.home() / "imv_data"))
 TB_ROOT = pathlib.Path(os.environ.get("TENSORBOARD_ROOT", DATA / "tensorboard"))
 HOME = pathlib.Path(os.environ.get("IMV_MLFLOW", DATA / "mlflow"))
@@ -381,9 +380,9 @@ def add_version(client, repo: str, commit: str, files: dict[str, str], *, path: 
     return v, True
 
 
-def catalog(client) -> int:
-    """One registry entry for each published model of the catalog. The alias `published` marks the commit of today."""
-    models = tomllib.loads(CATALOG.read_text())["model"]
+def catalog(client, file: pathlib.Path) -> int:
+    """One registry entry for each [[model]] of the file. The alias `published` marks the commit of today."""
+    models = tomllib.loads(file.read_text())["model"]
 
     def fetch(m):
         try:
@@ -489,7 +488,8 @@ def main() -> int:
     for q in (s, y):
         q.add_argument("--root", type=pathlib.Path, default=TB_ROOT)
         q.add_argument("--match", default="", help="only folders whose path contains this text")
-    sub.add_parser("catalog", help="published models to the registry")
+    c = sub.add_parser("catalog", help="published models to the registry")
+    c.add_argument("file", type=pathlib.Path, help="TOML file with one [[model]] block (repo, title, text) for each model")
     r = sub.add_parser("register", help="link a run with a Hub commit")
     r.add_argument("--run", required=True, help="event folder, for example real2sim2real/NAME")
     r.add_argument("--repo", required=True)
@@ -518,7 +518,7 @@ def main() -> int:
             time.sleep(a.watch)
             known = sync(client, a.root, a.match, a.experiment, a.workers, known, a.watch)
     elif a.cmd == "catalog":
-        return 1 if catalog(client) else 0
+        return 1 if catalog(client, a.file) else 0
     elif a.cmd == "register":
         register(client, a.run, a.repo, a.revision, a.path, a.data, a.alias, a.best)
     elif a.cmd == "rerun":

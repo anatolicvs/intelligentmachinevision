@@ -263,8 +263,6 @@ This one rule makes the cache exact: the prefix result does not depend on the no
 ```
 
 Source: [`pi0.py:228`](https://github.com/Physical-Intelligence/openpi/blob/215abfb217dbac7d5f1273282331b9b1866c0479/src/openpi/models/pi0.py#L228) and [`pi0.py:271`](https://github.com/Physical-Intelligence/openpi/blob/215abfb217dbac7d5f1273282331b9b1866c0479/src/openpi/models/pi0.py#L271).
-Drag the numbers of one Euler step in [`interactive_math/learning/03_diffusion_flow.py`](../../interactive_math/learning/03_diffusion_flow.py).
-
 **Do.**
 
 ```bash

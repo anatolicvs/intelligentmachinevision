@@ -52,7 +52,7 @@ State: `done` when `check.py run --solution --strict` reports `DONE`. The Verifi
 | `lessonNN_topic/refs.toml` | The cited NVIDIA pages: path, page, section, short facts, public URL |
 | `lessonNN_topic/fetch.py` | Optional: downloads into `$IMV_DATA/physical_ai/lessonNN/`, standard library only |
 | `lessonNN_topic/tests/test_lessonNN*.py` | The tests. A unique file name for each lesson. |
-| [`course.py`](course.py) | Paths, lesson metadata, the module loader, the private copy, devices, interpreters, `write_results` |
+| [`course.py`](course.py) | Paths, lesson metadata, the module loader, the local copy, devices, interpreters, `write_results` |
 | [`conftest.py`](conftest.py) | The fixtures `mod`, `lesson` and `rng`, the markers, strict mode, the report `OPEN` |
 | [`check.py`](check.py) | `status`, `run`, `show`, `figures`, `cite`, `copycheck`, `audit`, `fetch`, `env` |
 | [`common/plots.py`](common/plots.py) | Role colors, `save`, `gif`, `frame_of` |
@@ -86,7 +86,7 @@ resolved_gravity = ["pxr.UsdPhysics"]
 ```toml
 # refs.toml: one entry for each cited page
 [[ref]]
-path = "getting-started-with-newton"        # a folder of the private copy, or a code such as "NEW"
+path = "getting-started-with-newton"        # a folder of the local copy, or a code such as "NEW"
 page = "getting-started/setup"
 section = "Tested Versions"                 # a heading of the page
 facts = ["1.5.x", "12.8"]                   # short facts (8 words or fewer) that occur on the page
@@ -105,8 +105,8 @@ url = "https://docs.nvidia.com/learning/physical-ai/getting-started-with-newton/
 | `slow` | Nothing; the test takes more than 60 s | runs; `--quick` leaves it out | runs |
 
 In strict mode every other skip fails too. So `DONE` in strict mode means that every declared test ran.
-A public reader without the private copy or the data gets skips, and still reaches `DONE`.
-Keep cited facts in `refs.toml` and in constants: only `cite` and `copycheck` need the private copy.
+A public reader without the local copy or the data gets skips, and still reaches `DONE`.
+Keep cited facts in `refs.toml` and in constants: only `cite` and `copycheck` need the local copy.
 
 ### `results.json`
 
@@ -153,7 +153,7 @@ Work order for one lesson:
 
 | Name | Signature | Contract |
 |---|---|---|
-| `ROOT`, `REPO`, `MIRROR` | paths | `physical_ai/`, the repository root, the private copy |
+| `ROOT`, `REPO`, `MIRROR` | paths | `physical_ai/`, the repository root, the local copy |
 | `load` | `load(lesson, target=None) -> module` | `exercise.py` or `solution.py` of a lesson (number, folder name or path). Any lesson may load another: `load("05", "solution")`. |
 | `sibling` | `sibling(lesson, name) -> module` | Another module of the same lesson, for example `helpers` |
 | `target_name` | `target_name(target=None) -> str` | The argument, else `PAI_TARGET`, else `"solution"` |
@@ -167,7 +167,7 @@ Work order for one lesson:
 | `data_root`, `data_dir` | `data_dir(lesson=None) -> Path` | `$IMV_DATA/physical_ai/[lessonNN/]` |
 | `strict` | `strict() -> bool` | `PAI_STRICT=1` |
 | `seed` | `seed(text) -> int` | CRC-32 of a text: the seed of the `rng` fixture |
-| `have_private`, `page_path`, `page_url`, `page_entry` | `page_url(path, page) -> str` | The private copy; the public URL from `manifest.json`, else from the URL pattern |
+| `have_private`, `page_path`, `page_url`, `page_entry` | `page_url(path, page) -> str` | The local copy; the public URL from `manifest.json`, else from the URL pattern |
 | `cuda_devices`, `have_gpu` | `have_gpu(min_cc=(8, 0)) -> bool` | Visible CUDA devices from `nvidia-smi`; `CUDA_VISIBLE_DEVICES=""` hides them |
 | `interpreter` | `interpreter(env, *, install=False, nested=False) -> list or None` | The command that starts Python in an environment |
 | `child_env`, `run_python`, `run_json` | `run_json(env, code, *, gpu=False, ...) -> object` | A child process with `PYTHONNOUSERSITE=1`; without `gpu=True` it sees no GPU |
@@ -192,7 +192,7 @@ Work order for one lesson:
 | `show NN [function]` | Prints our solution of a lesson or of one function |
 | `figures [--lesson NN] [--target T] [--quick] [--gpu]` | Runs `run.py`, lists the new files and checks `results.json` |
 | `cite [--lesson NN] [--strict]` | Each `refs.toml` page exists, each fact occurs on it, each section is a heading, the README gives the URL |
-| `copycheck [--lesson NN] [--words 12] [--chars 50] [FILE ...]` | Shared runs of words and equal code lines with the private copy |
+| `copycheck [--lesson NN] [--words 12] [--chars 50] [FILE ...]` | Shared runs of words and equal code lines with the local copy |
 | `audit [--lesson NN]` | `lesson.toml`, `results.json`, the keys that the README names, links, notebook state, meta labels |
 | `fetch [--lesson NN]` | Runs `fetch.py` of each lesson |
 | `env [--envs a,b]` | The versions in each lesson environment and the CUDA devices |

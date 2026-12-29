@@ -105,9 +105,7 @@ Each number of this lesson comes from a file in [`results/`](results/), from a t
 | Use | How | Where in this repository |
 |---|---|---|
 | Hand paths from human videos | Pixel track + depth + camera pose gives a 3D path (Task 9) | [`integrations/video_to_data/README.md`](../video_to_data/README.md): its 4D hand stage uses ViPE |
-| Graph SLAM | The BA of ViPE is a pose graph with depth and focal length | [`mobile_robotics/lecture16_graph_slam/README.md`](../../mobile_robotics/lecture16_graph_slam/README.md), [`interactive_math/robotics/11_pose_graph.py`](../../interactive_math/robotics/11_pose_graph.py) |
-| Alignment of two paths | ATE and the shuttle test use the best rigid fit | [`interactive_math/robotics/12_icp_procrustes.py`](../../interactive_math/robotics/12_icp_procrustes.py) |
-| Least squares | Gauss-Newton with damping solves the BA | [`interactive_math/foundations/07_least_squares.py`](../../interactive_math/foundations/07_least_squares.py) |
+| Graph SLAM | The BA of ViPE is a pose graph with depth and focal length | [`mobile_robotics/lecture16_graph_slam/README.md`](../../mobile_robotics/lecture16_graph_slam/README.md) |
 | Training data for world models | NVIDIA annotated about 96 M frames with ViPE (paper, abstract and Section 5) | The paper |
 | Long videos | MetricTrail, in the same submodule, streams a metric map with a local BA | [`perception/metrictrail_lab.py`](../../perception/metrictrail_lab.py) |
 
@@ -915,9 +913,6 @@ What you learn here, as questions with the measured answer:
 | How do you fill 4 GPUs with a job that waits for its start? | Measure the peak memory of one run. Then start 8 runs on each GPU: 1.94 to 20.5 runs each minute, 91.7 % GPU use |
 | What changes between the MuJoCo and the OpenCV camera? | A turn of 180° about x: `diag(1, -1, -1)`. The principal point moves by half a pixel. Depth is along the axis in both. Tests in [`test_vipe_drone.py`](tests/test_vipe_drone.py) |
 
-The notebook [`interactive_math/robotics/22_focal_from_motion.py`](../../interactive_math/robotics/22_focal_from_motion.py) lets you drag the turn, the move and the focal guess.
-It derives why a move fits every focal length, and why a forward path then grows with the focal guess.
-
 **Teach back.** A drone flies straight forward for 10 m. ViPE starts from a focal length 20 % too long. Say what happens to the focal length, to the depth and to the path.
 Expected answer: a move along the axis does not fix the focal length, so it drifts. Here it collapsed in most forward runs (median -89 % and -98 %).
 MoGe-2 then gets a wrong field of view, so the depth and the size of the path are wrong too.
@@ -964,7 +959,6 @@ The plain and textured scenes differ in texture and in the mirror floor. So a sc
 | Real ViPE, one more setting | The same script with `SETTINGS=dense_robotmask` and `EARLIER_RUNS` | Slurm 26173690, one A100-SXM4-40GB, 137.5 s, exit 0 |
 | Build of the upstream environment | `uv sync --frozen --python 3.12` in the pixi tool environment | Exit 0; it builds the CUDA extension |
 | Ground-truth test on drone videos | `sbatch slurms/vipe_drone.sh` | Slurm 26188281, 4 H200 NVL, 1525 s, 480 runs exit 0, `results/drone_vipe.json` |
-| Notebook of Task 11 | `$IMV_DATA/interactive_math/venv/bin/python interactive_math/check.py --drag --wasm interactive_math/robotics/22_focal_from_motion.py` | 8 times PASS |
 
 ### Paper against code
 

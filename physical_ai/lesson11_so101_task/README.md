@@ -57,7 +57,7 @@ The NVIDIA pages have no open license. This lesson states their ideas in its own
 | Environment | `pora` (MuJoCo 4.0.1, NumPy, SciPy). Install it once with `pixi install --frozen -e pora`. |
 | Model | `third_party/mujoco_menagerie/robotstudio_so101/` (a git submodule of this repository) |
 | Working directory | The repository root |
-| Private copy of the NVIDIA pages | Not needed. Only `check.py cite` and `check.py copycheck` read it. |
+| Local copy of the NVIDIA pages | Not needed. Only `check.py cite` and `check.py copycheck` read it. |
 | Background | [Lesson 10](../lesson10_rl_environment/README.md): the order of one control step |
 
 ## Quickstart

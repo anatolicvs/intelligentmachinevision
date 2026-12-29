@@ -48,8 +48,6 @@ FastSLAM guesses the path with particles. Each particle then maps each landmark 
 \end{aligned}
 ```
 
-Drag the numbers in [`interactive_math/robotics/10_slam_landmarks.py`](../../interactive_math/robotics/10_slam_landmarks.py).
-
 Source of the equation: L14 p12-p13 and p18. The course credits the factorization to Murphy (1999).
 
 **The answer of this lesson, measured.** 
@@ -139,8 +137,6 @@ NEES and NIS test whether a filter knows the size of its own error. Each one com
 \\ \textcolor{#bd601c}{S^{-1}} &\quad \textcolor{#bd601c}{\textbf{inverse innovation covariance}\text{: divides by the spread that the filter predicts}}
 \end{aligned}
 ```
-
-Drag the numbers in [`interactive_math/foundations/05_gaussians.py`](../../interactive_math/foundations/05_gaussians.py).
 
 **Noise names.** The course uses both letters for both jobs. This lesson names noise by its role.
 
@@ -338,8 +334,6 @@ The noise is larger for larger motions (L06 p24):
 \end{aligned}
 ```
 
-Drag the numbers in [`interactive_math/robotics/03_odometry_motion_model.py`](../../interactive_math/robotics/03_odometry_motion_model.py).
-
 $`\varepsilon(b)`$ is a zero-mean normal sample with standard deviation $`b`$ (L06 p22: the sum of 12 uniforms on $`(-b, b)`$, halved).
 Thrun's book uses the same letters for variances. The sheet 09 solution uses standard deviations (sheet09sol p2), as this lesson does.
 
@@ -384,8 +378,6 @@ A new landmark starts at the point where the reading says (Alg. p2 lines 7-9):
 \end{aligned}
 ```
 
-Drag the numbers in [`interactive_math/robotics/07_ekf_linearization.py`](../../interactive_math/robotics/07_ekf_linearization.py).
-
 A known landmark gets the usual EKF update (Alg. p4 lines 12-17).
 The weight is the probability of the reading under the particle's map (line 18):
 
@@ -404,8 +396,6 @@ The weight is the probability of the reading under the particle's map (line 18):
 \\ \textcolor{#bd601c}{z - \hat z} &\quad \textcolor{#bd601c}{\textbf{innovation}\text{: the reading minus the expected reading}}
 \end{aligned}
 ```
-
-Drag the numbers in [`interactive_math/robotics/08_particle_filter.py`](../../interactive_math/robotics/08_particle_filter.py).
 
 A new landmark multiplies the weight by a constant $`p_0`$ (line 10). Ours: the code keeps $`\log w`$, so a product of many small numbers does not underflow.
 
@@ -446,8 +436,6 @@ A particle with weight $`w`$ gets $`\lfloor N w \rfloor`$ or $`\lceil N w \rceil
 \end{aligned}
 ```
 
-Drag the numbers in [`interactive_math/robotics/08_particle_filter.py`](../../interactive_math/robotics/08_particle_filter.py).
-
 L15 p33-p35 adds a rule: resample only when $`n_{eff}`$ falls below $`N/2`$.
 $`n_{eff}`$ is $`N`$ for equal weights and 1 when one particle has all the weight.
 
@@ -463,8 +451,6 @@ $`n_{eff}`$ is $`N`$ for equal weights and 1 when one particle has all the weigh
 \\ \textcolor{#7d6cc4}{N/2} &\quad \textcolor{#7d6cc4}{\textbf{threshold}\text{: resample only when }n_{eff}\text{ falls below it}}
 \end{aligned}
 ```
-
-Drag the numbers in [`interactive_math/robotics/08_particle_filter.py`](../../interactive_math/robotics/08_particle_filter.py).
 
 **Analogy.** A comb with N evenly spaced teeth, dropped once on a ruler of weights. Multinomial resampling instead throws N darts one by one.
 

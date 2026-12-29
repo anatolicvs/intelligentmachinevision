@@ -57,7 +57,7 @@ The NVIDIA pages have no open license. This lesson states their ideas in its own
 |---|---|
 | Environment | `newton` of `pixi.toml`: `usd-core` 26.8 (the module `pxr`). Install it once with `pixi install --frozen -e newton`. |
 | Working directory | The repository root |
-| Private copy of the NVIDIA pages | Not needed. Only `check.py cite` and `check.py copycheck` read it. |
+| Local copy of the NVIDIA pages | Not needed. Only `check.py cite` and `check.py copycheck` read it. |
 | Background | [Lesson 01](../lesson01_usd_stage/README.md): stages, layers and references. This lesson loads its solution for `read_metrics`. |
 
 ## Quickstart

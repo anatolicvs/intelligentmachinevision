@@ -132,7 +132,7 @@ def fetch(name: str) -> bool:
                 "date": dt.date.today().isoformat(), "tree_sha256": digest,
                 "files": {p: {"sha256": h, "bytes": sizes[p]} for p, h in sorted(files.items())}}
     (out / "MANIFEST.json").write_text(json.dumps(manifest, indent=1) + "\n", encoding="utf-8")
-    where = "$IMV_DATA/physical_ai/lesson13" if DATASETS[name][3] else "private copy"
+    where = "$IMV_DATA/physical_ai/lesson13" if DATASETS[name][3] else "local copy"
     print(f"  {name:13} {len(files):3d} files, {sum(sizes.values()) / 1e6:6.2f} MB, {where}, tree {digest[:12]}"
           + ("" if pinned else "  (not pinned yet)"))
     return True

@@ -5,7 +5,6 @@
 This folder runs the code of the book *Machine Learning Systems* (V. Janapa Reddi, Harvard,
 [harvard-edge/cs249r_book](https://github.com/harvard-edge/cs249r_book)) on Slurm nodes.
 It also measures the book's quantitative laws on real GPUs.
-The six notebooks in [`interactive_math/mlsys/`](../../interactive_math/mlsys/01_iron_law_roofline.py) teach the laws and show these measurements.
 
 The book repository has several parts with different licenses. This folder uses two of them as code:
 
@@ -17,14 +16,14 @@ The book repository has several parts with different licenses. This folder uses 
 
 Two Slurm jobs do the work. A CPU job exports TinyTorch, runs its test suite and its milestones, and times a small policy.
 A GPU job measures five laws on one node with two or more GPUs.
-They are the roofline, training memory, quantization error, serving queues and the ring AllReduce. Every number in the notebooks comes from a results file of these jobs.
+They are the roofline, training memory, quantization error, serving queues and the ring AllReduce. Every number comes from a results file of these jobs.
 
 ## Core Architecture
 
-![Tile chart: the book repository feeds TinyTorch and MLSys·im, a CPU job and a GPU job write results files, a check copies the numbers into six notebooks](assets/pipeline.png)
+![Tile chart: the book repository feeds TinyTorch and MLSys·im, a CPU job and a GPU job write results files, and report.py writes the tables of this page](assets/pipeline.png)
 
 Read the chart from left to right. Orange is where the work starts, and yellow tiles run today.
-Green tiles hold results, and the dark tile is a check that every update passes. The badge marks the job that needs a GPU.
+Green tiles hold results. The badge marks the job that needs a GPU.
 
 | File | Role |
 |---|---|
@@ -32,24 +31,22 @@ Green tiles hold results, and the dark tile is a check that every update passes.
 | [`slurm_cpu.sh`](slurm_cpu.sh) | CPU job: TinyTorch export, test suite, milestones, MLSys·im tests, CPU latency |
 | [`slurm_gpu.sh`](slurm_gpu.sh) | GPU job: four measurements (in parallel on four GPUs, else one after the other), then AllReduce on all GPUs |
 | [`slurm_quant.sh`](slurm_quant.sh) | GPU job: the quantization run with one training seed on each GPU |
-| [`slurm_followup.sh`](slurm_followup.sh) | CPU job after the GPU job: notebook numbers, README tables, tests, notebook checks |
 | [`report.py`](report.py) | The result tables of this README |
 | [`models.py`](models.py) | The book's formulas as tested functions (NumPy only) |
 | [`measure_gpu.py`](measure_gpu.py) | `roofline`, `memory`, `quant`, `serving` |
 | [`measure_allreduce.py`](measure_allreduce.py) | NCCL AllReduce sweep and data-parallel weak scaling |
 | [`tinytorch_checks.py`](tinytorch_checks.py) | TinyTorch against `models.py`; latency of a policy MLP on one CPU thread |
 | [`suite_report.py`](suite_report.py), [`summarize.py`](summarize.py) | JUnit files to `results/tinytorch_suite.json`; MLSys·im datasheets and `results/summary.json` |
-| [`notebook_constants.py`](notebook_constants.py) | Writes the measured numbers into the notebooks, or checks them |
 | [`figures.py`](figures.py) | The tile chart above |
 
-| Book law | Book source (volume, chapter, section) | Measured by | Notebook |
-|---|---|---|---|
-| Iron Law, roofline, ridge point | v1 ch 1 "Iron Law of ML Systems"; v1 ch 11 "The roofline model" | `measure_gpu.py roofline` | `01_iron_law_roofline.py` |
-| 16 bytes per Adam parameter, activations, checkpointing | v1 ch 8 "Optimizers and their memory", "Backpropagation and activation memory" | `measure_gpu.py memory` | `02_training_memory.py` |
-| Scale, zero point, rounding error, granularity | v1 ch 10 "Quantization methods" | `measure_gpu.py quant`, `tinytorch_checks.py` | `03_quantization.py` |
-| Ring and tree AllReduce, scaling efficiency | v2 ch 5 "Ring AllReduce", "Tree AllReduce"; v2 ch 6 | `measure_allreduce.py` | `04_allreduce_data_parallel.py` |
-| Batch service time, M/G/1 wait, Little's law | v1 ch 13 "Queuing Theory"; v2 ch 10 "Batching physics" | `measure_gpu.py serving` | `05_serving_queues.py` |
-| Loop budget, bandwidth floor, duty-cycle power | v1 ch 12, ch 13 "The decode floor"; v2 ch 11 | `tinytorch_checks.py`, MLSys·im datasheets | `06_edge_budget.py` |
+| Book law | Book source (volume, chapter, section) | Measured by |
+|---|---|---|
+| Iron Law, roofline, ridge point | v1 ch 1 "Iron Law of ML Systems"; v1 ch 11 "The roofline model" | `measure_gpu.py roofline` |
+| 16 bytes per Adam parameter, activations, checkpointing | v1 ch 8 "Optimizers and their memory", "Backpropagation and activation memory" | `measure_gpu.py memory` |
+| Scale, zero point, rounding error, granularity | v1 ch 10 "Quantization methods" | `measure_gpu.py quant`, `tinytorch_checks.py` |
+| Ring and tree AllReduce, scaling efficiency | v2 ch 5 "Ring AllReduce", "Tree AllReduce"; v2 ch 6 | `measure_allreduce.py` |
+| Batch service time, M/G/1 wait, Little's law | v1 ch 13 "Queuing Theory"; v2 ch 10 "Batching physics" | `measure_gpu.py serving` |
+| Loop budget, bandwidth floor, duty-cycle power | v1 ch 12, ch 13 "The decode floor"; v2 ch 11 | `tinytorch_checks.py`, MLSys·im datasheets |
 
 ## Prerequisites
 
@@ -100,16 +97,7 @@ Run each step from the repository root.
    sbatch integrations/mlsysbook/slurm_quant.sh
    ```
 
-5. Copy the new numbers into the notebooks and check them:
-
-   ```bash
-   PY=${IMV_DATA:-$HOME/imv_data}/mlsysbook/venv/bin/python
-   PYTHONNOUSERSITE=1 $PY -m integrations.mlsysbook.notebook_constants --write
-   IM=${IMV_DATA:-$HOME/imv_data}/interactive_math
-   $IM/venv/bin/python interactive_math/check.py --drag --wasm interactive_math/mlsys/
-   ```
-
-6. Look at the training curves of the quantization run:
+5. Look at the training curves of the quantization run:
 
    ```bash
    ${IMV_DATA:-$HOME/imv_data}/mlsysbook/venv/bin/tensorboard --logdir "${TENSORBOARD_ROOT:-${IMV_DATA:-$HOME/imv_data}/tensorboard}/mlsysbook"
@@ -137,7 +125,6 @@ bash integrations/mlflow_tracking/serve.sh    # curves in the browser; stays ope
 | `python -m integrations.mlsysbook.measure_gpu serving --out F` | $T(b)$ of a policy MLP and the transformer; real-time queues with Poisson arrivals | `--rhos`, `--batch-loads`, `--requests` |
 | `python -m integrations.mlsysbook.measure_allreduce --out F` | NCCL sweep 1 KiB to 1 GiB, default and `NCCL_ALGO=Ring`; DDP weak scaling on 1, 2, 4 GPUs | `--width`, `--layers`, `--batch` |
 | `python -m integrations.mlsysbook.tinytorch_checks --out F` | TinyTorch quantizer and profiler against `models.py`; CPU latency | `--calls` |
-| `python -m integrations.mlsysbook.notebook_constants --check` | exit status 1 if a notebook number differs from the results | `--write`, `--only` |
 
 Each results file starts with a `meta` block. It holds the job id, the node pseudonym, the GPU,
 the Python, PyTorch and CUDA versions, and the submodule commit.
@@ -149,8 +136,7 @@ the Python, PyTorch and CUDA versions, and the submodule commit.
 | Check | Command | Result |
 |---|---|---|
 | Formulas against independent computations (15 tests: ring schedule, M/M/1 and M/D/1 simulations, Little's law, rounding error) | `pytest integrations/mlsysbook/tests/test_models.py` | 15 passed |
-| Results files and notebook numbers | `pytest integrations/mlsysbook/tests/test_results.py` | skips a check until its results file exists |
-| Notebooks (10 checks each) | `interactive_math/check.py --drag --wasm interactive_math/mlsys/` | see the notebooks |
+| Results files | `pytest integrations/mlsysbook/tests/test_results.py` | skips a check until its results file exists |
 
 ### TinyTorch and MLSys·im on a CPU node
 

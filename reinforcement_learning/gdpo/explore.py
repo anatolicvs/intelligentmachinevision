@@ -136,7 +136,7 @@ def scale_curves(w_effort, ks):
 
 @app.function
 def recall_cards():
-    """Questions for the recall deck."""
+    """Questions and answers to repeat on a later day."""
     return [
         ("What does GRPO normalize when there are several rewards?",
          "The sum of the rewards, once per group: (sum - group mean) / group std (Eq. 1 and Eq. 2)."),

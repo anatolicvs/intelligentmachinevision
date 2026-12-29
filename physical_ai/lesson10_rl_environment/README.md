@@ -52,7 +52,7 @@ The NVIDIA pages have no open license. This lesson states their ideas in its own
 |---|---|
 | Environment | `pora` (NumPy, MuJoCo 4.0.1, torch on the CPU). Install it once with `pixi install --frozen -e pora`. |
 | Working directory | The repository root |
-| Private copy of the NVIDIA pages | Not needed. Only `check.py cite` and `check.py copycheck` read it. |
+| Local copy of the NVIDIA pages | Not needed. Only `check.py cite` and `check.py copycheck` read it. |
 | Isaac Lab interpreter | Optional. Three `oracle` tests run Isaac Lab and rsl_rl code in the venv of [`integrations/rp1/`](../../integrations/rp1/README.md). Without it they skip. |
 | Background | [Lesson 00](../lesson00_setup/README.md). Discounted returns and the actor-critic loop of `reinforcement_learning/`. |
 

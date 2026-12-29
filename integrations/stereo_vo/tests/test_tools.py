@@ -65,12 +65,6 @@ def test_calib_yaml_has_the_rig():
     assert "fx: 240.000000000" in text and "stereo_baseline: 0.075000000" in text and "pnp_only_ransac_px: 0.5" in text
 
 
-def test_notebook_pipeline_svg_is_current():
-    # The notebook holds the tile figure as text (no file reads in the browser): it must match a fresh render.
-    proc = subprocess.run([sys.executable, str(HERE / "figures.py"), "--check"], capture_output=True, text=True)
-    assert proc.returncode == 0, proc.stdout + proc.stderr
-
-
 def test_results_files_hold_no_host_names():
     for f in (HERE / "results").glob("*.json"):
         text = f.read_text()

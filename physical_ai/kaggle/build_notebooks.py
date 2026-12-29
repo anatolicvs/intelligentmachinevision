@@ -195,7 +195,7 @@ LIMITS = {
             "A Kaggle T4 has 7.5."),
     "isaaclab": ("The Isaac Lab oracle of lessons 03, 09 and 10",
                  "It needs a second interpreter with Isaac Lab 3.0. Those tests skip here."),
-    "private": ("The `private` tests", "They read a private copy of the NVIDIA pages. The pages have no open license."),
+    "private": ("The `private` tests", "They read a local copy of the NVIDIA pages. The pages have no open license."),
     "nolicense": ("Two SO-101 datasets of lesson 13", "They have no license tag. The notebook does not download them."),
     "github": ("The download of lesson 14", "It calls the GitHub API two times without a token. "
                "GitHub limits such calls for each address."),

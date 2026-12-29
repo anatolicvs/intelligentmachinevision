@@ -54,7 +54,7 @@ The NVIDIA pages have no open license. This lesson states their ideas in its own
 | Data | `pixi run --frozen -e pora python physical_ai/check.py fetch --lesson 13` on a machine with internet |
 | Open datasets | `lerobot/pusht` (MIT) and four `sreetz-nv` datasets with Apache-2.0: in `$IMV_DATA/physical_ai/lesson13/` |
 | Datasets without a license tag | `so101_teleop_vials_rack_left` and `..._sim_and_real`: in `$PAI_PRIVATE_DATA/lesson13/`, else in `$IMV_SOURCES/physical_ai_data/lesson13/` (tests marked `private`) |
-| Private copy of the NVIDIA pages | The marker `private` needs it, so the 4 tests of the two datasets above need it too. `check.py cite` and `check.py copycheck` read it. |
+| Local copy of the NVIDIA pages | The marker `private` needs it, so the 4 tests of the two datasets above need it too. `check.py cite` and `check.py copycheck` read it. |
 | Background | Lesson 12 (a recording repeats a run), [`vla/tutorials/04_groot_dataset_and_tail_padding.py`](../../vla/tutorials/04_groot_dataset_and_tail_padding.py) (the action encodings of GR00T) |
 
 ## Quickstart

@@ -257,8 +257,6 @@ Three recipes make them. Sum 12 uniforms (L06 p22). Use the Box-Muller formula (
 \end{aligned}
 ```
 
-Drag the numbers in [`interactive_math/foundations/06_sampling_monte_carlo.py`](../../interactive_math/foundations/06_sampling_monte_carlo.py).
-
 Each $`\text{rand}(-b, b)`$ has variance $`b^2/3`$. Twelve of them, times $`1/4`$, give variance $`b^2`$. So $`b`$ is the standard deviation.
 The rejection box $`[-5\sigma, 5\sigma] \times [0, f(0)]`$ of solution 04 accepts $`\text{erf}(5/\sqrt2)\sqrt{2\pi}/10 = 0.2507`$ of the darts.
 
@@ -328,8 +326,6 @@ x' = x + \textcolor{#168874}{\hat\delta_{trans}}\cos(\textcolor{#3078db}{\theta}
 \\ \textcolor{#168874}{\hat\delta_{rot2}} &\quad \textcolor{#168874}{\textbf{noisy second turn}\text{: the turn after the drive}}
 \end{aligned}
 ```
-
-Drag the numbers in [`interactive_math/robotics/03_odometry_motion_model.py`](../../interactive_math/robotics/03_odometry_motion_model.py).
 
 The subscript of $`\varepsilon`$ is a standard deviation (L06 p15), not a variance as in some books.
 The density form (L06 p16) returns $`p_1 p_2 p_3`$, one normal density per part.
@@ -461,8 +457,6 @@ p_{LF}(z_k) = \textcolor{#c05192}{z_{hit}}\,\mathcal N(\textcolor{#bd601c}{d_k};
 \end{aligned}
 ```
 
-Drag the numbers in [`interactive_math/robotics/04_beam_sensor_model.py`](../../interactive_math/robotics/04_beam_sensor_model.py).
-
 Each $`\eta`$ makes its part integrate to 1 on $`[0, z_{max}]`$. Test `test_the_beam_model_is_a_probability_distribution` checks the sum.
 L07 p9 writes $`b`$ for the variance of $`P_{hit}`$. L06 p15 writes $`b`$ for a standard deviation. Our code uses $`\sigma`$ for standard deviations only.
 
@@ -545,8 +539,6 @@ n_{eff} = 1/\sum_i \textcolor{#c05192}{w_i}^2, \qquad n_{eff} \lt \textcolor{#7d
 \end{aligned}
 ```
 
-Drag the numbers in [`interactive_math/robotics/08_particle_filter.py`](../../interactive_math/robotics/08_particle_filter.py).
-
 Ours: the exact variance of $`N_i`$ for each scheme ([`resampling.py:110`](resampling.py)), with $`f_i = N w_i - \lfloor N w_i \rfloor`$:
 
 | Scheme | $`\text{Var}(N_i)`$ | Why |
@@ -596,8 +588,6 @@ Add random particles if someone can carry the robot away.
 \\ \textcolor{#168874}{p(z_t \mid x_t^{(i)}, m)} &\quad \textcolor{#168874}{\textbf{scan likelihood}\text{: how well particle }i\text{ explains scan }t}
 \end{aligned}
 ```
-
-Drag the numbers in [`interactive_math/robotics/08_particle_filter.py`](../../interactive_math/robotics/08_particle_filter.py).
 
 Augmented MCL (Thrun, Burgard, Fox 2005, Table 8.3; idea on L09 p66): $`w_{slow} \mathrel{+}= \alpha_{slow}(\bar w - w_{slow})`$, $`w_{fast} \mathrel{+}= \alpha_{fast}(\bar w - w_{fast})`$.
 Each particle becomes a random pose with chance $`\max(0, 1 - w_{fast}/w_{slow})`$.

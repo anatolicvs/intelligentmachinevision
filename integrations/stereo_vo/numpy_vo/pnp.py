@@ -6,8 +6,7 @@ at most 100 iterations, confidence 0.999, an inlier when the reprojection error 
 (OpenCV 4.12 calib3d/src/solvepnp.cpp:255-267, ptsetreg.cpp:55-75 and 93). Then Levenberg-Marquardt on the inliers.
 
 This file keeps the same scoring, threshold, confidence and cap, but takes a smaller minimal sample:
-three matches that have a stereo depth in both frames give a 3D-3D fit (Kabsch with SVD, as in
-interactive_math/robotics/12_icp_procrustes.py). Each hypothesis is still scored by the 2D reprojection error
+three matches that have a stereo depth in both frames give a 3D-3D fit (Kabsch with SVD). Each hypothesis is still scored by the 2D reprojection error
 in the current left image. The refinement is Levenberg-Marquardt on the reprojection error of all inliers.
 """
 from __future__ import annotations

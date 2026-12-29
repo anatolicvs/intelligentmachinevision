@@ -52,9 +52,9 @@ The NVIDIA pages have no open license. This lesson states their ideas in its own
 |---|---|
 | Environment | `pora` (MuJoCo 4.0.1, NumPy, SciPy). `check.py` starts it with `pixi run`. |
 | Data | `pixi run --frozen -e pora python physical_ai/check.py fetch --lesson 14` on a machine with internet, 79.8 MB (key `logs.megabytes`) |
-| Private copy of the NVIDIA pages | Not needed. Only `check.py cite` and `check.py copycheck` read it. |
+| Local copy of the NVIDIA pages | Not needed. Only `check.py cite` and `check.py copycheck` read it. |
 | GPU | Not needed |
-| Background | [`third_party/SIM2REAL.md`](../../third_party/SIM2REAL.md) sections 5 and 6 (calibration and SysID of the SO-101), [`interactive_math/foundations/07_least_squares.py`](../../interactive_math/foundations/07_least_squares.py), lesson 13 (a dataset needs a contract) |
+| Background | [`third_party/SIM2REAL.md`](../../third_party/SIM2REAL.md) sections 5 and 6 (calibration and SysID of the SO-101), lesson 13 (a dataset needs a contract) |
 
 ## Quickstart
 
@@ -136,7 +136,6 @@ q_{k+1} = q_k + \textcolor{#c05192}{\alpha}\,\big(\textcolor{#168874}{u_{k-d}} +
 ```
 
 For a fixed dead time $`d`$ the model is linear in $`\alpha`$ and $`\alpha s`$. So ordinary least squares fits it.
-Drag the numbers of a least-squares fit in [`interactive_math/foundations/07_least_squares.py`](../../interactive_math/foundations/07_least_squares.py).
 The Actuator Modeling page fits a neural network to commands and joint histories. This model is its smallest form.
 
 **Analogy.** Tuning a piano string: one screw for the pitch, and the sound fits the score.

@@ -124,8 +124,6 @@ u(t) = \textcolor{#c05192}{k_p}\, \textcolor{#bd601c}{e(t)} + \textcolor{#c05192
 \end{aligned}
 ```
 
-Drag the numbers in [`interactive_math/robotics/14_pid_control.py`](../../interactive_math/robotics/14_pid_control.py).
-
 | Term | Looks at | Effect | Too large |
 |---|---|---|---|
 | P, $`k_p e`$ | The error now. | Pushes toward the reference. | Oscillation. It amplifies sensor noise. |
@@ -264,8 +262,6 @@ The code replaces a speed below 0.01 m/s with 0.01 m/s. This guard is ours, not 
 \end{aligned}
 ```
 
-Drag the numbers in [`interactive_math/robotics/15_lqr.py`](../../interactive_math/robotics/15_lqr.py).
-
 Repeat the step until $`P`$ stops changing. The result is one constant gain $`K`$ for all time.
 
 **Code.** One step of the recursion is two lines: [`lqr.py`](lqr.py), function `riccati_step`.
@@ -302,8 +298,6 @@ A = \textcolor{#7d6cc4}{I} + \textcolor{#7d6cc4}{\Delta t} \textcolor{#7d6cc4}{\
 \\ \textcolor{#7d6cc4}{\tfrac{\partial f}{\partial u}} &\quad \textcolor{#7d6cc4}{\textbf{input Jacobian}\text{: slope of the model in the force}}
 \end{aligned}
 ```
-
-Drag the numbers in [`interactive_math/foundations/03_derivatives_jacobians.py`](../../interactive_math/foundations/03_derivatives_jacobians.py).
 
 ![LQR cart-pole](figures/02_lqr_cartpole.png)
 
@@ -411,8 +405,6 @@ Step 3 is the feedback: each new solve starts from a new measurement.
 \\ \textcolor{#7d6cc4}{r_N} &\quad \textcolor{#7d6cc4}{\textbf{terminal limit}\text{: }r_N = 0\text{ forces }x_N = 0}
 \end{aligned}
 ```
-
-Drag the numbers in [`interactive_math/robotics/16_mpc.py`](../../interactive_math/robotics/16_mpc.py).
 
 **Code.** [`mpc.py`](mpc.py): `solve_mpc` solves one problem with `cvxpy`. `run_mpc` is the loop.
 

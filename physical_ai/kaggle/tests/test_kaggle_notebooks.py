@@ -214,7 +214,7 @@ def test_child_env_hides_the_gpu_and_the_user_site(tmp_path):
     assert env["CUDA_VISIBLE_DEVICES"] == "" and env["PYTHONNOUSERSITE"] == "1" and env["PAI_STRICT"] == "0"
     assert env["IMV_DATA"] == str(tmp_path.resolve()) and "PIXI_ENVIRONMENT_NAME" not in env
     assert env["PYTHONHASHSEED"] == "0"          # lesson 09 seeds a generator from hash(): fixed here
-    assert not pathlib.Path(env["IMV_SOURCES"]).exists()      # no private copy of course pages or data, as on Kaggle
+    assert not pathlib.Path(env["IMV_SOURCES"]).exists()      # no local copy of course pages or data, as on Kaggle
 
 
 def test_the_harness_uses_the_standard_library_only():

@@ -268,7 +268,7 @@ The proof runs of 2026-12-16 used an Intel Xeon Silver 4114. So the table shows 
 | Isaac Lab oracle of lessons 03, 09 and 10 | It needs the Isaac Lab 3.0 environment of `integrations/rp1/`: 13 GB on disk. | The notebooks report those tests as skipped: "missing interpreter isaaclab". |
 | Stretch S1 (Isaac Lab cart-pole) | It trains in the same 13 GB environment on a GPU. 6 of its 31 tests need training outputs. | The training needs compute capability 8.0 or higher (S1 prerequisites). |
 | Stretch S2 (Isaac Sim 6.2 image) | A Kaggle notebook cannot run a container image. The image also needs the acceptance of an NVIDIA license. | `ACCEPT_EULA=Y` gates the pull and the smoke job (S2 README). |
-| `private` tests | They read a private copy of the NVIDIA pages. The pages have no open license. | The notebooks carry no such copy. |
+| `private` tests | They read a local copy of the NVIDIA pages. The pages have no open license. | The notebooks carry no such copy. |
 
 ### License of each file
 

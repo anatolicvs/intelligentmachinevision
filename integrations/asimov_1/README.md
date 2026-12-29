@@ -807,8 +807,6 @@ What the tables show:
 - The run uses no action delay, no motor friction and no torque-speed clip. The manual uses all three.
 - The reward terms are those of the G1 task. The manual describes its own reward ([reward design](https://docs.asimov.inc/guides/locomotion-training/reinforcement-learning-reward-design)).
 
-Drag the numbers in [`interactive_math/rl/11_tracking_rewards_multi_critic.py`](../../interactive_math/rl/11_tracking_rewards_multi_critic.py): the tracking kernel of HALO and its one-actor, many-critic advantages (third_party/ml-halo).
-
 ## 15. Scope
 
 | Item | State |

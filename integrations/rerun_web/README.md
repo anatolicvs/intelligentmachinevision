@@ -199,9 +199,9 @@ gzip level 6 makes 15,432,046 bytes of it.
 https://app.rerun.io/version/0.37.1/?url=https%3A%2F%2Fhuggingface.co%2Fdatasets%2FOWNER%2Fso101-rerun-episodes%2Fresolve%2Fmain%2FFILE.rrd
 ```
 
-### 4.2 Option B: what our site needs
+### 4.2 Option B: your own web site
 
-The page and the viewer files go into the site of `interactive_math/deploy/`. Its nginx needs three changes:
+The page and the viewer files go into the folder of the site. An nginx with a strict content security policy (CSP) needs three changes:
 
 | Change | Why |
 |---|---|

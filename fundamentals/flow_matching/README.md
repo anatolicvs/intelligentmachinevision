@@ -144,7 +144,7 @@ This repository has both forms. One wrong sign breaks a sampler.
 | Point of the line | `x_t = (1 - t) x0 + t x1` | `x_t = t * noise + (1 - t) * actions` |
 | Target velocity | `x1 - x0` | `noise - actions` |
 | Sampling | From 0 up, `dt = +1/N` | From 1 down, `dt = -1/N` |
-| In this repository | This folder; [`vla/vla_lab/models.py`](../../vla/vla_lab/models.py) `FlowMatchingVLA` | [`interactive_math/learning/03_diffusion_flow.py`](../../interactive_math/learning/03_diffusion_flow.py); `third_party/openpi` |
+| In this repository | This folder; [`vla/vla_lab/models.py`](../../vla/vla_lab/models.py) `FlowMatchingVLA` | `third_party/openpi` |
 
 Source of the right column: `third_party/openpi/src/openpi/models/pi0.py`, lines 197 to 200 and 228, commit `215abfb`.
 The test `test_openpi_convention_gives_the_same_training_pair_and_the_same_samples` runs both forms.
@@ -153,7 +153,7 @@ Both forms give the same samples.
 ## 3. Core Architecture
 
 <p align="center">
-  <img src="assets/flow_fun-flow-matching-architecture.png" alt="paths.py (line, line velocity, targets, time density) feeds fields.py (average velocity, Euler sampler, measures), train.py (network, regression loss) and guidance.py (condition, constraint). fields.py also feeds train.py, guidance.py and experiments.py. experiments.py (E1 to E9) also takes train.py, guidance.py, action_chunk.py (diffusion against flow matching) and kv_cache.py (block mask, cache), and writes figures/ (a result file, 6 figures) and demo.py (the numbers of one stage). Dashed arrows link three related parts of this repository: fields.py has the same formulas as the notebook interactive_math/learning/03_diffusion_flow.py, train.py the same loss as FlowMatchingVLA in vla/vla_lab/models.py, and paths.py the time convention of third_party/openpi, the code of pi0." width="910">
+  <img src="assets/flow_fun-flow-matching-architecture.png" alt="paths.py (line, line velocity, targets, time density) feeds fields.py (average velocity, Euler sampler, measures), train.py (network, regression loss) and guidance.py (condition, constraint). fields.py also feeds train.py, guidance.py and experiments.py. experiments.py (E1 to E9) also takes train.py, guidance.py, action_chunk.py (diffusion against flow matching) and kv_cache.py (block mask, cache), and writes figures/ (a result file, 6 figures) and demo.py (the numbers of one stage). Dashed arrows link two related parts of this repository: train.py has the same loss as FlowMatchingVLA in vla/vla_lab/models.py, and paths.py the time convention of third_party/openpi, the code of pi0." width="910">
 </p>
 
 *Read from paths.py on the left to experiments.py and its outputs on the right. The dashed arrows go up to related parts of this repository.*
@@ -162,14 +162,11 @@ What the repository had before this lesson, and what this lesson adds:
 
 | Repository part | What it holds | Link to this lesson |
 |---|---|---|
-| [`interactive_math/learning/03_diffusion_flow.py`](../../interactive_math/learning/03_diffusion_flow.py) | A 1-D notebook: you drag the numbers of the velocity, of one Euler step and of an obstacle. | The same formulas in one dimension, with the openpi time direction. Use it for the feel of each number. |
 | [`vla/vla_lab/models.py`](../../vla/vla_lab/models.py) `FlowMatchingVLA` | A real action head in PyTorch with the same loss and an Euler sampler | Stage 3 is this loss without a robot. Stage 7 is its sampler. |
 | [`vla/tutorials/05_train_vla_flow_matching_vs_act.py`](../../vla/tutorials/05_train_vla_flow_matching_vs_act.py) | Trains that action head against ACT | The next step after this lesson |
 | `third_party/openpi` | The code of pi0 | Section 2.3 and stage 7 name its lines. |
 | [`integrations/openpi/`](../../integrations/openpi/README.md) | The real model opened up: the tokens, the mask, the 10 steps and the cache of one `pi05_libero` call | Read it after stage 7. |
 | This folder | A 2-D picture of the average field, an exact field without a network, and a test for each statement | New |
-
-For numbers to drag, use the notebook above: it holds the same formulas.
 
 ## 4. Prerequisites
 
@@ -178,7 +175,6 @@ For numbers to drag, use the notebook above: it holds the same formulas.
 | Environment | pixi environment `pora` of the repository |
 | Packages of the lesson code | NumPy, SciPy, Matplotlib, Pillow. No GPU. No PyTorch. |
 | Network | None |
-| Lessons before this one | [`interactive_math/foundations/05_gaussians.py`](../../interactive_math/foundations/05_gaussians.py): mean, standard deviation, Gaussian |
 | Math that you need | A weighted mean, a derivative, a vector in the plane |
 
 ## 5. Quickstart
@@ -244,8 +240,6 @@ One arrow describes the whole walk: shop minus door.
 \\ \textcolor{#168874}{x_1} &\quad \textcolor{#168874}{\textbf{data point}\text{: the end of the line}}
 \end{aligned}
 ```
-
-Drag the numbers in [`interactive_math/learning/03_diffusion_flow.py`](../../interactive_math/learning/03_diffusion_flow.py). That notebook counts the time in the other direction (section 2.3).
 
 The training of pi0 does not draw each time equally often. It prefers the noisy times (section 4, figure 3).
 
@@ -535,8 +529,6 @@ x_0 + 1 \cdot u_0(x_0) = \textcolor{#168874}{\mathbb{E}[x_1]}, \qquad x_N = \sum
 \\ \textcolor{#168874}{x^{(i)}} &\quad \textcolor{#168874}{\textbf{training point}\text{: the last step mixes them}}
 \end{aligned}
 ```
-
-Drag the step count in [`interactive_math/learning/03_diffusion_flow.py`](../../interactive_math/learning/03_diffusion_flow.py).
 
 **Do.**
 

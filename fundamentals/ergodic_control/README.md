@@ -251,8 +251,6 @@ D = \sum_k \textcolor{#c05192}{\lambda_k} (\textcolor{#3078db}{\phi_k} - \textco
 \end{aligned}
 ```
 
-Drag the numbers in [`interactive_math/robotics/18_ergodic_coverage.py`](../../interactive_math/robotics/18_ergodic_coverage.py).
-
 The code uses 10 indices for each dimension: 100 coefficients.
 
 **Do.**
