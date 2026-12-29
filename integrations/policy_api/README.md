@@ -24,7 +24,7 @@ The project has five parts:
 | Part | Focus | Key verified result |
 |---|---|---|
 | Walk-through ([`demo.ipynb`](demo.ipynb)) | Each step of the system in order, each with a measurement; FLUX 3 Action behind an API | See [Notebooks](#notebooks) |
-| Core (`integrations/policy_api/`) | Teacher-student distillation, DL sweeps, Ray Serve + vLLM | 8 / 16 / 24 real-time streams on 1 / 2 / 4 GPUs; student LoRA IoU 0.64 to 0.65 |
+| Core (`integrations/policy_api/`) | Teacher-student distillation, DL sweeps, Ray Serve + vLLM | Load test with replayed clips: 41 / 80 / 110 answers per second on 1 / 2 / 4 GPUs; student LoRA IoU 0.64 to 0.65 |
 | Computer vision ([`cv/README.md`](cv/README.md)) | Calibration degeneracy, error budget, dust matching | Pitch drives 90.4 % of the ground variance at the image center; machine masking lifts SIFT inliers to 81.2 % |
 | Edge inference ([`edge/README.md`](edge/README.md)) | ONNX, TensorRT 11.5, INT8 PTQ failure, roofline | `trt_fp16` runs 7.66 ms at batch 1 (7.6x over FP32) with 0.9998 box IoU |
 | ROS 2 pipeline ([`ros2/README.md`](ros2/README.md)) | 4-process DDS pipeline, QoS, executor x GIL, GPU TRT | `best_effort` depth 1 cuts stale stops from 91.3 % to 0.0 % under 3x overload |
@@ -312,7 +312,9 @@ Inference engines (`vLLM` and PyTorch transformers) agree on 16/16 validation ph
 
 Single-stream serving (`replicas=1`, 120 clips, 2.0 clips/s) achieves p50 280 ms, p95 337 ms, and cold start 34.1 s.
 
-| Replicas | Cold start (s) | Max real-time streams (<= 500 ms p95) | Peak throughput (answers/s) | Peak per GPU (answers/s) |
+Each stream replays recorded clips. It stands for one camera; the test uses no camera.
+
+| Replicas | Cold start (s) | Replayed streams in real time (<= 500 ms p95) | Peak throughput (answers/s) | Peak per GPU (answers/s) |
 |---|---|---|---|---|
 | 1 | 35.1 | 8 (p95 424 ms, 16.0 ans/s) | 40.6 (at 32 streams) | 40.6 |
 | 2 | 32.1 | 16 (p95 494 ms, 32.0 ans/s) | 80.3 (at 64 streams) | 40.2 |
