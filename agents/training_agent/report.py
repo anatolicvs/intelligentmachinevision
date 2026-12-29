@@ -2,6 +2,7 @@
 """From a run to results/ and to the tables of README.md.
 
     python3 agents/training_agent/report.py collect RUN     # copy the numbers of a run into results/searches.json and results/luck.json
+    python3 agents/training_agent/report.py collect RUN repaired        # copy only the searches, into results/repaired.json
     python3 agents/training_agent/report.py                 # write the tables
     python3 agents/training_agent/report.py chart           # draw assets/planners.png (needs matplotlib)
     python3 agents/training_agent/report.py --check         # exit 1 when a table is not current
@@ -14,7 +15,7 @@ import statistics
 import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
-NAMES = {"random": "Random", "tpe": "Optuna (TPE)", "agent": "Language model"}
+NAMES = {"random": "Random", "tpe": "Optuna (TPE)", "agent": "Language model", "repaired": "Language model, repaired"}
 
 
 def table(head: list[str], rows: list[list]) -> str:
@@ -31,8 +32,10 @@ def score(search: dict) -> float:
 
 
 def by_searcher() -> dict[str, list[dict]]:
+    """The searches of the main run. After the repair of the agent, its new searches are a group of their own."""
     searches = load("searches")["searches"]
-    return {k: [s for s in searches if s["searcher"] == k] for k in NAMES}
+    groups = {k: [s for s in searches if s["searcher"] == k] for k in ("random", "tpe", "agent")}
+    return groups | ({"repaired": load("repaired")["searches"]} if (HERE / "results" / "repaired.json").exists() else {})
 
 
 def chance(a: list[float], b: list[float]) -> float:
@@ -79,15 +82,16 @@ def cost() -> str:
     return table(["Who plans", "Time to plan, one search", "Tokens written", "Refused recipes, all searches"], rows)
 
 
-def collect(run: pathlib.Path) -> None:
+def collect(run: pathlib.Path, name: str = "searches") -> None:
     (HERE / "results").mkdir(exist_ok=True)
     gpus = [line.split(", ") for line in (run / "gpus.csv").read_text().splitlines()[1:]]
     machine = {"gpus": len(gpus), "gpu": gpus[0][1], "driver": gpus[0][2]}
     searches = [json.loads(f.read_text()) for f in sorted(run.glob("*-*.json"))]
-    for name, data in (("searches", {"machine": machine, "searches": searches}), ("luck", None)):
-        if data is None:
-            data = {"machine": machine, **json.loads((run / "luck.json").read_text())}
-        (HERE / "results" / f"{name}.json").write_text(json.dumps(data, indent=1) + "\n")
+    results = {name: {"machine": machine, "searches": searches}}
+    if (run / "luck.json").exists():
+        results["luck"] = {"machine": machine, **json.loads((run / "luck.json").read_text())}
+    for file, data in results.items():
+        (HERE / "results" / f"{file}.json").write_text(json.dumps(data, indent=1) + "\n")
 
 
 def chart() -> None:
@@ -122,7 +126,7 @@ def chart() -> None:
 
 def main() -> None:
     if sys.argv[1:2] == ["collect"]:
-        return collect(pathlib.Path(sys.argv[2]))
+        return collect(pathlib.Path(sys.argv[2]), *sys.argv[3:4])
     if sys.argv[1:2] == ["chart"]:
         return chart()
     readme = HERE / "README.md"

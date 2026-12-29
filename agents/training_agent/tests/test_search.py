@@ -81,3 +81,20 @@ def test_a_second_call_goes_on_where_the_first_one_stopped(tmp_path, monkeypatch
 
 def test_the_prompt_names_every_setting():
     assert all(f"- {name}:" in searchers.settings_text() for name in SETTINGS)
+
+
+def test_the_agent_gives_numbers_before_texts(monkeypatch):
+    """A text that hits its limit goes on in the next field. One search chose training 10, because its reason ended with "noise is ~"."""
+    asked = []
+
+    def fake(_, question, schema):
+        asked.append(schema)
+        return {"plans": [{"recipe": GOOD, "why": ""}], "notes": "", "number": 0}
+
+    monkeypatch.setattr(searchers.Agent, "ask", fake)
+    agent = searchers.Agent(0)
+    agent.propose([], 1, 0)
+    agent.choose([{"recipe": GOOD, **result(GOOD)}])
+    plans, choice = asked
+    assert list(plans["properties"]) == ["plans", "notes"] and list(plans["properties"]["plans"]["items"]["properties"]) == ["recipe", "why"]
+    assert list(choice["properties"]) == ["number", "why"]

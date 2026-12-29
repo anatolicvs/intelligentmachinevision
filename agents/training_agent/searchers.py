@@ -105,13 +105,15 @@ class Agent:
         types = {"choice": "number", "int": "integer", "log": "number", "float": "number"}
         recipe = {"type": "object", "required": list(SETTINGS), "additionalProperties": False, "properties": {
             n: {"enum": low} if kind == "choice" else {"type": types[kind]} for n, (kind, low, _, _) in SETTINGS.items()}}
-        plan = {"type": "object", "required": ["why", "recipe"], "additionalProperties": False,
-                "properties": {"why": {"type": "string", "maxLength": 300}, "recipe": recipe}}
-        schema = {"type": "object", "required": ["notes", "plans"], "additionalProperties": False, "properties": {
-            "notes": {"type": "string", "maxLength": 1200}, "plans": {"type": "array", "items": plan, "minItems": count, "maxItems": count}}}
+        # Numbers come before texts. When a text hits its limit, the model ends its sentence in the field that follows.
+        plan = {"type": "object", "required": ["recipe", "why"], "additionalProperties": False,
+                "properties": {"recipe": recipe, "why": {"type": "string", "maxLength": 300}}}
+        schema = {"type": "object", "required": ["plans", "notes"], "additionalProperties": False, "properties": {
+            "plans": {"type": "array", "items": plan, "minItems": count, "maxItems": count}, "notes": {"type": "string", "maxLength": 3000}}}
         question = (f"Results so far:\n{self.table(history)}\n\nYour notes from the last round: {self.notes}\n\n"
                     f"Plan the next {count} trainings. They run at the same time. After them, {rounds_left} more rounds follow. "
-                    "Write in `notes` what the results show and what you still want to know. Give each training a short reason in `why`.")
+                    "Give each training a short reason in `why`. "
+                    "Write in `notes` what the results show and what you still want to know, in at most 150 words.")
         good = []
         for _ in range(3):              # a recipe outside the allowed values goes back to the model with the reason
             answer = self.ask(question, schema)
@@ -127,10 +129,11 @@ class Agent:
         raise RuntimeError(f"no {count} allowed recipes after 3 tries: {self.refused[-3:]}")
 
     def choose(self, history: list[dict]) -> dict:
-        schema = {"type": "object", "required": ["why", "number"], "additionalProperties": False, "properties": {
-            "why": {"type": "string", "maxLength": 600}, "number": {"type": "integer", "minimum": 0, "maximum": len(history) - 1}}}
+        schema = {"type": "object", "required": ["number", "why"], "additionalProperties": False, "properties": {
+            "number": {"type": "integer", "minimum": 0, "maximum": len(history) - 1}, "why": {"type": "string", "maxLength": 600}}}
         return self.ask(f"All trainings are done:\n{self.table(history)}\n\nYour notes: {self.notes}\n\n"
-                        "Which training has the recipe that will win the most new games? Remember the noise.", schema)
+                        "Which training has the recipe that will win the most new games? Remember the noise. "
+                        "Give its number, then the reason in at most 60 words.", schema)
 
 
 SEARCHERS = {"random": Random, "tpe": Tpe, "agent": Agent}

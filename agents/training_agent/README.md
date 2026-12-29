@@ -92,7 +92,9 @@ All three planners lose games with new seeds, and the order stays the same.
 The language model beats the random planner. Its lead over Optuna is 12 points, but `p` is 0.095.
 Eight searches are too few to rule out chance, so I do not claim that it beats Optuna.
 
-The planners differ most in their bad cases. The worst search of the language model still wins 72 %, and the worst of Optuna wins 21 %.
+The planners differ in their bad cases. In this run, the worst search of the language model wins 72 %, and the worst of Optuna wins 21 %.
+One more search changed this picture. Section 5 tells what happened.
+
 The reason is in the training curves. In 3 of the 24 final trainings of Optuna, the loss jumped and did not recover.
 In one of them it rose from 0.09 to 3.2 within 1,000 steps. These three policies won no game.
 Two final trainings of the random planner failed in the same way, and none of the language model.
@@ -114,7 +116,24 @@ A refused recipe goes back to the model with the reason. In these 8 searches the
 The model thinks for 30 minutes in one search, while 8 searches share one GPU. The trainings of the same search take 5 minutes.
 So the plan takes most of the time here. With trainings of several hours, 30 minutes of planning would hardly count.
 
-### 5. The next question
+### 5. A ninth search fails, and why
+
+I tested this page from an empty home folder, with one search of Optuna and one of the language model.
+Optuna repeated its numbers exactly, in all 27 trainings. The language model planned other trainings than before, with the same seed.
+Its best training won 67 of 100 games. But the recipe that it named at the end won 6, 4 and 1 of 500 games.
+
+The raw answer shows the reason. The model first wrote why it chooses, and then the number of the training.
+The text had a limit of 600 characters. It stopped in the middle of a sentence: "Because seed/eval noise is ~".
+The model finished this sentence in the next field, and wrote 10. Training 10 had won no game.
+The raw data is in [`results/newcomer.json`](results/newcomer.json).
+
+Three of the eight searches above also hit this limit. They named a good training, but by luck.
+The repair is small: the model gives all numbers first, and writes its reasons after them. A test now checks this order.
+
+To judge the repair, I run all eight searches of the language model again.
+My guess, written before the run: the mean stays near 80 %, and no search ends below 60 %.
+
+### 6. The next question
 
 A recipe can work with one seed and fail with the next. So a search should test its best recipes with several seeds before it chooses.
 A limit on the size of the gradient could also stop the jump of the loss. [`train.py`](train.py) has no such limit yet.
