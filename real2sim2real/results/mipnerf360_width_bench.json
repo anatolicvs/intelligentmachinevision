@@ -1,0 +1,140 @@
+{
+ "object": "tea_tin of fixtures/tabletop.py (cylinder 0.07 m wide, 0.12 m high, 0.25 kg) scaled in x and y",
+ "seeds": [
+  0,
+  5
+ ],
+ "widths": {
+  "0.040": {
+   "tidybot": {
+    "successes": 4,
+    "episodes": 5,
+    "failure_modes": [
+     "grasp_missed",
+     "none"
+    ]
+   },
+   "g1": {
+    "successes": 5,
+    "episodes": 5,
+    "failure_modes": [
+     "none"
+    ]
+   }
+  },
+  "0.055": {
+   "tidybot": {
+    "successes": 5,
+    "episodes": 5,
+    "failure_modes": [
+     "none"
+    ]
+   },
+   "g1": {
+    "successes": 5,
+    "episodes": 5,
+    "failure_modes": [
+     "none"
+    ]
+   }
+  },
+  "0.070": {
+   "tidybot": {
+    "successes": 5,
+    "episodes": 5,
+    "failure_modes": [
+     "none"
+    ]
+   },
+   "g1": {
+    "successes": 5,
+    "episodes": 5,
+    "failure_modes": [
+     "none"
+    ]
+   }
+  },
+  "0.075": {
+   "tidybot": {
+    "successes": 5,
+    "episodes": 5,
+    "failure_modes": [
+     "none"
+    ]
+   },
+   "g1": {
+    "successes": 5,
+    "episodes": 5,
+    "failure_modes": [
+     "none"
+    ]
+   }
+  },
+  "0.085": {
+   "tidybot": {
+    "successes": 0,
+    "episodes": 5,
+    "failure_modes": [
+     "too_wide"
+    ]
+   },
+   "g1": {
+    "successes": 5,
+    "episodes": 5,
+    "failure_modes": [
+     "none"
+    ]
+   }
+  },
+  "0.100": {
+   "tidybot": {
+    "successes": 0,
+    "episodes": 5,
+    "failure_modes": [
+     "too_wide"
+    ]
+   },
+   "g1": {
+    "successes": 5,
+    "episodes": 5,
+    "failure_modes": [
+     "none"
+    ]
+   }
+  },
+  "0.120": {
+   "tidybot": {
+    "successes": 0,
+    "episodes": 5,
+    "failure_modes": [
+     "too_wide"
+    ]
+   },
+   "g1": {
+    "successes": 5,
+    "episodes": 5,
+    "failure_modes": [
+     "none"
+    ]
+   }
+  },
+  "0.150": {
+   "tidybot": {
+    "successes": 0,
+    "episodes": 5,
+    "failure_modes": [
+     "too_wide"
+    ]
+   },
+   "g1": {
+    "successes": 5,
+    "episodes": 5,
+    "failure_modes": [
+     "none"
+    ]
+   }
+  }
+ },
+ "commit": "4b4ddd7cf0fb",
+ "slurm_job_id": null
+}

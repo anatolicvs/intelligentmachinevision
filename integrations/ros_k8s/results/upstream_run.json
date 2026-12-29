@@ -1,0 +1,183 @@
+{
+ "meta": {
+  "experiment": "upstream_run",
+  "reps": 1,
+  "date": "2026-12-16",
+  "kubernetes": "v1.37.4",
+  "ros_distro": "jazzy",
+  "rmw": "rmw_fastrtps_cpp",
+  "kernel": "5.14.0",
+  "host": "node-6ba5",
+  "camera_hz": 20,
+  "upstream_commit": "ce1f4c7"
+ },
+ "routed": {
+  "ros2-sample": {
+   "messages": {
+    "ros2-listener-1-55d8fc9f47-q4tsk/ros2-listener-1 on gpu-1": 17,
+    "ros2-listener-2-7b64bfb8dd-xgpz2/ros2-listener-2 on gpu-2": 18,
+    "ros2-listener-3-59fc44bfdf-5hdqr/ros2-listener-3 on gpu-2": 0
+   },
+   "talkers": {
+    "ros2-talker-1-57cf57d5bf-2qd6h": "gpu-1",
+    "ros2-talker-2-6544ddddf7-2d9zl": "gpu-2",
+    "ros2-talker-3-5774bb7c9c-bxp92": "gpu-1"
+   },
+   "deletion_s": 0.42892932891845703
+  },
+  "ros2-localhost": {
+   "messages": {
+    "ros2-deamonset-1-8hs5b/ros2-listener-1 on gpu-1": 14,
+    "ros2-deamonset-1-bsrhx/ros2-listener-1 on gpu-2": 14,
+    "ros2-deamonset-1-ct56z/ros2-listener-1 on cloud": 14,
+    "ros2-deamonset-1-gnfs7/ros2-listener-1 on robot-1": 14,
+    "ros2-deamonset-2-b9j42/ros2-listener-2 on gpu-1": 14,
+    "ros2-deamonset-2-n95x8/ros2-listener-2 on gpu-2": 14,
+    "ros2-deamonset-2-rzbb9/ros2-listener-2 on cloud": 14,
+    "ros2-deamonset-2-tvm4n/ros2-listener-2 on robot-1": 14
+   }
+  },
+  "ros2-domain-configmap": {
+   "messages": {
+    "ros2-fastdds-listener-id10/ros2-fastdds-listener-id10 on cloud": 0,
+    "ros2-fastdds-listener-id5/ros2-fastdds-listener-id5 on robot-1": 0
+   },
+   "texts": {
+    "ros2-fastdds-listener-id10": [],
+    "ros2-fastdds-listener-id5": []
+   }
+  },
+  "ros2-fastdds-discovery-server": {
+   "messages": {
+    "ros2-listener-1-6858b9694c-l2p8s/ros2-listener-1 on gpu-1": 24,
+    "ros2-listener-2-797cd56f9b-4dfjk/ros2-listener-2 on gpu-2": 24,
+    "ros2-listener-3-86988586b9-d7jp8/ros2-listener-3 on gpu-2": 24
+   },
+   "topic_list": [
+    "/parameter_events",
+    "/rosout"
+   ],
+   "topic_list_super_client": [
+    "/chatter1",
+    "/chatter2",
+    "/chatter3",
+    "/parameter_events",
+    "/rosout"
+   ],
+   "without_server_id": [
+    "Server id is mandatory if not defined in the XML file: use -i or --server-id option.",
+    "exit 1"
+   ],
+   "nslookup": [
+    "Server:\t\t10.96.0.10",
+    "Address:\t10.96.0.10#53",
+    "",
+    "Name:\tprimary-discovery-server.default.svc.cluster.local",
+    "Address: 10.244.1.7"
+   ]
+  },
+  "ros2-data-sharing": {
+   "messages": {
+    "ros2-data-sharing-2cqd5/ros2-listener-1 on cloud": 11,
+    "ros2-data-sharing-2cqd5/ros2-listener-2 on cloud": 11,
+    "ros2-data-sharing-6x762/ros2-listener-1 on gpu-1": 11,
+    "ros2-data-sharing-6x762/ros2-listener-2 on gpu-1": 11,
+    "ros2-data-sharing-lvr9h/ros2-listener-1 on gpu-2": 11,
+    "ros2-data-sharing-lvr9h/ros2-listener-2 on gpu-2": 11,
+    "ros2-data-sharing-wvt6w/ros2-listener-1 on robot-1": 11,
+    "ros2-data-sharing-wvt6w/ros2-listener-2 on robot-1": 11
+   },
+   "dev_shm": [
+    "fastrtps_6008393ed619e3f7",
+    "fastrtps_6008393ed619e3f7_el",
+    "fastrtps_e1f6e7b7029b5b04",
+    "fastrtps_e1f6e7b7029b5b04_el",
+    "fastrtps_ef3f6c856ed579c0",
+    "fastrtps_ef3f6c856ed579c0_el"
+   ]
+  },
+  "ros2-security": {
+   "messages": {
+    "ros2-secured-listener-68dcbd9b88-vrp56/ros2-secured-listener on gpu-1": 0
+   },
+   "found_enclave": true,
+   "restarts": 2,
+   "exit_code": 250,
+   "error": "what():  failed to initialize rcl node: This Fast DDS version doesn't have the security libraries"
+  },
+  "ros2-nvidia-gpu": {
+   "node": "gpu-1",
+   "node_has_the_resource": true
+  }
+ },
+ "flat": {
+  "ros2-sample": {
+   "messages": {
+    "ros2-listener-1-55d8fc9f47-wn7h4/ros2-listener-1 on gpu-2": 20,
+    "ros2-listener-2-7b64bfb8dd-hl9nk/ros2-listener-2 on gpu-2": 20,
+    "ros2-listener-3-59fc44bfdf-hv2jz/ros2-listener-3 on gpu-1": 20
+   },
+   "talkers": {
+    "ros2-talker-1-57cf57d5bf-276tq": "gpu-2",
+    "ros2-talker-2-6544ddddf7-w6htg": "gpu-1",
+    "ros2-talker-3-5774bb7c9c-xhf5q": "gpu-1"
+   },
+   "deletion_s": 0.3163118362426758
+  },
+  "ros2-localhost": {
+   "messages": {
+    "ros2-deamonset-1-b7ph9/ros2-listener-1 on gpu-1": 11,
+    "ros2-deamonset-1-clc92/ros2-listener-1 on cloud": 14,
+    "ros2-deamonset-1-lv254/ros2-listener-1 on gpu-2": 14,
+    "ros2-deamonset-1-qvnnj/ros2-listener-1 on robot-1": 14,
+    "ros2-deamonset-2-2zb2l/ros2-listener-2 on gpu-2": 14,
+    "ros2-deamonset-2-5lwnp/ros2-listener-2 on robot-1": 14,
+    "ros2-deamonset-2-654dg/ros2-listener-2 on gpu-1": 14,
+    "ros2-deamonset-2-gmv7p/ros2-listener-2 on cloud": 11
+   }
+  },
+  "ros2-domain-configmap": {
+   "messages": {
+    "ros2-fastdds-listener-id10/ros2-fastdds-listener-id10 on cloud": 18,
+    "ros2-fastdds-listener-id5/ros2-fastdds-listener-id5 on robot-1": 18
+   },
+   "texts": {
+    "ros2-fastdds-listener-id10": [
+     "data: Hello, I am in the room 10"
+    ],
+    "ros2-fastdds-listener-id5": [
+     "data: Hello, I am in the room 5"
+    ]
+   }
+  },
+  "ros2-fastdds-discovery-server": {
+   "messages": {
+    "ros2-listener-1-6858b9694c-bpsvq/ros2-listener-1 on gpu-2": 24,
+    "ros2-listener-2-797cd56f9b-x7qjr/ros2-listener-2 on gpu-1": 24,
+    "ros2-listener-3-86988586b9-777cn/ros2-listener-3 on gpu-1": 24
+   },
+   "topic_list": [
+    "/parameter_events",
+    "/rosout"
+   ],
+   "topic_list_super_client": [
+    "/chatter1",
+    "/chatter2",
+    "/chatter3",
+    "/parameter_events",
+    "/rosout"
+   ],
+   "without_server_id": [
+    "Server id is mandatory if not defined in the XML file: use -i or --server-id option.",
+    "exit 1"
+   ],
+   "nslookup": [
+    "Server:\t\t10.96.0.10",
+    "Address:\t10.96.0.10#53",
+    "",
+    "Name:\tprimary-discovery-server.default.svc.cluster.local",
+    "Address: 10.244.3.7"
+   ]
+  }
+ }
+}

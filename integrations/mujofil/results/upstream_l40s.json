@@ -1,0 +1,144 @@
+{
+ "rows": [
+  {
+   "name": "doctor",
+   "cmd": "mujofil-doctor",
+   "env": {},
+   "exit": 0,
+   "wall_s": 19.7,
+   "tail": [
+    "mujofil-doctor",
+    "========================================",
+    "[ OK ]  mujofil: 0.2.6",
+    "[ OK ]  Python: 3.10.22 (Linux x86_64)",
+    "[ OK ]  NVIDIA driver: NVRM version: NVIDIA UNIX x86_64 Kernel Module  595.91.07  Wed Jul 29 02:50:21 UTC 2026",
+    "[ OK ]  PyTorch: 2.4.1+cu124 (CUDA build 12.4)",
+    "[ OK ]  CUDA device: NVIDIA L40S (sm_89)",
+    "[ OK ]  libEGL.so.1 loader: libEGL.so.1",
+    "[ OK ]  libvulkan.so.1 loader: libvulkan.so.1",
+    "----------------------------------------",
+    "[ OK ]  render (gl): (1, 64, 64, 4) torch.uint8 on cuda:0",
+    "[ OK ]  render (vulkan): (1, 64, 64, 4) torch.uint8 on cuda:0",
+    "----------------------------------------",
+    "[ OK ]  mujofil can render on this machine (backend: gl)."
+   ],
+   "passed": true
+  },
+  {
+   "name": "minimal_train_gl",
+   "cmd": "python examples/minimal_render.py --preset train --res 128 --n 32 --steps 30",
+   "env": {
+    "MUJOFIL_BACKEND": "gl"
+   },
+   "exit": 0,
+   "wall_s": 55.5,
+   "tail": [
+    "preset=train res=128 N=32: 3065 cam/s | obs (32, 128, 128, 4) torch.uint8 on cuda:0 (zero-copy)"
+   ],
+   "cam_per_s": 3065
+  },
+  {
+   "name": "minimal_eval_gl",
+   "cmd": "python examples/minimal_render.py --preset eval --res 128 --n 32 --steps 30",
+   "env": {
+    "MUJOFIL_BACKEND": "gl"
+   },
+   "exit": 0,
+   "wall_s": 13.3,
+   "tail": [
+    "preset=eval res=128 N=32: 893 cam/s | obs (32, 128, 128, 4) torch.uint8 on cuda:0 (zero-copy)"
+   ],
+   "cam_per_s": 893
+  },
+  {
+   "name": "minimal_raw_gl",
+   "cmd": "python examples/minimal_render.py --preset raw --res 128 --n 32 --steps 30",
+   "env": {
+    "MUJOFIL_BACKEND": "gl"
+   },
+   "exit": 0,
+   "wall_s": 8.0,
+   "tail": [
+    "preset=raw res=128 N=32: 2755 cam/s | obs (32, 128, 128, 4) torch.uint8 on cuda:0 (zero-copy)"
+   ],
+   "cam_per_s": 2755
+  },
+  {
+   "name": "minimal_train_vulkan",
+   "cmd": "python examples/minimal_render.py --preset train --res 128 --n 32 --steps 30",
+   "env": {
+    "MUJOFIL_BACKEND": "vulkan"
+   },
+   "exit": 0,
+   "wall_s": 10.3,
+   "tail": [
+    "preset=train res=128 N=32: 2579 cam/s | obs (32, 128, 128, 4) torch.uint8 on cuda:0 (zero-copy)"
+   ],
+   "cam_per_s": 2579
+  },
+  {
+   "name": "layered",
+   "cmd": "python test_layered.py",
+   "env": {
+    "MUJOFIL_BACKEND": "gl",
+    "MUJOFIL_QUIET": "0"
+   },
+   "exit": 0,
+   "wall_s": 5.0,
+   "tail": [
+    "renderer.layered = True  geoms = (after load)",
+    "geom_count = 3",
+    "layered batch tensor: shape=(16, 256, 256, 4) dtype=torch.uint8 device=cuda:0",
+    "mean abs diff between consecutive worlds: [0.5, 0.7, 0.7, 0.8, 1.1, 1.0, 1.0, 1.1, 1.0, 1.0, 1.1, 0.8, 0.6, 0.7, 0.5]",
+    "distinct consecutive pairs: 15/15",
+    "saved out/layered_e2e.png",
+    "non-black worlds: 16/16",
+    "LAYERED E2E OK: N worlds rendered in ONE pass, distinct, on cuda."
+   ],
+   "passed": true
+  },
+  {
+   "name": "vs_mjwarp",
+   "cmd": "python benchmarks/bench_vs_mjwarp.py",
+   "env": {
+    "MUJOFIL_BACKEND": "gl"
+   },
+   "exit": 0,
+   "wall_s": 192.1,
+   "tail": [
+    "=== Single camera (apples-to-apples: 1 render = 1 image) ===",
+    "--------------------------------------------------",
+    "=== MJWarp BATCHED raycaster (its real strength), cameras/sec ===",
+    "----------------------------------------------------",
+    "=== OURS BATCHED PBR (apples-to-apples), cameras/sec ===",
+    "----------------------------------------------------",
+    "Notes:",
+    " - mjwarp_flat = single-hit Lambertian (no PBR/IBL/reflections).",
+    " - ours = full PBR + IBL + shadows, zero-copy to torch.",
+    " - cameras/sec = total images/sec (N worlds per batched call)."
+   ]
+  },
+  {
+   "name": "bench_rl",
+   "cmd": "python benchmarks/bench_rl.py",
+   "env": {
+    "MUJOFIL_BACKEND": "gl"
+   },
+   "exit": 0,
+   "wall_s": 126.7,
+   "tail": [
+    "Parallel Vision-RL throughput: env-steps / second",
+    "(one step = physics + render N obs + CNN fwd/bwd; higher = better)",
+    "=== 128x128 ===",
+    "--------------------------------------------------------------------------",
+    "mujoco(flat)      1833      3828      5299   2/56/42",
+    "mjwarp(flat)       215       884      1768   14/80/6",
+    "=== 256x256 ===",
+    "--------------------------------------------------------------------------",
+    "mujoco(flat)       919      2234      4259   1/56/43",
+    "mjwarp(flat)       200       821      1603   13/75/12",
+    "mujoco/mjwarp = flat shading; ours = full PBR+IBL+shadows (zero-copy obs)."
+   ]
+  }
+ ]
+}

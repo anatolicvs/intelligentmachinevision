@@ -1,0 +1,91 @@
+{
+ "host": {
+  "node": "node-2982",
+  "python": "3.12.16",
+  "cpu": "AMD EPYC 9555 64-Core Processor",
+  "cpus_for_this_process": 128,
+  "slurm_job": "26245390",
+  "host_job_note": "dedicated 4-GPU job 26245390 on node-2982"
+ },
+ "gpu": {
+  "gpu": "NVIDIA H200 NVL",
+  "gpu_memory_gib": 139.8,
+  "compute_capability": "9.0",
+  "sm_count": 132,
+  "cuda_of_torch": "13.2",
+  "visible_devices": "1",
+  "driver": "595.112.07",
+  "max_sm_clock": "1785 MHz",
+  "max_mem_clock": "3201 MHz",
+  "power_limit": "600.00 W"
+ },
+ "frames": 128,
+ "variants": {
+  "torch_fp16": {
+   "cosine_mean": 0.9999293206995461,
+   "cosine_p01": 0.998783292852587,
+   "cosine_min": 0.8840631683602035,
+   "relative_l2_mean": 0.011115184985101223,
+   "relative_l2_max": 0.02249627374112606
+  },
+  "trt_fp32": {
+   "cosine_mean": 0.9999403953114513,
+   "cosine_p01": 0.9989589378076763,
+   "cosine_min": 0.8822729206687986,
+   "relative_l2_mean": 0.010022768750786781,
+   "relative_l2_max": 0.02163492701947689
+  },
+  "trt_fp16": {
+   "cosine_mean": 0.9998750122104193,
+   "cosine_p01": 0.9980232800643761,
+   "cosine_min": 0.8765340397555917,
+   "relative_l2_mean": 0.015150047838687897,
+   "relative_l2_max": 0.027223844081163406
+  },
+  "trt_int8_entropy": {
+   "cosine_mean": 0.5266107325727396,
+   "cosine_p01": 0.1814843504197482,
+   "cosine_min": 0.0036071766341359245,
+   "relative_l2_mean": 0.9719670414924622,
+   "relative_l2_max": 1.0074735879898071
+  },
+  "trt_int8_max": {
+   "cosine_mean": 0.517141312874187,
+   "cosine_p01": 0.16033112054920692,
+   "cosine_min": 0.003953645911708575,
+   "relative_l2_mean": 0.9824732542037964,
+   "relative_l2_max": 1.021321177482605
+  },
+  "trt_int8_max_fp32hp": {
+   "cosine_mean": 0.5174821294943199,
+   "cosine_p01": 0.16143647547483242,
+   "cosine_min": -0.015762284869107353,
+   "relative_l2_mean": 0.9821076989173889,
+   "relative_l2_max": 1.023134469985962
+  },
+  "trt_int8_max_fp16_nomha": {
+   "cosine_mean": 0.5172126669762313,
+   "cosine_p01": 0.1616667249409695,
+   "cosine_min": -0.015648969011194672,
+   "relative_l2_mean": 0.9824105501174927,
+   "relative_l2_max": 1.0223034620285034
+  },
+  "trt_int8_max_fp32hp_nomha": {
+   "cosine_mean": 0.5170478084448582,
+   "cosine_p01": 0.16232006314840433,
+   "cosine_min": -0.007140501616236431,
+   "relative_l2_mean": 0.982553243637085,
+   "relative_l2_max": 1.022250771522522
+  }
+ },
+ "memory_cap": {
+  "free_gib_at_start": 139.3,
+  "total_gib": 139.8,
+  "torch_fraction_cap": 0.925
+ },
+ "test_ids_first_last": [
+  "excavator_00270",
+  "loader_02334"
+ ],
+ "command": "python -m integrations.policy_api.edge.bench accuracy"
+}

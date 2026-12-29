@@ -1,0 +1,95 @@
+{
+ "generated_by": "integrations/rp1/train_report.py",
+ "run_directory": "$IMV_DATA/rp1/runs/logs/rsl_rl/rp1_24dof_flat/2026-11-28_23-44-48",
+ "slurm_job": "26017044",
+ "task": "RP1-Flat",
+ "num_envs": 4096,
+ "seed": 1,
+ "gpu": "NVIDIA A100-PCIE-40GB",
+ "train_seconds": 1367.0,
+ "series": {
+  "mean_reward": {
+   "tag": "Train/mean_reward",
+   "samples": 600,
+   "first_iteration": 0,
+   "last_iteration": 599,
+   "first_tenth_mean": -4.722610433896382,
+   "last_tenth_mean": 3.943042463064194,
+   "min": -6.761135101318359,
+   "max": 5.9048895835876465
+  },
+  "mean_episode_length": {
+   "tag": "Train/mean_episode_length",
+   "samples": 600,
+   "first_iteration": 0,
+   "last_iteration": 599,
+   "first_tenth_mean": 15.425499991575878,
+   "last_tenth_mean": 627.0820027669271,
+   "min": 3.740000009536743,
+   "max": 738.7899780273438
+  },
+  "track_lin_vel_xy_exp": {
+   "tag": "Episode_Reward/track_lin_vel_xy_exp",
+   "samples": 600,
+   "first_iteration": 0,
+   "last_iteration": 599,
+   "first_tenth_mean": 0.004576551640639082,
+   "last_tenth_mean": 0.3028012111783028,
+   "min": 0.0014692347031086683,
+   "max": 0.35207241773605347
+  },
+  "track_ang_vel_z_exp": {
+   "tag": "Episode_Reward/track_ang_vel_z_exp",
+   "samples": 600,
+   "first_iteration": 0,
+   "last_iteration": 599,
+   "first_tenth_mean": 0.0033155494291956227,
+   "last_tenth_mean": 0.32659758925437926,
+   "min": 0.0008279558969661593,
+   "max": 0.3699728846549988
+  },
+  "termination_penalty": {
+   "tag": "Episode_Reward/termination_penalty",
+   "samples": 600,
+   "first_iteration": 0,
+   "last_iteration": 599,
+   "first_tenth_mean": -0.19998623182376227,
+   "last_tenth_mean": -0.10009200237691403,
+   "min": -0.20000001788139343,
+   "max": -0.07723545283079147
+  },
+  "action_std": {
+   "tag": "Policy/mean_std",
+   "samples": 600,
+   "first_iteration": 0,
+   "last_iteration": 599,
+   "first_tenth_mean": 0.8111045549313227,
+   "last_tenth_mean": 0.46239929298559823,
+   "min": 0.4590258002281189,
+   "max": 1.0023397207260132
+  },
+  "steps_per_second": {
+   "tag": "Perf/total_fps",
+   "samples": 600,
+   "first_iteration": 0,
+   "last_iteration": 599,
+   "first_tenth_mean": 44121.066666666666,
+   "last_tenth_mean": 45723.63333333333,
+   "min": 14904.0,
+   "max": 46814.0
+  }
+ },
+ "reward_rises": true,
+ "checkpoints": [
+  "model_0.pt",
+  "model_599.pt"
+ ],
+ "exported": [
+  "policy.onnx",
+  "policy.onnx.data",
+  "policy.pt"
+ ],
+ "status": "training path verified",
+ "note": "A short run. It proves that the training path works on this cluster. It is not a trained policy.",
+ "figure": "integrations/rp1/figures/rp1_train_reward.png"
+}

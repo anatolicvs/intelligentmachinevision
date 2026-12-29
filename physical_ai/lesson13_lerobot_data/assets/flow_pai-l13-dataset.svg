@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 886" width="1100" height="886" role="img" aria-labelledby="pai-l13-dataset-title pai-l13-dataset-desc">
+<title id="pai-l13-dataset-title">Lesson 13: one LeRobot data layout, three exercises</title>
+<desc id="pai-l13-dataset-desc">A scripted SO-101 demo and the course datasets on Hugging Face share the v3.0 layout: data files and an episode index. Ex 1 turns it into one table per episode, as in v2.1. Ex 2 checks the contract: if it keeps, merge and train; if it breaks, fix it first (rename, retag, rebuild the index). Ex 3 gives the schema diff and the camera routes.</desc>
+<defs><marker id="pai-l13-dataset-head" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#1b1b1b"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<path d="M190.0 146.0 L260.0 146.0 Q270.0 146.0 270.0 156.0 L270.0 426.0 Q270.0 436.0 280.0 436.0 L356.0 436.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#pai-l13-dataset-head)"/>
+<path d="M190.0 726.0 L260.0 726.0 Q270.0 726.0 270.0 716.0 L270.0 446.0 Q270.0 436.0 280.0 436.0 L356.0 436.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#pai-l13-dataset-head)"/>
+<path d="M460.0 436.0 L540.0 436.0 Q550.0 436.0 550.0 426.0 L550.0 156.0 Q550.0 146.0 560.0 146.0 L626.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#pai-l13-dataset-head)"/>
+<path d="M460.0 436.0 L626.0 436.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#pai-l13-dataset-head)"/>
+<path d="M460.0 436.0 L540.0 436.0 Q550.0 436.0 550.0 446.0 L550.0 716.0 Q550.0 726.0 560.0 726.0 L626.0 726.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#pai-l13-dataset-head)"/>
+<path d="M750.0 436.0 L906.0 436.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#pai-l13-dataset-head)"/><rect x="799.5" y="406.0" width="57.0" height="22" fill="#ffffff"/><text x="828.0" y="422.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="15" font-style="italic" fill="#1b1b1b" text-anchor="middle">keeps</text>
+<path d="M750.0 436.0 L820.0 436.0 Q830.0 436.0 830.0 446.0 L830.0 716.0 Q830.0 726.0 840.0 726.0 L906.0 726.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#pai-l13-dataset-head)"/>
+<rect x="70.0" y="86.0" width="120" height="120" fill="#db6a2a"/>
+<g transform="translate(89.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 90 H62 M24 90 V80 H52 V90"/><path d="M38 80 V66 L26 38 L66 20"/><circle cx="38" cy="66" r="6" fill="#fff"/><circle cx="26" cy="38" r="6" fill="#fff"/><path d="M66 20 L76 16 M84 6 L74 10 L80 26 L90 22"/></g></g>
+<text x="130" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Scripted demo</text>
+<text x="130" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">SO-101</text>
+<rect x="70.0" y="666.0" width="120" height="120" fill="#db6a2a"/>
+<g transform="translate(89.2 685.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M26 74 C10 74 8 52 24 48 C22 30 46 22 56 36 C62 24 84 28 82 46 C96 48 96 74 78 74 Z"/><path d="M50 88 V56 M40 66 L50 56 L60 66" stroke-width="5"/></g></g>
+<text x="130" y="826.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Course datasets</text>
+<text x="130" y="852.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">on Hugging Face</text>
+<rect x="360.0" y="386.0" width="100" height="100" fill="#5ba829"/>
+<g transform="translate(376.0 402.0) scale(0.6800)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"><ellipse cx="50" cy="22" rx="30" ry="10"/><path d="M20 22 V76 C20 90 80 90 80 76 V22"/><path d="M20 40 C20 54 80 54 80 40"/><path d="M20 58 C20 72 80 72 80 58"/></g></g>
+<text x="410" y="536.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">v3.0 layout</text>
+<text x="410" y="562.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">data files, episode index</text>
+<rect x="630.0" y="86.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(649.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="14" width="84" height="72" rx="4"/><path d="M8 34 H92 M8 52 H92 M8 70 H92 M38 14 V86 M64 14 V86" stroke-width="3.5"/></g></g>
+<text x="690" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Ex 1: v2.1</text>
+<text x="690" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">one table per episode</text>
+<rect x="630.0" y="376.0" width="120" height="120" fill="#3f3f3f"/>
+<g transform="translate(649.2 395.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M50 6 L94 50 L50 94 L6 50 Z"/><path d="M38 38 C38 24 62 24 62 38 C62 48 50 48 50 58" stroke-width="6"/><circle cx="50" cy="71" r="4.5" fill="#fff" stroke="none"/></g></g>
+<text x="690" y="536.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Ex 2: contract</text>
+<rect x="630.0" y="666.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(649.2 685.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="42" cy="42" r="26"/><path d="M62 62 L88 88" stroke-width="9"/></g></g>
+<text x="690" y="826.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Ex 3: schema diff</text>
+<text x="690" y="852.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">and camera routes</text>
+<rect x="910.0" y="376.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(929.2 395.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="58" width="36" height="30" rx="3"/><rect x="54" y="58" width="36" height="30" rx="3"/><rect x="32" y="18" width="36" height="30" rx="3"/></g></g>
+<text x="970" y="536.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Merge and train</text>
+<rect x="910.0" y="666.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(929.2 685.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 88 L60 42" stroke-width="7"/><path d="M72 10 L76 24 L90 28 L76 32 L72 46 L68 32 L54 28 L68 24 Z" fill="#fff"/><path d="M38 18 V28 M33 23 H43 M86 58 V66 M82 62 H90" stroke-width="3.5"/></g></g>
+<text x="970" y="826.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Breaks: fix first</text>
+<text x="970" y="852.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">rename, retag, rebuild index</text>
+</svg>

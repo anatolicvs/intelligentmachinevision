@@ -1,0 +1,73 @@
+{
+ "kind": "isaac_usd_export",
+ "scene": "kitchen_vggt",
+ "commit": "4b4ddd7cf0fb",
+ "plugin": "export.isaac_usd",
+ "source_splat": "recon/recon.gsplat/splat.ply",
+ "splat_files": {
+  "particle_field": {
+   "file": "splat_particle_field.usdc",
+   "prim": "/World/splat",
+   "gaussians": 481308,
+   "sh_degree": 3,
+   "bytes": 113590151,
+   "kernel_matches_schema": true
+  },
+  "nurec": {
+   "file": "splat_nurec.usdz",
+   "prim": "/World/gauss/gauss",
+   "gaussians": 481308,
+   "sh_degree": 3,
+   "bytes": 56803913,
+   "nurec_bytes": 56800540,
+   "kernel_degree": 2,
+   "float16": {
+    "max_abs_coordinate_m": 5.526071071624756,
+    "position_error_max_m": 0.001953125,
+    "position_error_mean_m": 8.904852813287719e-05,
+    "scale_relative_error_max": 0.003913889338347747,
+    "opacity_error_max": 0.00010219118806804872,
+    "share_of_linear_scales_below_float16_normal": 0.015034032262085816,
+    "share_of_opacities_rounding_to_one_in_float16": 0.008742842421069253
+   }
+  }
+ },
+ "objects": [
+  {
+   "id": "wooden_table",
+   "role": "Support",
+   "friction": 0.7,
+   "parts": 1
+  },
+  {
+   "id": "lego_bulldozer",
+   "role": "Movable",
+   "friction": 0.5,
+   "parts": 1,
+   "mass_kg": 1.4640720603112618,
+   "com": [
+    0.02150282619806022,
+    -0.025632483397814876,
+    0.06855790352381355
+   ],
+   "diagonal_inertia": [
+    0.006022931877295276,
+    0.013779643266581662,
+    0.014276728009486917
+   ]
+  },
+  {
+   "id": "background",
+   "role": "Fixed",
+   "friction": 0.8,
+   "parts": 1
+  }
+ ],
+ "cameras": [
+  "test_000",
+  "test_008",
+  "test_016"
+ ],
+ "world": "z_up",
+ "units": "m"
+}

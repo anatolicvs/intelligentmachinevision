@@ -1,0 +1,89 @@
+{
+  "runs": [
+    {
+      "file": "mot.xml",
+      "tests": 1044,
+      "passed": 1011,
+      "failed": 0,
+      "error": 0,
+      "skipped": 33,
+      "seconds": 563.0,
+      "not_passed": []
+    },
+    {
+      "file": "model_rest.xml",
+      "tests": 823,
+      "passed": 817,
+      "failed": 2,
+      "error": 0,
+      "skipped": 4,
+      "seconds": 344.4,
+      "not_passed": [
+        {
+          "test": "cosmos_framework.model.generator.algorithm.loss.load_balancing_test::test_sample_load_balancing_corrects_cp_gradients_without_changing_loss",
+          "result": "failed",
+          "message": "torch.multiprocessing.spawn.ProcessRaisedException: "
+        },
+        {
+          "test": "cosmos_framework.model.generator.algorithm.loss.load_balancing_test::test_sample_load_balancing_cp_correction_with_separate_dp_and_cp_meshes",
+          "result": "failed",
+          "message": "torch.multiprocessing.spawn.ProcessRaisedException: "
+        }
+      ]
+    },
+    {
+      "file": "inference.xml",
+      "tests": 486,
+      "passed": 485,
+      "failed": 0,
+      "error": 0,
+      "skipped": 1,
+      "seconds": 240.0,
+      "not_passed": []
+    },
+    {
+      "file": "data.xml",
+      "tests": 569,
+      "passed": 560,
+      "failed": 0,
+      "error": 0,
+      "skipped": 9,
+      "seconds": 225.6,
+      "not_passed": []
+    },
+    {
+      "file": "rest.xml",
+      "tests": 298,
+      "passed": 295,
+      "failed": 0,
+      "error": 1,
+      "skipped": 2,
+      "seconds": 198.8,
+      "not_passed": [
+        {
+          "test": "::tests.automl.workload_test",
+          "result": "error",
+          "message": "collection failure"
+        }
+      ]
+    },
+    {
+      "file": "action_stats.xml",
+      "tests": 6,
+      "passed": 6,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "seconds": 6.7,
+      "not_passed": []
+    }
+  ],
+  "total": {
+    "tests": 3226,
+    "passed": 3174,
+    "failed": 2,
+    "error": 1,
+    "skipped": 49,
+    "seconds": 1578.5
+  }
+}

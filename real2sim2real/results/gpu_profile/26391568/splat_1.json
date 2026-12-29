@@ -1,0 +1,37 @@
+{
+ "seconds": 87.9426,
+ "ranges": null,
+ "busy": 0.877,
+ "waiting": 0.123,
+ "copies": {
+  "seconds": 0.0505,
+  "megabytes": 236.0
+ },
+ "kernels": [
+  {
+   "name": "rasterize_to_pixels_3dgs_bwd_kernel",
+   "seconds": 20.8221,
+   "share_of_busy": 0.27
+  },
+  {
+   "name": "Kernel",
+   "seconds": 17.7586,
+   "share_of_busy": 0.23
+  },
+  {
+   "name": "multi_tensor_apply_kernel",
+   "seconds": 12.6193,
+   "share_of_busy": 0.164
+  },
+  {
+   "name": "rasterize_to_pixels_3dgs_fwd_kernel",
+   "seconds": 6.9785,
+   "share_of_busy": 0.09
+  },
+  {
+   "name": "vectorized_elementwise_kernel",
+   "seconds": 4.2269,
+   "share_of_busy": 0.055
+  }
+ ]
+}

@@ -1,0 +1,1608 @@
+{
+ "E1": {
+  "L1": {
+   "instances": 30,
+   "targets_min": 2,
+   "targets_max": 2,
+   "targets_sum": 60,
+   "distractors_sum": 0,
+   "draws_per_tool": 1.9666666666666666,
+   "nearest_gap_median_mm": 130.66648186798153,
+   "nearest_gap_min_mm": 87.31130196786461,
+   "same_seed_same_instances": 30,
+   "other_seed_same_instances": 0,
+   "first_key": "e0d6e40242c4",
+   "bounds": {
+    "clearance_mm": 40.0,
+    "yaw_deg": 10.0,
+    "region": 0.6,
+    "count": [
+     2,
+     2
+    ],
+    "distractors": [
+     0,
+     0
+    ]
+   }
+  },
+  "L2": {
+   "instances": 30,
+   "targets_min": 4,
+   "targets_max": 8,
+   "targets_sum": 198,
+   "distractors_sum": 63,
+   "draws_per_tool": 3.681992337164751,
+   "nearest_gap_median_mm": 17.387135364291233,
+   "nearest_gap_min_mm": 2.4856889076492266,
+   "same_seed_same_instances": 30,
+   "other_seed_same_instances": 0,
+   "first_key": "1d27a4cf055d",
+   "bounds": {
+    "clearance_mm": 1.0,
+    "yaw_deg": 180.0,
+    "region": 1.0,
+    "count": [
+     4,
+     8
+    ],
+    "distractors": [
+     1,
+     3
+    ]
+   }
+  }
+ },
+ "E2": {
+  "upstream_commit": "64b594e",
+  "cells": {
+   "tool_sorting/L1": {
+    "instances": 30,
+    "objects_min": 4,
+    "objects_max": 5,
+    "objects_sum": 140,
+    "groups_sum": 140,
+    "leaves_sum": 140,
+    "hold_s": 0.0,
+    "with_routine": 30,
+    "max_steps": 9600,
+    "reward": "",
+    "with_drawn_poses": 0
+   },
+   "tool_sorting/L2": {
+    "instances": 30,
+    "objects_min": 9,
+    "objects_max": 13,
+    "objects_sum": 303,
+    "groups_sum": 273,
+    "leaves_sum": 273,
+    "hold_s": 0.0,
+    "with_routine": 30,
+    "max_steps": 19200,
+    "reward": "",
+    "with_drawn_poses": 0
+   },
+   "tool_hanging/L1": {
+    "instances": 30,
+    "objects_min": 1,
+    "objects_max": 1,
+    "objects_sum": 30,
+    "groups_sum": 30,
+    "leaves_sum": 120,
+    "hold_s": 1.0,
+    "with_routine": 30,
+    "max_steps": 6200,
+    "reward": "fraction",
+    "with_drawn_poses": 30
+   },
+   "tool_hanging/L2": {
+    "instances": 30,
+    "objects_min": 5,
+    "objects_max": 5,
+    "objects_sum": 150,
+    "groups_sum": 60,
+    "leaves_sum": 240,
+    "hold_s": 1.0,
+    "with_routine": 30,
+    "max_steps": 22000,
+    "reward": "fraction",
+    "with_drawn_poses": 30
+   },
+   "gear_meshing/L1": {
+    "instances": 30,
+    "objects_min": 2,
+    "objects_max": 2,
+    "objects_sum": 60,
+    "groups_sum": 30,
+    "leaves_sum": 30,
+    "hold_s": 1.0,
+    "with_routine": 0,
+    "max_steps": 12000,
+    "reward": "progress",
+    "with_drawn_poses": 0
+   },
+   "gear_meshing/L2": {
+    "instances": 30,
+    "objects_min": 3,
+    "objects_max": 3,
+    "objects_sum": 90,
+    "groups_sum": 30,
+    "leaves_sum": 30,
+    "hold_s": 1.0,
+    "with_routine": 0,
+    "max_steps": 18000,
+    "reward": "progress",
+    "with_drawn_poses": 0
+   },
+   "syringe_packing/L1": {
+    "instances": 30,
+    "objects_min": 2,
+    "objects_max": 2,
+    "objects_sum": 60,
+    "groups_sum": 60,
+    "leaves_sum": 60,
+    "hold_s": 0.0,
+    "with_routine": 30,
+    "max_steps": 22800,
+    "reward": "",
+    "with_drawn_poses": 0
+   },
+   "syringe_packing/L2": {
+    "instances": 30,
+    "objects_min": 4,
+    "objects_max": 8,
+    "objects_sum": 176,
+    "groups_sum": 176,
+    "leaves_sum": 176,
+    "hold_s": 0.0,
+    "with_routine": 30,
+    "max_steps": 79800,
+    "reward": "",
+    "with_drawn_poses": 0
+   },
+   "cable_insertion/L1": {
+    "instances": 30,
+    "objects_min": 3,
+    "objects_max": 3,
+    "objects_sum": 90,
+    "groups_sum": 150,
+    "leaves_sum": 150,
+    "hold_s": 0.0,
+    "with_routine": 0,
+    "max_steps": 9000,
+    "reward": "progress",
+    "with_drawn_poses": 0
+   },
+   "cable_insertion/L2": {
+    "instances": 30,
+    "objects_min": 4,
+    "objects_max": 4,
+    "objects_sum": 120,
+    "groups_sum": 150,
+    "leaves_sum": 150,
+    "hold_s": 0.0,
+    "with_routine": 0,
+    "max_steps": 9000,
+    "reward": "progress",
+    "with_drawn_poses": 0
+   },
+   "cable_routing/L1": {
+    "instances": 30,
+    "objects_min": 1,
+    "objects_max": 1,
+    "objects_sum": 30,
+    "groups_sum": 30,
+    "leaves_sum": 30,
+    "hold_s": 0.0,
+    "with_routine": 30,
+    "max_steps": 13000,
+    "reward": "fraction",
+    "with_drawn_poses": 0
+   },
+   "cable_routing/L2": {
+    "instances": 30,
+    "objects_min": 1,
+    "objects_max": 1,
+    "objects_sum": 30,
+    "groups_sum": 30,
+    "leaves_sum": 30,
+    "hold_s": 0.0,
+    "with_routine": 30,
+    "max_steps": 24000,
+    "reward": "fraction",
+    "with_drawn_poses": 0
+   }
+  },
+  "documents": 1096,
+  "documents_read": 1096,
+  "documents_with_surplus_paren": 25,
+  "cell_documents_with_surplus_paren": 7,
+  "leaf_heads": {
+   "In": 649,
+   "speed": 150,
+   "contact-force": 90,
+   "hands-clear": 90,
+   "once": 60,
+   "insertion": 60,
+   "insertion:lat": 60,
+   "not": 60,
+   "tcp-distance": 60,
+   "worst_of": 60,
+   "containment": 42,
+   "encloses": 24,
+   "Or": 24
+  },
+  "tool_hanging": {
+   "L1": {
+    "instances": 100,
+    "seeds_distinct": 100,
+    "objects_with_drawn_pose": 4,
+    "largest_range_x_m": 0.039744420355688856,
+    "largest_range_y_m": 0.039224068826380645,
+    "largest_yaw_span_deg": 0.0,
+    "distractors_min": 0,
+    "distractors_max": 0,
+    "moved_fixtures": 0
+   },
+   "L2": {
+    "instances": 100,
+    "seeds_distinct": 100,
+    "objects_with_drawn_pose": 8,
+    "largest_range_x_m": 0.09936105088922215,
+    "largest_range_y_m": 0.0980601720659516,
+    "largest_yaw_span_deg": 9.836827063071434,
+    "distractors_min": 1,
+    "distractors_max": 3,
+    "moved_fixtures": 100
+   }
+  }
+ },
+ "E3": {
+  "L1": {
+   "runs": 60,
+   "instances": 30,
+   "objects": 60,
+   "first_run": {
+    "objects_done": 57,
+    "object_rate": 0.95,
+    "object_interval": [
+     0.8629926537490016,
+     0.9828508088208587
+    ],
+    "solved": 27,
+    "instance_rate": 0.9,
+    "instance_interval": [
+     0.7437855868473339,
+     0.9654007400402839
+    ],
+    "cycle_s": 11.6
+   },
+   "object_rate_mean": 0.9091666666666666,
+   "object_rate_min": 0.85,
+   "object_rate_max": 0.9666666666666667,
+   "object_rate_std": 0.0282883630046258,
+   "solved_mean": 24.766666666666666,
+   "solved_min": 21,
+   "solved_max": 28,
+   "solved_std": 1.6265163865007803,
+   "binomial_std_of_solved": 2.078558973762209
+  },
+  "L2": {
+   "runs": 60,
+   "instances": 30,
+   "objects": 198,
+   "first_run": {
+    "objects_done": 125,
+    "object_rate": 0.6313131313131313,
+    "object_interval": [
+     0.5622087124329527,
+     0.6954190511202494
+    ],
+    "solved": 3,
+    "instance_rate": 0.1,
+    "instance_interval": [
+     0.03459925995971615,
+     0.25621441315266624
+    ],
+    "cycle_s": 46.39999999999999
+   },
+   "object_rate_mean": 0.5963804713804713,
+   "object_rate_min": 0.5252525252525253,
+   "object_rate_max": 0.6565656565656566,
+   "object_rate_std": 0.025856278613046655,
+   "solved_mean": 2.05,
+   "solved_min": 0,
+   "solved_max": 6,
+   "solved_std": 1.1463710859345095,
+   "binomial_std_of_solved": 1.381997346837781
+  }
+ },
+ "E4": {
+  "L1": {
+   "seeds": [
+    11,
+    12,
+    13
+   ],
+   "instances_per_seed": 300,
+   "failed_attempts": 159,
+   "true_source": {
+    "perception": 2,
+    "grasp": 50,
+    "motion": 105,
+    "jam": 0,
+    "several": 2
+   },
+   "by_error_message": {
+    "perception": 0,
+    "grasp": 54,
+    "motion": 105,
+    "jam": 0
+   },
+   "by_record": {
+    "perception": 2,
+    "grasp": 52,
+    "motion": 105,
+    "jam": 0
+   },
+   "error_message_right": 0.9748427672955975,
+   "record_right": 0.9874213836477987,
+   "error_message_right_per_seed": [
+    0.9615384615384616,
+    0.9787234042553191,
+    0.9833333333333333
+   ],
+   "record_right_per_seed": [
+    0.9807692307692307,
+    1.0,
+    0.9833333333333333
+   ],
+   "perception_found_by_error_message": 0.0,
+   "perception_found_by_record": 1.0,
+   "object_rate": 0.9116666666666666
+  },
+  "L2": {
+   "seeds": [
+    11,
+    12,
+    13
+   ],
+   "instances_per_seed": 300,
+   "failed_attempts": 1673,
+   "true_source": {
+    "perception": 428,
+    "grasp": 639,
+    "motion": 221,
+    "jam": 240,
+    "several": 145
+   },
+   "by_error_message": {
+    "perception": 0,
+    "grasp": 1202,
+    "motion": 231,
+    "jam": 240
+   },
+   "by_record": {
+    "perception": 614,
+    "grasp": 588,
+    "motion": 231,
+    "jam": 240
+   },
+   "error_message_right": 0.657501494321578,
+   "record_right": 0.817095038852361,
+   "error_message_right_per_seed": [
+    0.676416819012797,
+    0.677007299270073,
+    0.6211072664359861
+   ],
+   "record_right_per_seed": [
+    0.8391224862888482,
+    0.8083941605839416,
+    0.8044982698961938
+   ],
+   "perception_found_by_error_message": 0.0,
+   "perception_found_by_record": 0.9462616822429907,
+   "object_rate": 0.6533638589392617
+  }
+ },
+ "E5": {
+  "level": "L2",
+  "rounds": 2,
+  "instances": 30,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "blind_editor_seeds": 3,
+  "editors": {
+   "record": {
+    "rounds": [
+     {
+      "object_rate_mean": 0.6324589814861253,
+      "object_rate_min": 0.5989010989010989,
+      "object_rate_max": 0.6593406593406593,
+      "instance_rate_mean": 0.08888888888888889,
+      "cycle_s_mean": 24.166666666666668,
+      "runs": 6
+     },
+     {
+      "object_rate_mean": 0.6819966955536256,
+      "object_rate_min": 0.6318681318681318,
+      "object_rate_max": 0.7182320441988951,
+      "instance_rate_mean": 0.15,
+      "cycle_s_mean": 36.13333333333333,
+      "runs": 6
+     },
+     {
+      "object_rate_mean": 0.7203849827408559,
+      "object_rate_min": 0.6813186813186813,
+      "object_rate_max": 0.7790055248618785,
+      "instance_rate_mean": 0.1888888888888889,
+      "cycle_s_mean": 44.80833333333334,
+      "runs": 6
+     }
+    ],
+    "edit_sequences": {
+     "perception then grasp": 3,
+     "grasp then motion": 1,
+     "grasp then jam": 1,
+     "grasp then perception": 1
+    },
+    "final_programs": {
+     "looks=3, check_clearance": 4,
+     "looks=1, check_clearance, slow_place": 1,
+     "looks=1, check_clearance, unjam": 1
+    },
+    "gain_mean": 0.08792600125473055,
+    "gain_min": 0.04419889502762431,
+    "gain_max": 0.1712707182320442
+   },
+   "event": {
+    "rounds": [
+     {
+      "object_rate_mean": 0.6324589814861253,
+      "object_rate_min": 0.5989010989010989,
+      "object_rate_max": 0.6593406593406593,
+      "instance_rate_mean": 0.08888888888888889,
+      "cycle_s_mean": 24.166666666666668,
+      "runs": 6
+     },
+     {
+      "object_rate_mean": 0.6930160629265841,
+      "object_rate_min": 0.6629834254143646,
+      "object_rate_max": 0.7292817679558011,
+      "instance_rate_mean": 0.12777777777777777,
+      "cycle_s_mean": 35.891666666666666,
+      "runs": 6
+     },
+     {
+      "object_rate_mean": 0.7295475512956897,
+      "object_rate_min": 0.7016574585635359,
+      "object_rate_max": 0.7554347826086957,
+      "instance_rate_mean": 0.19999999999999998,
+      "cycle_s_mean": 37.824999999999996,
+      "runs": 6
+     }
+    ],
+    "edit_sequences": {
+     "grasp then grasp": 5,
+     "grasp then jam": 1
+    },
+    "final_programs": {
+     "looks=1, check_clearance, regrasp=1": 5,
+     "looks=1, check_clearance, unjam": 1
+    },
+    "gain_mean": 0.0970885698095643,
+    "gain_min": 0.05524861878453036,
+    "gain_max": 0.13812154696132595
+   },
+   "blind": {
+    "rounds": [
+     {
+      "object_rate_mean": 0.6324589814861254,
+      "object_rate_min": 0.5989010989010989,
+      "object_rate_max": 0.6593406593406593,
+      "instance_rate_mean": 0.08888888888888889,
+      "cycle_s_mean": 24.166666666666664,
+      "runs": 18
+     },
+     {
+      "object_rate_mean": 0.6841266468338292,
+      "object_rate_min": 0.6318681318681318,
+      "object_rate_max": 0.7362637362637363,
+      "instance_rate_mean": 0.14814814814814817,
+      "cycle_s_mean": 35.49444444444444,
+      "runs": 18
+     },
+     {
+      "object_rate_mean": 0.7191968859336142,
+      "object_rate_min": 0.6813186813186813,
+      "object_rate_max": 0.7554347826086957,
+      "instance_rate_mean": 0.19814814814814816,
+      "cycle_s_mean": 45.74722222222223,
+      "runs": 18
+     }
+    ],
+    "edit_sequences": {
+     "perception then grasp": 3,
+     "motion then perception": 3,
+     "jam then motion": 2,
+     "grasp then grasp": 2,
+     "grasp then motion": 2,
+     "perception then jam": 1,
+     "jam then grasp": 1,
+     "perception then motion": 1,
+     "grasp then jam": 1,
+     "motion then grasp": 1,
+     "grasp then perception": 1
+    },
+    "final_programs": {
+     "looks=3, check_clearance": 4,
+     "looks=3, slow_place": 4,
+     "looks=1, check_clearance, slow_place": 3,
+     "looks=1, slow_place, unjam": 2,
+     "looks=1, check_clearance, regrasp=1": 2,
+     "looks=1, check_clearance, unjam": 2,
+     "looks=3, unjam": 1
+    },
+    "gain_mean": 0.0867379044474889,
+    "gain_min": 0.04419889502762431,
+    "gain_max": 0.125
+   }
+  },
+  "hidden_source": {
+   "constants": {
+    "confusion": 0.8,
+    "occlusion_range": 0.045,
+    "jaw_half": [
+     0.01,
+     0.02
+    ]
+   },
+   "editors": {
+    "record": {
+     "rounds": [
+      {
+       "object_rate_mean": 0.523499745710291,
+       "object_rate_min": 0.46195652173913043,
+       "object_rate_max": 0.5934065934065934,
+       "instance_rate_mean": 0.044444444444444446,
+       "cycle_s_mean": 25.375,
+       "runs": 6
+      },
+      {
+       "object_rate_mean": 0.5197318145462513,
+       "object_rate_min": 0.4696132596685083,
+       "object_rate_max": 0.56353591160221,
+       "instance_rate_mean": 0.027777777777777776,
+       "cycle_s_mean": 33.3,
+       "runs": 6
+      },
+      {
+       "object_rate_mean": 0.568313962440794,
+       "object_rate_min": 0.5359116022099447,
+       "object_rate_max": 0.5966850828729282,
+       "instance_rate_mean": 0.08333333333333333,
+       "cycle_s_mean": 41.33333333333333,
+       "runs": 6
+      }
+     ],
+     "edit_sequences": {
+      "perception then motion": 5,
+      "perception then jam": 1
+     },
+     "final_programs": {
+      "looks=3, slow_place": 5,
+      "looks=3, unjam": 1
+     },
+     "gain_mean": 0.04481421673050304,
+     "gain_min": -0.05494505494505497,
+     "gain_max": 0.10326086956521735
+    },
+    "event": {
+     "rounds": [
+      {
+       "object_rate_mean": 0.523499745710291,
+       "object_rate_min": 0.46195652173913043,
+       "object_rate_max": 0.5934065934065934,
+       "instance_rate_mean": 0.044444444444444446,
+       "cycle_s_mean": 25.375,
+       "runs": 6
+      },
+      {
+       "object_rate_mean": 0.524190793392691,
+       "object_rate_min": 0.47802197802197804,
+       "object_rate_max": 0.5714285714285714,
+       "instance_rate_mean": 0.049999999999999996,
+       "cycle_s_mean": 32.11999999999999,
+       "runs": 6
+      },
+      {
+       "object_rate_mean": 0.6580610167716822,
+       "object_rate_min": 0.6208791208791209,
+       "object_rate_max": 0.7071823204419889,
+       "instance_rate_mean": 0.09999999999999999,
+       "cycle_s_mean": 35.71666666666667,
+       "runs": 6
+      }
+     ],
+     "edit_sequences": {
+      "grasp then grasp": 6
+     },
+     "final_programs": {
+      "looks=1, check_clearance, regrasp=1": 6
+     },
+     "gain_mean": 0.13456127106139115,
+     "gain_min": 0.0662983425414364,
+     "gain_max": 0.2173913043478261
+    },
+    "blind": {
+     "rounds": [
+      {
+       "object_rate_mean": 0.5234997457102909,
+       "object_rate_min": 0.46195652173913043,
+       "object_rate_max": 0.5934065934065934,
+       "instance_rate_mean": 0.04444444444444444,
+       "cycle_s_mean": 25.375,
+       "runs": 18
+      },
+      {
+       "object_rate_mean": 0.5367116102463207,
+       "object_rate_min": 0.4696132596685083,
+       "object_rate_max": 0.6243093922651933,
+       "instance_rate_mean": 0.055555555555555566,
+       "cycle_s_mean": 34.225,
+       "runs": 18
+      },
+      {
+       "object_rate_mean": 0.583293371426929,
+       "object_rate_min": 0.489010989010989,
+       "object_rate_max": 0.6868131868131868,
+       "instance_rate_mean": 0.08888888888888889,
+       "cycle_s_mean": 41.99444444444445,
+       "runs": 18
+      }
+     ],
+     "edit_sequences": {
+      "perception then grasp": 3,
+      "motion then perception": 3,
+      "jam then motion": 2,
+      "grasp then grasp": 2,
+      "grasp then motion": 2,
+      "perception then jam": 1,
+      "jam then grasp": 1,
+      "perception then motion": 1,
+      "grasp then jam": 1,
+      "motion then grasp": 1,
+      "grasp then perception": 1
+     },
+     "final_programs": {
+      "looks=3, check_clearance": 4,
+      "looks=3, slow_place": 4,
+      "looks=1, check_clearance, slow_place": 3,
+      "looks=1, slow_place, unjam": 2,
+      "looks=1, check_clearance, regrasp=1": 2,
+      "looks=1, check_clearance, unjam": 2,
+      "looks=3, unjam": 1
+     },
+     "gain_mean": 0.059793625716637946,
+     "gain_min": -0.10439560439560441,
+     "gain_max": 0.13043478260869562
+    }
+   }
+  },
+  "example_record_seed0": [
+   {
+    "round": 0,
+    "policy": "looks=1",
+    "object_rate": 0.6593406593406593,
+    "instance_rate": 0.13333333333333333,
+    "cycle_s": 23.2,
+    "edit": "perception: 22 of 52 failures"
+   },
+   {
+    "round": 1,
+    "policy": "looks=3",
+    "object_rate": 0.6318681318681318,
+    "instance_rate": 0.1,
+    "cycle_s": 37.0,
+    "edit": "grasp: 17 of 47 failures"
+   },
+   {
+    "round": 2,
+    "policy": "looks=3, check_clearance",
+    "object_rate": 0.7142857142857143,
+    "instance_rate": 0.2,
+    "cycle_s": 40.05,
+    "edit": ""
+   }
+  ]
+ },
+ "E6": {
+  "level": "L2",
+  "instances": 30,
+  "runs": 20,
+  "without_unjam": {
+   "objects": 198,
+   "solved_mean": 7.35,
+   "solved_min": 4,
+   "solved_max": 12,
+   "posted_mean": 142.05,
+   "posted_rate_mean": 0.7174242424242425,
+   "instance_rate_mean": 0.245,
+   "stopped_by_a_jam_mean": 18.55
+  },
+  "with_unjam": {
+   "objects": 198,
+   "solved_mean": 15.85,
+   "solved_min": 12,
+   "solved_max": 20,
+   "posted_mean": 169.4,
+   "posted_rate_mean": 0.8555555555555556,
+   "instance_rate_mean": 0.5283333333333333,
+   "stopped_by_a_jam_mean": 7.7
+  }
+ },
+ "E7": {
+  "pairs": {
+   "gap_over_claude_code": {
+    "higher": 11,
+    "equal": [
+     "tool_hanging/L2"
+    ],
+    "cells": 12,
+    "cells_with_whole_counts": 11,
+    "p_below_0.05": [
+     "cable_insertion/L1",
+     "cable_insertion/L2",
+     "cable_routing/L1",
+     "gear_meshing/L1",
+     "gear_meshing/L2",
+     "syringe_packing/L1",
+     "tool_sorting/L1"
+    ],
+    "p_values": {
+     "tool_sorting/L1": 0.004575062390691967,
+     "tool_sorting/L2": 0.11239964317573595,
+     "tool_hanging/L1": 0.23259847039383685,
+     "tool_hanging/L2": 1.0,
+     "gear_meshing/L1": 3.583746362536725e-09,
+     "gear_meshing/L2": 1.8700640109964366e-07,
+     "syringe_packing/L1": 0.000797013131410139,
+     "cable_insertion/L1": 0.0003188052525640556,
+     "cable_insertion/L2": 0.010542535074203227,
+     "cable_routing/L1": 0.0024658610351383074,
+     "cable_routing/L2": 0.11239964317573595
+    }
+   },
+   "human_over_gap": {
+    "higher": 12,
+    "equal": [],
+    "cells": 12,
+    "cells_with_whole_counts": 7,
+    "p_below_0.05": [
+     "cable_insertion/L1",
+     "cable_routing/L2",
+     "gear_meshing/L1",
+     "gear_meshing/L2",
+     "tool_hanging/L1"
+    ],
+    "p_values": {
+     "tool_hanging/L1": 4.9044094827959375e-05,
+     "gear_meshing/L1": 0.001935603319138909,
+     "gear_meshing/L2": 0.015331621697389908,
+     "cable_insertion/L1": 0.0001390140727483938,
+     "cable_insertion/L2": 0.7710239760310259,
+     "cable_routing/L1": 0.6009504665206372,
+     "cable_routing/L2": 0.010122970908879408
+    }
+   }
+  },
+  "level_drop": {
+   "human_newton": {
+    "lower_at_L2": 5,
+    "equal": 1,
+    "higher_at_L2": 0
+   },
+   "claude_code": {
+    "lower_at_L2": 2,
+    "equal": 4,
+    "higher_at_L2": 0
+   },
+   "gap": {
+    "lower_at_L2": 6,
+    "equal": 0,
+    "higher_at_L2": 0
+   }
+  },
+  "failure_table": {
+   "rows": 11,
+   "motion_largest": [
+    "tool_hanging/L1",
+    "tool_hanging/L2",
+    "gear_meshing/L2",
+    "syringe_packing/L1",
+    "cable_insertion/L2",
+    "cable_routing/L2"
+   ],
+   "motion_tied_for_largest": [
+    "cable_insertion/L1"
+   ],
+   "row_sums": {
+    "tool_sorting/L1": 100.0,
+    "tool_sorting/L2": 100.0,
+    "tool_hanging/L1": 100.0,
+    "tool_hanging/L2": 100.0,
+    "gear_meshing/L2": 99.9,
+    "syringe_packing/L1": 100.0,
+    "syringe_packing/L2": 100.0,
+    "cable_insertion/L1": 100.0,
+    "cable_insertion/L2": 100.0,
+    "cable_routing/L1": 100.1,
+    "cable_routing/L2": 100.1
+   }
+  },
+  "units": {
+   "rows": {
+    "human_newton tool_sorting/L1": {
+     "rate": 47.1,
+     "objects": 140,
+     "instances_k": [],
+     "objects_k": [
+      66
+     ],
+     "whole_percent_instances_k": [
+      14
+     ],
+     "whole_percent_objects_k": [
+      66
+     ]
+    },
+    "human_newton tool_sorting/L2": {
+     "rate": 33.7,
+     "objects": 273,
+     "instances_k": [],
+     "objects_k": [
+      92
+     ],
+     "whole_percent_instances_k": [],
+     "whole_percent_objects_k": [
+      92,
+      93,
+      94
+     ]
+    },
+    "human_newton tool_hanging/L1": {
+     "rate": 86.7,
+     "objects": 30,
+     "instances_k": [
+      26
+     ],
+     "objects_k": [
+      26
+     ],
+     "whole_percent_instances_k": [
+      26
+     ],
+     "whole_percent_objects_k": [
+      26
+     ]
+    },
+    "human_newton tool_hanging/L2": {
+     "rate": 81.7,
+     "objects": 60,
+     "instances_k": [],
+     "objects_k": [
+      49
+     ],
+     "whole_percent_instances_k": [],
+     "whole_percent_objects_k": [
+      49
+     ]
+    },
+    "human_newton gear_meshing/L1": {
+     "rate": 100.0,
+     "objects": 30,
+     "instances_k": [
+      30
+     ],
+     "objects_k": [
+      30
+     ],
+     "whole_percent_instances_k": [
+      30
+     ],
+     "whole_percent_objects_k": [
+      30
+     ]
+    },
+    "human_newton gear_meshing/L2": {
+     "rate": 90.0,
+     "objects": 30,
+     "instances_k": [
+      27
+     ],
+     "objects_k": [
+      27
+     ],
+     "whole_percent_instances_k": [
+      27
+     ],
+     "whole_percent_objects_k": [
+      27
+     ]
+    },
+    "human_newton syringe_packing/L1": {
+     "rate": 87.0,
+     "objects": 60,
+     "instances_k": [],
+     "objects_k": [],
+     "whole_percent_instances_k": [
+      26
+     ],
+     "whole_percent_objects_k": [
+      52
+     ]
+    },
+    "human_newton syringe_packing/L2": {
+     "rate": 63.0,
+     "objects": 176,
+     "instances_k": [],
+     "objects_k": [],
+     "whole_percent_instances_k": [
+      19
+     ],
+     "whole_percent_objects_k": [
+      111
+     ]
+    },
+    "human_newton cable_insertion/L1": {
+     "rate": 86.7,
+     "objects": 150,
+     "instances_k": [
+      26
+     ],
+     "objects_k": [
+      130
+     ],
+     "whole_percent_instances_k": [
+      26
+     ],
+     "whole_percent_objects_k": [
+      130,
+      131
+     ]
+    },
+    "human_newton cable_insertion/L2": {
+     "rate": 30.0,
+     "objects": 150,
+     "instances_k": [
+      9
+     ],
+     "objects_k": [
+      45
+     ],
+     "whole_percent_instances_k": [
+      9
+     ],
+     "whole_percent_objects_k": [
+      45
+     ]
+    },
+    "human_newton cable_routing/L1": {
+     "rate": 46.7,
+     "objects": 30,
+     "instances_k": [
+      14
+     ],
+     "objects_k": [
+      14
+     ],
+     "whole_percent_instances_k": [
+      14
+     ],
+     "whole_percent_objects_k": [
+      14
+     ]
+    },
+    "human_newton cable_routing/L2": {
+     "rate": 46.7,
+     "objects": 30,
+     "instances_k": [
+      14
+     ],
+     "objects_k": [
+      14
+     ],
+     "whole_percent_instances_k": [
+      14
+     ],
+     "whole_percent_objects_k": [
+      14
+     ]
+    },
+    "claude_code tool_sorting/L1": {
+     "rate": 0.0,
+     "objects": 140,
+     "instances_k": [
+      0
+     ],
+     "objects_k": [
+      0
+     ],
+     "whole_percent_instances_k": [
+      0
+     ],
+     "whole_percent_objects_k": [
+      0
+     ]
+    },
+    "claude_code tool_sorting/L2": {
+     "rate": 0.0,
+     "objects": 273,
+     "instances_k": [
+      0
+     ],
+     "objects_k": [
+      0
+     ],
+     "whole_percent_instances_k": [
+      0
+     ],
+     "whole_percent_objects_k": [
+      0,
+      1
+     ]
+    },
+    "claude_code tool_hanging/L1": {
+     "rate": 16.7,
+     "objects": 30,
+     "instances_k": [
+      5
+     ],
+     "objects_k": [
+      5
+     ],
+     "whole_percent_instances_k": [
+      5
+     ],
+     "whole_percent_objects_k": [
+      5
+     ]
+    },
+    "claude_code tool_hanging/L2": {
+     "rate": 10.0,
+     "objects": 60,
+     "instances_k": [
+      3
+     ],
+     "objects_k": [
+      6
+     ],
+     "whole_percent_instances_k": [
+      3
+     ],
+     "whole_percent_objects_k": [
+      6
+     ]
+    },
+    "claude_code gear_meshing/L1": {
+     "rate": 0.0,
+     "objects": 30,
+     "instances_k": [
+      0
+     ],
+     "objects_k": [
+      0
+     ],
+     "whole_percent_instances_k": [
+      0
+     ],
+     "whole_percent_objects_k": [
+      0
+     ]
+    },
+    "claude_code gear_meshing/L2": {
+     "rate": 0.0,
+     "objects": 30,
+     "instances_k": [
+      0
+     ],
+     "objects_k": [
+      0
+     ],
+     "whole_percent_instances_k": [
+      0
+     ],
+     "whole_percent_objects_k": [
+      0
+     ]
+    },
+    "claude_code syringe_packing/L1": {
+     "rate": 0.0,
+     "objects": 60,
+     "instances_k": [
+      0
+     ],
+     "objects_k": [
+      0
+     ],
+     "whole_percent_instances_k": [
+      0
+     ],
+     "whole_percent_objects_k": [
+      0
+     ]
+    },
+    "claude_code syringe_packing/L2": {
+     "rate": 0.0,
+     "objects": 176,
+     "instances_k": [
+      0
+     ],
+     "objects_k": [
+      0
+     ],
+     "whole_percent_instances_k": [
+      0
+     ],
+     "whole_percent_objects_k": [
+      0
+     ]
+    },
+    "claude_code cable_insertion/L1": {
+     "rate": 0.0,
+     "objects": 150,
+     "instances_k": [
+      0
+     ],
+     "objects_k": [
+      0
+     ],
+     "whole_percent_instances_k": [
+      0
+     ],
+     "whole_percent_objects_k": [
+      0
+     ]
+    },
+    "claude_code cable_insertion/L2": {
+     "rate": 0.0,
+     "objects": 150,
+     "instances_k": [
+      0
+     ],
+     "objects_k": [
+      0
+     ],
+     "whole_percent_instances_k": [
+      0
+     ],
+     "whole_percent_objects_k": [
+      0
+     ]
+    },
+    "claude_code cable_routing/L1": {
+     "rate": 3.3,
+     "objects": 30,
+     "instances_k": [
+      1
+     ],
+     "objects_k": [
+      1
+     ],
+     "whole_percent_instances_k": [
+      1
+     ],
+     "whole_percent_objects_k": [
+      1
+     ]
+    },
+    "claude_code cable_routing/L2": {
+     "rate": 0.0,
+     "objects": 30,
+     "instances_k": [
+      0
+     ],
+     "objects_k": [
+      0
+     ],
+     "whole_percent_instances_k": [
+      0
+     ],
+     "whole_percent_objects_k": [
+      0
+     ]
+    },
+    "gap tool_sorting/L1": {
+     "rate": 26.7,
+     "objects": 140,
+     "instances_k": [
+      8
+     ],
+     "objects_k": [],
+     "whole_percent_instances_k": [
+      8
+     ],
+     "whole_percent_objects_k": [
+      38
+     ]
+    },
+    "gap tool_sorting/L2": {
+     "rate": 13.3,
+     "objects": 273,
+     "instances_k": [
+      4
+     ],
+     "objects_k": [],
+     "whole_percent_instances_k": [
+      4
+     ],
+     "whole_percent_objects_k": [
+      35,
+      36
+     ]
+    },
+    "gap tool_hanging/L1": {
+     "rate": 33.3,
+     "objects": 30,
+     "instances_k": [
+      10
+     ],
+     "objects_k": [
+      10
+     ],
+     "whole_percent_instances_k": [
+      10
+     ],
+     "whole_percent_objects_k": [
+      10
+     ]
+    },
+    "gap tool_hanging/L2": {
+     "rate": 10.0,
+     "objects": 60,
+     "instances_k": [
+      3
+     ],
+     "objects_k": [
+      6
+     ],
+     "whole_percent_instances_k": [
+      3
+     ],
+     "whole_percent_objects_k": [
+      6
+     ]
+    },
+    "gap gear_meshing/L1": {
+     "rate": 70.0,
+     "objects": 30,
+     "instances_k": [
+      21
+     ],
+     "objects_k": [
+      21
+     ],
+     "whole_percent_instances_k": [
+      21
+     ],
+     "whole_percent_objects_k": [
+      21
+     ]
+    },
+    "gap gear_meshing/L2": {
+     "rate": 60.0,
+     "objects": 30,
+     "instances_k": [
+      18
+     ],
+     "objects_k": [
+      18
+     ],
+     "whole_percent_instances_k": [
+      18
+     ],
+     "whole_percent_objects_k": [
+      18
+     ]
+    },
+    "gap syringe_packing/L1": {
+     "rate": 33.3,
+     "objects": 60,
+     "instances_k": [
+      10
+     ],
+     "objects_k": [
+      20
+     ],
+     "whole_percent_instances_k": [
+      10
+     ],
+     "whole_percent_objects_k": [
+      20
+     ]
+    },
+    "gap syringe_packing/L2": {
+     "rate": 12.1,
+     "objects": 176,
+     "instances_k": [],
+     "objects_k": [],
+     "whole_percent_instances_k": [],
+     "whole_percent_objects_k": [
+      21,
+      22
+     ]
+    },
+    "gap cable_insertion/L1": {
+     "rate": 36.7,
+     "objects": 150,
+     "instances_k": [
+      11
+     ],
+     "objects_k": [
+      55
+     ],
+     "whole_percent_instances_k": [
+      11
+     ],
+     "whole_percent_objects_k": [
+      55,
+      56
+     ]
+    },
+    "gap cable_insertion/L2": {
+     "rate": 23.3,
+     "objects": 150,
+     "instances_k": [
+      7
+     ],
+     "objects_k": [
+      35
+     ],
+     "whole_percent_instances_k": [
+      7
+     ],
+     "whole_percent_objects_k": [
+      34,
+      35
+     ]
+    },
+    "gap cable_routing/L1": {
+     "rate": 36.7,
+     "objects": 30,
+     "instances_k": [
+      11
+     ],
+     "objects_k": [
+      11
+     ],
+     "whole_percent_instances_k": [
+      11
+     ],
+     "whole_percent_objects_k": [
+      11
+     ]
+    },
+    "gap cable_routing/L2": {
+     "rate": 13.3,
+     "objects": 30,
+     "instances_k": [
+      4
+     ],
+     "objects_k": [
+      4
+     ],
+     "whole_percent_instances_k": [
+      4
+     ],
+     "whole_percent_objects_k": [
+      4
+     ]
+    }
+   },
+   "fits": {
+    "objects": 3,
+    "both": 28,
+    "neither": 3,
+    "instances": 2
+   },
+   "only_objects": [
+    "human_newton tool_hanging/L2",
+    "human_newton tool_sorting/L1",
+    "human_newton tool_sorting/L2"
+   ],
+   "neither": [
+    "gap syringe_packing/L2",
+    "human_newton syringe_packing/L1",
+    "human_newton syringe_packing/L2"
+   ]
+  },
+  "figure3": {
+   "models": 8,
+   "start_min": 33,
+   "start_max": 67,
+   "end_min": 44,
+   "end_max": 77,
+   "close_start": {
+    "Opus 5": [
+     45,
+     74
+    ],
+    "Fable 5.1": [
+     44,
+     64
+    ],
+    "GPT-6 Astra": [
+     43,
+     48
+    ],
+    "Sonnet 5": [
+     45,
+     46
+    ]
+   },
+   "close_start_spread_before": 2,
+   "close_start_spread_after": 28,
+   "spearman_start_end": 0.5843373493975904,
+   "spearman_start_gain": 0.03614457831325301,
+   "mean_gain": 12.25,
+   "per_task": {
+    "overall": {
+     "no_gain": 0,
+     "largest_gain": 29,
+     "models": 8,
+     "above_human_after": 0
+    },
+    "tool_hanging": {
+     "no_gain": 4,
+     "largest_gain": 38,
+     "models": 8,
+     "above_human_after": 0
+    },
+    "syringe_packing": {
+     "no_gain": 1,
+     "largest_gain": 25,
+     "models": 8,
+     "above_human_after": 0
+    },
+    "gear_meshing": {
+     "no_gain": 7,
+     "largest_gain": 33,
+     "models": 8,
+     "above_human_after": 0
+    },
+    "cable_insertion": {
+     "no_gain": 2,
+     "largest_gain": 100,
+     "models": 8,
+     "above_human_after": 3
+    },
+    "cable_routing": {
+     "no_gain": 5,
+     "largest_gain": 7,
+     "models": 8,
+     "above_human_after": 8
+    }
+   }
+  },
+  "release_vs_paper": {
+   "paper_outside_release_range": [
+    "tool_sorting/L1",
+    "tool_sorting/L2",
+    "tool_hanging/L1",
+    "tool_hanging/L2",
+    "cable_insertion/L1",
+    "cable_insertion/L2",
+    "cable_routing/L1"
+   ],
+   "cells": 12
+  },
+  "sweeps": {
+   "s6": {
+    "solved_percent": 26.666666666666668,
+    "posted_percent": 64,
+    "posted_percent_from_counts": null
+   },
+   "s7": {
+    "solved_percent": 43.333333333333336,
+    "posted_percent": 78,
+    "posted_percent_from_counts": 77.8409090909091
+   },
+   "s8": {
+    "solved_percent": 53.333333333333336,
+    "posted_percent": 86,
+    "posted_percent_from_counts": 86.36363636363636
+   }
+  },
+  "wilson_half_width_at_30": {
+   "3": 11.080757659647505,
+   "8": 15.132903245200534,
+   "14": 16.81292974717336,
+   "15": 16.84614877282624,
+   "26": 12.186057260099414,
+   "30": 5.6758545695238976
+  }
+ },
+ "E8": {
+  "task": "tool_hanging/wrenches_level1",
+  "episode": 1,
+  "job": "26172071",
+  "steps": 1043,
+  "sim_s": 17.383,
+  "wall_s": 28.816,
+  "limits": {
+   "speed": 0.15,
+   "hands": 0.21,
+   "hold": 1.0,
+   "from_document": true
+  },
+  "upstream_success_time_s": 17.38333,
+  "our_hold_time_s": 17.38333,
+  "upstream_held_s": 1.0166666666666089,
+  "reward_levels": [
+   0.0,
+   0.25,
+   0.5,
+   0.75,
+   1.0
+  ],
+  "all_four_true_from_s": 16.38333,
+  "final_values": {
+   "goal.0.1.force": 0.9810363497476245,
+   "goal.0.2.speed": 0.003167880788001538,
+   "goal.0.3.distance": 0.30929377696420396
+  },
+  "sample_period_s": 0.033330000000000304
+ },
+ "seconds": {
+  "E1": 1.1,
+  "E2": 3.5,
+  "E3": 5.4,
+  "E4": 6.9,
+  "E5": 22.3,
+  "E6": 3.9,
+  "E7": 0.4,
+  "E8": 0.4
+ },
+ "cell_constants": {
+  "look_sigma": 0.002,
+  "occlusion_range": 0.03,
+  "confusion": 0.35,
+  "jaw_tol": 0.006,
+  "along_tol": 0.03,
+  "jaw_half": [
+   0.01,
+   0.032
+  ],
+  "grasp_offsets": [
+   0.0,
+   0.03,
+   -0.03
+  ],
+  "margin": 0.003,
+  "slip": 0.03,
+  "place_sigma": 0.004,
+  "place_sigma_slow": 0.0015,
+  "slot_tol": 0.0075,
+  "jam": [
+   0.0,
+   0.0,
+   0.0,
+   0.1,
+   0.25,
+   0.45
+  ],
+  "unjam": 0.7,
+  "t_look": 0.8,
+  "t_check": 1.5,
+  "t_grasp": 2.0,
+  "t_place": 3.0,
+  "t_slow": 3.0,
+  "t_unjam": 4.0
+ }
+}

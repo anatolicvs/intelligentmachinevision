@@ -1,0 +1,57 @@
+{
+ "source": "scripts/eval_policy.py of Isaac-GR00T n1-release, unchanged, no seed",
+ "command": "python scripts/eval_policy.py --model_path MODEL --trajs 5 --steps 150",
+ "defaults": {
+  "data_config": "gr1_arms_only",
+  "modality_keys": [
+   "right_arm",
+   "right_hand"
+  ],
+  "denoising_steps": 4,
+  "action_horizon": 16,
+  "embodiment_tag": "gr1"
+ },
+ "runs": [
+  {
+   "mse_per_trajectory": [
+    0.030376697095740653,
+    0.03851955017512071,
+    0.022812352257793475,
+    0.25931767664655186,
+    1.1637185136875035
+   ],
+   "average_mse": 0.30294895797254207
+  },
+  {
+   "mse_per_trajectory": [
+    0.096577999176437,
+    0.03417913938663112,
+    0.02842832874860013,
+    0.25843208136176155,
+    1.149005464815539
+   ],
+   "average_mse": 0.3133246026977938
+  },
+  {
+   "mse_per_trajectory": [
+    0.05833702830268047,
+    0.03776014565497835,
+    0.025553194250021193,
+    0.26095301004845417,
+    1.3969171076678522
+   ],
+   "average_mse": 0.35590409718479726
+  },
+  {
+   "mse_per_trajectory": [
+    0.023596427243487695,
+    0.036194064273645965,
+    0.026501560791567423,
+    0.2576109934319516,
+    1.4662689345737459
+   ],
+   "average_mse": 0.3620343960628797
+  }
+ ],
+ "average_mse": 0.33355301347950317
+}

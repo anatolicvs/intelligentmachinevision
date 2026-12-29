@@ -1,0 +1,3494 @@
+{
+ "scene": "ai_048_010",
+ "meta": {
+  "scene": "ai_048_010",
+  "cameras": [
+   "cam_00",
+   "cam_01"
+  ],
+  "frames": 197,
+  "train": 171,
+  "test": 26,
+  "license": "CC BY-SA 3.0 (Hypersim)",
+  "ml_hypersim_commit": "3463c5c4a75f3cbfc65ed31cfd6e87204b3a2254",
+  "meters_per_asset_unit": 0.009999999776482582,
+  "hfov_rad": 1.0471975800641655,
+  "intrinsics_fx_fy_cx_cy": [
+   886.8099839148766,
+   886.8099839148766,
+   512.0,
+   384.0
+  ],
+  "exposure_scale": 0.9049714530427994,
+  "exposure_scale_per_frame_min_max": [
+   0.14110565000198094,
+   4.156339230494371
+  ],
+  "points": 479386,
+  "voxel_m": 0.02,
+  "pixel_stride": 4,
+  "render_gt_pixel_share": {
+   "wall": 0.401,
+   "floor": 0.1461,
+   "cabinet": 0.0199,
+   "ceiling": 0.0,
+   "bed": 0.0,
+   "chair": 0.027,
+   "sofa": 0.095,
+   "door": 0.035,
+   "window": 0.0342,
+   "picture": 0.076,
+   "monitor": 0.0,
+   "desk": 0.0202,
+   "curtain": 0.0,
+   "void": 0.1456
+  },
+  "point_gt_count": {
+   "wall": 259249,
+   "floor": 86503,
+   "cabinet": 11743,
+   "ceiling": 0,
+   "bed": 0,
+   "chair": 4587,
+   "sofa": 16783,
+   "door": 6358,
+   "window": 12286,
+   "picture": 9398,
+   "desk": 3606,
+   "curtain": 0
+  },
+  "reprojection_px_median_max": [
+   0.09987138808731413,
+   4.463334912301835
+  ],
+  "fetch_seconds": 86.4,
+  "total_seconds": 234.4,
+  "points3D_sha256": "a675e33a572c1de13533e63d6625f68349efb31c7383f067734f1d95e08bcd08"
+ },
+ "all_wall_baseline": {
+  "test_views": 26,
+  "mIoU": 0.0498,
+  "mAcc": 0.1111,
+  "classes_in_test_gt": [
+   "wall",
+   "floor",
+   "cabinet",
+   "chair",
+   "sofa",
+   "door",
+   "window",
+   "picture",
+   "desk"
+  ]
+ },
+ "jobs": {
+  "26180107": {
+   "gpu": "NVIDIA H200 NVL, 143771 MiB, 595.91.07",
+   "gpus_on_node": 4,
+   "upstream_commit": "e70b8054f1679853b5e49ac8d3a403ce3d3540c2",
+   "masks": {
+    "masks_gdino_sam2": {
+     "seconds": 242.2,
+     "peak_gpu_mib": 3799,
+     "exit": 0
+    },
+    "masks_sam2_auto": {
+     "seconds": 72.6,
+     "peak_gpu_mib": 8729,
+     "exit": 0
+    },
+    "masks_merge": {
+     "seconds": 78.4,
+     "peak_gpu_mib": 0,
+     "exit": 0
+    },
+    "mask_instances_by_label": {
+     "picture": 462,
+     "door": 76,
+     "wall": 164,
+     "desk": 256,
+     "window": 163,
+     "curtain": 192,
+     "ceiling": 135,
+     "cabinet": 107,
+     "floor": 184,
+     "chair": 142,
+     "sam2": 2282,
+     "sofa": 171,
+     "bed": 8,
+     "monitor": 3
+    },
+    "gdino_sam2": {
+     "images": 197,
+     "boxes": 2811,
+     "instances_after_postprocess": 2063,
+     "labels": {
+      "picture": 462,
+      "door": 76,
+      "wall": 164,
+      "desk": 221,
+      "window": 163,
+      "curtain": 192,
+      "ceiling": 135,
+      "cabinet": 107,
+      "floor": 184,
+      "chair": 142,
+      "sofa": 171,
+      "table": 35,
+      "bed": 8,
+      "monitor": 3
+     },
+     "seconds": 204.8
+    },
+    "stage": "masks",
+    "scene": "ai_048_010",
+    "seed": 0
+   },
+   "smoke": {
+    "step1_train_15k": {
+     "seconds": 76.0,
+     "peak_gpu_mib": 3279,
+     "exit": 0
+    },
+    "step2_init_scene_graph": {
+     "seconds": 10.6,
+     "peak_gpu_mib": 1499,
+     "exit": 0
+    },
+    "graph_step2": {
+     "nodes": 0,
+     "target_nodes": 0,
+     "edges": 0,
+     "classes": [],
+     "target_classes": []
+    },
+    "step3_train_15k_30k": {
+     "seconds": 44.6,
+     "peak_gpu_mib": 4319,
+     "exit": 1
+    },
+    "graph_final": {
+     "nodes": 0,
+     "target_nodes": 0,
+     "edges": 0,
+     "classes": [],
+     "target_classes": []
+    },
+    "eval_vlsplat": {
+     "seconds": 10.5,
+     "peak_gpu_mib": 829,
+     "exit": 1
+    },
+    "eval_stage1_only": {
+     "seconds": 7.7,
+     "peak_gpu_mib": 1161,
+     "exit": 1
+    },
+    "stage": "smoke",
+    "scene": "ai_048_010",
+    "seed": 0
+   },
+   "graphs": {
+    "base_15k/iteration_600/scene_graph_sam3.json": {
+     "nodes": 0,
+     "targets": 0,
+     "edges": 0,
+     "nodes_by_class": {},
+     "groups_by_class": {}
+    },
+    "vlsplat_30k/iteration_1200/scene_graph.json": {
+     "nodes": 0,
+     "targets": 0,
+     "edges": 0,
+     "nodes_by_class": {},
+     "groups_by_class": {}
+    }
+   },
+   "step1_norm_term": {
+    "100": 0.083
+   }
+  },
+  "26180300": {
+   "gpu": "NVIDIA H200 NVL, 143771 MiB, 595.91.07",
+   "gpus_on_node": 4,
+   "upstream_commit": "e70b8054f1679853b5e49ac8d3a403ce3d3540c2",
+   "render": {
+    "step1_train_15k": {
+     "seconds": 876.9,
+     "peak_gpu_mib": 4843,
+     "exit": 0
+    },
+    "step2_init_scene_graph": {
+     "seconds": 43.1,
+     "peak_gpu_mib": 1889,
+     "exit": 0
+    },
+    "graph_step2": {
+     "nodes": 74,
+     "target_nodes": 8,
+     "edges": 6,
+     "classes": [
+      "cabinet",
+      "ceiling",
+      "chair",
+      "curtain",
+      "desk",
+      "floor",
+      "none",
+      "picture",
+      "sofa",
+      "wall",
+      "window"
+     ],
+     "target_classes": [
+      "cabinet",
+      "cabinet",
+      "chair",
+      "desk",
+      "desk",
+      "desk",
+      "sofa",
+      "sofa"
+     ]
+    },
+    "step3_train_15k_30k": {
+     "seconds": 3050.6,
+     "peak_gpu_mib": 9903,
+     "exit": 0
+    },
+    "graph_final": {
+     "nodes": 74,
+     "target_nodes": 8,
+     "edges": 6,
+     "classes": [
+      "cabinet",
+      "ceiling",
+      "chair",
+      "curtain",
+      "desk",
+      "floor",
+      "none",
+      "picture",
+      "sofa",
+      "wall",
+      "window"
+     ],
+     "target_classes": [
+      "cabinet",
+      "cabinet",
+      "chair",
+      "desk",
+      "desk",
+      "desk",
+      "sofa",
+      "sofa"
+     ]
+    },
+    "baseline_unified_lift_15k_30k": {
+     "seconds": 882.1,
+     "peak_gpu_mib": 4121,
+     "exit": 0
+    },
+    "baseline_graph": {
+     "seconds": 13.2,
+     "peak_gpu_mib": 1889,
+     "exit": 0
+    },
+    "eval_vlsplat": {
+     "seconds": 23.5,
+     "peak_gpu_mib": 2835,
+     "exit": 0,
+     "mIoU": 0.676,
+     "mAcc": 0.722,
+     "per_class": {
+      "wall": {
+       "iou": 0.712,
+       "acc": 0.739
+      },
+      "floor": {
+       "iou": 0.877,
+       "acc": 0.915
+      },
+      "cabinet": {
+       "iou": 0.652,
+       "acc": 0.943
+      },
+      "chair": {
+       "iou": 0.067,
+       "acc": 0.067
+      },
+      "sofa": {
+       "iou": 0.96,
+       "acc": 0.963
+      },
+      "door": {
+       "iou": 0.0,
+       "acc": 0.0
+      },
+      "window": {
+       "iou": 0.972,
+       "acc": 0.973
+      },
+      "picture": {
+       "iou": 0.935,
+       "acc": 0.951
+      },
+      "desk": {
+       "iou": 0.911,
+       "acc": 0.942
+      }
+     }
+    },
+    "eval_stage1_only": {
+     "seconds": 19.5,
+     "peak_gpu_mib": 2819,
+     "exit": 0,
+     "mIoU": 0.621,
+     "mAcc": 0.656,
+     "per_class": {
+      "wall": {
+       "iou": 0.634,
+       "acc": 0.662
+      },
+      "floor": {
+       "iou": 0.862,
+       "acc": 0.896
+      },
+      "cabinet": {
+       "iou": 0.685,
+       "acc": 0.899
+      },
+      "chair": {
+       "iou": 0.066,
+       "acc": 0.066
+      },
+      "sofa": {
+       "iou": 0.842,
+       "acc": 0.845
+      },
+      "door": {
+       "iou": 0.0,
+       "acc": 0.0
+      },
+      "window": {
+       "iou": 0.795,
+       "acc": 0.796
+      },
+      "picture": {
+       "iou": 0.872,
+       "acc": 0.875
+      },
+      "desk": {
+       "iou": 0.831,
+       "acc": 0.862
+      }
+     }
+    },
+    "eval_unified_lift": {
+     "seconds": 20.6,
+     "peak_gpu_mib": 2835,
+     "exit": 0,
+     "mIoU": 0.646,
+     "mAcc": 0.694,
+     "per_class": {
+      "wall": {
+       "iou": 0.701,
+       "acc": 0.72
+      },
+      "floor": {
+       "iou": 0.852,
+       "acc": 0.941
+      },
+      "cabinet": {
+       "iou": 0.65,
+       "acc": 0.943
+      },
+      "chair": {
+       "iou": 0.067,
+       "acc": 0.067
+      },
+      "sofa": {
+       "iou": 0.907,
+       "acc": 0.908
+      },
+      "door": {
+       "iou": 0.0,
+       "acc": 0.0
+      },
+      "window": {
+       "iou": 0.767,
+       "acc": 0.767
+      },
+      "picture": {
+       "iou": 0.935,
+       "acc": 0.951
+      },
+      "desk": {
+       "iou": 0.934,
+       "acc": 0.946
+      }
+     }
+    },
+    "stage": "render",
+    "scene": "ai_048_010",
+    "seed": 0
+   },
+   "render_rescore": {
+    "eval_stage1_only": {
+     "views": 26,
+     "mIoU": 0.6209,
+     "mAcc": 0.6556,
+     "iou": {
+      "wall": 0.6343,
+      "floor": 0.8622,
+      "cabinet": 0.6851,
+      "chair": 0.0655,
+      "sofa": 0.8423,
+      "door": 0.0,
+      "window": 0.7955,
+      "picture": 0.8719,
+      "desk": 0.8309
+     },
+     "acc": {
+      "wall": 0.6616,
+      "floor": 0.8957,
+      "cabinet": 0.8989,
+      "chair": 0.0656,
+      "sofa": 0.8452,
+      "door": 0.0,
+      "window": 0.7963,
+      "picture": 0.8754,
+      "desk": 0.8622
+     },
+     "iou_split": {
+      "thing": 0.6059,
+      "stuff": 0.6328
+     }
+    },
+    "eval_unified_lift": {
+     "views": 26,
+     "mIoU": 0.6457,
+     "mAcc": 0.6937,
+     "iou": {
+      "wall": 0.7008,
+      "floor": 0.8517,
+      "cabinet": 0.6496,
+      "chair": 0.0666,
+      "sofa": 0.9075,
+      "door": 0.0,
+      "window": 0.7666,
+      "picture": 0.9348,
+      "desk": 0.9337
+     },
+     "acc": {
+      "wall": 0.7196,
+      "floor": 0.9412,
+      "cabinet": 0.9431,
+      "chair": 0.0667,
+      "sofa": 0.9084,
+      "door": 0.0,
+      "window": 0.7675,
+      "picture": 0.9505,
+      "desk": 0.9462
+     },
+     "iou_split": {
+      "thing": 0.6393,
+      "stuff": 0.6508
+     }
+    },
+    "eval_vlsplat": {
+     "views": 26,
+     "mIoU": 0.6762,
+     "mAcc": 0.7215,
+     "iou": {
+      "wall": 0.712,
+      "floor": 0.8774,
+      "cabinet": 0.6516,
+      "chair": 0.0674,
+      "sofa": 0.9596,
+      "door": 0.0,
+      "window": 0.9724,
+      "picture": 0.9348,
+      "desk": 0.9105
+     },
+     "acc": {
+      "wall": 0.7385,
+      "floor": 0.9146,
+      "cabinet": 0.9435,
+      "chair": 0.0675,
+      "sofa": 0.9632,
+      "door": 0.0,
+      "window": 0.9735,
+      "picture": 0.9505,
+      "desk": 0.9425
+     },
+     "iou_split": {
+      "thing": 0.6473,
+      "stuff": 0.6993
+     }
+    }
+   },
+   "graphs": {
+    "base_15k/iteration_15000/scene_graph_sam3.json": {
+     "nodes": 74,
+     "targets": 8,
+     "edges": 6,
+     "nodes_by_class": {
+      "desk": 3,
+      "cabinet": 2,
+      "sofa": 2,
+      "chair": 1,
+      "wall": 7,
+      "none": 41,
+      "floor": 3,
+      "ceiling": 5,
+      "curtain": 5,
+      "picture": 3,
+      "window": 2
+     },
+     "groups_by_class": {
+      "desk": 3,
+      "cabinet": 2,
+      "sofa": 2,
+      "chair": 1,
+      "wall": 7,
+      "none": 41,
+      "floor": 3,
+      "ceiling": 5,
+      "curtain": 5,
+      "picture": 3,
+      "window": 2
+     }
+    },
+    "unified_lift_30k/iteration_30000/scene_graph_eval.json": {
+     "nodes": 67,
+     "targets": 7,
+     "edges": 0,
+     "nodes_by_class": {
+      "wall": 7,
+      "none": 33,
+      "floor": 4,
+      "ceiling": 4,
+      "picture": 4,
+      "desk": 2,
+      "sofa": 2,
+      "cabinet": 2,
+      "curtain": 6,
+      "window": 2,
+      "chair": 1
+     },
+     "groups_by_class": {
+      "wall": 7,
+      "none": 33,
+      "floor": 4,
+      "ceiling": 4,
+      "picture": 4,
+      "desk": 2,
+      "sofa": 2,
+      "cabinet": 2,
+      "curtain": 6,
+      "window": 2,
+      "chair": 1
+     }
+    },
+    "vlsplat_30k/iteration_30000/scene_graph.json": {
+     "nodes": 74,
+     "targets": 8,
+     "edges": 6,
+     "nodes_by_class": {
+      "desk": 3,
+      "cabinet": 2,
+      "sofa": 2,
+      "chair": 1,
+      "wall": 8,
+      "none": 40,
+      "floor": 3,
+      "ceiling": 5,
+      "curtain": 5,
+      "picture": 3,
+      "window": 2
+     },
+     "groups_by_class": {
+      "desk": 4,
+      "cabinet": 2,
+      "sofa": 3,
+      "chair": 1,
+      "wall": 9,
+      "none": 40,
+      "floor": 3,
+      "ceiling": 5,
+      "curtain": 5,
+      "picture": 4,
+      "window": 3
+     }
+    }
+   },
+   "step1_norm_term": {
+    "100": 0.083,
+    "1000": 7.337,
+    "3000": 64.926,
+    "5000": 147.137,
+    "10000": 583.16,
+    "15000": 1182.879
+   }
+  },
+  "26180301": {
+   "gpu": "NVIDIA H200 NVL, 143771 MiB, 595.91.07",
+   "gpus_on_node": 4,
+   "upstream_commit": "e70b8054f1679853b5e49ac8d3a403ce3d3540c2",
+   "point": {
+    "step1_train_15k": {
+     "seconds": 799.7,
+     "peak_gpu_mib": 3257,
+     "exit": 0
+    },
+    "step2_init_scene_graph": {
+     "seconds": 23.9,
+     "peak_gpu_mib": 1505,
+     "exit": 0
+    },
+    "graph_step2": {
+     "nodes": 62,
+     "target_nodes": 8,
+     "edges": 6,
+     "classes": [
+      "cabinet",
+      "ceiling",
+      "chair",
+      "curtain",
+      "desk",
+      "floor",
+      "none",
+      "picture",
+      "sofa",
+      "wall",
+      "window"
+     ],
+     "target_classes": [
+      "cabinet",
+      "cabinet",
+      "chair",
+      "desk",
+      "desk",
+      "desk",
+      "sofa",
+      "sofa"
+     ]
+    },
+    "step3_train_15k_30k": {
+     "seconds": 2829.6,
+     "peak_gpu_mib": 8769,
+     "exit": 0
+    },
+    "graph_final": {
+     "nodes": 64,
+     "target_nodes": 8,
+     "edges": 6,
+     "classes": [
+      "cabinet",
+      "ceiling",
+      "chair",
+      "curtain",
+      "desk",
+      "floor",
+      "none",
+      "picture",
+      "sofa",
+      "wall",
+      "window"
+     ],
+     "target_classes": [
+      "cabinet",
+      "cabinet",
+      "chair",
+      "desk",
+      "desk",
+      "desk",
+      "sofa",
+      "sofa"
+     ]
+    },
+    "eval_point": {
+     "seconds": 2.0,
+     "peak_gpu_mib": 0,
+     "exit": 0,
+     "VLSplat": {
+      "mIoU": 0.439781,
+      "mAcc": 0.585795
+     },
+     "VLSplat+ROI-thing": {
+      "mIoU": 0.488933,
+      "mAcc": 0.597037
+     }
+    },
+    "stage": "point",
+    "scene": "ai_048_010",
+    "seed": 0
+   },
+   "graphs": {
+    "base_15k_fixed/iteration_15000/scene_graph_sam3.json": {
+     "nodes": 62,
+     "targets": 8,
+     "edges": 6,
+     "nodes_by_class": {
+      "sofa": 2,
+      "chair": 1,
+      "cabinet": 2,
+      "desk": 3,
+      "none": 29,
+      "wall": 7,
+      "window": 2,
+      "curtain": 6,
+      "floor": 4,
+      "ceiling": 3,
+      "picture": 3
+     },
+     "groups_by_class": {
+      "sofa": 2,
+      "chair": 1,
+      "cabinet": 2,
+      "desk": 3,
+      "none": 29,
+      "wall": 7,
+      "window": 2,
+      "curtain": 6,
+      "floor": 4,
+      "ceiling": 3,
+      "picture": 3
+     }
+    },
+    "vlsplat_30k_fixed/iteration_30000/scene_graph.json": {
+     "nodes": 64,
+     "targets": 8,
+     "edges": 6,
+     "nodes_by_class": {
+      "sofa": 2,
+      "chair": 1,
+      "cabinet": 2,
+      "desk": 3,
+      "none": 31,
+      "wall": 6,
+      "window": 2,
+      "curtain": 6,
+      "ceiling": 4,
+      "picture": 3,
+      "floor": 4
+     },
+     "groups_by_class": {
+      "sofa": 3,
+      "chair": 1,
+      "cabinet": 2,
+      "desk": 3,
+      "none": 31,
+      "wall": 6,
+      "window": 3,
+      "curtain": 7,
+      "ceiling": 4,
+      "picture": 4,
+      "floor": 5
+     }
+    }
+   },
+   "point_reports": {
+    "eval_point": {
+     "VLSplat": {
+      "mIoU": 0.439781,
+      "mAcc": 0.585795,
+      "n": 479386,
+      "iou": {
+       "wall": 0.4731,
+       "floor": 0.7799,
+       "cabinet": 0.4168,
+       "chair": 0.1125,
+       "sofa": 0.6146,
+       "door": 0.0,
+       "window": 0.5868,
+       "picture": 0.6875,
+       "desk": 0.2869
+      },
+      "ignore_gt": 68873,
+      "pred_on_ignore": 26319,
+      "gt_pred": {
+       "wall": [
+        259249,
+        129493
+       ],
+       "floor": [
+        86503,
+        71033
+       ],
+       "cabinet": [
+        11743,
+        17955
+       ],
+       "chair": [
+        4587,
+        1040
+       ],
+       "sofa": [
+        16783,
+        13248
+       ],
+       "door": [
+        6358,
+        0
+       ],
+       "window": [
+        12286,
+        17354
+       ],
+       "picture": [
+        9398,
+        11617
+       ],
+       "desk": [
+        3606,
+        6752
+       ]
+      },
+      "iou_split": {
+       "thing": 0.3577,
+       "stuff": 0.5055
+      }
+     },
+     "VLSplat+ROI-thing": {
+      "mIoU": 0.488933,
+      "mAcc": 0.597037,
+      "n": 470791,
+      "iou": {
+       "wall": 0.4768,
+       "floor": 0.796,
+       "cabinet": 0.4746,
+       "chair": 0.1228,
+       "sofa": 0.6619,
+       "door": 0.0,
+       "window": 0.5899,
+       "picture": 0.8915,
+       "desk": 0.3869
+      },
+      "ignore_gt": 65752,
+      "pred_on_ignore": 23198,
+      "gt_pred": {
+       "wall": [
+        257215,
+        129493
+       ],
+       "floor": [
+        84712,
+        71033
+       ],
+       "cabinet": [
+        11310,
+        15550
+       ],
+       "chair": [
+        4385,
+        571
+       ],
+       "sofa": [
+        16285,
+        12369
+       ],
+       "door": [
+        6226,
+        0
+       ],
+       "window": [
+        12189,
+        17354
+       ],
+       "picture": [
+        9319,
+        8749
+       ],
+       "desk": [
+        3398,
+        4778
+       ]
+      },
+      "iou_split": {
+       "thing": 0.4116,
+       "stuff": 0.5508
+      }
+     }
+    },
+    "eval_point_stage1_only": {
+     "VLSplat": {
+      "mIoU": 0.450433,
+      "mAcc": 0.617596,
+      "n": 479386,
+      "iou": {
+       "wall": 0.4808,
+       "floor": 0.7676,
+       "cabinet": 0.4471,
+       "chair": 0.1255,
+       "sofa": 0.6343,
+       "door": 0.0,
+       "window": 0.5912,
+       "picture": 0.7038,
+       "desk": 0.3036
+      },
+      "ignore_gt": 68873,
+      "pred_on_ignore": 28243,
+      "gt_pred": {
+       "wall": [
+        259249,
+        132049
+       ],
+       "floor": [
+        86503,
+        70669
+       ],
+       "cabinet": [
+        11743,
+        19783
+       ],
+       "chair": [
+        4587,
+        1038
+       ],
+       "sofa": [
+        16783,
+        14162
+       ],
+       "door": [
+        6358,
+        0
+       ],
+       "window": [
+        12286,
+        18127
+       ],
+       "picture": [
+        9398,
+        11434
+       ],
+       "desk": [
+        3606,
+        8193
+       ]
+      },
+      "iou_split": {
+       "thing": 0.3776,
+       "stuff": 0.5087
+      }
+     },
+     "VLSplat+ROI-thing": {
+      "mIoU": 0.493472,
+      "mAcc": 0.621888,
+      "n": 470549,
+      "iou": {
+       "wall": 0.4852,
+       "floor": 0.7842,
+       "cabinet": 0.5018,
+       "chair": 0.0879,
+       "sofa": 0.6772,
+       "door": 0.0,
+       "window": 0.5937,
+       "picture": 0.8962,
+       "desk": 0.415
+      },
+      "ignore_gt": 65820,
+      "pred_on_ignore": 25190,
+      "gt_pred": {
+       "wall": [
+        256853,
+        132049
+       ],
+       "floor": [
+        84623,
+        70669
+       ],
+       "cabinet": [
+        11503,
+        17481
+       ],
+       "chair": [
+        4155,
+        398
+       ],
+       "sofa": [
+        16411,
+        13270
+       ],
+       "door": [
+        6230,
+        0
+       ],
+       "window": [
+        12205,
+        18127
+       ],
+       "picture": [
+        9296,
+        8765
+       ],
+       "desk": [
+        3453,
+        5859
+       ]
+      },
+      "iou_split": {
+       "thing": 0.4205,
+       "stuff": 0.5519
+      }
+     }
+    }
+   },
+   "step1_norm_term": {
+    "100": 0.087,
+    "1000": 7.501,
+    "3000": 35.038,
+    "5000": 81.548,
+    "10000": 491.657,
+    "15000": 873.302
+   }
+  },
+  "26184359/point+point_baseline_s1": {
+   "gpu": "NVIDIA H200 NVL, 143771 MiB, 595.91.07, 0",
+   "gpus_on_node": 4,
+   "upstream_commit": "e70b8054f1679853b5e49ac8d3a403ce3d3540c2",
+   "gpu_util_of_job": {
+    "0": {
+     "samples": 195,
+     "mean_util_pct": 78.2,
+     "mean_mem_mib": 6304
+    },
+    "1": {
+     "samples": 195,
+     "mean_util_pct": 70.1,
+     "mean_mem_mib": 6694
+    },
+    "2": {
+     "samples": 195,
+     "mean_util_pct": 78.8,
+     "mean_mem_mib": 7564
+    },
+    "3": {
+     "samples": 195,
+     "mean_util_pct": 57.3,
+     "mean_mem_mib": 4717
+    }
+   },
+   "point": {
+    "step1_train_15k": {
+     "seconds": 840.5,
+     "peak_gpu_mib": 3329,
+     "exit": 0
+    },
+    "step2_init_scene_graph": {
+     "seconds": 21.7,
+     "peak_gpu_mib": 1503,
+     "exit": 0
+    },
+    "graph_step2": {
+     "nodes": 55,
+     "target_nodes": 7,
+     "edges": 4,
+     "classes": [
+      "cabinet",
+      "ceiling",
+      "chair",
+      "curtain",
+      "desk",
+      "floor",
+      "none",
+      "picture",
+      "sofa",
+      "wall",
+      "window"
+     ],
+     "target_classes": [
+      "cabinet",
+      "cabinet",
+      "chair",
+      "desk",
+      "desk",
+      "desk",
+      "sofa"
+     ]
+    },
+    "step3_train_15k_30k": {
+     "seconds": 2583.3,
+     "peak_gpu_mib": 8793,
+     "exit": 0
+    },
+    "graph_final": {
+     "nodes": 58,
+     "target_nodes": 7,
+     "edges": 5,
+     "classes": [
+      "cabinet",
+      "ceiling",
+      "chair",
+      "curtain",
+      "desk",
+      "door",
+      "floor",
+      "none",
+      "picture",
+      "sofa",
+      "wall",
+      "window"
+     ],
+     "target_classes": [
+      "cabinet",
+      "cabinet",
+      "chair",
+      "desk",
+      "desk",
+      "desk",
+      "sofa"
+     ]
+    },
+    "eval_point": {
+     "seconds": 1.3,
+     "peak_gpu_mib": 0,
+     "exit": 0,
+     "VLSplat": {
+      "mIoU": 0.436773,
+      "mAcc": 0.590923
+     },
+     "VLSplat+ROI-thing": {
+      "mIoU": 0.485889,
+      "mAcc": 0.602438
+     }
+    },
+    "eval_point_stage1_only": {
+     "seconds": 1.3,
+     "peak_gpu_mib": 0,
+     "exit": 0,
+     "VLSplat": {
+      "mIoU": 0.447301,
+      "mAcc": 0.611111
+     },
+     "VLSplat+ROI-thing": {
+      "mIoU": 0.491714,
+      "mAcc": 0.618575
+     }
+    },
+    "stage": "point",
+    "scene": "ai_048_010",
+    "seed": 1
+   },
+   "point_baseline": {
+    "baseline_unified_lift_15k_30k": {
+     "seconds": 808.3,
+     "peak_gpu_mib": 3449,
+     "exit": 0
+    },
+    "baseline_graph": {
+     "seconds": 10.3,
+     "peak_gpu_mib": 1503,
+     "exit": 0
+    },
+    "graph_baseline": {
+     "nodes": 48,
+     "target_nodes": 6,
+     "edges": 0,
+     "classes": [
+      "cabinet",
+      "ceiling",
+      "curtain",
+      "desk",
+      "floor",
+      "none",
+      "picture",
+      "sofa",
+      "wall",
+      "window"
+     ],
+     "target_classes": [
+      "cabinet",
+      "cabinet",
+      "desk",
+      "desk",
+      "sofa",
+      "sofa"
+     ]
+    },
+    "eval_point_unified_lift": {
+     "seconds": 1.3,
+     "peak_gpu_mib": 0,
+     "exit": 0,
+     "VLSplat": {
+      "mIoU": 0.431283,
+      "mAcc": 0.563631
+     },
+     "VLSplat+ROI-thing": {
+      "mIoU": 0.210013,
+      "mAcc": 0.245962
+     }
+    },
+    "stage": "point_baseline",
+    "scene": "ai_048_010",
+    "seed": 1
+   },
+   "graphs": {
+    "base_15k_fixed/iteration_15000/scene_graph_sam3.json": {
+     "nodes": 55,
+     "targets": 7,
+     "edges": 4,
+     "nodes_by_class": {
+      "desk": 3,
+      "cabinet": 2,
+      "sofa": 1,
+      "chair": 1,
+      "window": 2,
+      "ceiling": 3,
+      "none": 23,
+      "curtain": 8,
+      "wall": 6,
+      "picture": 3,
+      "floor": 3
+     },
+     "groups_by_class": {
+      "desk": 3,
+      "cabinet": 2,
+      "sofa": 1,
+      "chair": 1,
+      "window": 2,
+      "ceiling": 3,
+      "none": 23,
+      "curtain": 8,
+      "wall": 6,
+      "picture": 3,
+      "floor": 3
+     }
+    },
+    "unified_lift_30k_fixed/iteration_30000/scene_graph_eval.json": {
+     "nodes": 48,
+     "targets": 6,
+     "edges": 0,
+     "nodes_by_class": {
+      "sofa": 2,
+      "ceiling": 3,
+      "none": 19,
+      "wall": 6,
+      "curtain": 5,
+      "picture": 3,
+      "floor": 4,
+      "cabinet": 2,
+      "desk": 2,
+      "window": 2
+     },
+     "groups_by_class": {
+      "sofa": 2,
+      "ceiling": 3,
+      "none": 19,
+      "wall": 6,
+      "curtain": 5,
+      "picture": 3,
+      "floor": 4,
+      "cabinet": 2,
+      "desk": 2,
+      "window": 2
+     }
+    },
+    "vlsplat_30k_fixed/iteration_30000/scene_graph.json": {
+     "nodes": 58,
+     "targets": 7,
+     "edges": 5,
+     "nodes_by_class": {
+      "desk": 3,
+      "cabinet": 2,
+      "sofa": 1,
+      "chair": 1,
+      "window": 2,
+      "ceiling": 2,
+      "none": 26,
+      "curtain": 7,
+      "wall": 6,
+      "picture": 3,
+      "floor": 4,
+      "door": 1
+     },
+     "groups_by_class": {
+      "desk": 4,
+      "cabinet": 2,
+      "sofa": 3,
+      "chair": 1,
+      "window": 4,
+      "ceiling": 3,
+      "none": 27,
+      "curtain": 8,
+      "wall": 7,
+      "picture": 3,
+      "floor": 4,
+      "door": 1
+     }
+    }
+   },
+   "point_reports": {
+    "eval_point": {
+     "VLSplat": {
+      "mIoU": 0.436773,
+      "mAcc": 0.590923,
+      "n": 479386,
+      "iou": {
+       "wall": 0.4854,
+       "floor": 0.7732,
+       "cabinet": 0.4171,
+       "chair": 0.1369,
+       "sofa": 0.5832,
+       "door": 0.0091,
+       "window": 0.5821,
+       "picture": 0.6864,
+       "desk": 0.2576
+      },
+      "ignore_gt": 68873,
+      "pred_on_ignore": 30887,
+      "gt_pred": {
+       "wall": [
+        259249,
+        132947
+       ],
+       "floor": [
+        86503,
+        72866
+       ],
+       "cabinet": [
+        11743,
+        17825
+       ],
+       "chair": [
+        4587,
+        1286
+       ],
+       "sofa": [
+        16783,
+        12212
+       ],
+       "door": [
+        6358,
+        863
+       ],
+       "window": [
+        12286,
+        17936
+       ],
+       "picture": [
+        9398,
+        11692
+       ],
+       "desk": [
+        3606,
+        8017
+       ]
+      },
+      "iou_split": {
+       "thing": 0.3487,
+       "stuff": 0.5072
+      }
+     },
+     "VLSplat+ROI-thing": {
+      "mIoU": 0.485889,
+      "mAcc": 0.602438,
+      "n": 470337,
+      "iou": {
+       "wall": 0.4895,
+       "floor": 0.7858,
+       "cabinet": 0.4771,
+       "chair": 0.1456,
+       "sofa": 0.6149,
+       "door": 0.0092,
+       "window": 0.5854,
+       "picture": 0.8991,
+       "desk": 0.3664
+      },
+      "ignore_gt": 65257,
+      "pred_on_ignore": 27271,
+      "gt_pred": {
+       "wall": [
+        257041,
+        132947
+       ],
+       "floor": [
+        85062,
+        72866
+       ],
+       "cabinet": [
+        11169,
+        15652
+       ],
+       "chair": [
+        4321,
+        635
+       ],
+       "sofa": [
+        16401,
+        11643
+       ],
+       "door": [
+        6236,
+        863
+       ],
+       "window": [
+        12178,
+        17936
+       ],
+       "picture": [
+        9294,
+        8675
+       ],
+       "desk": [
+        3378,
+        5378
+       ]
+      },
+      "iou_split": {
+       "thing": 0.401,
+       "stuff": 0.5538
+      }
+     }
+    },
+    "eval_point_stage1_only": {
+     "VLSplat": {
+      "mIoU": 0.447301,
+      "mAcc": 0.611111,
+      "n": 479386,
+      "iou": {
+       "wall": 0.4827,
+       "floor": 0.7853,
+       "cabinet": 0.4535,
+       "chair": 0.1604,
+       "sofa": 0.5699,
+       "door": 0.0,
+       "window": 0.6198,
+       "picture": 0.6893,
+       "desk": 0.2647
+      },
+      "ignore_gt": 68873,
+      "pred_on_ignore": 30692,
+      "gt_pred": {
+       "wall": [
+        259249,
+        132120
+       ],
+       "floor": [
+        86503,
+        72753
+       ],
+       "cabinet": [
+        11743,
+        19281
+       ],
+       "chair": [
+        4587,
+        1359
+       ],
+       "sofa": [
+        16783,
+        11634
+       ],
+       "door": [
+        6358,
+        0
+       ],
+       "window": [
+        12286,
+        16813
+       ],
+       "picture": [
+        9398,
+        11707
+       ],
+       "desk": [
+        3606,
+        9451
+       ]
+      },
+      "iou_split": {
+       "thing": 0.3621,
+       "stuff": 0.5154
+      }
+     },
+     "VLSplat+ROI-thing": {
+      "mIoU": 0.491714,
+      "mAcc": 0.618575,
+      "n": 470999,
+      "iou": {
+       "wall": 0.4868,
+       "floor": 0.7964,
+       "cabinet": 0.4984,
+       "chair": 0.1697,
+       "sofa": 0.5938,
+       "door": 0.0,
+       "window": 0.6227,
+       "picture": 0.9019,
+       "desk": 0.3557
+      },
+      "ignore_gt": 65240,
+      "pred_on_ignore": 27059,
+      "gt_pred": {
+       "wall": [
+        257021,
+        132120
+       ],
+       "floor": [
+        85262,
+        72753
+       ],
+       "cabinet": [
+        11445,
+        17583
+       ],
+       "chair": [
+        4359,
+        756
+       ],
+       "sofa": [
+        16505,
+        11179
+       ],
+       "door": [
+        6232,
+        0
+       ],
+       "window": [
+        12200,
+        16813
+       ],
+       "picture": [
+        9267,
+        8693
+       ],
+       "desk": [
+        3468,
+        6834
+       ]
+      },
+      "iou_split": {
+       "thing": 0.4044,
+       "stuff": 0.5616
+      }
+     }
+    },
+    "eval_point_unified_lift": {
+     "VLSplat": {
+      "mIoU": 0.431283,
+      "mAcc": 0.563631,
+      "n": 479386,
+      "iou": {
+       "wall": 0.479,
+       "floor": 0.7737,
+       "cabinet": 0.4577,
+       "chair": 0.0,
+       "sofa": 0.5681,
+       "door": 0.0,
+       "window": 0.6091,
+       "picture": 0.7074,
+       "desk": 0.2865
+      },
+      "ignore_gt": 68873,
+      "pred_on_ignore": 25664,
+      "gt_pred": {
+       "wall": [
+        259249,
+        130334
+       ],
+       "floor": [
+        86503,
+        72668
+       ],
+       "cabinet": [
+        11743,
+        19517
+       ],
+       "chair": [
+        4587,
+        0
+       ],
+       "sofa": [
+        16783,
+        11694
+       ],
+       "door": [
+        6358,
+        0
+       ],
+       "window": [
+        12286,
+        16660
+       ],
+       "picture": [
+        9398,
+        11315
+       ],
+       "desk": [
+        3606,
+        4940
+       ]
+      },
+      "iou_split": {
+       "thing": 0.3281,
+       "stuff": 0.5138
+      }
+     },
+     "VLSplat+ROI-thing": {
+      "mIoU": 0.210013,
+      "mAcc": 0.245962,
+      "n": 431920,
+      "iou": {
+       "wall": 0.491,
+       "floor": 0.7877,
+       "cabinet": 0.0,
+       "chair": 0.0,
+       "sofa": 0.0,
+       "door": 0.0,
+       "window": 0.6114,
+       "picture": 0.0,
+       "desk": 0.0
+      },
+      "ignore_gt": 60902,
+      "pred_on_ignore": 17693,
+      "gt_pred": {
+       "wall": [
+        252809,
+        130334
+       ],
+       "floor": [
+        84908,
+        72668
+       ],
+       "cabinet": [
+        1699,
+        0
+       ],
+       "chair": [
+        4441,
+        0
+       ],
+       "sofa": [
+        6271,
+        0
+       ],
+       "door": [
+        6263,
+        0
+       ],
+       "window": [
+        12217,
+        16660
+       ],
+       "picture": [
+        799,
+        0
+       ],
+       "desk": [
+        1611,
+        0
+       ]
+      },
+      "iou_split": {
+       "thing": 0.0,
+       "stuff": 0.378
+      }
+     }
+    }
+   },
+   "step1_norm_term": {
+    "100": 0.09,
+    "1000": 8.946,
+    "3000": 53.59,
+    "5000": 101.745,
+    "10000": 413.758,
+    "15000": 1150.902
+   }
+  },
+  "26184359/point+point_baseline_s2": {
+   "gpu": "NVIDIA H200 NVL, 143771 MiB, 595.91.07, 0",
+   "gpus_on_node": 4,
+   "upstream_commit": "e70b8054f1679853b5e49ac8d3a403ce3d3540c2",
+   "gpu_util_of_job": {
+    "0": {
+     "samples": 195,
+     "mean_util_pct": 78.2,
+     "mean_mem_mib": 6304
+    },
+    "1": {
+     "samples": 195,
+     "mean_util_pct": 70.1,
+     "mean_mem_mib": 6694
+    },
+    "2": {
+     "samples": 195,
+     "mean_util_pct": 78.8,
+     "mean_mem_mib": 7564
+    },
+    "3": {
+     "samples": 195,
+     "mean_util_pct": 57.3,
+     "mean_mem_mib": 4717
+    }
+   },
+   "point": {
+    "step1_train_15k": {
+     "seconds": 790.8,
+     "peak_gpu_mib": 3339,
+     "exit": 0
+    },
+    "step2_init_scene_graph": {
+     "seconds": 22.0,
+     "peak_gpu_mib": 1505,
+     "exit": 0
+    },
+    "graph_step2": {
+     "nodes": 58,
+     "target_nodes": 10,
+     "edges": 11,
+     "classes": [
+      "cabinet",
+      "ceiling",
+      "chair",
+      "curtain",
+      "desk",
+      "floor",
+      "none",
+      "picture",
+      "sofa",
+      "wall",
+      "window"
+     ],
+     "target_classes": [
+      "cabinet",
+      "cabinet",
+      "chair",
+      "desk",
+      "desk",
+      "desk",
+      "desk",
+      "sofa",
+      "sofa",
+      "sofa"
+     ]
+    },
+    "step3_train_15k_30k": {
+     "seconds": 3328.3,
+     "peak_gpu_mib": 8823,
+     "exit": 0
+    },
+    "graph_final": {
+     "nodes": 60,
+     "target_nodes": 11,
+     "edges": 13,
+     "classes": [
+      "cabinet",
+      "ceiling",
+      "chair",
+      "curtain",
+      "desk",
+      "floor",
+      "none",
+      "picture",
+      "sofa",
+      "wall",
+      "window"
+     ],
+     "target_classes": [
+      "cabinet",
+      "cabinet",
+      "chair",
+      "chair",
+      "desk",
+      "desk",
+      "desk",
+      "desk",
+      "sofa",
+      "sofa",
+      "sofa"
+     ]
+    },
+    "eval_point": {
+     "seconds": 1.3,
+     "peak_gpu_mib": 0,
+     "exit": 0,
+     "VLSplat": {
+      "mIoU": 0.455356,
+      "mAcc": 0.619539
+     },
+     "VLSplat+ROI-thing": {
+      "mIoU": 0.517802,
+      "mAcc": 0.636741
+     }
+    },
+    "eval_point_stage1_only": {
+     "seconds": 1.3,
+     "peak_gpu_mib": 0,
+     "exit": 0,
+     "VLSplat": {
+      "mIoU": 0.461082,
+      "mAcc": 0.633928
+     },
+     "VLSplat+ROI-thing": {
+      "mIoU": 0.512068,
+      "mAcc": 0.644776
+     }
+    },
+    "stage": "point",
+    "scene": "ai_048_010",
+    "seed": 2
+   },
+   "point_baseline": {
+    "baseline_unified_lift_15k_30k": {
+     "seconds": 802.5,
+     "peak_gpu_mib": 3449,
+     "exit": 0
+    },
+    "baseline_graph": {
+     "seconds": 9.4,
+     "peak_gpu_mib": 1505,
+     "exit": 0
+    },
+    "graph_baseline": {
+     "nodes": 48,
+     "target_nodes": 6,
+     "edges": 0,
+     "classes": [
+      "cabinet",
+      "ceiling",
+      "chair",
+      "curtain",
+      "desk",
+      "floor",
+      "none",
+      "picture",
+      "sofa",
+      "wall",
+      "window"
+     ],
+     "target_classes": [
+      "cabinet",
+      "cabinet",
+      "chair",
+      "desk",
+      "sofa",
+      "sofa"
+     ]
+    },
+    "eval_point_unified_lift": {
+     "seconds": 1.3,
+     "peak_gpu_mib": 0,
+     "exit": 0,
+     "VLSplat": {
+      "mIoU": 0.430435,
+      "mAcc": 0.546438
+     },
+     "VLSplat+ROI-thing": {
+      "mIoU": 0.2022,
+      "mAcc": 0.244434
+     }
+    },
+    "stage": "point_baseline",
+    "scene": "ai_048_010",
+    "seed": 2
+   },
+   "graphs": {
+    "base_15k_fixed/iteration_15000/scene_graph_sam3.json": {
+     "nodes": 58,
+     "targets": 10,
+     "edges": 11,
+     "nodes_by_class": {
+      "desk": 4,
+      "sofa": 3,
+      "cabinet": 2,
+      "chair": 1,
+      "ceiling": 3,
+      "window": 2,
+      "none": 27,
+      "curtain": 4,
+      "wall": 7,
+      "floor": 2,
+      "picture": 3
+     },
+     "groups_by_class": {
+      "desk": 4,
+      "sofa": 3,
+      "cabinet": 2,
+      "chair": 1,
+      "ceiling": 3,
+      "window": 2,
+      "none": 27,
+      "curtain": 4,
+      "wall": 7,
+      "floor": 2,
+      "picture": 3
+     }
+    },
+    "unified_lift_30k_fixed/iteration_30000/scene_graph_eval.json": {
+     "nodes": 48,
+     "targets": 6,
+     "edges": 0,
+     "nodes_by_class": {
+      "ceiling": 3,
+      "none": 19,
+      "cabinet": 2,
+      "curtain": 4,
+      "chair": 1,
+      "wall": 6,
+      "floor": 4,
+      "desk": 1,
+      "sofa": 2,
+      "picture": 3,
+      "window": 3
+     },
+     "groups_by_class": {
+      "ceiling": 3,
+      "none": 19,
+      "cabinet": 2,
+      "curtain": 4,
+      "chair": 1,
+      "wall": 6,
+      "floor": 4,
+      "desk": 1,
+      "sofa": 2,
+      "picture": 3,
+      "window": 3
+     }
+    },
+    "vlsplat_30k_fixed/iteration_30000/scene_graph.json": {
+     "nodes": 60,
+     "targets": 11,
+     "edges": 13,
+     "nodes_by_class": {
+      "desk": 4,
+      "sofa": 3,
+      "cabinet": 2,
+      "chair": 2,
+      "ceiling": 3,
+      "none": 28,
+      "curtain": 5,
+      "wall": 6,
+      "floor": 2,
+      "picture": 3,
+      "window": 2
+     },
+     "groups_by_class": {
+      "desk": 5,
+      "sofa": 4,
+      "cabinet": 2,
+      "chair": 2,
+      "ceiling": 4,
+      "none": 28,
+      "curtain": 6,
+      "wall": 7,
+      "floor": 4,
+      "picture": 4,
+      "window": 3
+     }
+    }
+   },
+   "point_reports": {
+    "eval_point": {
+     "VLSplat": {
+      "mIoU": 0.455356,
+      "mAcc": 0.619539,
+      "n": 479386,
+      "iou": {
+       "wall": 0.4824,
+       "floor": 0.7922,
+       "cabinet": 0.4043,
+       "chair": 0.218,
+       "sofa": 0.7062,
+       "door": 0.0,
+       "window": 0.604,
+       "picture": 0.6914,
+       "desk": 0.1996
+      },
+      "ignore_gt": 68873,
+      "pred_on_ignore": 31292,
+      "gt_pred": {
+       "wall": [
+        259249,
+        132683
+       ],
+       "floor": [
+        86503,
+        72170
+       ],
+       "cabinet": [
+        11743,
+        17736
+       ],
+       "chair": [
+        4587,
+        2765
+       ],
+       "sofa": [
+        16783,
+        16243
+       ],
+       "door": [
+        6358,
+        0
+       ],
+       "window": [
+        12286,
+        16419
+       ],
+       "picture": [
+        9398,
+        11586
+       ],
+       "desk": [
+        3606,
+        10619
+       ]
+      },
+      "iou_split": {
+       "thing": 0.382,
+       "stuff": 0.514
+      }
+     },
+     "VLSplat+ROI-thing": {
+      "mIoU": 0.517802,
+      "mAcc": 0.636741,
+      "n": 466920,
+      "iou": {
+       "wall": 0.4886,
+       "floor": 0.8141,
+       "cabinet": 0.4742,
+       "chair": 0.285,
+       "sofa": 0.7937,
+       "door": 0.0,
+       "window": 0.6088,
+       "picture": 0.8938,
+       "desk": 0.3021
+      },
+      "ignore_gt": 64310,
+      "pred_on_ignore": 26729,
+      "gt_pred": {
+       "wall": [
+        255887,
+        132683
+       ],
+       "floor": [
+        84124,
+        72170
+       ],
+       "cabinet": [
+        11240,
+        14999
+       ],
+       "chair": [
+        4311,
+        1235
+       ],
+       "sofa": [
+        16117,
+        14704
+       ],
+       "door": [
+        6188,
+        0
+       ],
+       "window": [
+        12146,
+        16419
+       ],
+       "picture": [
+        9307,
+        8783
+       ],
+       "desk": [
+        3290,
+        6762
+       ]
+      },
+      "iou_split": {
+       "thing": 0.4637,
+       "stuff": 0.5611
+      }
+     }
+    },
+    "eval_point_stage1_only": {
+     "VLSplat": {
+      "mIoU": 0.461082,
+      "mAcc": 0.633928,
+      "n": 479386,
+      "iou": {
+       "wall": 0.4891,
+       "floor": 0.7939,
+       "cabinet": 0.4413,
+       "chair": 0.1327,
+       "sofa": 0.7542,
+       "door": 0.0,
+       "window": 0.6127,
+       "picture": 0.7081,
+       "desk": 0.2177
+      },
+      "ignore_gt": 68873,
+      "pred_on_ignore": 30090,
+      "gt_pred": {
+       "wall": [
+        259249,
+        135109
+       ],
+       "floor": [
+        86503,
+        71669
+       ],
+       "cabinet": [
+        11743,
+        19861
+       ],
+       "chair": [
+        4587,
+        1731
+       ],
+       "sofa": [
+        16783,
+        17754
+       ],
+       "door": [
+        6358,
+        0
+       ],
+       "window": [
+        12286,
+        14943
+       ],
+       "picture": [
+        9398,
+        11391
+       ],
+       "desk": [
+        3606,
+        11869
+       ]
+      },
+      "iou_split": {
+       "thing": 0.3865,
+       "stuff": 0.5208
+      }
+     },
+     "VLSplat+ROI-thing": {
+      "mIoU": 0.512068,
+      "mAcc": 0.644776,
+      "n": 468185,
+      "iou": {
+       "wall": 0.495,
+       "floor": 0.8154,
+       "cabinet": 0.5093,
+       "chair": 0.1515,
+       "sofa": 0.8106,
+       "door": 0.0,
+       "window": 0.6167,
+       "picture": 0.8972,
+       "desk": 0.3128
+      },
+      "ignore_gt": 64518,
+      "pred_on_ignore": 25735,
+      "gt_pred": {
+       "wall": [
+        256059,
+        135109
+       ],
+       "floor": [
+        84183,
+        71669
+       ],
+       "cabinet": [
+        11500,
+        17117
+       ],
+       "chair": [
+        4343,
+        672
+       ],
+       "sofa": [
+        16419,
+        16702
+       ],
+       "door": [
+        6241,
+        0
+       ],
+       "window": [
+        12178,
+        14943
+       ],
+       "picture": [
+        9311,
+        8802
+       ],
+       "desk": [
+        3433,
+        8112
+       ]
+      },
+      "iou_split": {
+       "thing": 0.4461,
+       "stuff": 0.5649
+      }
+     }
+    },
+    "eval_point_unified_lift": {
+     "VLSplat": {
+      "mIoU": 0.430435,
+      "mAcc": 0.546438,
+      "n": 479386,
+      "iou": {
+       "wall": 0.482,
+       "floor": 0.7784,
+       "cabinet": 0.4528,
+       "chair": 0.1483,
+       "sofa": 0.759,
+       "door": 0.0,
+       "window": 0.5268,
+       "picture": 0.7242,
+       "desk": 0.0024
+      },
+      "ignore_gt": 68873,
+      "pred_on_ignore": 26225,
+      "gt_pred": {
+       "wall": [
+        259249,
+        131677
+       ],
+       "floor": [
+        86503,
+        73597
+       ],
+       "cabinet": [
+        11743,
+        19619
+       ],
+       "chair": [
+        4587,
+        1049
+       ],
+       "sofa": [
+        16783,
+        16258
+       ],
+       "door": [
+        6358,
+        0
+       ],
+       "window": [
+        12286,
+        18389
+       ],
+       "picture": [
+        9398,
+        10997
+       ],
+       "desk": [
+        3606,
+        2174
+       ]
+      },
+      "iou_split": {
+       "thing": 0.3406,
+       "stuff": 0.5023
+      }
+     },
+     "VLSplat+ROI-thing": {
+      "mIoU": 0.2022,
+      "mAcc": 0.244434,
+      "n": 429289,
+      "iou": {
+       "wall": 0.4939,
+       "floor": 0.7971,
+       "cabinet": 0.0,
+       "chair": 0.0,
+       "sofa": 0.0,
+       "door": 0.0,
+       "window": 0.5288,
+       "picture": 0.0,
+       "desk": 0.0
+      },
+      "ignore_gt": 61467,
+      "pred_on_ignore": 18819,
+      "gt_pred": {
+       "wall": [
+        252893,
+        131677
+       ],
+       "floor": [
+        84387,
+        73597
+       ],
+       "cabinet": [
+        1783,
+        0
+       ],
+       "chair": [
+        3733,
+        0
+       ],
+       "sofa": [
+        2285,
+        0
+       ],
+       "door": [
+        6241,
+        0
+       ],
+       "window": [
+        12211,
+        18389
+       ],
+       "picture": [
+        811,
+        0
+       ],
+       "desk": [
+        3478,
+        0
+       ]
+      },
+      "iou_split": {
+       "thing": 0.0,
+       "stuff": 0.364
+      }
+     }
+    }
+   },
+   "step1_norm_term": {
+    "100": 0.048,
+    "1000": 7.332,
+    "3000": 49.647,
+    "5000": 156.249,
+    "10000": 476.725,
+    "15000": 1154.323
+   }
+  },
+  "26184359/point_baseline_s0": {
+   "gpu": "NVIDIA H200 NVL, 143771 MiB, 595.91.07, 0",
+   "gpus_on_node": 4,
+   "upstream_commit": "e70b8054f1679853b5e49ac8d3a403ce3d3540c2",
+   "gpu_util_of_job": {
+    "0": {
+     "samples": 195,
+     "mean_util_pct": 78.2,
+     "mean_mem_mib": 6304
+    },
+    "1": {
+     "samples": 195,
+     "mean_util_pct": 70.1,
+     "mean_mem_mib": 6694
+    },
+    "2": {
+     "samples": 195,
+     "mean_util_pct": 78.8,
+     "mean_mem_mib": 7564
+    },
+    "3": {
+     "samples": 195,
+     "mean_util_pct": 57.3,
+     "mean_mem_mib": 4717
+    }
+   },
+   "point_baseline": {
+    "baseline_unified_lift_15k_30k": {
+     "seconds": 853.7,
+     "peak_gpu_mib": 3441,
+     "exit": 0
+    },
+    "baseline_graph": {
+     "seconds": 11.7,
+     "peak_gpu_mib": 1503,
+     "exit": 0
+    },
+    "graph_baseline": {
+     "nodes": 51,
+     "target_nodes": 5,
+     "edges": 0,
+     "classes": [
+      "cabinet",
+      "ceiling",
+      "curtain",
+      "desk",
+      "floor",
+      "none",
+      "picture",
+      "sofa",
+      "wall",
+      "window"
+     ],
+     "target_classes": [
+      "cabinet",
+      "cabinet",
+      "desk",
+      "desk",
+      "sofa"
+     ]
+    },
+    "eval_point_unified_lift": {
+     "seconds": 1.4,
+     "peak_gpu_mib": 0,
+     "exit": 0,
+     "VLSplat": {
+      "mIoU": 0.443086,
+      "mAcc": 0.590032
+     },
+     "VLSplat+ROI-thing": {
+      "mIoU": 0.208038,
+      "mAcc": 0.24239
+     }
+    },
+    "stage": "point_baseline",
+    "scene": "ai_048_010",
+    "seed": 0
+   },
+   "graphs": {
+    "unified_lift_30k_fixed/iteration_30000/scene_graph_eval.json": {
+     "nodes": 51,
+     "targets": 5,
+     "edges": 0,
+     "nodes_by_class": {
+      "wall": 6,
+      "window": 2,
+      "none": 21,
+      "sofa": 1,
+      "curtain": 5,
+      "cabinet": 2,
+      "ceiling": 4,
+      "floor": 4,
+      "picture": 4,
+      "desk": 2
+     },
+     "groups_by_class": {
+      "wall": 6,
+      "window": 2,
+      "none": 21,
+      "sofa": 1,
+      "curtain": 5,
+      "cabinet": 2,
+      "ceiling": 4,
+      "floor": 4,
+      "picture": 4,
+      "desk": 2
+     }
+    }
+   },
+   "point_reports": {
+    "eval_point_unified_lift": {
+     "VLSplat": {
+      "mIoU": 0.443086,
+      "mAcc": 0.590032,
+      "n": 479386,
+      "iou": {
+       "wall": 0.4733,
+       "floor": 0.7678,
+       "cabinet": 0.4525,
+       "chair": 0.0,
+       "sofa": 0.617,
+       "door": 0.0,
+       "window": 0.597,
+       "picture": 0.7061,
+       "desk": 0.3743
+      },
+      "ignore_gt": 68873,
+      "pred_on_ignore": 24656,
+      "gt_pred": {
+       "wall": [
+        259249,
+        129149
+       ],
+       "floor": [
+        86503,
+        69294
+       ],
+       "cabinet": [
+        11743,
+        19935
+       ],
+       "chair": [
+        4587,
+        0
+       ],
+       "sofa": [
+        16783,
+        12399
+       ],
+       "door": [
+        6358,
+        0
+       ],
+       "window": [
+        12286,
+        16619
+       ],
+       "picture": [
+        9398,
+        11300
+       ],
+       "desk": [
+        3606,
+        6352
+       ]
+      },
+      "iou_split": {
+       "thing": 0.3609,
+       "stuff": 0.5088
+      }
+     },
+     "VLSplat+ROI-thing": {
+      "mIoU": 0.208038,
+      "mAcc": 0.24239,
+      "n": 429400,
+      "iou": {
+       "wall": 0.4856,
+       "floor": 0.7872,
+       "cabinet": 0.0,
+       "chair": 0.0,
+       "sofa": 0.0,
+       "door": 0.0,
+       "window": 0.5995,
+       "picture": 0.0,
+       "desk": 0.0
+      },
+      "ignore_gt": 61047,
+      "pred_on_ignore": 16830,
+      "gt_pred": {
+       "wall": [
+        252524,
+        129149
+       ],
+       "floor": [
+        84332,
+        69294
+       ],
+       "cabinet": [
+        1679,
+        0
+       ],
+       "chair": [
+        4428,
+        0
+       ],
+       "sofa": [
+        5329,
+        0
+       ],
+       "door": [
+        6246,
+        0
+       ],
+       "window": [
+        12208,
+        16619
+       ],
+       "picture": [
+        809,
+        0
+       ],
+       "desk": [
+        798,
+        0
+       ]
+      },
+      "iou_split": {
+       "thing": 0.0,
+       "stuff": 0.3745
+      }
+     }
+    }
+   }
+  },
+  "26184359/render_s1": {
+   "gpu": "NVIDIA H200 NVL, 143771 MiB, 595.91.07, 0",
+   "gpus_on_node": 4,
+   "upstream_commit": "e70b8054f1679853b5e49ac8d3a403ce3d3540c2",
+   "gpu_util_of_job": {
+    "0": {
+     "samples": 195,
+     "mean_util_pct": 78.2,
+     "mean_mem_mib": 6304
+    },
+    "1": {
+     "samples": 195,
+     "mean_util_pct": 70.1,
+     "mean_mem_mib": 6694
+    },
+    "2": {
+     "samples": 195,
+     "mean_util_pct": 78.8,
+     "mean_mem_mib": 7564
+    },
+    "3": {
+     "samples": 195,
+     "mean_util_pct": 57.3,
+     "mean_mem_mib": 4717
+    }
+   },
+   "render": {
+    "step1_train_15k": {
+     "seconds": 928.5,
+     "peak_gpu_mib": 4747,
+     "exit": 0
+    },
+    "step2_init_scene_graph": {
+     "seconds": 37.1,
+     "peak_gpu_mib": 1885,
+     "exit": 0
+    },
+    "graph_step2": {
+     "nodes": 73,
+     "target_nodes": 9,
+     "edges": 9,
+     "classes": [
+      "cabinet",
+      "ceiling",
+      "chair",
+      "curtain",
+      "desk",
+      "floor",
+      "none",
+      "picture",
+      "sofa",
+      "wall",
+      "window"
+     ],
+     "target_classes": [
+      "cabinet",
+      "cabinet",
+      "chair",
+      "chair",
+      "desk",
+      "desk",
+      "desk",
+      "sofa",
+      "sofa"
+     ]
+    },
+    "step3_train_15k_30k": {
+     "seconds": 3291.2,
+     "peak_gpu_mib": 9875,
+     "exit": 0
+    },
+    "graph_final": {
+     "nodes": 73,
+     "target_nodes": 10,
+     "edges": 13,
+     "classes": [
+      "cabinet",
+      "ceiling",
+      "chair",
+      "curtain",
+      "desk",
+      "floor",
+      "none",
+      "picture",
+      "sofa",
+      "wall",
+      "window"
+     ],
+     "target_classes": [
+      "cabinet",
+      "cabinet",
+      "chair",
+      "chair",
+      "desk",
+      "desk",
+      "desk",
+      "sofa",
+      "sofa",
+      "sofa"
+     ]
+    },
+    "baseline_unified_lift_15k_30k": {
+     "seconds": 862.3,
+     "peak_gpu_mib": 4029,
+     "exit": 0
+    },
+    "baseline_graph": {
+     "seconds": 11.1,
+     "peak_gpu_mib": 1885,
+     "exit": 0
+    },
+    "eval_vlsplat": {
+     "seconds": 21.7,
+     "peak_gpu_mib": 2835,
+     "exit": 0,
+     "mIoU": 0.709,
+     "mAcc": 0.75,
+     "per_class": {
+      "wall": {
+       "iou": 0.642,
+       "acc": 0.658
+      },
+      "floor": {
+       "iou": 0.853,
+       "acc": 0.904
+      },
+      "cabinet": {
+       "iou": 0.641,
+       "acc": 0.896
+      },
+      "chair": {
+       "iou": 0.438,
+       "acc": 0.441
+      },
+      "sofa": {
+       "iou": 0.967,
+       "acc": 0.97
+      },
+      "door": {
+       "iou": 0.0,
+       "acc": 0.0
+      },
+      "window": {
+       "iou": 0.977,
+       "acc": 0.978
+      },
+      "picture": {
+       "iou": 0.958,
+       "acc": 0.973
+      },
+      "desk": {
+       "iou": 0.907,
+       "acc": 0.934
+      }
+     }
+    },
+    "eval_stage1_only": {
+     "seconds": 19.0,
+     "peak_gpu_mib": 2817,
+     "exit": 0,
+     "mIoU": 0.659,
+     "mAcc": 0.689,
+     "per_class": {
+      "wall": {
+       "iou": 0.652,
+       "acc": 0.654
+      },
+      "floor": {
+       "iou": 0.802,
+       "acc": 0.858
+      },
+      "cabinet": {
+       "iou": 0.619,
+       "acc": 0.786
+      },
+      "chair": {
+       "iou": 0.437,
+       "acc": 0.438
+      },
+      "sofa": {
+       "iou": 0.846,
+       "acc": 0.847
+      },
+      "door": {
+       "iou": 0.0,
+       "acc": 0.0
+      },
+      "window": {
+       "iou": 0.725,
+       "acc": 0.726
+      },
+      "picture": {
+       "iou": 0.964,
+       "acc": 0.976
+      },
+      "desk": {
+       "iou": 0.887,
+       "acc": 0.919
+      }
+     }
+    },
+    "eval_unified_lift": {
+     "seconds": 19.1,
+     "peak_gpu_mib": 2835,
+     "exit": 0,
+     "mIoU": 0.676,
+     "mAcc": 0.717,
+     "per_class": {
+      "wall": {
+       "iou": 0.652,
+       "acc": 0.654
+      },
+      "floor": {
+       "iou": 0.891,
+       "acc": 0.957
+      },
+      "cabinet": {
+       "iou": 0.634,
+       "acc": 0.896
+      },
+      "chair": {
+       "iou": 0.434,
+       "acc": 0.436
+      },
+      "sofa": {
+       "iou": 0.908,
+       "acc": 0.911
+      },
+      "door": {
+       "iou": 0.0,
+       "acc": 0.0
+      },
+      "window": {
+       "iou": 0.682,
+       "acc": 0.682
+      },
+      "picture": {
+       "iou": 0.958,
+       "acc": 0.973
+      },
+      "desk": {
+       "iou": 0.927,
+       "acc": 0.939
+      }
+     }
+    },
+    "stage": "render",
+    "scene": "ai_048_010",
+    "seed": 1
+   },
+   "render_rescore": {
+    "eval_stage1_only": {
+     "views": 26,
+     "mIoU": 0.659,
+     "mAcc": 0.6893,
+     "iou": {
+      "wall": 0.6521,
+      "floor": 0.8016,
+      "cabinet": 0.6193,
+      "chair": 0.4366,
+      "sofa": 0.8462,
+      "door": 0.0,
+      "window": 0.7251,
+      "picture": 0.9636,
+      "desk": 0.887
+     },
+     "acc": {
+      "wall": 0.6543,
+      "floor": 0.8583,
+      "cabinet": 0.7859,
+      "chair": 0.4377,
+      "sofa": 0.8471,
+      "door": 0.0,
+      "window": 0.7255,
+      "picture": 0.9756,
+      "desk": 0.9195
+     },
+     "iou_split": {
+      "thing": 0.6973,
+      "stuff": 0.6285
+     }
+    },
+    "eval_unified_lift": {
+     "views": 26,
+     "mIoU": 0.6762,
+     "mAcc": 0.7165,
+     "iou": {
+      "wall": 0.6522,
+      "floor": 0.8905,
+      "cabinet": 0.6343,
+      "chair": 0.4343,
+      "sofa": 0.9084,
+      "door": 0.0,
+      "window": 0.6818,
+      "picture": 0.9577,
+      "desk": 0.9265
+     },
+     "acc": {
+      "wall": 0.6541,
+      "floor": 0.9571,
+      "cabinet": 0.8963,
+      "chair": 0.4365,
+      "sofa": 0.9112,
+      "door": 0.0,
+      "window": 0.6822,
+      "picture": 0.9728,
+      "desk": 0.9386
+     },
+     "iou_split": {
+      "thing": 0.7259,
+      "stuff": 0.6364
+     }
+    },
+    "eval_vlsplat": {
+     "views": 26,
+     "mIoU": 0.7092,
+     "mAcc": 0.7504,
+     "iou": {
+      "wall": 0.6417,
+      "floor": 0.8533,
+      "cabinet": 0.6409,
+      "chair": 0.4383,
+      "sofa": 0.967,
+      "door": 0.0,
+      "window": 0.977,
+      "picture": 0.9578,
+      "desk": 0.9071
+     },
+     "acc": {
+      "wall": 0.6584,
+      "floor": 0.904,
+      "cabinet": 0.8955,
+      "chair": 0.4406,
+      "sofa": 0.9704,
+      "door": 0.0,
+      "window": 0.9783,
+      "picture": 0.9729,
+      "desk": 0.9337
+     },
+     "iou_split": {
+      "thing": 0.7383,
+      "stuff": 0.686
+     }
+    }
+   },
+   "graphs": {
+    "base_15k/iteration_15000/scene_graph_sam3.json": {
+     "nodes": 73,
+     "targets": 9,
+     "edges": 9,
+     "nodes_by_class": {
+      "chair": 2,
+      "sofa": 2,
+      "desk": 3,
+      "cabinet": 2,
+      "none": 40,
+      "picture": 4,
+      "floor": 4,
+      "curtain": 6,
+      "ceiling": 3,
+      "wall": 5,
+      "window": 2
+     },
+     "groups_by_class": {
+      "chair": 2,
+      "sofa": 2,
+      "desk": 3,
+      "cabinet": 2,
+      "none": 40,
+      "picture": 4,
+      "floor": 4,
+      "curtain": 6,
+      "ceiling": 3,
+      "wall": 5,
+      "window": 2
+     }
+    },
+    "unified_lift_30k/iteration_30000/scene_graph_eval.json": {
+     "nodes": 68,
+     "targets": 8,
+     "edges": 0,
+     "nodes_by_class": {
+      "none": 35,
+      "chair": 2,
+      "curtain": 6,
+      "picture": 4,
+      "floor": 4,
+      "sofa": 2,
+      "ceiling": 4,
+      "wall": 5,
+      "cabinet": 2,
+      "desk": 2,
+      "window": 2
+     },
+     "groups_by_class": {
+      "none": 35,
+      "chair": 2,
+      "curtain": 6,
+      "picture": 4,
+      "floor": 4,
+      "sofa": 2,
+      "ceiling": 4,
+      "wall": 5,
+      "cabinet": 2,
+      "desk": 2,
+      "window": 2
+     }
+    },
+    "vlsplat_30k/iteration_30000/scene_graph.json": {
+     "nodes": 73,
+     "targets": 10,
+     "edges": 13,
+     "nodes_by_class": {
+      "chair": 2,
+      "sofa": 3,
+      "desk": 3,
+      "cabinet": 2,
+      "none": 39,
+      "picture": 4,
+      "floor": 3,
+      "curtain": 5,
+      "ceiling": 4,
+      "wall": 6,
+      "window": 2
+     },
+     "groups_by_class": {
+      "chair": 2,
+      "sofa": 3,
+      "desk": 3,
+      "cabinet": 2,
+      "none": 39,
+      "picture": 4,
+      "floor": 4,
+      "curtain": 6,
+      "ceiling": 4,
+      "wall": 6,
+      "window": 4
+     }
+    }
+   },
+   "step1_norm_term": {
+    "100": 0.066,
+    "1000": 7.654,
+    "3000": 75.663,
+    "5000": 176.41,
+    "10000": 390.149,
+    "15000": 1034.092
+   }
+  },
+  "26184359/render_s2": {
+   "gpu": "NVIDIA H200 NVL, 143771 MiB, 595.91.07, 0",
+   "gpus_on_node": 4,
+   "upstream_commit": "e70b8054f1679853b5e49ac8d3a403ce3d3540c2",
+   "gpu_util_of_job": {
+    "0": {
+     "samples": 195,
+     "mean_util_pct": 78.2,
+     "mean_mem_mib": 6304
+    },
+    "1": {
+     "samples": 195,
+     "mean_util_pct": 70.1,
+     "mean_mem_mib": 6694
+    },
+    "2": {
+     "samples": 195,
+     "mean_util_pct": 78.8,
+     "mean_mem_mib": 7564
+    },
+    "3": {
+     "samples": 195,
+     "mean_util_pct": 57.3,
+     "mean_mem_mib": 4717
+    }
+   },
+   "render": {
+    "step1_train_15k": {
+     "seconds": 925.7,
+     "peak_gpu_mib": 4717,
+     "exit": 0
+    },
+    "step2_init_scene_graph": {
+     "seconds": 38.2,
+     "peak_gpu_mib": 1897,
+     "exit": 0
+    },
+    "graph_step2": {
+     "nodes": 79,
+     "target_nodes": 11,
+     "edges": 13,
+     "classes": [
+      "cabinet",
+      "ceiling",
+      "chair",
+      "curtain",
+      "desk",
+      "floor",
+      "none",
+      "picture",
+      "sofa",
+      "wall",
+      "window"
+     ],
+     "target_classes": [
+      "cabinet",
+      "cabinet",
+      "chair",
+      "chair",
+      "desk",
+      "desk",
+      "desk",
+      "desk",
+      "desk",
+      "sofa",
+      "sofa"
+     ]
+    },
+    "step3_train_15k_30k": {
+     "seconds": 3751.6,
+     "peak_gpu_mib": 9947,
+     "exit": 0
+    },
+    "graph_final": {
+     "nodes": 80,
+     "target_nodes": 11,
+     "edges": 15,
+     "classes": [
+      "cabinet",
+      "ceiling",
+      "chair",
+      "curtain",
+      "desk",
+      "floor",
+      "none",
+      "picture",
+      "sofa",
+      "wall",
+      "window"
+     ],
+     "target_classes": [
+      "cabinet",
+      "cabinet",
+      "chair",
+      "chair",
+      "desk",
+      "desk",
+      "desk",
+      "desk",
+      "desk",
+      "sofa",
+      "sofa"
+     ]
+    },
+    "baseline_unified_lift_15k_30k": {
+     "seconds": 874.1,
+     "peak_gpu_mib": 3943,
+     "exit": 0
+    },
+    "baseline_graph": {
+     "seconds": 10.8,
+     "peak_gpu_mib": 1897,
+     "exit": 0
+    },
+    "eval_vlsplat": {
+     "seconds": 18.5,
+     "peak_gpu_mib": 2849,
+     "exit": 0,
+     "mIoU": 0.632,
+     "mAcc": 0.676,
+     "per_class": {
+      "wall": {
+       "iou": 0.601,
+       "acc": 0.606
+      },
+      "floor": {
+       "iou": 0.908,
+       "acc": 0.951
+      },
+      "cabinet": {
+       "iou": 0.642,
+       "acc": 0.941
+      },
+      "chair": {
+       "iou": 0.406,
+       "acc": 0.407
+      },
+      "sofa": {
+       "iou": 0.941,
+       "acc": 0.948
+      },
+      "door": {
+       "iou": 0.0,
+       "acc": 0.0
+      },
+      "window": {
+       "iou": 0.745,
+       "acc": 0.746
+      },
+      "picture": {
+       "iou": 0.536,
+       "acc": 0.539
+      },
+      "desk": {
+       "iou": 0.906,
+       "acc": 0.943
+      }
+     }
+    },
+    "eval_stage1_only": {
+     "seconds": 18.4,
+     "peak_gpu_mib": 2831,
+     "exit": 0,
+     "mIoU": 0.655,
+     "mAcc": 0.693,
+     "per_class": {
+      "wall": {
+       "iou": 0.695,
+       "acc": 0.698
+      },
+      "floor": {
+       "iou": 0.914,
+       "acc": 0.958
+      },
+      "cabinet": {
+       "iou": 0.668,
+       "acc": 0.868
+      },
+      "chair": {
+       "iou": 0.455,
+       "acc": 0.457
+      },
+      "sofa": {
+       "iou": 0.877,
+       "acc": 0.88
+      },
+      "door": {
+       "iou": 0.0,
+       "acc": 0.0
+      },
+      "window": {
+       "iou": 0.468,
+       "acc": 0.468
+      },
+      "picture": {
+       "iou": 0.947,
+       "acc": 0.966
+      },
+      "desk": {
+       "iou": 0.874,
+       "acc": 0.941
+      }
+     }
+    },
+    "eval_unified_lift": {
+     "seconds": 19.9,
+     "peak_gpu_mib": 2849,
+     "exit": 0,
+     "mIoU": 0.634,
+     "mAcc": 0.677,
+     "per_class": {
+      "wall": {
+       "iou": 0.627,
+       "acc": 0.631
+      },
+      "floor": {
+       "iou": 0.905,
+       "acc": 0.949
+      },
+      "cabinet": {
+       "iou": 0.641,
+       "acc": 0.94
+      },
+      "chair": {
+       "iou": 0.401,
+       "acc": 0.402
+      },
+      "sofa": {
+       "iou": 0.907,
+       "acc": 0.909
+      },
+      "door": {
+       "iou": 0.0,
+       "acc": 0.0
+      },
+      "window": {
+       "iou": 0.447,
+       "acc": 0.447
+      },
+      "picture": {
+       "iou": 0.844,
+       "acc": 0.861
+      },
+      "desk": {
+       "iou": 0.936,
+       "acc": 0.948
+      }
+     }
+    },
+    "stage": "render",
+    "scene": "ai_048_010",
+    "seed": 2
+   },
+   "render_rescore": {
+    "eval_stage1_only": {
+     "views": 26,
+     "mIoU": 0.6554,
+     "mAcc": 0.6927,
+     "iou": {
+      "wall": 0.6953,
+      "floor": 0.9139,
+      "cabinet": 0.6684,
+      "chair": 0.4552,
+      "sofa": 0.8767,
+      "door": 0.0,
+      "window": 0.4678,
+      "picture": 0.9467,
+      "desk": 0.8744
+     },
+     "acc": {
+      "wall": 0.6978,
+      "floor": 0.9581,
+      "cabinet": 0.8678,
+      "chair": 0.4568,
+      "sofa": 0.8796,
+      "door": 0.0,
+      "window": 0.468,
+      "picture": 0.9655,
+      "desk": 0.941
+     },
+     "iou_split": {
+      "thing": 0.7187,
+      "stuff": 0.6047
+     }
+    },
+    "eval_unified_lift": {
+     "views": 26,
+     "mIoU": 0.6341,
+     "mAcc": 0.6766,
+     "iou": {
+      "wall": 0.6265,
+      "floor": 0.9051,
+      "cabinet": 0.6407,
+      "chair": 0.4009,
+      "sofa": 0.9068,
+      "door": 0.0,
+      "window": 0.4467,
+      "picture": 0.8443,
+      "desk": 0.9357
+     },
+     "acc": {
+      "wall": 0.6311,
+      "floor": 0.9494,
+      "cabinet": 0.9402,
+      "chair": 0.4021,
+      "sofa": 0.9093,
+      "door": 0.0,
+      "window": 0.447,
+      "picture": 0.8615,
+      "desk": 0.9485
+     },
+     "iou_split": {
+      "thing": 0.721,
+      "stuff": 0.5645
+     }
+    },
+    "eval_vlsplat": {
+     "views": 26,
+     "mIoU": 0.6316,
+     "mAcc": 0.6757,
+     "iou": {
+      "wall": 0.6007,
+      "floor": 0.9076,
+      "cabinet": 0.6424,
+      "chair": 0.4062,
+      "sofa": 0.9409,
+      "door": 0.0,
+      "window": 0.7451,
+      "picture": 0.5361,
+      "desk": 0.9057
+     },
+     "acc": {
+      "wall": 0.6062,
+      "floor": 0.9512,
+      "cabinet": 0.9409,
+      "chair": 0.4074,
+      "sofa": 0.9485,
+      "door": 0.0,
+      "window": 0.7458,
+      "picture": 0.5386,
+      "desk": 0.9425
+     },
+     "iou_split": {
+      "thing": 0.7238,
+      "stuff": 0.5579
+     }
+    }
+   },
+   "graphs": {
+    "base_15k/iteration_15000/scene_graph_sam3.json": {
+     "nodes": 79,
+     "targets": 11,
+     "edges": 13,
+     "nodes_by_class": {
+      "sofa": 2,
+      "cabinet": 2,
+      "desk": 5,
+      "chair": 2,
+      "none": 40,
+      "ceiling": 5,
+      "wall": 7,
+      "window": 2,
+      "curtain": 7,
+      "floor": 3,
+      "picture": 4
+     },
+     "groups_by_class": {
+      "sofa": 2,
+      "cabinet": 2,
+      "desk": 5,
+      "chair": 2,
+      "none": 40,
+      "ceiling": 5,
+      "wall": 7,
+      "window": 2,
+      "curtain": 7,
+      "floor": 3,
+      "picture": 4
+     }
+    },
+    "unified_lift_30k/iteration_30000/scene_graph_eval.json": {
+     "nodes": 72,
+     "targets": 9,
+     "edges": 0,
+     "nodes_by_class": {
+      "none": 38,
+      "sofa": 2,
+      "cabinet": 2,
+      "ceiling": 4,
+      "window": 2,
+      "desk": 3,
+      "wall": 6,
+      "curtain": 7,
+      "floor": 2,
+      "chair": 2,
+      "picture": 4
+     },
+     "groups_by_class": {
+      "none": 38,
+      "sofa": 2,
+      "cabinet": 2,
+      "ceiling": 4,
+      "window": 2,
+      "desk": 3,
+      "wall": 6,
+      "curtain": 7,
+      "floor": 2,
+      "chair": 2,
+      "picture": 4
+     }
+    },
+    "vlsplat_30k/iteration_30000/scene_graph.json": {
+     "nodes": 80,
+     "targets": 11,
+     "edges": 15,
+     "nodes_by_class": {
+      "sofa": 2,
+      "cabinet": 2,
+      "desk": 5,
+      "chair": 2,
+      "none": 46,
+      "ceiling": 4,
+      "wall": 5,
+      "curtain": 7,
+      "floor": 2,
+      "window": 2,
+      "picture": 3
+     },
+     "groups_by_class": {
+      "sofa": 4,
+      "cabinet": 2,
+      "desk": 5,
+      "chair": 2,
+      "none": 46,
+      "ceiling": 4,
+      "wall": 5,
+      "curtain": 8,
+      "floor": 2,
+      "window": 3,
+      "picture": 3
+     }
+    }
+   },
+   "step1_norm_term": {
+    "100": 0.082,
+    "1000": 8.798,
+    "3000": 65.335,
+    "5000": 83.591,
+    "10000": 662.005,
+    "15000": 1212.27
+   }
+  }
+ }
+}

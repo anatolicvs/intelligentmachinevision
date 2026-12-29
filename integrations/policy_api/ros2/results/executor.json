@@ -1,0 +1,545 @@
+{
+ "host": {
+  "node": "node-e5f5",
+  "python": "3.12.16",
+  "cpu": "AMD EPYC 7351 16-Core Processor",
+  "cpus_for_this_process": 64,
+  "slurm_job": null
+ },
+ "experiment": "executor_gil",
+ "duration_s": 5.0,
+ "cases": {
+  "single_sleep": {
+   "counts": {
+    "camera_published": 150,
+    "perception_processed": 65,
+    "perception_found": 65,
+    "geometry_published": 65,
+    "decision_ticks": 194,
+    "decision_ticks_with_target": 98,
+    "stale_stops": 4
+   },
+   "drop_rate": 0.5666666666666667,
+   "stale_stop_rate": 0.04081632653061224,
+   "perception_hz": 11.4,
+   "frame_bytes": 691200,
+   "camera_lateness": {
+    "n": 150,
+    "p50_ms": 0.06377161480486393,
+    "p95_ms": 8.889629202894866,
+    "p99_ms": 26.88495597802074,
+    "mean_ms": 2.8934957459568977,
+    "min_ms": 0.021589919924736023,
+    "max_ms": 42.142650578171015
+   },
+   "camera_publish": {
+    "n": 150,
+    "p50_ms": 0.8567571640014648,
+    "p95_ms": 8.881258964538574,
+    "p99_ms": 41.8218994140625,
+    "mean_ms": 2.7494684855143228,
+    "min_ms": 0.37288665771484375,
+    "max_ms": 41.957855224609375
+   },
+   "cam_to_perc_transport": {
+    "n": 65,
+    "p50_ms": 265.20371437072754,
+    "p95_ms": 502.7353286743164,
+    "p99_ms": 643.4396171569824,
+    "mean_ms": 285.56644733135516,
+    "min_ms": 1.3737678527832031,
+    "max_ms": 647.5214958190918
+   },
+   "perc_convert": {
+    "n": 65,
+    "p50_ms": 0.021219253540039062,
+    "p95_ms": 0.028085708618164056,
+    "p99_ms": 13.38616371154783,
+    "mean_ms": 0.5919456481933594,
+    "min_ms": 0.0171661376953125,
+    "max_ms": 37.06765174865723
+   },
+   "perc_detect": {
+    "n": 65,
+    "p50_ms": 80.08670806884766,
+    "p95_ms": 80.10320663452148,
+    "p99_ms": 85.46894073486327,
+    "mean_ms": 80.3159236907959,
+    "min_ms": 80.0638198852539,
+    "max_ms": 94.82288360595703
+   },
+   "perc_to_geo_transport": {
+    "n": 65,
+    "p50_ms": 0.2627372741699219,
+    "p95_ms": 38.19589614868164,
+    "p99_ms": 38.7528133392334,
+    "mean_ms": 8.476341687715971,
+    "min_ms": 0.12278556823730469,
+    "max_ms": 38.9401912689209
+   },
+   "e2e_capture_to_ground": {
+    "n": 65,
+    "p50_ms": 375.51355361938477,
+    "p95_ms": 618.9973354339598,
+    "p99_ms": 729.1499900817871,
+    "mean_ms": 385.34016609191895,
+    "min_ms": 84.57207679748535,
+    "max_ms": 738.3131980895996
+   },
+   "decision_age_live": {
+    "n": 98,
+    "p50_ms": 387.1368169784546,
+    "p95_ms": 486.8882179260254,
+    "p99_ms": 504.61248636245733,
+    "mean_ms": 390.9380022360354,
+    "min_ms": 86.87543869018555,
+    "max_ms": 536.9062423706055
+   },
+   "decision_age_freshness_fn": {
+    "n": 98,
+    "p50_ms": 387.1368169784546,
+    "p95_ms": 486.8882179260254,
+    "p99_ms": 504.61248636245733,
+    "mean_ms": 390.25772834310726,
+    "min_ms": 86.87543869018555,
+    "max_ms": 536.9062423706055
+   },
+   "ground_xy_mean_m": [
+    1.408,
+    0.471
+   ],
+   "params": {
+    "camera": {
+     "source": "synthetic",
+     "seconds": 5.0,
+     "width": 640,
+     "height": 360,
+     "fps": 30.0,
+     "qos_reliability": "best_effort",
+     "qos_depth": 8,
+     "duration": 5.0
+    },
+    "perception": {
+     "backend": "stub",
+     "service_ms": 80.0,
+     "stub_work": "sleep",
+     "qos_reliability": "best_effort",
+     "qos_depth": 8,
+     "executor": "single",
+     "callback_group": "mutually_exclusive"
+    },
+    "geometry": {
+     "cam_height": 2.0,
+     "pitch_deg": 30.0,
+     "qos_reliability": "best_effort",
+     "qos_depth": 8
+    },
+    "decision": {
+     "control_hz": 20.0,
+     "max_age_s": 0.5,
+     "qos_reliability": "best_effort",
+     "qos_depth": 8
+    }
+   }
+  },
+  "multi_sleep": {
+   "counts": {
+    "camera_published": 150,
+    "perception_processed": 93,
+    "perception_found": 93,
+    "geometry_published": 93,
+    "decision_ticks": 193,
+    "decision_ticks_with_target": 97,
+    "stale_stops": 10
+   },
+   "drop_rate": 0.38,
+   "stale_stop_rate": 0.10309278350515463,
+   "perception_hz": 18.68,
+   "frame_bytes": 691200,
+   "camera_lateness": {
+    "n": 150,
+    "p50_ms": 0.060731545090675354,
+    "p95_ms": 0.06503437180072069,
+    "p99_ms": 0.07033600471913815,
+    "mean_ms": 0.06091382044057051,
+    "min_ms": 0.03405008465051651,
+    "max_ms": 0.07097888737916946
+   },
+   "camera_publish": {
+    "n": 150,
+    "p50_ms": 0.24330615997314453,
+    "p95_ms": 0.35856962203979453,
+    "p99_ms": 1.3449025154113743,
+    "mean_ms": 0.47135035196940106,
+    "min_ms": 0.18095970153808594,
+    "max_ms": 30.68685531616211
+   },
+   "cam_to_perc_transport": {
+    "n": 93,
+    "p50_ms": 84.56110954284668,
+    "p95_ms": 258.6540222167968,
+    "p99_ms": 322.8635692596435,
+    "mean_ms": 101.34068868493522,
+    "min_ms": 2.048015594482422,
+    "max_ms": 352.642297744751
+   },
+   "perc_convert": {
+    "n": 93,
+    "p50_ms": 0.008106231689453125,
+    "p95_ms": 0.02236366271972656,
+    "p99_ms": 0.030441284179687493,
+    "mean_ms": 0.010341726323609711,
+    "min_ms": 0.00476837158203125,
+    "max_ms": 0.03504753112792969
+   },
+   "perc_detect": {
+    "n": 93,
+    "p50_ms": 92.77725219726562,
+    "p95_ms": 300.00591278076155,
+    "p99_ms": 326.3732337951658,
+    "mean_ms": 129.50437812394992,
+    "min_ms": 80.06095886230469,
+    "max_ms": 455.7499885559082
+   },
+   "perc_to_geo_transport": {
+    "n": 93,
+    "p50_ms": 0.1316070556640625,
+    "p95_ms": 0.4035949707031249,
+    "p99_ms": 0.465402603149414,
+    "mean_ms": 0.17078204821514828,
+    "min_ms": 0.08940696716308594,
+    "max_ms": 0.48470497131347656
+   },
+   "e2e_capture_to_ground": {
+    "n": 93,
+    "p50_ms": 201.83229446411133,
+    "p95_ms": 490.1164054870605,
+    "p99_ms": 556.6797542572021,
+    "mean_ms": 232.13996425751716,
+    "min_ms": 83.06026458740234,
+    "max_ms": 586.8263244628906
+   },
+   "decision_age_live": {
+    "n": 97,
+    "p50_ms": 235.66532135009766,
+    "p95_ms": 579.00161743164,
+    "p99_ms": 720.9922313690181,
+    "mean_ms": 273.9908990171767,
+    "min_ms": 85.65664291381836,
+    "max_ms": 768.9979076385498
+   },
+   "decision_age_freshness_fn": {
+    "n": 97,
+    "p50_ms": 235.66532135009766,
+    "p95_ms": 579.00161743164,
+    "p99_ms": 720.9922313690181,
+    "mean_ms": 273.99090639094715,
+    "min_ms": 85.65664291381836,
+    "max_ms": 768.9979076385498
+   },
+   "ground_xy_mean_m": [
+    1.408,
+    0.471
+   ],
+   "params": {
+    "camera": {
+     "source": "synthetic",
+     "seconds": 5.0,
+     "width": 640,
+     "height": 360,
+     "fps": 30.0,
+     "qos_reliability": "best_effort",
+     "qos_depth": 8,
+     "duration": 5.0
+    },
+    "perception": {
+     "backend": "stub",
+     "service_ms": 80.0,
+     "stub_work": "sleep",
+     "qos_reliability": "best_effort",
+     "qos_depth": 8,
+     "executor": "multi",
+     "callback_group": "reentrant"
+    },
+    "geometry": {
+     "cam_height": 2.0,
+     "pitch_deg": 30.0,
+     "qos_reliability": "best_effort",
+     "qos_depth": 8
+    },
+    "decision": {
+     "control_hz": 20.0,
+     "max_age_s": 0.5,
+     "qos_reliability": "best_effort",
+     "qos_depth": 8
+    }
+   }
+  },
+  "single_spin": {
+   "counts": {
+    "camera_published": 150,
+    "perception_processed": 68,
+    "perception_found": 68,
+    "geometry_published": 68,
+    "decision_ticks": 193,
+    "decision_ticks_with_target": 97,
+    "stale_stops": 3
+   },
+   "drop_rate": 0.5466666666666666,
+   "stale_stop_rate": 0.030927835051546393,
+   "perception_hz": 11.82,
+   "frame_bytes": 691200,
+   "camera_lateness": {
+    "n": 150,
+    "p50_ms": 0.0609932467341423,
+    "p95_ms": 0.07789588999003172,
+    "p99_ms": 19.021736183203757,
+    "mean_ms": 0.44272242734829587,
+    "min_ms": 0.018439721316099167,
+    "max_ms": 19.083945080637932
+   },
+   "camera_publish": {
+    "n": 150,
+    "p50_ms": 0.5546808242797852,
+    "p95_ms": 0.711357593536377,
+    "p99_ms": 0.7425737380981442,
+    "mean_ms": 0.6585788726806641,
+    "min_ms": 0.2281665802001953,
+    "max_ms": 18.746137619018555
+   },
+   "cam_to_perc_transport": {
+    "n": 68,
+    "p50_ms": 265.7129764556885,
+    "p95_ms": 557.9206824302672,
+    "p99_ms": 682.0141649246216,
+    "mean_ms": 292.0194338349735,
+    "min_ms": 0.7908344268798828,
+    "max_ms": 685.3971481323242
+   },
+   "perc_convert": {
+    "n": 68,
+    "p50_ms": 0.010848045349121094,
+    "p95_ms": 0.022232532501220703,
+    "p99_ms": 0.027620792388916,
+    "mean_ms": 0.012190902934354894,
+    "min_ms": 0.0054836273193359375,
+    "max_ms": 0.034809112548828125
+   },
+   "perc_detect": {
+    "n": 68,
+    "p50_ms": 80.00528812408447,
+    "p95_ms": 99.2693543434143,
+    "p99_ms": 116.7358946800232,
+    "mean_ms": 83.38353563757504,
+    "min_ms": 80.0020694732666,
+    "max_ms": 118.66092681884766
+   },
+   "perc_to_geo_transport": {
+    "n": 68,
+    "p50_ms": 0.14257431030273438,
+    "p95_ms": 0.3693699836730957,
+    "p99_ms": 0.4184460639953613,
+    "mean_ms": 0.16701922697179458,
+    "min_ms": 0.10466575622558594,
+    "max_ms": 0.43010711669921875
+   },
+   "e2e_capture_to_ground": {
+    "n": 68,
+    "p50_ms": 350.24726390838623,
+    "p95_ms": 639.4299864768981,
+    "p99_ms": 784.5254802703856,
+    "mean_ms": 377.5596934206346,
+    "min_ms": 82.3678970336914,
+    "max_ms": 819.7948932647705
+   },
+   "decision_age_live": {
+    "n": 97,
+    "p50_ms": 385.52212715148926,
+    "p95_ms": 472.19996452331526,
+    "p99_ms": 535.7077407836914,
+    "mean_ms": 380.74863817273956,
+    "min_ms": 118.92986297607422,
+    "max_ms": 535.7255935668945
+   },
+   "decision_age_freshness_fn": {
+    "n": 97,
+    "p50_ms": 385.52212715148926,
+    "p95_ms": 472.19996452331526,
+    "p99_ms": 535.7077407836914,
+    "mean_ms": 380.74863817273956,
+    "min_ms": 118.92986297607422,
+    "max_ms": 535.7255935668945
+   },
+   "ground_xy_mean_m": [
+    1.408,
+    0.471
+   ],
+   "params": {
+    "camera": {
+     "source": "synthetic",
+     "seconds": 5.0,
+     "width": 640,
+     "height": 360,
+     "fps": 30.0,
+     "qos_reliability": "best_effort",
+     "qos_depth": 8,
+     "duration": 5.0
+    },
+    "perception": {
+     "backend": "stub",
+     "service_ms": 80.0,
+     "stub_work": "spin",
+     "qos_reliability": "best_effort",
+     "qos_depth": 8,
+     "executor": "single",
+     "callback_group": "mutually_exclusive"
+    },
+    "geometry": {
+     "cam_height": 2.0,
+     "pitch_deg": 30.0,
+     "qos_reliability": "best_effort",
+     "qos_depth": 8
+    },
+    "decision": {
+     "control_hz": 20.0,
+     "max_age_s": 0.5,
+     "qos_reliability": "best_effort",
+     "qos_depth": 8
+    }
+   }
+  },
+  "multi_spin": {
+   "counts": {
+    "camera_published": 150,
+    "perception_processed": 71,
+    "perception_found": 71,
+    "geometry_published": 71,
+    "decision_ticks": 166,
+    "decision_ticks_with_target": 96,
+    "stale_stops": 33
+   },
+   "drop_rate": 0.5266666666666666,
+   "stale_stop_rate": 0.34375,
+   "perception_hz": 13.48,
+   "frame_bytes": 691200,
+   "camera_lateness": {
+    "n": 150,
+    "p50_ms": 0.06321026012301445,
+    "p95_ms": 0.07396191358566283,
+    "p99_ms": 12.57677363231778,
+    "mean_ms": 0.3983772142479817,
+    "min_ms": 0.01744041219353676,
+    "max_ms": 12.73043779656291
+   },
+   "camera_publish": {
+    "n": 150,
+    "p50_ms": 0.34880638122558594,
+    "p95_ms": 12.444913387298582,
+    "p99_ms": 29.437403678893745,
+    "mean_ms": 2.0728365580240884,
+    "min_ms": 0.21076202392578125,
+    "max_ms": 45.47572135925293
+   },
+   "cam_to_perc_transport": {
+    "n": 71,
+    "p50_ms": 256.436824798584,
+    "p95_ms": 391.4792537689209,
+    "p99_ms": 415.18614292144775,
+    "mean_ms": 247.9958030539499,
+    "min_ms": 2.095460891723633,
+    "max_ms": 419.77787017822266
+   },
+   "perc_convert": {
+    "n": 71,
+    "p50_ms": 0.026702880859375,
+    "p95_ms": 0.037550926208496094,
+    "p99_ms": 0.06482601165771466,
+    "mean_ms": 0.026017847195477554,
+    "min_ms": 0.00762939453125,
+    "max_ms": 0.11038780212402344
+   },
+   "perc_detect": {
+    "n": 71,
+    "p50_ms": 99.42770004272461,
+    "p95_ms": 256.7194700241089,
+    "p99_ms": 307.383131980896,
+    "mean_ms": 129.29033897292447,
+    "min_ms": 80.00373840332031,
+    "max_ms": 311.1433982849121
+   },
+   "perc_to_geo_transport": {
+    "n": 71,
+    "p50_ms": 0.225067138671875,
+    "p95_ms": 0.6319284439086914,
+    "p99_ms": 8.218860626220703,
+    "mean_ms": 0.5991761113556338,
+    "min_ms": 0.11587142944335938,
+    "max_ms": 8.298635482788086
+   },
+   "e2e_capture_to_ground": {
+    "n": 71,
+    "p50_ms": 380.10168075561523,
+    "p95_ms": 554.4437170028687,
+    "p99_ms": 589.4656181335449,
+    "mean_ms": 380.7111659520109,
+    "min_ms": 96.34804725646973,
+    "max_ms": 600.6007194519043
+   },
+   "decision_age_live": {
+    "n": 96,
+    "p50_ms": 470.12650966644287,
+    "p95_ms": 624.3053674697876,
+    "p99_ms": 689.4175648689269,
+    "mean_ms": 444.80537126461667,
+    "min_ms": 120.12147903442383,
+    "max_ms": 736.8454933166504
+   },
+   "decision_age_freshness_fn": {
+    "n": 96,
+    "p50_ms": 470.12650966644287,
+    "p95_ms": 624.3053674697876,
+    "p99_ms": 689.4175648689269,
+    "mean_ms": 444.80537126461667,
+    "min_ms": 120.12147903442383,
+    "max_ms": 736.8454933166504
+   },
+   "ground_xy_mean_m": [
+    1.408,
+    0.471
+   ],
+   "params": {
+    "camera": {
+     "source": "synthetic",
+     "seconds": 5.0,
+     "width": 640,
+     "height": 360,
+     "fps": 30.0,
+     "qos_reliability": "best_effort",
+     "qos_depth": 8,
+     "duration": 5.0
+    },
+    "perception": {
+     "backend": "stub",
+     "service_ms": 80.0,
+     "stub_work": "spin",
+     "qos_reliability": "best_effort",
+     "qos_depth": 8,
+     "executor": "multi",
+     "callback_group": "reentrant"
+    },
+    "geometry": {
+     "cam_height": 2.0,
+     "pitch_deg": 30.0,
+     "qos_reliability": "best_effort",
+     "qos_depth": 8
+    },
+    "decision": {
+     "control_hz": 20.0,
+     "max_age_s": 0.5,
+     "qos_reliability": "best_effort",
+     "qos_depth": 8
+    }
+   }
+  }
+ }
+}

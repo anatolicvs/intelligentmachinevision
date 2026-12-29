@@ -1,0 +1,294 @@
+{
+ "host": {
+  "node": "node-6be1",
+  "python": "3.12.16",
+  "cpu": "AMD EPYC 9555 64-Core Processor",
+  "cpus_for_this_process": 128,
+  "slurm_job": "26236608",
+  "host_job_note": "step in job 26236608 GPU 0; the host job trained on all 4 GPUs (100 % utilization)"
+ },
+ "versions": {
+  "torch": "2.15.0+cu132",
+  "transformers": "5.25.1",
+  "tensorrt": "11.5.0.63",
+  "onnx": "1.21.0",
+  "onnxruntime": "1.30.0",
+  "modelopt": "0.48.0",
+  "numpy": "2.5.5",
+  "PIL": "13.0.0",
+  "cv2": "5.1.0",
+  "av": "19.0.2",
+  "torchvision": "0.29.2+cu132"
+ },
+ "adapter": null,
+ "image_size": 768,
+ "vision_encoder_parameters": 362731520,
+ "florence_parameters": 776505344,
+ "calibration": {
+  "split": "train",
+  "frames": 128,
+  "sources": [
+   "excavator",
+   "loader"
+  ],
+  "ids_first_last": [
+   "excavator_00000",
+   "loader_01536"
+  ]
+ },
+ "output_shape": [
+  2,
+  577,
+  1024
+ ],
+ "wrapper_vs_original_max_abs_diff": 0.0,
+ "fp32": {
+  "exporter": "torchscript",
+  "seconds": 31.7,
+  "slim_s": 16.7,
+  "bytes": 1456325803,
+  "nodes": 2088,
+  "opset": 18,
+  "top_ops": {
+   "Unsqueeze": 242,
+   "Reshape": 238,
+   "Add": 218,
+   "Transpose": 212,
+   "Gather": 176,
+   "Concat": 153,
+   "MatMul": 145,
+   "Shape": 118,
+   "Slice": 83,
+   "Mul": 83,
+   "Squeeze": 72,
+   "Div": 69
+  },
+  "quantize_linear": 0,
+  "dequantize_linear": 0,
+  "ort_cpu_vs_torch": {
+   "frames": 2,
+   "cosine_min": 0.9999995326433224,
+   "cosine_mean": 0.999999989317608,
+   "max_abs_diff": 0.0033826828002929688,
+   "ref_abs_max": 9.789852142333984
+  }
+ },
+ "fp32_raw": {
+  "bytes": 1456557862,
+  "nodes": 4857,
+  "opset": 18,
+  "top_ops": {
+   "Constant": 1829,
+   "Unsqueeze": 636,
+   "Shape": 301,
+   "Concat": 266,
+   "Reshape": 253,
+   "Gather": 252,
+   "Add": 218,
+   "Transpose": 213,
+   "MatMul": 145,
+   "Cast": 133,
+   "Slice": 85,
+   "Mul": 84
+  },
+  "quantize_linear": 0,
+  "dequantize_linear": 0
+ },
+ "fp16": {
+  "tool": "modelopt.onnx.autocast.convert_to_mixed_precision",
+  "keep_io_types": true,
+  "seconds": 55.2,
+  "bytes": 728985748,
+  "nodes": 2478,
+  "opset": 18,
+  "top_ops": {
+   "Cast": 402,
+   "Unsqueeze": 242,
+   "Reshape": 238,
+   "Add": 218,
+   "Transpose": 212,
+   "Gather": 176,
+   "Concat": 153,
+   "MatMul": 145,
+   "Shape": 118,
+   "Slice": 83,
+   "Mul": 83,
+   "Squeeze": 72
+  },
+  "quantize_linear": 0,
+  "dequantize_linear": 0,
+  "ort_cpu_vs_torch": {
+   "frames": 2,
+   "cosine_min": 0.9994029350570977,
+   "cosine_mean": 0.999997025568598,
+   "max_abs_diff": 0.15519475936889648,
+   "ref_abs_max": 9.789852142333984
+  }
+ },
+ "int8_entropy": {
+  "tool": "modelopt.onnx.quantization.quantize",
+  "calibration_method": "entropy",
+  "high_precision_dtype": "fp16",
+  "seconds": 2550.8,
+  "bytes": 731173635,
+  "nodes": 3076,
+  "opset": 19,
+  "top_ops": {
+   "QuantizeLinear": 493,
+   "DequantizeLinear": 493,
+   "Unsqueeze": 242,
+   "Reshape": 238,
+   "Add": 218,
+   "Transpose": 212,
+   "Gather": 176,
+   "Concat": 153,
+   "MatMul": 145,
+   "Shape": 118,
+   "Slice": 83,
+   "Mul": 83
+  },
+  "quantize_linear": 493,
+  "dequantize_linear": 493,
+  "ort_cpu_vs_torch": {
+   "frames": 2,
+   "cosine_min": -0.11331859084802748,
+   "cosine_mean": 0.4837428874308427,
+   "max_abs_diff": 12.609262466430664,
+   "ref_abs_max": 9.789852142333984
+  }
+ },
+ "int8_max": {
+  "tool": "modelopt.onnx.quantization.quantize",
+  "calibration_method": "max",
+  "high_precision_dtype": "fp16",
+  "seconds": 221.6,
+  "bytes": 731173635,
+  "nodes": 3076,
+  "opset": 19,
+  "top_ops": {
+   "QuantizeLinear": 493,
+   "DequantizeLinear": 493,
+   "Unsqueeze": 242,
+   "Reshape": 238,
+   "Add": 218,
+   "Transpose": 212,
+   "Gather": 176,
+   "Concat": 153,
+   "MatMul": 145,
+   "Shape": 118,
+   "Slice": 83,
+   "Mul": 83
+  },
+  "quantize_linear": 493,
+  "dequantize_linear": 493,
+  "ort_cpu_vs_torch": {
+   "frames": 2,
+   "cosine_min": -0.13364192105151054,
+   "cosine_mean": 0.4830390080447437,
+   "max_abs_diff": 12.935760498046875,
+   "ref_abs_max": 9.789852142333984
+  }
+ },
+ "int8_max_fp16_nomha": {
+  "tool": "modelopt.onnx.quantization.quantize",
+  "calibration_method": "max",
+  "high_precision_dtype": "fp16",
+  "disable_mha_qdq": true,
+  "op_types_to_exclude": null,
+  "seconds": 73.8,
+  "bytes": 730976325,
+  "nodes": 2836,
+  "opset": 19,
+  "top_ops": {
+   "QuantizeLinear": 373,
+   "DequantizeLinear": 373,
+   "Unsqueeze": 242,
+   "Reshape": 238,
+   "Add": 218,
+   "Transpose": 212,
+   "Gather": 176,
+   "Concat": 153,
+   "MatMul": 145,
+   "Shape": 118,
+   "Slice": 83,
+   "Mul": 83
+  },
+  "quantize_linear": 373,
+  "dequantize_linear": 373,
+  "ort_cpu_vs_torch": {
+   "frames": 2,
+   "cosine_min": -0.12098517174702632,
+   "cosine_mean": 0.48297431465106555,
+   "max_abs_diff": 13.052947998046875,
+   "ref_abs_max": 9.789852142333984
+  }
+ },
+ "int8_max_fp32hp": {
+  "tool": "modelopt.onnx.quantization.quantize",
+  "calibration_method": "max",
+  "high_precision_dtype": "fp32",
+  "disable_mha_qdq": false,
+  "op_types_to_exclude": null,
+  "seconds": 59.3,
+  "bytes": 1458142720,
+  "nodes": 3074,
+  "opset": 19,
+  "top_ops": {
+   "QuantizeLinear": 493,
+   "DequantizeLinear": 493,
+   "Unsqueeze": 242,
+   "Reshape": 238,
+   "Add": 218,
+   "Transpose": 212,
+   "Gather": 176,
+   "Concat": 153,
+   "MatMul": 145,
+   "Shape": 118,
+   "Slice": 83,
+   "Mul": 83
+  },
+  "quantize_linear": 493,
+  "dequantize_linear": 493,
+  "ort_cpu_vs_torch": {
+   "frames": 2,
+   "cosine_min": -0.00011027119235622839,
+   "cosine_mean": 0.5077264119992515,
+   "max_abs_diff": 10.423480987548828,
+   "ref_abs_max": 9.789852142333984
+  }
+ },
+ "int8_max_fp32hp_nomha": {
+  "tool": "modelopt.onnx.quantization.quantize",
+  "calibration_method": "max",
+  "high_precision_dtype": "fp32",
+  "disable_mha_qdq": true,
+  "op_types_to_exclude": null,
+  "seconds": 56.2,
+  "bytes": 1458032368,
+  "nodes": 2834,
+  "opset": 19,
+  "top_ops": {
+   "QuantizeLinear": 373,
+   "DequantizeLinear": 373,
+   "Unsqueeze": 242,
+   "Reshape": 238,
+   "Add": 218,
+   "Transpose": 212,
+   "Gather": 176,
+   "Concat": 153,
+   "MatMul": 145,
+   "Shape": 118,
+   "Slice": 83,
+   "Mul": 83
+  },
+  "quantize_linear": 373,
+  "dequantize_linear": 373,
+  "ort_cpu_vs_torch": {
+   "frames": 2,
+   "cosine_min": 0.024179082729406148,
+   "cosine_mean": 0.5095140515075667,
+   "max_abs_diff": 9.078052520751953,
+   "ref_abs_max": 9.789852142333984
+  }
+ }
+}

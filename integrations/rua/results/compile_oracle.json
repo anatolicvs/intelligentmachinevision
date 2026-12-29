@@ -1,0 +1,1735 @@
+{
+ "meta": {
+  "host": "node-2076",
+  "upstream_commit": "3aca310b13071b718f7368f0d44dd48371b04a82",
+  "upstream_client": "hebbian-rua 0.1.11",
+  "python": "3.11.18",
+  "control_period_s": 0.02,
+  "physics_timestep_s": 0.005,
+  "model": "third_party/mujoco_menagerie/robotstudio_so101/scene.xml"
+ },
+ "schema_version": 3,
+ "compiler_version": "0.1.11",
+ "targets": {
+  "arm": {
+   "configuration_identity": "c9371b124f1ba062c6f9c81a4767692a141b704029f8049dfb53cd52f3b4289e",
+   "joint_count": 5,
+   "jaw_closing_axis": "x",
+   "supports_joints": true,
+   "supports_pose": true,
+   "has_gripper": true
+  }
+ },
+ "cases": [
+  {
+   "name": "joint move",
+   "job": {
+    "steps": [
+     {
+      "arms": {
+       "arm": {
+        "goal": {
+         "kind": "joints",
+         "joints": [
+          0.1,
+          -0.5,
+          0.5,
+          0.2,
+          0.0
+         ]
+        }
+       }
+      }
+     }
+    ]
+   },
+   "server": {
+    "kind": "compiled",
+    "steps": [
+     {
+      "arm": {
+       "source_operation_id": "2c7c89d505e0bf8150bdca51b7a20af1f025b3ef3772c87e036a61ba7d75f4f9",
+       "action": {
+        "kind": "move",
+        "goal": {
+         "kind": "joints",
+         "joints": [
+          0.1,
+          -0.5,
+          0.5,
+          0.2,
+          0.0
+         ]
+        },
+        "waypoints": [],
+        "gripper_opening": null,
+        "max_joint_speed": null
+       }
+      }
+     }
+    ],
+    "arms": [
+     "arm"
+    ]
+   },
+   "equal": true
+  },
+  {
+   "name": "joint move, speed in the goal",
+   "job": {
+    "steps": [
+     {
+      "arms": {
+       "arm": {
+        "goal": {
+         "kind": "joints",
+         "joints": [
+          0.1,
+          -0.5,
+          0.5,
+          0.2,
+          0.0
+         ],
+         "max_joint_speed": 0.7
+        }
+       }
+      }
+     }
+    ]
+   },
+   "server": {
+    "kind": "compiled",
+    "steps": [
+     {
+      "arm": {
+       "source_operation_id": "6fe11383ec859a26015603a96b3cb7692fe5f6398bf84e09bd2a866371e40b8e",
+       "action": {
+        "kind": "move",
+        "goal": {
+         "kind": "joints",
+         "joints": [
+          0.1,
+          -0.5,
+          0.5,
+          0.2,
+          0.0
+         ]
+        },
+        "waypoints": [],
+        "gripper_opening": null,
+        "max_joint_speed": 0.7
+       }
+      }
+     }
+    ],
+    "arms": [
+     "arm"
+    ]
+   },
+   "equal": true
+  },
+  {
+   "name": "joint move, speed of the move wins",
+   "job": {
+    "steps": [
+     {
+      "arms": {
+       "arm": {
+        "goal": {
+         "kind": "joints",
+         "joints": [
+          0.1,
+          -0.5,
+          0.5,
+          0.2,
+          0.0
+         ],
+         "max_joint_speed": 0.7
+        },
+        "max_joint_speed": 0.3
+       }
+      }
+     }
+    ]
+   },
+   "server": {
+    "kind": "compiled",
+    "steps": [
+     {
+      "arm": {
+       "source_operation_id": "9a618587187289af078c2a9bd2961500df3b50a047b6e6b736593acd2cef8c62",
+       "action": {
+        "kind": "move",
+        "goal": {
+         "kind": "joints",
+         "joints": [
+          0.1,
+          -0.5,
+          0.5,
+          0.2,
+          0.0
+         ]
+        },
+        "waypoints": [],
+        "gripper_opening": null,
+        "max_joint_speed": 0.3
+       }
+      }
+     }
+    ],
+    "arms": [
+     "arm"
+    ]
+   },
+   "equal": true
+  },
+  {
+   "name": "joint move with gripper",
+   "job": {
+    "steps": [
+     {
+      "arms": {
+       "arm": {
+        "goal": {
+         "kind": "joints",
+         "joints": [
+          0.1,
+          -0.5,
+          0.5,
+          0.2,
+          0.0
+         ]
+        },
+        "gripper_opening": 0.3
+       }
+      }
+     }
+    ]
+   },
+   "server": {
+    "kind": "compiled",
+    "steps": [
+     {
+      "arm": {
+       "source_operation_id": "07bb37181ebd9e2ac8f0acaaf6cc0ce39efde0d292638c224841eb8fa815c9a5",
+       "action": {
+        "kind": "move",
+        "goal": {
+         "kind": "joints",
+         "joints": [
+          0.1,
+          -0.5,
+          0.5,
+          0.2,
+          0.0
+         ]
+        },
+        "waypoints": [],
+        "gripper_opening": 0.3,
+        "max_joint_speed": null
+       }
+      }
+     }
+    ],
+    "arms": [
+     "arm"
+    ]
+   },
+   "equal": true
+  },
+  {
+   "name": "joint move with caps",
+   "job": {
+    "steps": [
+     {
+      "arms": {
+       "arm": {
+        "goal": {
+         "kind": "joints",
+         "joints": [
+          0.1,
+          -0.5,
+          0.5,
+          0.2,
+          0.0
+         ]
+        },
+        "max_joint_acceleration": 2.0,
+        "max_joint_jerk": 30.0
+       }
+      }
+     }
+    ]
+   },
+   "server": {
+    "kind": "compiled",
+    "steps": [
+     {
+      "arm": {
+       "source_operation_id": "cfae6d9dc0b6f0dbf5ab94a496d682140e6745634fd04bd2dfa4823b603c3bfd",
+       "action": {
+        "kind": "move",
+        "goal": {
+         "kind": "joints",
+         "joints": [
+          0.1,
+          -0.5,
+          0.5,
+          0.2,
+          0.0
+         ]
+        },
+        "waypoints": [],
+        "gripper_opening": null,
+        "max_joint_speed": null,
+        "max_joint_acceleration": 2.0,
+        "max_joint_jerk": 30.0
+       }
+      }
+     }
+    ],
+    "arms": [
+     "arm"
+    ]
+   },
+   "equal": true
+  },
+  {
+   "name": "four joints for a five-joint arm",
+   "job": {
+    "steps": [
+     {
+      "arms": {
+       "arm": {
+        "goal": {
+         "kind": "joints",
+         "joints": [
+          0.1,
+          -0.5,
+          0.5,
+          0.2
+         ]
+        }
+       }
+      }
+     }
+    ]
+   },
+   "server": {
+    "kind": "rejected",
+    "diagnostics": [
+     {
+      "step": 0,
+      "arm": "arm",
+      "detail": "Joint targets must be finite and match the configured joint count"
+     }
+    ]
+   },
+   "equal": true
+  },
+  {
+   "name": "six joints for a five-joint arm",
+   "job": {
+    "steps": [
+     {
+      "arms": {
+       "arm": {
+        "goal": {
+         "kind": "joints",
+         "joints": [
+          0.1,
+          -0.5,
+          0.5,
+          0.2,
+          0.0,
+          0.0
+         ]
+        }
+       }
+      }
+     }
+    ]
+   },
+   "server": {
+    "kind": "rejected",
+    "diagnostics": [
+     {
+      "step": 0,
+      "arm": "arm",
+      "detail": "Joint targets must be finite and match the configured joint count"
+     }
+    ]
+   },
+   "equal": true
+  },
+  {
+   "name": "unknown arm",
+   "job": {
+    "steps": [
+     {
+      "arms": {
+       "left": {
+        "goal": {
+         "kind": "joints",
+         "joints": [
+          0.1,
+          -0.5,
+          0.5,
+          0.2,
+          0.0
+         ]
+        }
+       }
+      }
+     }
+    ]
+   },
+   "server": {
+    "kind": "rejected",
+    "diagnostics": [
+     {
+      "step": 0,
+      "arm": "left",
+      "detail": "Unknown arm"
+     }
+    ]
+   },
+   "equal": true
+  },
+  {
+   "name": "unknown arm before a known arm",
+   "job": {
+    "steps": [
+     {
+      "arms": {
+       "aa": {
+        "goal": {
+         "kind": "joints",
+         "joints": [
+          0.1,
+          -0.5,
+          0.5,
+          0.2,
+          0.0
+         ]
+        }
+       },
+       "arm": {
+        "goal": {
+         "kind": "joints",
+         "joints": [
+          0.1,
+          -0.5,
+          0.5,
+          0.2,
+          0.0
+         ]
+        }
+       }
+      }
+     }
+    ]
+   },
+   "server": {
+    "kind": "rejected",
+    "diagnostics": [
+     {
+      "step": 0,
+      "arm": "aa",
+      "detail": "Unknown arm"
+     }
+    ]
+   },
+   "equal": true
+  },
+  {
+   "name": "unknown arm after a known arm",
+   "job": {
+    "steps": [
+     {
+      "arms": {
+       "arm": {
+        "goal": {
+         "kind": "joints",
+         "joints": [
+          0.1,
+          -0.5,
+          0.5,
+          0.2,
+          0.0
+         ]
+        }
+       },
+       "zz": {
+        "goal": {
+         "kind": "joints",
+         "joints": [
+          0.1,
+          -0.5,
+          0.5,
+          0.2,
+          0.0
+         ]
+        }
+       }
+      }
+     }
+    ]
+   },
+   "server": {
+    "kind": "rejected",
+    "diagnostics": [
+     {
+      "step": 0,
+      "arm": "zz",
+      "detail": "Unknown arm"
+     }
+    ]
+   },
+   "equal": true
+  },
+  {
+   "name": "no steps",
+   "job": {
+    "steps": []
+   },
+   "server": {
+    "kind": "rejected",
+    "diagnostics": [
+     {
+      "step": null,
+      "arm": null,
+      "detail": "An job must contain at least one step"
+     }
+    ]
+   },
+   "equal": true
+  },
+  {
+   "name": "a step without arms",
+   "job": {
+    "steps": [
+     {
+      "arms": {}
+     }
+    ]
+   },
+   "server": {
+    "kind": "rejected",
+    "diagnostics": [
+     {
+      "step": 0,
+      "arm": null,
+      "detail": "An job step must contain at least one arm"
+     }
+    ]
+   },
+   "equal": true
+  },
+  {
+   "name": "gripper half open",
+   "job": {
+    "steps": [
+     {
+      "arms": {
+       "arm": {
+        "gripper_opening": 0.5
+       }
+      }
+     }
+    ]
+   },
+   "server": {
+    "kind": "compiled",
+    "steps": [
+     {
+      "arm": {
+       "source_operation_id": "cb740d069530b972f672be37fadc854ceaf57e90e309c4fcf353dc778852ef15",
+       "action": {
+        "kind": "gripper",
+        "opening": 0.5,
+        "max_joint_speed": null
+       }
+      }
+     }
+    ],
+    "arms": [
+     "arm"
+    ]
+   },
+   "equal": true
+  },
+  {
+   "name": "gripper closed",
+   "job": {
+    "steps": [
+     {
+      "arms": {
+       "arm": {
+        "gripper_opening": 0
+       }
+      }
+     }
+    ]
+   },
+   "server": {
+    "kind": "compiled",
+    "steps": [
+     {
+      "arm": {
+       "source_operation_id": "a2f1600fcb1e17cf99d711abd745698cc73971e00b400730b5ddb396fe261c0b",
+       "action": {
+        "kind": "gripper",
+        "opening": 0.0,
+        "max_joint_speed": null
+       }
+      }
+     }
+    ],
+    "arms": [
+     "arm"
+    ]
+   },
+   "equal": true
+  },
+  {
+   "name": "gripper opening above 1",
+   "job": {
+    "steps": [
+     {
+      "arms": {
+       "arm": {
+        "gripper_opening": 1.5
+       }
+      }
+     }
+    ]
+   },
+   "server": {
+    "kind": "rejected",
+    "diagnostics": [
+     {
+      "step": 0,
+      "arm": "arm",
+      "detail": "A gripper opening must be finite and between 0 and 1"
+     }
+    ]
+   },
+   "equal": true
+  },
+  {
+   "name": "gripper opening below 0",
+   "job": {
+    "steps": [
+     {
+      "arms": {
+       "arm": {
+        "gripper_opening": -0.1
+       }
+      }
+     }
+    ]
+   },
+   "server": {
+    "kind": "rejected",
+    "diagnostics": [
+     {
+      "step": 0,
+      "arm": "arm",
+      "detail": "A gripper opening must be finite and between 0 and 1"
+     }
+    ]
+   },
+   "equal": true
+  },
+  {
+   "name": "gripper with zero speed",
+   "job": {
+    "steps": [
+     {
+      "arms": {
+       "arm": {
+        "gripper_opening": 0.5,
+        "max_joint_speed": 0
+       }
+      }
+     }
+    ]
+   },
+   "server": {
+    "kind": "rejected",
+    "diagnostics": [
+     {
+      "step": 0,
+      "arm": "arm",
+      "detail": "A joint speed must be positive and finite"
+     }
+    ]
+   },
+   "equal": true
+  },
+  {
+   "name": "move with zero speed",
+   "job": {
+    "steps": [
+     {
+      "arms": {
+       "arm": {
+        "goal": {
+         "kind": "joints",
+         "joints": [
+          0.1,
+          -0.5,
+          0.5,
+          0.2,
+          0.0
+         ]
+        },
+        "max_joint_speed": 0.0
+       }
+      }
+     }
+    ]
+   },
+   "server": {
+    "kind": "rejected",
+    "diagnostics": [
+     {
+      "step": 0,
+      "arm": "arm",
+      "detail": "A joint speed must be positive and finite"
+     }
+    ]
+   },
+   "equal": true
+  },
+  {
+   "name": "goal with negative speed",
+   "job": {
+    "steps": [
+     {
+      "arms": {
+       "arm": {
+        "goal": {
+         "kind": "joints",
+         "joints": [
+          0.1,
+          -0.5,
+          0.5,
+          0.2,
+          0.0
+         ],
+         "max_joint_speed": -1.0
+        }
+       }
+      }
+     }
+    ]
+   },
+   "server": {
+    "kind": "rejected",
+    "diagnostics": [
+     {
+      "step": 0,
+      "arm": "arm",
+      "detail": "A joint speed must be positive and finite"
+     }
+    ]
+   },
+   "equal": true
+  },
+  {
+   "name": "zero acceleration cap",
+   "job": {
+    "steps": [
+     {
+      "arms": {
+       "arm": {
+        "goal": {
+         "kind": "joints",
+         "joints": [
+          0.1,
+          -0.5,
+          0.5,
+          0.2,
+          0.0
+         ]
+        },
+        "max_joint_acceleration": 0.0
+       }
+      }
+     }
+    ]
+   },
+   "server": {
+    "kind": "rejected",
+    "diagnostics": [
+     {
+      "step": 0,
+      "arm": "arm",
+      "detail": "A joint acceleration must be positive and finite"
+     }
+    ]
+   },
+   "equal": true
+  },
+  {
+   "name": "negative jerk cap",
+   "job": {
+    "steps": [
+     {
+      "arms": {
+       "arm": {
+        "goal": {
+         "kind": "joints",
+         "joints": [
+          0.1,
+          -0.5,
+          0.5,
+          0.2,
+          0.0
+         ]
+        },
+        "max_joint_jerk": -2.0
+       }
+      }
+     }
+    ]
+   },
+   "server": {
+    "kind": "rejected",
+    "diagnostics": [
+     {
+      "step": 0,
+      "arm": "arm",
+      "detail": "A joint jerk must be positive and finite"
+     }
+    ]
+   },
+   "equal": true
+  },
+  {
+   "name": "move with gripper opening above 1",
+   "job": {
+    "steps": [
+     {
+      "arms": {
+       "arm": {
+        "goal": {
+         "kind": "joints",
+         "joints": [
+          0.1,
+          -0.5,
+          0.5,
+          0.2,
+          0.0
+         ]
+        },
+        "gripper_opening": 1.2
+       }
+      }
+     }
+    ]
+   },
+   "server": {
+    "kind": "rejected",
+    "diagnostics": [
+     {
+      "step": 0,
+      "arm": "arm",
+      "detail": "A gripper opening must be finite and between 0 and 1"
+     }
+    ]
+   },
+   "equal": true
+  },
+  {
+   "name": "timed move with one waypoint",
+   "job": {
+    "steps": [
+     {
+      "arms": {
+       "arm": {
+        "goal": {
+         "kind": "joints",
+         "joints": [
+          0.1,
+          -0.5,
+          0.5,
+          0.2,
+          0.0
+         ]
+        },
+        "waypoints": [
+         {
+          "at": {
+           "kind": "joints",
+           "joints": [
+            0.05,
+            -0.6,
+            0.6,
+            0.1,
+            0.0
+           ]
+          },
+          "at_seconds": 1.0
+         }
+        ],
+        "at_seconds": 3.0
+       }
+      }
+     }
+    ]
+   },
+   "server": {
+    "kind": "compiled",
+    "steps": [
+     {
+      "arm": {
+       "source_operation_id": "78e7858042e75ef52d5f390296b84529b992f2a11210a5e1fbecb5b1e880be98",
+       "action": {
+        "kind": "move",
+        "goal": {
+         "kind": "joints",
+         "joints": [
+          0.1,
+          -0.5,
+          0.5,
+          0.2,
+          0.0
+         ]
+        },
+        "waypoints": [
+         {
+          "at": {
+           "kind": "joints",
+           "joints": [
+            0.05,
+            -0.6,
+            0.6,
+            0.1,
+            0.0
+           ]
+          },
+          "minimum_duration_seconds": 1.0
+         }
+        ],
+        "minimum_duration_seconds": 2.0,
+        "gripper_opening": null,
+        "max_joint_speed": null
+       }
+      }
+     }
+    ],
+    "arms": [
+     "arm"
+    ]
+   },
+   "equal": true
+  },
+  {
+   "name": "timed goal without waypoint",
+   "job": {
+    "steps": [
+     {
+      "arms": {
+       "arm": {
+        "goal": {
+         "kind": "joints",
+         "joints": [
+          0.1,
+          -0.5,
+          0.5,
+          0.2,
+          0.0
+         ]
+        },
+        "at_seconds": 2.5
+       }
+      }
+     }
+    ]
+   },
+   "server": {
+    "kind": "compiled",
+    "steps": [
+     {
+      "arm": {
+       "source_operation_id": "b09f50bac9cbc4f8e0fdcd984a7699d8b0726a2de615cff834f06b5bdb315cee",
+       "action": {
+        "kind": "move",
+        "goal": {
+         "kind": "joints",
+         "joints": [
+          0.1,
+          -0.5,
+          0.5,
+          0.2,
+          0.0
+         ]
+        },
+        "waypoints": [],
+        "minimum_duration_seconds": 2.5,
+        "gripper_opening": null,
+        "max_joint_speed": null
+       }
+      }
+     }
+    ],
+    "arms": [
+     "arm"
+    ]
+   },
+   "equal": true
+  },
+  {
+   "name": "goal time zero",
+   "job": {
+    "steps": [
+     {
+      "arms": {
+       "arm": {
+        "goal": {
+         "kind": "joints",
+         "joints": [
+          0.1,
+          -0.5,
+          0.5,
+          0.2,
+          0.0
+         ]
+        },
+        "at_seconds": 0.0
+       }
+      }
+     }
+    ]
+   },
+   "server": {
+    "kind": "compiled",
+    "steps": [
+     {
+      "arm": {
+       "source_operation_id": "c18ff3d8a1231199a25343e24857341bc00755fbf00f226f50224a7b7a5b528e",
+       "action": {
+        "kind": "move",
+        "goal": {
+         "kind": "joints",
+         "joints": [
+          0.1,
+          -0.5,
+          0.5,
+          0.2,
+          0.0
+         ]
+        },
+        "waypoints": [],
+        "minimum_duration_seconds": 0.0,
+        "gripper_opening": null,
+        "max_joint_speed": null
+       }
+      }
+     }
+    ],
+    "arms": [
+     "arm"
+    ]
+   },
+   "equal": true
+  },
+  {
+   "name": "time on the goal only",
+   "job": {
+    "steps": [
+     {
+      "arms": {
+       "arm": {
+        "goal": {
+         "kind": "joints",
+         "joints": [
+          0.1,
+          -0.5,
+          0.5,
+          0.2,
+          0.0
+         ]
+        },
+        "waypoints": [
+         {
+          "at": {
+           "kind": "joints",
+           "joints": [
+            0.05,
+            -0.6,
+            0.6,
+            0.1,
+            0.0
+           ]
+          }
+         }
+        ],
+        "at_seconds": 3.0
+       }
+      }
+     }
+    ]
+   },
+   "server": {
+    "kind": "rejected",
+    "diagnostics": [
+     {
+      "step": 0,
+      "arm": "arm",
+      "detail": "Set at_seconds on every waypoint and the goal, or omit all times"
+     }
+    ]
+   },
+   "equal": true
+  },
+  {
+   "name": "time on the waypoint only",
+   "job": {
+    "steps": [
+     {
+      "arms": {
+       "arm": {
+        "goal": {
+         "kind": "joints",
+         "joints": [
+          0.1,
+          -0.5,
+          0.5,
+          0.2,
+          0.0
+         ]
+        },
+        "waypoints": [
+         {
+          "at": {
+           "kind": "joints",
+           "joints": [
+            0.05,
+            -0.6,
+            0.6,
+            0.1,
+            0.0
+           ]
+          },
+          "at_seconds": 1.0
+         }
+        ]
+       }
+      }
+     }
+    ]
+   },
+   "server": {
+    "kind": "rejected",
+    "diagnostics": [
+     {
+      "step": 0,
+      "arm": "arm",
+      "detail": "Set at_seconds on every waypoint and the goal, or omit all times"
+     }
+    ]
+   },
+   "equal": true
+  },
+  {
+   "name": "times do not increase",
+   "job": {
+    "steps": [
+     {
+      "arms": {
+       "arm": {
+        "goal": {
+         "kind": "joints",
+         "joints": [
+          0.1,
+          -0.5,
+          0.5,
+          0.2,
+          0.0
+         ]
+        },
+        "waypoints": [
+         {
+          "at": {
+           "kind": "joints",
+           "joints": [
+            0.05,
+            -0.6,
+            0.6,
+            0.1,
+            0.0
+           ]
+          },
+          "at_seconds": 3.0
+         }
+        ],
+        "at_seconds": 3.0
+       }
+      }
+     }
+    ]
+   },
+   "server": {
+    "kind": "rejected",
+    "diagnostics": [
+     {
+      "step": 0,
+      "arm": "arm",
+      "detail": "at_seconds must strictly increase from waypoint to goal"
+     }
+    ]
+   },
+   "equal": true
+  },
+  {
+   "name": "negative time",
+   "job": {
+    "steps": [
+     {
+      "arms": {
+       "arm": {
+        "goal": {
+         "kind": "joints",
+         "joints": [
+          0.1,
+          -0.5,
+          0.5,
+          0.2,
+          0.0
+         ]
+        },
+        "waypoints": [
+         {
+          "at": {
+           "kind": "joints",
+           "joints": [
+            0.05,
+            -0.6,
+            0.6,
+            0.1,
+            0.0
+           ]
+          },
+          "at_seconds": -0.5
+         }
+        ],
+        "at_seconds": 3.0
+       }
+      }
+     }
+    ]
+   },
+   "server": {
+    "kind": "rejected",
+    "diagnostics": [
+     {
+      "step": 0,
+      "arm": "arm",
+      "detail": "at_seconds must be finite and non-negative"
+     }
+    ]
+   },
+   "equal": true
+  },
+  {
+   "name": "waypoint with four joints",
+   "job": {
+    "steps": [
+     {
+      "arms": {
+       "arm": {
+        "goal": {
+         "kind": "joints",
+         "joints": [
+          0.1,
+          -0.5,
+          0.5,
+          0.2,
+          0.0
+         ]
+        },
+        "waypoints": [
+         {
+          "at": {
+           "kind": "joints",
+           "joints": [
+            0.1,
+            -0.5,
+            0.5,
+            0.2
+           ]
+          }
+         }
+        ]
+       }
+      }
+     }
+    ]
+   },
+   "server": {
+    "kind": "rejected",
+    "diagnostics": [
+     {
+      "step": 0,
+      "arm": "arm",
+      "detail": "Joint targets must be finite and match the configured joint count"
+     }
+    ]
+   },
+   "equal": true
+  },
+  {
+   "name": "return home",
+   "job": {
+    "steps": [
+     {
+      "arms": {
+       "arm": {
+        "kind": "rehome"
+       }
+      }
+     }
+    ]
+   },
+   "server": {
+    "kind": "compiled",
+    "steps": [
+     {
+      "arm": {
+       "source_operation_id": "c1b15904125e09165ca34d132063abe7ef225fcb590e7d5ddef63cc7af3a9ffc",
+       "action": {
+        "kind": "rehome"
+       }
+      }
+     }
+    ],
+    "arms": [
+     "arm"
+    ]
+   },
+   "equal": true
+  },
+  {
+   "name": "joint stream alone",
+   "job": {
+    "steps": [
+     {
+      "arms": {
+       "arm": {
+        "kind": "joint_stream",
+        "joints": [
+         0.1,
+         -0.5,
+         0.5,
+         0.2,
+         0.0
+        ]
+       }
+      }
+     }
+    ]
+   },
+   "server": {
+    "kind": "compiled",
+    "steps": [
+     {
+      "arm": {
+       "source_operation_id": "311caba77ccc4231f129cebdb3098e8ab6661896bc23c58d0363ec10d292c5e2",
+       "action": {
+        "kind": "joint_stream",
+        "joints": [
+         0.1,
+         -0.5,
+         0.5,
+         0.2,
+         0.0
+        ],
+        "gripper_opening": null,
+        "max_joint_speed": null
+       }
+      }
+     }
+    ],
+    "arms": [
+     "arm"
+    ]
+   },
+   "equal": true
+  },
+  {
+   "name": "joint stream in a two-step job",
+   "job": {
+    "steps": [
+     {
+      "arms": {
+       "arm": {
+        "kind": "joint_stream",
+        "joints": [
+         0.1,
+         -0.5,
+         0.5,
+         0.2,
+         0.0
+        ]
+       }
+      }
+     },
+     {
+      "arms": {
+       "arm": {
+        "goal": {
+         "kind": "joints",
+         "joints": [
+          0.1,
+          -0.5,
+          0.5,
+          0.2,
+          0.0
+         ]
+        }
+       }
+      }
+     }
+    ]
+   },
+   "server": {
+    "kind": "rejected",
+    "diagnostics": [
+     {
+      "step": 0,
+      "arm": "arm",
+      "detail": "Joint streaming requires a one-step, single-arm job"
+     }
+    ]
+   },
+   "equal": true
+  },
+  {
+   "name": "fault in the second step",
+   "job": {
+    "steps": [
+     {
+      "arms": {
+       "arm": {
+        "goal": {
+         "kind": "joints",
+         "joints": [
+          0.1,
+          -0.5,
+          0.5,
+          0.2,
+          0.0
+         ]
+        }
+       }
+      }
+     },
+     {
+      "arms": {
+       "arm": {
+        "gripper_opening": 2.0
+       }
+      }
+     }
+    ]
+   },
+   "server": {
+    "kind": "rejected",
+    "diagnostics": [
+     {
+      "step": 1,
+      "arm": "arm",
+      "detail": "A gripper opening must be finite and between 0 and 1"
+     }
+    ]
+   },
+   "equal": true
+  },
+  {
+   "name": "three good steps",
+   "job": {
+    "steps": [
+     {
+      "arms": {
+       "arm": {
+        "goal": {
+         "kind": "joints",
+         "joints": [
+          0.1,
+          -0.5,
+          0.5,
+          0.2,
+          0.0
+         ]
+        }
+       }
+      }
+     },
+     {
+      "arms": {
+       "arm": {
+        "gripper_opening": 0.2
+       }
+      }
+     },
+     {
+      "arms": {
+       "arm": {
+        "goal": {
+         "kind": "joints",
+         "joints": [
+          0.05,
+          -0.6,
+          0.6,
+          0.1,
+          0.0
+         ]
+        }
+       }
+      }
+     }
+    ]
+   },
+   "server": {
+    "kind": "compiled",
+    "steps": [
+     {
+      "arm": {
+       "source_operation_id": "2c7c89d505e0bf8150bdca51b7a20af1f025b3ef3772c87e036a61ba7d75f4f9",
+       "action": {
+        "kind": "move",
+        "goal": {
+         "kind": "joints",
+         "joints": [
+          0.1,
+          -0.5,
+          0.5,
+          0.2,
+          0.0
+         ]
+        },
+        "waypoints": [],
+        "gripper_opening": null,
+        "max_joint_speed": null
+       }
+      }
+     },
+     {
+      "arm": {
+       "source_operation_id": "e4698f838046af7a8bc6c9794ef94481774e3ee2b5da45d37210391a9ecb5645",
+       "action": {
+        "kind": "gripper",
+        "opening": 0.2,
+        "max_joint_speed": null
+       }
+      }
+     },
+     {
+      "arm": {
+       "source_operation_id": "fd53e4454074877066e26790d029f45c24fe8979282af413f89baf355f891496",
+       "action": {
+        "kind": "move",
+        "goal": {
+         "kind": "joints",
+         "joints": [
+          0.05,
+          -0.6,
+          0.6,
+          0.1,
+          0.0
+         ]
+        },
+        "waypoints": [],
+        "gripper_opening": null,
+        "max_joint_speed": null
+       }
+      }
+     }
+    ],
+    "arms": [
+     "arm"
+    ]
+   },
+   "equal": true
+  },
+  {
+   "name": "unusual numbers",
+   "job": {
+    "steps": [
+     {
+      "arms": {
+       "arm": {
+        "goal": {
+         "kind": "joints",
+         "joints": [
+          1e-05,
+          1e-07,
+          0.30000000000000004,
+          -1.2345678,
+          2
+         ]
+        },
+        "max_joint_speed": 0.123456789
+       }
+      }
+     }
+    ]
+   },
+   "server": {
+    "kind": "compiled",
+    "steps": [
+     {
+      "arm": {
+       "source_operation_id": "fb98c4c75f208965dd63c90627ac81028b07bc291f86aa925cb63e9d552e5c30",
+       "action": {
+        "kind": "move",
+        "goal": {
+         "kind": "joints",
+         "joints": [
+          1e-05,
+          1e-07,
+          0.30000000000000004,
+          -1.2345678,
+          2.0
+         ]
+        },
+        "waypoints": [],
+        "gripper_opening": null,
+        "max_joint_speed": 0.123456789
+       }
+      }
+     }
+    ],
+    "arms": [
+     "arm"
+    ]
+   },
+   "equal": true
+  },
+  {
+   "name": "pose goal",
+   "job": {
+    "steps": [
+     {
+      "arms": {
+       "arm": {
+        "goal": {
+         "kind": "pose",
+         "position": [
+          0.2,
+          0.0,
+          0.1
+         ],
+         "orientation": {
+          "kind": "quaternion",
+          "quaternion": [
+           0.0,
+           1.0,
+           0.0,
+           0.0
+          ]
+         }
+        }
+       }
+      }
+     }
+    ]
+   },
+   "server": {
+    "kind": "compiled",
+    "steps": [
+     {
+      "arm": {
+       "source_operation_id": "fc94add529f0e200c71ae70fce94c02a753b22941eb69b812daf416fdb23a108",
+       "action": {
+        "kind": "move",
+        "goal": {
+         "kind": "pose",
+         "position": [
+          0.2,
+          0.0,
+          0.1
+         ],
+         "orientation": {
+          "kind": "quaternion",
+          "quaternion": [
+           0.0,
+           1.0,
+           0.0,
+           0.0
+          ]
+         }
+        },
+        "waypoints": [],
+        "gripper_opening": null,
+        "max_joint_speed": null
+       }
+      }
+     }
+    ],
+    "arms": [
+     "arm"
+    ]
+   },
+   "equal": true
+  },
+  {
+   "name": "1025 steps",
+   "job": {
+    "steps": "1025 equal gripper steps"
+   },
+   "server": {
+    "kind": "rejected",
+    "diagnostics": [
+     {
+      "step": null,
+      "arm": null,
+      "detail": "A job may contain at most 1024 steps"
+     }
+    ]
+   },
+   "equal": true
+  },
+  {
+   "name": "unknown key in a command",
+   "job": {
+    "steps": [
+     {
+      "arms": {
+       "arm": {
+        "goal": {
+         "kind": "joints",
+         "joints": [
+          0.1,
+          -0.5,
+          0.5,
+          0.2,
+          0.0
+         ]
+        },
+        "force": 3
+       }
+      }
+     }
+    ]
+   },
+   "server": {
+    "kind": "malformed",
+    "status": 422
+   },
+   "equal": true
+  }
+ ],
+ "summary": {
+  "cases": 39,
+  "equal": 39,
+  "compiled": 15,
+  "rejected": 23,
+  "malformed": 1,
+  "operation_names_compared": 16
+ }
+}

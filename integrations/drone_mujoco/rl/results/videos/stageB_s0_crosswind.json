@@ -1,0 +1,16 @@
+{
+ "policy": "AB_s0/final.pt",
+ "scenario": "fixed_track_crosswind_3ms_w20_15kt",
+ "success": true,
+ "gates": 3,
+ "crash": "",
+ "time_s": 2.4,
+ "mean_wind_ms": [
+  0.0,
+  3.0,
+  0.0
+ ],
+ "w20_ms": 7.71666,
+ "frames": 87,
+ "fps": 25
+}

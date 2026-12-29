@@ -1,0 +1,22 @@
+# Feed-forward camera poses (plugin poses.vggt) and the lesson integrations/vggt: VGGT runs from the submodule
+# third_party/vggt, pycolmap refines. Same torch as envs/lingbot.in: the scaled_dot_product_attention of torch 2.6
+# has a flash kernel. The cu124 wheels have kernels for sm_70 to sm_90 (V100 to H200).
+--extra-index-url https://download.pytorch.org/whl/cu124
+torch==2.6.0+cu124
+torchvision==0.21.0+cu124
+numpy>=1.26,<2.3
+pillow>=10.4
+pyyaml>=6.0
+pycolmap>=3.11,<3.13
+einops
+huggingface-hub>=0.24
+safetensors
+scipy
+matplotlib
+opencv-python-headless<4.13
+pytest>=8.3
+# The notebook of the lesson and the ETH3D archives.
+ipykernel
+nbclient
+nbformat
+py7zr

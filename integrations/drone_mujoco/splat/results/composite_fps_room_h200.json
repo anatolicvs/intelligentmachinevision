@@ -1,0 +1,446 @@
+{
+ "gpu": "NVIDIA H200 NVL",
+ "run": "room_30k",
+ "scene": "room",
+ "steps": 10,
+ "rows": [
+  {
+   "fps": 151.41226897986985,
+   "wall_s": 0.06604484608396888,
+   "peak_mem_gb": 0.707664384,
+   "n_gaussians": 2353816,
+   "obs_shape": [
+    1,
+    128,
+    128,
+    3
+   ],
+   "chunk_used": 1,
+   "frame_spread": null,
+   "mode": "splat",
+   "res": 128,
+   "n": 1
+  },
+  {
+   "fps": 332.14176312015434,
+   "wall_s": 0.48172201681882143,
+   "peak_mem_gb": 6.68031744,
+   "n_gaussians": 2353816,
+   "obs_shape": [
+    16,
+    128,
+    128,
+    3
+   ],
+   "chunk_used": 16,
+   "frame_spread": 46.68103790283203,
+   "mode": "splat",
+   "res": 128,
+   "n": 16
+  },
+  {
+   "fps": 458.44804146696777,
+   "wall_s": 1.3960142526775599,
+   "peak_mem_gb": 14.572366336,
+   "n_gaussians": 2353816,
+   "obs_shape": [
+    64,
+    128,
+    128,
+    3
+   ],
+   "chunk_used": 32,
+   "frame_spread": 48.8486328125,
+   "mode": "splat",
+   "res": 128,
+   "n": 64,
+   "rerun": "rerun in Slurm 26188122 (job step) after the gsplat pair cap (background.py): the first run put more than 2**32/48 visible pairs in one call, so its SH colors were wrong",
+   "first_run": {
+    "fps": 595.8009409546719,
+    "chunk_used": 64
+   }
+  },
+  {
+   "fps": 420.11011439543387,
+   "wall_s": 6.093640482053161,
+   "peak_mem_gb": 15.542716416,
+   "n_gaussians": 2353816,
+   "obs_shape": [
+    256,
+    128,
+    128,
+    3
+   ],
+   "chunk_used": 31,
+   "frame_spread": 50.3980827331543,
+   "mode": "splat",
+   "res": 128,
+   "n": 256,
+   "rerun": "rerun in Slurm 26188122 (job step) after the gsplat pair cap (background.py): the first run put more than 2**32/48 visible pairs in one call, so its SH colors were wrong",
+   "first_run": {
+    "fps": 706.3016167116456,
+    "chunk_used": 256
+   }
+  },
+  {
+   "fps": 407.29097475101537,
+   "wall_s": 25.14173069084063,
+   "peak_mem_gb": 16.434326528,
+   "n_gaussians": 2353816,
+   "obs_shape": [
+    1024,
+    128,
+    128,
+    3
+   ],
+   "chunk_used": 29,
+   "frame_spread": 50.567771911621094,
+   "mode": "splat",
+   "res": 128,
+   "n": 1024,
+   "rerun": "rerun in Slurm 26188122 (job step) after the gsplat pair cap (background.py): the first run put more than 2**32/48 visible pairs in one call, so its SH colors were wrong",
+   "first_run": {
+    "fps": 662.7507217865226,
+    "chunk_used": 128
+   }
+  },
+  {
+   "fps": 412.563225710722,
+   "wall_s": 99.28175234096125,
+   "peak_mem_gb": 17.262275584,
+   "n_gaussians": 2353816,
+   "obs_shape": [
+    4096,
+    128,
+    128,
+    3
+   ],
+   "chunk_used": 29,
+   "frame_spread": 50.42082214355469,
+   "mode": "splat",
+   "res": 128,
+   "n": 4096,
+   "rerun": "rerun in Slurm 26188122 (job step) after the gsplat pair cap (background.py): the first run put more than 2**32/48 visible pairs in one call, so its SH colors were wrong",
+   "first_run": {
+    "fps": 585.9952675174653,
+    "chunk_used": 64
+   }
+  },
+  {
+   "fps": 233.6806931791465,
+   "wall_s": 0.04279343690723181,
+   "peak_mem_gb": 0.710344192,
+   "n_gaussians": 2353816,
+   "obs_shape": [
+    1,
+    256,
+    256,
+    3
+   ],
+   "chunk_used": 1,
+   "frame_spread": null,
+   "mode": "splat",
+   "res": 256,
+   "n": 1
+  },
+  {
+   "fps": 470.3248354830278,
+   "wall_s": 0.3401904129423201,
+   "peak_mem_gb": 6.71037184,
+   "n_gaussians": 2353816,
+   "obs_shape": [
+    16,
+    256,
+    256,
+    3
+   ],
+   "chunk_used": 16,
+   "frame_spread": 47.29220199584961,
+   "mode": "splat",
+   "res": 256,
+   "n": 16
+  },
+  {
+   "fps": 534.7572984003425,
+   "wall_s": 1.196804610081017,
+   "peak_mem_gb": 14.746272256,
+   "n_gaussians": 2353816,
+   "obs_shape": [
+    64,
+    256,
+    256,
+    3
+   ],
+   "chunk_used": 32,
+   "frame_spread": 49.358821868896484,
+   "mode": "splat",
+   "res": 256,
+   "n": 64,
+   "rerun": "rerun in Slurm 26188122 (job step) after the gsplat pair cap (background.py): the first run put more than 2**32/48 visible pairs in one call, so its SH colors were wrong",
+   "first_run": {
+    "fps": 635.437203314271,
+    "chunk_used": 64
+   }
+  },
+  {
+   "fps": 511.68848968143607,
+   "wall_s": 5.0030439449474216,
+   "peak_mem_gb": 15.811539456,
+   "n_gaussians": 2353816,
+   "obs_shape": [
+    256,
+    256,
+    256,
+    3
+   ],
+   "chunk_used": 31,
+   "frame_spread": 50.95211410522461,
+   "mode": "splat",
+   "res": 256,
+   "n": 256,
+   "rerun": "rerun in Slurm 26188122 (job step) after the gsplat pair cap (background.py): the first run put more than 2**32/48 visible pairs in one call, so its SH colors were wrong",
+   "first_run": {
+    "fps": 674.2866064649124,
+    "chunk_used": 256
+   }
+  },
+  {
+   "fps": 511.76435396753755,
+   "wall_s": 20.009209161624312,
+   "peak_mem_gb": 17.660607488,
+   "n_gaussians": 2353816,
+   "obs_shape": [
+    1024,
+    256,
+    256,
+    3
+   ],
+   "chunk_used": 29,
+   "frame_spread": 51.12980270385742,
+   "mode": "splat",
+   "res": 256,
+   "n": 1024
+  },
+  {
+   "fps": 509.3078768513141,
+   "wall_s": 80.42286770278588,
+   "peak_mem_gb": 21.64944128,
+   "n_gaussians": 2353816,
+   "obs_shape": [
+    4096,
+    256,
+    256,
+    3
+   ],
+   "chunk_used": 29,
+   "frame_spread": 50.97002410888672,
+   "mode": "splat",
+   "res": 256,
+   "n": 4096
+  },
+  {
+   "fps": 144.86680928460103,
+   "wall_s": 0.06902892421931028,
+   "peak_mem_gb": 0.707926528,
+   "n_gaussians": 2353816,
+   "obs_shape": [
+    1,
+    128,
+    128,
+    3
+   ],
+   "chunk_used": 1,
+   "frame_spread": null,
+   "mode": "hybrid",
+   "res": 128,
+   "n": 1
+  },
+  {
+   "fps": 310.8095766811527,
+   "wall_s": 0.5147846527397633,
+   "peak_mem_gb": 6.68556032,
+   "n_gaussians": 2353816,
+   "obs_shape": [
+    16,
+    128,
+    128,
+    3
+   ],
+   "chunk_used": 16,
+   "frame_spread": 47.095211029052734,
+   "mode": "hybrid",
+   "res": 128,
+   "n": 16
+  },
+  {
+   "fps": 455.12497857044247,
+   "wall_s": 1.4062071521766484,
+   "peak_mem_gb": 14.589143552,
+   "n_gaussians": 2353816,
+   "obs_shape": [
+    64,
+    128,
+    128,
+    3
+   ],
+   "chunk_used": 32,
+   "frame_spread": 49.44395446777344,
+   "mode": "hybrid",
+   "res": 128,
+   "n": 64
+  },
+  {
+   "fps": 419.8060817311369,
+   "wall_s": 6.098053628578782,
+   "peak_mem_gb": 15.60994816,
+   "n_gaussians": 2353816,
+   "obs_shape": [
+    256,
+    128,
+    128,
+    3
+   ],
+   "chunk_used": 31,
+   "frame_spread": 51.32810592651367,
+   "mode": "hybrid",
+   "res": 128,
+   "n": 256
+  },
+  {
+   "fps": 405.81933773955114,
+   "wall_s": 25.2329030376859,
+   "peak_mem_gb": 16.711304704,
+   "n_gaussians": 2353816,
+   "obs_shape": [
+    1024,
+    128,
+    128,
+    3
+   ],
+   "chunk_used": 29,
+   "frame_spread": 51.2607421875,
+   "mode": "hybrid",
+   "res": 128,
+   "n": 1024
+  },
+  {
+   "fps": 411.848655940205,
+   "wall_s": 99.45400915900245,
+   "peak_mem_gb": 18.335384576,
+   "n_gaussians": 2353816,
+   "obs_shape": [
+    4096,
+    128,
+    128,
+    3
+   ],
+   "chunk_used": 29,
+   "frame_spread": 51.099205017089844,
+   "mode": "hybrid",
+   "res": 128,
+   "n": 4096
+  },
+  {
+   "fps": 217.49274920746964,
+   "wall_s": 0.045978544279932976,
+   "peak_mem_gb": 0.711392768,
+   "n_gaussians": 2353816,
+   "obs_shape": [
+    1,
+    256,
+    256,
+    3
+   ],
+   "chunk_used": 1,
+   "frame_spread": null,
+   "mode": "hybrid",
+   "res": 256,
+   "n": 1
+  },
+  {
+   "fps": 431.8023881085804,
+   "wall_s": 0.37053986825048923,
+   "peak_mem_gb": 6.727149056,
+   "n_gaussians": 2353816,
+   "obs_shape": [
+    16,
+    256,
+    256,
+    3
+   ],
+   "chunk_used": 16,
+   "frame_spread": 47.740169525146484,
+   "mode": "hybrid",
+   "res": 256,
+   "n": 16
+  },
+  {
+   "fps": 525.6735843599633,
+   "wall_s": 1.21748556336388,
+   "peak_mem_gb": 14.81338112,
+   "n_gaussians": 2353816,
+   "obs_shape": [
+    64,
+    256,
+    256,
+    3
+   ],
+   "chunk_used": 32,
+   "frame_spread": 49.81821823120117,
+   "mode": "hybrid",
+   "res": 256,
+   "n": 64
+  },
+  {
+   "fps": 506.80020605685695,
+   "wall_s": 5.05130023509264,
+   "peak_mem_gb": 16.080706048,
+   "n_gaussians": 2353816,
+   "obs_shape": [
+    256,
+    256,
+    256,
+    3
+   ],
+   "chunk_used": 31,
+   "frame_spread": 51.7368278503418,
+   "mode": "hybrid",
+   "res": 256,
+   "n": 256
+  },
+  {
+   "fps": 506.26046088294726,
+   "wall_s": 20.226742539089173,
+   "peak_mem_gb": 18.735113728,
+   "n_gaussians": 2353816,
+   "obs_shape": [
+    1024,
+    256,
+    256,
+    3
+   ],
+   "chunk_used": 29,
+   "frame_spread": 51.834102630615234,
+   "mode": "hybrid",
+   "res": 256,
+   "n": 1024
+  },
+  {
+   "fps": 503.80185133057125,
+   "wall_s": 81.30180524708703,
+   "peak_mem_gb": 25.931965952,
+   "n_gaussians": 2353816,
+   "obs_shape": [
+    4096,
+    256,
+    256,
+    3
+   ],
+   "chunk_used": 29,
+   "frame_spread": 51.69525146484375,
+   "mode": "hybrid",
+   "res": 256,
+   "n": 4096
+  }
+ ]
+}

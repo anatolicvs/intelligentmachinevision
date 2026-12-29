@@ -1,0 +1,101 @@
+#!/usr/bin/env bash
+# The one command of this folder. It needs Linux, git and curl. It installs the rest inside this folder.
+#
+#   ./start             24 pictures become a physics scene, and a robot picks up a tin (no GPU, 2 minutes)
+#   ./start photos my_photos "wooden table" "red mug"      your own photos or video (one GPU)
+#   ./start profile     what the GPU does while it trains 3D Gaussians: three runs under NVIDIA Nsight Systems (one GPU)
+#   ./start check       what this computer can run
+#   ./start shell       a shell in which `python` knows all packages
+#
+# The packages go to real2sim2real/.pixi, the results to real2sim2real/my_first_run. You can delete both at any time.
+# `photos` needs more packages and networks. They go to $IMV_DATA, which is ~/imv_data unless you set it.
+set -euo pipefail
+here=$PWD
+cd "$(dirname "$(readlink -f "$0")")"
+
+PIXI_VERSION=0.87.0
+PIXI_SHA256=51d801ebdaec6e04d8f3c50bc1d011b3781124314d9847ad46ce84034d9f4723
+PIXI=$PWD/.pixi/start/$PIXI_VERSION/pixi
+export PATH=$(dirname "$PIXI"):$PATH                # the scripts in envs/ call pixi too
+
+stop() { printf '\n%s\n' "$*" >&2; exit 2; }
+
+get_pixi() {   # pixi reads pixi.lock and installs exactly those versions. Its own version is fixed here too.
+  [[ -x $PIXI ]] && return
+  [[ $(uname -sm) == "Linux x86_64" ]] || stop "This folder runs on Linux with an x86_64 processor. Yours is: $(uname -sm)
+On Windows, use WSL 2. README.md, \"No GPU?\", shows the results without an installation."
+  command -v curl > /dev/null || stop "Please install curl, then start again."
+  mkdir -p "$(dirname "$PIXI")"
+  echo "Fetching pixi $PIXI_VERSION, the installer (75 MB) ..."
+  curl -fsSL --retry 3 -o "$PIXI.part" \
+    "https://github.com/prefix-dev/pixi/releases/download/v$PIXI_VERSION/pixi-x86_64-unknown-linux-musl"
+  echo "$PIXI_SHA256  $PIXI.part" | sha256sum --check --quiet || stop "The download is damaged. Please start again."
+  chmod +x "$PIXI.part"
+  mv "$PIXI.part" "$PIXI"
+}
+
+get_robot() {
+  [[ -d ../third_party/openarm_mujoco/v2 ]] && return
+  echo "Fetching the robot model (20 MB) ..."
+  git -C .. submodule --quiet update --init --depth 1 third_party/openarm_mujoco \
+    || stop "git could not fetch the robot model. Get this repository with 'git clone', not as a ZIP file."
+}
+
+in_env() {     # in_env ENVIRONMENT COMMAND ...: installs the environment if needed, then runs the command in it
+  local env=$1; shift
+  "$PIXI" run --frozen --environment "$env" "$@"
+}
+
+need_gpu() {
+  [[ -n $(gpu_line) ]] || stop "This needs an NVIDIA GPU with 15 GB of memory, and none is visible here.
+README.md, \"No GPU?\", shows the results without one."
+}
+
+get_envs() {   # get_envs NAME ...: the larger environments of envs/NAME.sh. They go to $IMV_DATA, once
+  export IMV_DATA=${IMV_DATA:-$HOME/imv_data}
+  for name in "$@"; do
+    [[ -f ${R2S_ROOT:-$IMV_DATA/real2sim2real}/envs/$name/.ready ]] && continue
+    echo "Installing the packages for $name (the first time only) ..."
+    [[ $name != vggt || -d ../third_party/vggt/vggt ]] ||
+      git -C .. submodule --quiet update --init --depth 1 third_party/vggt || stop "git could not fetch third_party/vggt."
+    bash envs/"$name".sh
+    touch "${R2S_ROOT:-$IMV_DATA/real2sim2real}/envs/$name/.ready"
+  done
+}
+
+gpu_line() { { nvidia-smi --query-gpu=name,memory.total --format=csv,noheader 2> /dev/null || true; } | sed -n 1p; }
+
+case "${1:-first}" in
+  first)
+    get_pixi; get_robot
+    echo "Installing the packages (the first time only, about 1 minute) ..."
+    in_env default python -m real2sim2real.first_run "${@:2}"
+    ;;
+  photos)
+    (( $# >= 4 )) || stop 'Name the folder, the table and the thing to pick, for example:
+  ./start photos my_photos "wooden table" "red mug" "green box"'
+    need_gpu; get_pixi; get_robot
+    source=$(cd "$here" && readlink -f "$2")
+    cameras=$(in_env default python -m real2sim2real.own_photos "$source" "${@:3}" --which-cameras)
+    needed="gsplat seg"; [[ $cameras == poses.vggt ]] && needed+=" vggt"
+    get_envs $needed
+    in_env default python -m real2sim2real.own_photos "$source" "${@:3}" ;;
+  profile)
+    need_gpu; get_pixi; get_envs core gsplat
+    (cd .. && bash real2sim2real/slurms/r2s_gpu_profile.sh)
+    "${R2S_ROOT:-$IMV_DATA/real2sim2real}/envs/gsplat/bin/python" -m real2sim2real.experiments.gpu_profile
+    echo "  The table:   results/gpu_profile.json    How to read it: docs/results.md, \"What the GPU does\"" ;;
+  check)
+    free=$(df -BG --output=avail . | tail -1 | tr -dc 0-9)
+    gpu=$(gpu_line)
+    echo "system    $(uname -sm)"
+    echo "disk      $free GB free (./start needs 4 GB, the parts with a GPU 40 GB)"
+    echo "GPU       ${gpu:-none visible}"
+    [[ $(uname -sm) == "Linux x86_64" ]] && (( free >= 4 )) && echo "You can run:  ./start"
+    [[ -n $gpu ]] && (( free >= 40 )) && echo "You can run:  ./start photos"
+    true ;;
+  shell)
+    get_pixi; get_robot
+    "$PIXI" shell --frozen --environment "${2:-default}" ;;
+  *) sed -n '2,/^[^#]/s/^# \{0,1\}//p' "${0##*/}" ;;
+esac

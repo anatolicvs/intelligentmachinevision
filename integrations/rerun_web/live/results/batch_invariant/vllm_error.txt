@@ -1,0 +1,2 @@
+# Slurm job 26188671, VLLM_BATCH_INVARIANT=1, vLLM 0.35.0, Nemotron Nano 9B v2 (MEAN pooling): the engine did not start.
+(EngineCore pid=102937) ERROR 12-08 19:52:09 [core.py:1808] RuntimeError: VLLM batch_invariant mode is not supported for MAMBA2_ATTN.

@@ -1,0 +1,57 @@
+# SPDX-License-Identifier: Apache-2.0
+# Two Fast DDS discovery servers on the robot. The idea (two servers behind Service names) follows
+# yaml/ros2-fastdds-discovery-server.yaml of fujitatomoya/ros_k8s (CC BY 4.0). This file is our own text.
+#
+# Why two: a client keeps its state of a server. When the only server restarts, nodes that already run can stay
+# alone. With two servers the other one still knows everybody. `run discovery_restart` measures it.
+# Why a StatefulSet: the pods have the fixed names discovery-0 and discovery-1. The number is the server ID, and an
+# update replaces one pod after the other, never both.
+# Why hostNetwork: a new pod on the same robot has the same address.
+# Why on the robot: the nodes of the robot find each other without the rest of the cluster.
+apiVersion: apps/v1
+kind: StatefulSet
+metadata: {name: discovery, labels: {app: discovery}}
+spec:
+  replicas: 2
+  podManagementPolicy: Parallel             # the first start does not wait; updates still go one by one
+  selector: {matchLabels: {app: discovery}}
+  template:
+    metadata: {labels: {app: discovery}}
+    spec:
+      nodeSelector: {nodetype: robot}
+      hostNetwork: true
+      terminationGracePeriodSeconds: 2
+      tolerations:                          # stay on the robot when the cloud does not answer
+        - {key: node.kubernetes.io/unreachable, operator: Exists, effect: NoExecute}
+        - {key: node.kubernetes.io/not-ready, operator: Exists, effect: NoExecute}
+      containers:
+        - name: server
+          image: ros:jazzy
+          command: [/bin/bash, -c]
+          args:
+            - |
+              id=${POD_NAME##*-}
+              source /opt/ros/jazzy/setup.bash
+              exec fastdds discovery -i $id -p $((11811 + id))
+          env:
+            - {name: POD_NAME, valueFrom: {fieldRef: {fieldPath: metadata.name}}}
+          resources: {requests: {cpu: 100m, memory: 64Mi}, limits: {memory: 256Mi}}
+          readinessProbe:                   # the server listens: its port is in the socket table of the node
+            exec:
+              command: [/bin/bash, -c, 'grep -qi ":$(printf %04X $((11811 + ${POD_NAME##*-}))) " /proc/net/udp']
+            periodSeconds: 1
+---
+# One Service for each server. The cluster IP exists before the pod, so the name always resolves.
+apiVersion: v1
+kind: Service
+metadata: {name: discovery-0}
+spec:
+  selector: {statefulset.kubernetes.io/pod-name: discovery-0}
+  ports: [{name: discovery, port: 11811, protocol: UDP}]
+---
+apiVersion: v1
+kind: Service
+metadata: {name: discovery-1}
+spec:
+  selector: {statefulset.kubernetes.io/pod-name: discovery-1}
+  ports: [{name: discovery, port: 11812, protocol: UDP}]

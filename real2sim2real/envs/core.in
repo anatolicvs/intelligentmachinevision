@@ -1,0 +1,18 @@
+# Core environment of the testbed: no torch, no CUDA.
+mujoco==4.0.1
+numpy>=2.1,<2.4
+scipy>=1.14
+pyyaml>=6.0
+pillow>=11.0
+trimesh>=4.5
+coacd>=1.0.7
+plyfile>=1.1
+onnxruntime>=1.20
+pytest>=8.3
+av>=14.0  # video decoding (capture.video), FFmpeg inside the wheel
+shapely>=2.0
+mapbox-earcut>=1.0  # polygon triangulation for trimesh extrusion
+usd-core>=25.11  # R2S2R object packages (model.usdc), plugins/objects_r2s2r.py
+dm-tree>=0.1.8  # openpi-client
+msgpack>=1.0.5  # openpi-client
+websockets>=11.0  # openpi-client

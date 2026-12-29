@@ -1,0 +1,11 @@
+# Lesson metadata, read by physical_ai/course.py (lesson_meta) and physical_ai/check.py.
+id = "lesson09_grasps"
+title = "A grasp is a pose in the object frame"
+env = "pora"                      # MuJoCo 4.0.1 with the Menagerie SO-101, like lessons 11 and 14; SciPy for tests
+tier = 2
+markers = ["oracle"]
+budget_tests_s = 180
+
+[forbid]                          # the tests use these as the oracles
+invert = ["numpy.linalg.inv", "numpy.linalg.pinv", "scipy"]
+approach_gap = ["mujoco"]

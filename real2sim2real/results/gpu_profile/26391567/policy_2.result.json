@@ -1,0 +1,14 @@
+{
+ "gpu": "NVIDIA H100 NVL",
+ "cpu": "Intel(R) Xeon(R) Gold 6442Y",
+ "jax": "0.5.3",
+ "answers": 30,
+ "actions_per_answer": [
+  10,
+  11
+ ],
+ "p50_ms": 79.6,
+ "p95_ms": 81.1,
+ "answers_per_second": 12.6,
+ "start_to_first_answer_s": 21.1
+}

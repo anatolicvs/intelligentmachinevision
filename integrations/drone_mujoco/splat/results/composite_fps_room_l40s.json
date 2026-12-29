@@ -1,0 +1,425 @@
+{
+ "gpu": "NVIDIA L40S",
+ "run": "room_30k",
+ "scene": "room",
+ "steps": 10,
+ "rows": [
+  {
+   "fps": 198.4781905512719,
+   "wall_s": 0.0503833694383502,
+   "peak_mem_gb": 0.683515904,
+   "n_gaussians": 2353816,
+   "obs_shape": [
+    1,
+    128,
+    128,
+    3
+   ],
+   "chunk_used": 256,
+   "frame_spread": null,
+   "mode": "splat",
+   "res": 128,
+   "n": 1
+  },
+  {
+   "fps": 230.16532476469445,
+   "wall_s": 0.6951524959877133,
+   "peak_mem_gb": 6.658657792,
+   "n_gaussians": 2353816,
+   "obs_shape": [
+    16,
+    128,
+    128,
+    3
+   ],
+   "chunk_used": 256,
+   "frame_spread": 46.681053161621094,
+   "mode": "splat",
+   "res": 128,
+   "n": 16
+  },
+  {
+   "fps": 266.88177906786706,
+   "wall_s": 2.3980655488558114,
+   "peak_mem_gb": 14.550899712,
+   "n_gaussians": 2353816,
+   "obs_shape": [
+    64,
+    128,
+    128,
+    3
+   ],
+   "chunk_used": 32,
+   "frame_spread": 48.848628997802734,
+   "mode": "splat",
+   "res": 128,
+   "n": 64,
+   "rerun": "rerun in Slurm 26188125 after the gsplat pair cap (background.py): the first run used larger calls whose SH colors were wrong",
+   "first_run": {
+    "fps": 290.48677222585735,
+    "chunk_used": 256
+   }
+  },
+  {
+   "fps": 254.36115333292724,
+   "wall_s": 10.064429911784828,
+   "peak_mem_gb": 15.524057088,
+   "n_gaussians": 2353816,
+   "obs_shape": [
+    256,
+    128,
+    128,
+    3
+   ],
+   "chunk_used": 31,
+   "frame_spread": 50.3980712890625,
+   "mode": "splat",
+   "res": 128,
+   "n": 256,
+   "rerun": "rerun in Slurm 26188125 after the gsplat pair cap (background.py): the first run used larger calls whose SH colors were wrong",
+   "first_run": {
+    "fps": 280.7954699892336,
+    "chunk_used": 64
+   }
+  },
+  {
+   "fps": 248.72266234212137,
+   "wall_s": 41.17035377305001,
+   "peak_mem_gb": 16.417398784,
+   "n_gaussians": 2353816,
+   "obs_shape": [
+    1024,
+    128,
+    128,
+    3
+   ],
+   "chunk_used": 29,
+   "frame_spread": 50.56777572631836,
+   "mode": "splat",
+   "res": 128,
+   "n": 1024,
+   "rerun": "rerun in Slurm 26188125 after the gsplat pair cap (background.py): the first run used larger calls whose SH colors were wrong",
+   "first_run": {
+    "fps": 260.27782133987245,
+    "chunk_used": 32
+   }
+  },
+  {
+   "error": "exit 1",
+   "tail": [
+    "    fg.step()",
+    "  File \"foreground.py\", line 191, in step",
+    "    self.wp.capture_launch(self.g_step)",
+    "  File \"context.py\", line 10486, in capture_launch",
+    "    raise RuntimeError(f\"Graph launch error: {runtime.get_error_string()}\")",
+    "RuntimeError: Graph launch error: Warp CUDA error 2: out of memory (in function wp_cuda_graph_launch, warp.cu:4316)"
+   ],
+   "mode": "splat",
+   "res": 128,
+   "n": 4096
+  },
+  {
+   "fps": 270.90023501578526,
+   "wall_s": 0.03691395837813616,
+   "peak_mem_gb": 0.686149632,
+   "n_gaussians": 2353816,
+   "obs_shape": [
+    1,
+    256,
+    256,
+    3
+   ],
+   "chunk_used": 157,
+   "frame_spread": null,
+   "mode": "splat",
+   "res": 256,
+   "n": 1
+  },
+  {
+   "fps": 247.2523697983447,
+   "wall_s": 0.6471120989881456,
+   "peak_mem_gb": 6.68898048,
+   "n_gaussians": 2353816,
+   "obs_shape": [
+    16,
+    256,
+    256,
+    3
+   ],
+   "chunk_used": 31,
+   "frame_spread": 47.292198181152344,
+   "mode": "splat",
+   "res": 256,
+   "n": 16
+  },
+  {
+   "fps": 272.63753677606655,
+   "wall_s": 2.3474390488117933,
+   "peak_mem_gb": 14.726145024,
+   "n_gaussians": 2353816,
+   "obs_shape": [
+    64,
+    256,
+    256,
+    3
+   ],
+   "chunk_used": 32,
+   "frame_spread": 49.358821868896484,
+   "mode": "splat",
+   "res": 256,
+   "n": 64
+  },
+  {
+   "fps": 264.99725714832493,
+   "wall_s": 9.660477348137647,
+   "peak_mem_gb": 15.792920064,
+   "n_gaussians": 2353816,
+   "obs_shape": [
+    256,
+    256,
+    256,
+    3
+   ],
+   "chunk_used": 31,
+   "frame_spread": 50.95210266113281,
+   "mode": "splat",
+   "res": 256,
+   "n": 256
+  },
+  {
+   "fps": 262.7565447643657,
+   "wall_s": 38.97143650287762,
+   "peak_mem_gb": 17.646258688,
+   "n_gaussians": 2353816,
+   "obs_shape": [
+    1024,
+    256,
+    256,
+    3
+   ],
+   "chunk_used": 29,
+   "frame_spread": 51.12980270385742,
+   "mode": "splat",
+   "res": 256,
+   "n": 1024
+  },
+  {
+   "fps": 243.3736161657373,
+   "wall_s": 168.30090560065582,
+   "peak_mem_gb": 14.476920832,
+   "n_gaussians": 2353816,
+   "obs_shape": [
+    4096,
+    256,
+    256,
+    3
+   ],
+   "chunk_used": 14,
+   "frame_spread": 50.97002410888672,
+   "mode": "splat",
+   "res": 256,
+   "n": 4096
+  },
+  {
+   "fps": 186.836060648726,
+   "wall_s": 0.053522858303040266,
+   "peak_mem_gb": 0.683778048,
+   "n_gaussians": 2353816,
+   "obs_shape": [
+    1,
+    128,
+    128,
+    3
+   ],
+   "chunk_used": 155,
+   "frame_spread": null,
+   "mode": "hybrid",
+   "res": 128,
+   "n": 1
+  },
+  {
+   "fps": 223.3848690723024,
+   "wall_s": 0.7162526301108301,
+   "peak_mem_gb": 6.661956096,
+   "n_gaussians": 2353816,
+   "obs_shape": [
+    16,
+    128,
+    128,
+    3
+   ],
+   "chunk_used": 31,
+   "frame_spread": 47.0952262878418,
+   "mode": "hybrid",
+   "res": 128,
+   "n": 16
+  },
+  {
+   "fps": 266.38831440508324,
+   "wall_s": 2.4025077880360186,
+   "peak_mem_gb": 14.567676928,
+   "n_gaussians": 2353816,
+   "obs_shape": [
+    64,
+    128,
+    128,
+    3
+   ],
+   "chunk_used": 32,
+   "frame_spread": 49.44395065307617,
+   "mode": "hybrid",
+   "res": 128,
+   "n": 64
+  },
+  {
+   "fps": 253.63734462884304,
+   "wall_s": 10.093150926753879,
+   "peak_mem_gb": 15.59079168,
+   "n_gaussians": 2353816,
+   "obs_shape": [
+    256,
+    128,
+    128,
+    3
+   ],
+   "chunk_used": 31,
+   "frame_spread": 51.328094482421875,
+   "mode": "hybrid",
+   "res": 128,
+   "n": 256
+  },
+  {
+   "fps": 248.19576646903164,
+   "wall_s": 41.25775449629873,
+   "peak_mem_gb": 16.690088448,
+   "n_gaussians": 2353816,
+   "obs_shape": [
+    1024,
+    128,
+    128,
+    3
+   ],
+   "chunk_used": 29,
+   "frame_spread": 51.2607421875,
+   "mode": "hybrid",
+   "res": 128,
+   "n": 1024
+  },
+  {
+   "error": "exit 1",
+   "tail": [
+    "    fg.step()",
+    "  File \"foreground.py\", line 191, in step",
+    "    self.wp.capture_launch(self.g_step)",
+    "  File \"context.py\", line 10486, in capture_launch",
+    "    raise RuntimeError(f\"Graph launch error: {runtime.get_error_string()}\")",
+    "RuntimeError: Graph launch error: Warp CUDA error 2: out of memory (in function wp_cuda_graph_launch, warp.cu:4316)"
+   ],
+   "mode": "hybrid",
+   "res": 128,
+   "n": 4096
+  },
+  {
+   "fps": 263.1079121519425,
+   "wall_s": 0.03800721885636449,
+   "peak_mem_gb": 0.687198208,
+   "n_gaussians": 2353816,
+   "obs_shape": [
+    1,
+    256,
+    256,
+    3
+   ],
+   "chunk_used": 157,
+   "frame_spread": null,
+   "mode": "hybrid",
+   "res": 256,
+   "n": 1
+  },
+  {
+   "fps": 246.4303555556159,
+   "wall_s": 0.6492706616409123,
+   "peak_mem_gb": 6.705757696,
+   "n_gaussians": 2353816,
+   "obs_shape": [
+    16,
+    256,
+    256,
+    3
+   ],
+   "chunk_used": 31,
+   "frame_spread": 47.74016571044922,
+   "mode": "hybrid",
+   "res": 256,
+   "n": 16
+  },
+  {
+   "fps": 271.27655416094177,
+   "wall_s": 2.3592160479165614,
+   "peak_mem_gb": 14.793253888,
+   "n_gaussians": 2353816,
+   "obs_shape": [
+    64,
+    256,
+    256,
+    3
+   ],
+   "chunk_used": 32,
+   "frame_spread": 49.81821823120117,
+   "mode": "hybrid",
+   "res": 256,
+   "n": 64
+  },
+  {
+   "fps": 263.0740686778379,
+   "wall_s": 9.73109973501414,
+   "peak_mem_gb": 16.061090304,
+   "n_gaussians": 2353816,
+   "obs_shape": [
+    256,
+    256,
+    256,
+    3
+   ],
+   "chunk_used": 31,
+   "frame_spread": 51.73681640625,
+   "mode": "hybrid",
+   "res": 256,
+   "n": 256
+  },
+  {
+   "fps": 261.0425775611163,
+   "wall_s": 39.227317227981985,
+   "peak_mem_gb": 18.718631424,
+   "n_gaussians": 2353816,
+   "obs_shape": [
+    1024,
+    256,
+    256,
+    3
+   ],
+   "chunk_used": 29,
+   "frame_spread": 51.834102630615234,
+   "mode": "hybrid",
+   "res": 256,
+   "n": 1024
+  },
+  {
+   "fps": 241.99473512684327,
+   "wall_s": 169.25988070992753,
+   "peak_mem_gb": 18.759325184,
+   "n_gaussians": 2353816,
+   "obs_shape": [
+    4096,
+    256,
+    256,
+    3
+   ],
+   "chunk_used": 14,
+   "frame_spread": 51.69525146484375,
+   "mode": "hybrid",
+   "res": 256,
+   "n": 4096
+  }
+ ]
+}

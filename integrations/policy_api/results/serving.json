@@ -1,0 +1,6542 @@
+{
+ "latency": {
+  "replicas": 1,
+  "streams": 1,
+  "cold_start_s": 34.14427137374878,
+  "summary": {
+   "clips_due": 120,
+   "requests": 120,
+   "status_counts": {
+    "ok": 120
+   },
+   "dropped_client": 0,
+   "answered": 120,
+   "answered_share": 1.0,
+   "answers_per_s": 2.0,
+   "latency_ms": {
+    "count": 120,
+    "mean_ms": 293.4189836184184,
+    "p50_ms": 279.68668937683105,
+    "p95_ms": 337.17910051345825,
+    "p99_ms": 566.7399597167973,
+    "max_ms": 826.5326023101807
+   },
+   "server_ms": {
+    "count": 120,
+    "mean_ms": 285.9314560890198,
+    "p50_ms": 275.95365047454834,
+    "p95_ms": 332.69861936569214,
+    "p99_ms": 334.3525552749634,
+    "max_ms": 806.6542148590088
+   }
+  },
+  "window": [
+   1797020349.3354068,
+   1797020419.1964457
+  ],
+  "gpu": {
+   "nvidia_smi": {
+    "0": {
+     "samples": 137,
+     "util_mean": 58.737226277372265,
+     "util_max": 100.0,
+     "mem_used_mib_max": 135147.0,
+     "mem_total_mib": 143771.0,
+     "mem_frac_max": 0.9400157194427249,
+     "power_mean_w": 155.92598540145985
+    },
+    "1": {
+     "samples": 137,
+     "util_mean": 0.0,
+     "util_max": 0.0,
+     "mem_used_mib_max": 0.0,
+     "mem_total_mib": 143771.0,
+     "mem_frac_max": 0.0,
+     "power_mean_w": 73.4836496350365
+    },
+    "2": {
+     "samples": 137,
+     "util_mean": 0.0,
+     "util_max": 0.0,
+     "mem_used_mib_max": 0.0,
+     "mem_total_mib": 143771.0,
+     "mem_frac_max": 0.0,
+     "power_mean_w": 73.3878102189781
+    },
+    "3": {
+     "samples": 137,
+     "util_mean": 0.0,
+     "util_max": 0.0,
+     "mem_used_mib_max": 0.0,
+     "mem_total_mib": 143771.0,
+     "mem_frac_max": 0.0,
+     "power_mean_w": 75.75978102189781
+    }
+   },
+   "vllm": {
+    "ray_vllm_num_requests_running": {
+     "max_replica": 1.0,
+     "max_sum": 1.0,
+     "scrapes": 30
+    },
+    "ray_vllm_kv_cache_usage_perc": {
+     "max_replica": 0.0007077911471661258,
+     "max_sum": 0.0007077911471661258,
+     "scrapes": 30
+    },
+    "ray_vllm_num_requests_waiting_by_reason": {
+     "max_replica": 0.0,
+     "max_sum": 0.0,
+     "scrapes": 30
+    },
+    "ray_vllm_num_requests_waiting": {
+     "max_replica": 0.0,
+     "max_sum": 0.0,
+     "scrapes": 30
+    }
+   }
+  }
+ },
+ "stage_seconds": {
+  "latency": 104.86220407485962,
+  "scale": 794.5177159309387,
+  "kill": 200.33285665512085,
+  "netem": 297.1602056026459,
+  "overload": 229.74375581741333
+ },
+ "scale": {
+  "1": {
+   "ready_s": 35.14715313911438,
+   "levels": [
+    {
+     "streams": 2,
+     "realtime": true,
+     "summary": {
+      "clips_due": 120,
+      "requests": 120,
+      "status_counts": {
+       "ok": 120
+      },
+      "dropped_client": 0,
+      "answered": 120,
+      "answered_share": 1.0,
+      "answers_per_s": 4.0,
+      "latency_ms": {
+       "count": 120,
+       "mean_ms": 332.453328371048,
+       "p50_ms": 333.3446979522705,
+       "p95_ms": 393.84477138519287,
+       "p99_ms": 795.7742118835451,
+       "max_ms": 886.4543437957764
+      },
+      "server_ms": {
+       "count": 120,
+       "mean_ms": 318.7641143798828,
+       "p50_ms": 307.2161674499512,
+       "p95_ms": 340.86623191833496,
+       "p99_ms": 705.7773041725169,
+       "max_ms": 864.8982048034668
+      }
+     },
+     "window": [
+      1797021572.409794,
+      1797021612.3308785
+     ],
+     "gpu": {
+      "nvidia_smi": {
+       "0": {
+        "samples": 78,
+        "util_mean": 54.93589743589744,
+        "util_max": 100.0,
+        "mem_used_mib_max": 135151.0,
+        "mem_total_mib": 143771.0,
+        "mem_frac_max": 0.9400435414652468,
+        "power_mean_w": 164.49397435897436
+       },
+       "1": {
+        "samples": 78,
+        "util_mean": 0.0,
+        "util_max": 0.0,
+        "mem_used_mib_max": 0.0,
+        "mem_total_mib": 143771.0,
+        "mem_frac_max": 0.0,
+        "power_mean_w": 73.95987179487179
+       },
+       "2": {
+        "samples": 78,
+        "util_mean": 0.0,
+        "util_max": 0.0,
+        "mem_used_mib_max": 0.0,
+        "mem_total_mib": 143771.0,
+        "mem_frac_max": 0.0,
+        "power_mean_w": 73.71653846153846
+       },
+       "3": {
+        "samples": 78,
+        "util_mean": 0.0,
+        "util_max": 0.0,
+        "mem_used_mib_max": 0.0,
+        "mem_total_mib": 143771.0,
+        "mem_frac_max": 0.0,
+        "power_mean_w": 76.47205128205128
+       }
+      },
+      "vllm": {
+       "ray_vllm_num_requests_running": {
+        "max_replica": 1.0,
+        "max_sum": 1.0,
+        "scrapes": 16
+       },
+       "ray_vllm_kv_cache_usage_perc": {
+        "max_replica": 0.0007622366200250585,
+        "max_sum": 0.0007622366200250585,
+        "scrapes": 16
+       },
+       "ray_vllm_num_requests_waiting_by_reason": {
+        "max_replica": 0.0,
+        "max_sum": 0.0,
+        "scrapes": 16
+       },
+       "ray_vllm_num_requests_waiting": {
+        "max_replica": 0.0,
+        "max_sum": 0.0,
+        "scrapes": 16
+       }
+      }
+     }
+    },
+    {
+     "streams": 4,
+     "realtime": true,
+     "summary": {
+      "clips_due": 240,
+      "requests": 240,
+      "status_counts": {
+       "ok": 240
+      },
+      "dropped_client": 0,
+      "answered": 240,
+      "answered_share": 1.0,
+      "answers_per_s": 8.0,
+      "latency_ms": {
+       "count": 240,
+       "mean_ms": 335.8910918235779,
+       "p50_ms": 354.62331771850586,
+       "p95_ms": 365.57605266571045,
+       "p99_ms": 370.8408451080323,
+       "max_ms": 382.26890563964844
+      },
+      "server_ms": {
+       "count": 240,
+       "mean_ms": 330.3853988647461,
+       "p50_ms": 349.8598337173462,
+       "p95_ms": 360.13869047164917,
+       "p99_ms": 364.137122631073,
+       "max_ms": 366.8100833892822
+      }
+     },
+     "window": [
+      1797021612.3311915,
+      1797021652.3270435
+     ],
+     "gpu": {
+      "nvidia_smi": {
+       "0": {
+        "samples": 80,
+        "util_mean": 39.75,
+        "util_max": 100.0,
+        "mem_used_mib_max": 135473.0,
+        "mem_total_mib": 143771.0,
+        "mem_frac_max": 0.942283214278262,
+        "power_mean_w": 185.1965
+       },
+       "1": {
+        "samples": 80,
+        "util_mean": 0.0,
+        "util_max": 0.0,
+        "mem_used_mib_max": 0.0,
+        "mem_total_mib": 143771.0,
+        "mem_frac_max": 0.0,
+        "power_mean_w": 73.612875
+       },
+       "2": {
+        "samples": 80,
+        "util_mean": 0.0,
+        "util_max": 0.0,
+        "mem_used_mib_max": 0.0,
+        "mem_total_mib": 143771.0,
+        "mem_frac_max": 0.0,
+        "power_mean_w": 73.34925
+       },
+       "3": {
+        "samples": 80,
+        "util_mean": 0.0,
+        "util_max": 0.0,
+        "mem_used_mib_max": 0.0,
+        "mem_total_mib": 143771.0,
+        "mem_frac_max": 0.0,
+        "power_mean_w": 75.91175
+       }
+      },
+      "vllm": {
+       "ray_vllm_num_requests_running": {
+        "max_replica": 1.0,
+        "max_sum": 1.0,
+        "scrapes": 19
+       },
+       "ray_vllm_kv_cache_usage_perc": {
+        "max_replica": 0.0007077911471661258,
+        "max_sum": 0.0007077911471661258,
+        "scrapes": 19
+       },
+       "ray_vllm_num_requests_waiting_by_reason": {
+        "max_replica": 0.0,
+        "max_sum": 0.0,
+        "scrapes": 19
+       },
+       "ray_vllm_num_requests_waiting": {
+        "max_replica": 0.0,
+        "max_sum": 0.0,
+        "scrapes": 19
+       }
+      }
+     }
+    },
+    {
+     "streams": 6,
+     "realtime": true,
+     "summary": {
+      "clips_due": 360,
+      "requests": 360,
+      "status_counts": {
+       "ok": 360
+      },
+      "dropped_client": 0,
+      "answered": 360,
+      "answered_share": 1.0,
+      "answers_per_s": 12.0,
+      "latency_ms": {
+       "count": 360,
+       "mean_ms": 366.37846496370105,
+       "p50_ms": 360.0935935974121,
+       "p95_ms": 397.28102684020996,
+       "p99_ms": 415.7371091842654,
+       "max_ms": 425.64892768859863
+      },
+      "server_ms": {
+       "count": 360,
+       "mean_ms": 359.3548927042219,
+       "p50_ms": 348.35171699523926,
+       "p95_ms": 390.79073667526245,
+       "p99_ms": 401.41049623489386,
+       "max_ms": 406.5051078796387
+      }
+     },
+     "window": [
+      1797021652.3272767,
+      1797021692.3625572
+     ],
+     "gpu": {
+      "nvidia_smi": {
+       "0": {
+        "samples": 79,
+        "util_mean": 73.69620253164557,
+        "util_max": 100.0,
+        "mem_used_mib_max": 135695.0,
+        "mem_total_mib": 143771.0,
+        "mem_frac_max": 0.9438273365282289,
+        "power_mean_w": 199.79493670886075
+       },
+       "1": {
+        "samples": 79,
+        "util_mean": 0.0,
+        "util_max": 0.0,
+        "mem_used_mib_max": 0.0,
+        "mem_total_mib": 143771.0,
+        "mem_frac_max": 0.0,
+        "power_mean_w": 73.25683544303797
+       },
+       "2": {
+        "samples": 79,
+        "util_mean": 0.0,
+        "util_max": 0.0,
+        "mem_used_mib_max": 0.0,
+        "mem_total_mib": 143771.0,
+        "mem_frac_max": 0.0,
+        "power_mean_w": 73.22620253164557
+       },
+       "3": {
+        "samples": 79,
+        "util_mean": 0.0,
+        "util_max": 0.0,
+        "mem_used_mib_max": 0.0,
+        "mem_total_mib": 143771.0,
+        "mem_frac_max": 0.0,
+        "power_mean_w": 75.81291139240507
+       }
+      },
+      "vllm": {
+       "ray_vllm_num_requests_running": {
+        "max_replica": 3.0,
+        "max_sum": 3.0,
+        "scrapes": 20
+       },
+       "ray_vllm_kv_cache_usage_perc": {
+        "max_replica": 0.0021233734414983774,
+        "max_sum": 0.0021233734414983774,
+        "scrapes": 20
+       },
+       "ray_vllm_num_requests_waiting_by_reason": {
+        "max_replica": 0.0,
+        "max_sum": 0.0,
+        "scrapes": 20
+       },
+       "ray_vllm_num_requests_waiting": {
+        "max_replica": 0.0,
+        "max_sum": 0.0,
+        "scrapes": 20
+       }
+      }
+     }
+    },
+    {
+     "streams": 8,
+     "realtime": true,
+     "summary": {
+      "clips_due": 480,
+      "requests": 480,
+      "status_counts": {
+       "ok": 480
+      },
+      "dropped_client": 0,
+      "answered": 480,
+      "answered_share": 1.0,
+      "answers_per_s": 16.0,
+      "latency_ms": {
+       "count": 480,
+       "mean_ms": 390.69224645694095,
+       "p50_ms": 406.4505100250244,
+       "p95_ms": 424.46407079696655,
+       "p99_ms": 436.53836727142266,
+       "max_ms": 471.07744216918945
+      },
+      "server_ms": {
+       "count": 480,
+       "mean_ms": 382.83019463221234,
+       "p50_ms": 390.11502265930176,
+       "p95_ms": 416.66481494903564,
+       "p99_ms": 426.57780885696366,
+       "max_ms": 453.2043933868408
+      }
+     },
+     "window": [
+      1797021692.362776,
+      1797021732.4200199
+     ],
+     "gpu": {
+      "nvidia_smi": {
+       "0": {
+        "samples": 79,
+        "util_mean": 52.949367088607595,
+        "util_max": 100.0,
+        "mem_used_mib_max": 135961.0,
+        "mem_total_mib": 143771.0,
+        "mem_frac_max": 0.9456775010259371,
+        "power_mean_w": 219.31417721518986
+       },
+       "1": {
+        "samples": 79,
+        "util_mean": 0.0,
+        "util_max": 0.0,
+        "mem_used_mib_max": 0.0,
+        "mem_total_mib": 143771.0,
+        "mem_frac_max": 0.0,
+        "power_mean_w": 73.07772151898735
+       },
+       "2": {
+        "samples": 79,
+        "util_mean": 0.0,
+        "util_max": 0.0,
+        "mem_used_mib_max": 0.0,
+        "mem_total_mib": 143771.0,
+        "mem_frac_max": 0.0,
+        "power_mean_w": 73.08037974683545
+       },
+       "3": {
+        "samples": 79,
+        "util_mean": 0.0,
+        "util_max": 0.0,
+        "mem_used_mib_max": 0.0,
+        "mem_total_mib": 143771.0,
+        "mem_frac_max": 0.0,
+        "power_mean_w": 75.57620253164558
+       }
+      },
+      "vllm": {
+       "ray_vllm_num_requests_running": {
+        "max_replica": 4.0,
+        "max_sum": 4.0,
+        "scrapes": 20
+       },
+       "ray_vllm_kv_cache_usage_perc": {
+        "max_replica": 0.002831164588664503,
+        "max_sum": 0.002831164588664503,
+        "scrapes": 20
+       },
+       "ray_vllm_num_requests_waiting_by_reason": {
+        "max_replica": 0.0,
+        "max_sum": 0.0,
+        "scrapes": 20
+       },
+       "ray_vllm_num_requests_waiting": {
+        "max_replica": 0.0,
+        "max_sum": 0.0,
+        "scrapes": 20
+       }
+      }
+     }
+    },
+    {
+     "streams": 16,
+     "realtime": false,
+     "summary": {
+      "clips_due": 960,
+      "requests": 865,
+      "status_counts": {
+       "ok": 865
+      },
+      "dropped_client": 95,
+      "answered": 865,
+      "answered_share": 0.9010416666666666,
+      "answers_per_s": 28.833333333333332,
+      "latency_ms": {
+       "count": 865,
+       "mean_ms": 753.8196698778627,
+       "p50_ms": 748.3313083648682,
+       "p95_ms": 1065.566873550415,
+       "p99_ms": 1116.1740589141846,
+       "max_ms": 1168.9400672912598
+      },
+      "server_ms": {
+       "count": 865,
+       "mean_ms": 542.6321787641227,
+       "p50_ms": 536.5417003631592,
+       "p95_ms": 639.7343635559082,
+       "p99_ms": 661.404390335083,
+       "max_ms": 669.5942878723145
+      }
+     },
+     "window": [
+      1797021732.4202461,
+      1797021772.4238863
+     ],
+     "gpu": {
+      "nvidia_smi": {
+       "0": {
+        "samples": 79,
+        "util_mean": 64.60759493670886,
+        "util_max": 100.0,
+        "mem_used_mib_max": 136105.0,
+        "mem_total_mib": 143771.0,
+        "mem_frac_max": 0.9466790938367264,
+        "power_mean_w": 268.56696202531646
+       },
+       "1": {
+        "samples": 79,
+        "util_mean": 0.0,
+        "util_max": 0.0,
+        "mem_used_mib_max": 0.0,
+        "mem_total_mib": 143771.0,
+        "mem_frac_max": 0.0,
+        "power_mean_w": 73.1079746835443
+       },
+       "2": {
+        "samples": 79,
+        "util_mean": 0.0,
+        "util_max": 0.0,
+        "mem_used_mib_max": 0.0,
+        "mem_total_mib": 143771.0,
+        "mem_frac_max": 0.0,
+        "power_mean_w": 73.15569620253164
+       },
+       "3": {
+        "samples": 79,
+        "util_mean": 0.0,
+        "util_max": 0.0,
+        "mem_used_mib_max": 0.0,
+        "mem_total_mib": 143771.0,
+        "mem_frac_max": 0.0,
+        "power_mean_w": 75.71556962025316
+       }
+      },
+      "vllm": {
+       "ray_vllm_num_requests_running": {
+        "max_replica": 16.0,
+        "max_sum": 16.0,
+        "scrapes": 20
+       },
+       "ray_vllm_kv_cache_usage_perc": {
+        "max_replica": 0.01110687646322206,
+        "max_sum": 0.01110687646322206,
+        "scrapes": 20
+       },
+       "ray_vllm_num_requests_waiting_by_reason": {
+        "max_replica": 0.0,
+        "max_sum": 0.0,
+        "scrapes": 20
+       },
+       "ray_vllm_num_requests_waiting": {
+        "max_replica": 0.0,
+        "max_sum": 0.0,
+        "scrapes": 20
+       }
+      }
+     }
+    },
+    {
+     "streams": 32,
+     "realtime": false,
+     "summary": {
+      "clips_due": 1920,
+      "requests": 1217,
+      "status_counts": {
+       "ok": 1217
+      },
+      "dropped_client": 703,
+      "answered": 1217,
+      "answered_share": 0.6338541666666667,
+      "answers_per_s": 40.56666666666667,
+      "latency_ms": {
+       "count": 1217,
+       "mean_ms": 1029.4817373609583,
+       "p50_ms": 1029.900074005127,
+       "p95_ms": 1317.9868698120117,
+       "p99_ms": 1368.2908058166504,
+       "max_ms": 1401.174783706665
+      },
+      "server_ms": {
+       "count": 1217,
+       "mean_ms": 775.1361444139442,
+       "p50_ms": 764.7757530212402,
+       "p95_ms": 903.0522346496583,
+       "p99_ms": 934.5574283599852,
+       "max_ms": 953.8140296936035
+      }
+     },
+     "window": [
+      1797021772.4241054,
+      1797021812.5815537
+     ],
+     "gpu": {
+      "nvidia_smi": {
+       "0": {
+        "samples": 80,
+        "util_mean": 64.0125,
+        "util_max": 100.0,
+        "mem_used_mib_max": 137053.0,
+        "mem_total_mib": 143771.0,
+        "mem_frac_max": 0.9532729131744232,
+        "power_mean_w": 313.21875
+       },
+       "1": {
+        "samples": 80,
+        "util_mean": 0.0,
+        "util_max": 0.0,
+        "mem_used_mib_max": 0.0,
+        "mem_total_mib": 143771.0,
+        "mem_frac_max": 0.0,
+        "power_mean_w": 73.24199999999999
+       },
+       "2": {
+        "samples": 80,
+        "util_mean": 0.0,
+        "util_max": 0.0,
+        "mem_used_mib_max": 0.0,
+        "mem_total_mib": 143771.0,
+        "mem_frac_max": 0.0,
+        "power_mean_w": 73.256125
+       },
+       "3": {
+        "samples": 80,
+        "util_mean": 0.0,
+        "util_max": 0.0,
+        "mem_used_mib_max": 0.0,
+        "mem_total_mib": 143771.0,
+        "mem_frac_max": 0.0,
+        "power_mean_w": 75.808
+       }
+      },
+      "vllm": {
+       "ray_vllm_num_requests_running": {
+        "max_replica": 30.0,
+        "max_sum": 30.0,
+        "scrapes": 19
+       },
+       "ray_vllm_kv_cache_usage_perc": {
+        "max_replica": 0.021124843469265575,
+        "max_sum": 0.021124843469265575,
+        "scrapes": 19
+       },
+       "ray_vllm_num_requests_waiting_by_reason": {
+        "max_replica": 0.0,
+        "max_sum": 0.0,
+        "scrapes": 19
+       },
+       "ray_vllm_num_requests_waiting": {
+        "max_replica": 0.0,
+        "max_sum": 0.0,
+        "scrapes": 19
+       }
+      }
+     }
+    }
+   ],
+   "max_realtime_streams": 8,
+   "peak_answers_per_s": 40.56666666666667,
+   "peak_answers_per_s_per_gpu": 40.56666666666667
+  },
+  "2": {
+   "ready_s": 32.14458727836609,
+   "levels": [
+    {
+     "streams": 4,
+     "realtime": true,
+     "summary": {
+      "clips_due": 240,
+      "requests": 240,
+      "status_counts": {
+       "ok": 240
+      },
+      "dropped_client": 0,
+      "answered": 240,
+      "answered_share": 1.0,
+      "answers_per_s": 8.0,
+      "latency_ms": {
+       "count": 240,
+       "mean_ms": 337.76260912418365,
+       "p50_ms": 337.90695667266846,
+       "p95_ms": 425.8961319923401,
+       "p99_ms": 841.1350297927858,
+       "max_ms": 898.8409042358398
+      },
+      "server_ms": {
+       "count": 240,
+       "mean_ms": 322.43847250938416,
+       "p50_ms": 331.82764053344727,
+       "p95_ms": 347.6226806640625,
+       "p99_ms": 820.8672308921814,
+       "max_ms": 879.4281482696533
+      }
+     },
+     "window": [
+      1797021847.7441206,
+      1797021887.7586167
+     ],
+     "gpu": {
+      "nvidia_smi": {
+       "0": {
+        "samples": 79,
+        "util_mean": 58.79746835443038,
+        "util_max": 100.0,
+        "mem_used_mib_max": 135247.0,
+        "mem_total_mib": 143771.0,
+        "mem_frac_max": 0.940711270005773,
+        "power_mean_w": 164.02215189873417
+       },
+       "1": {
+        "samples": 79,
+        "util_mean": 67.88607594936708,
+        "util_max": 100.0,
+        "mem_used_mib_max": 135273.0,
+        "mem_total_mib": 143771.0,
+        "mem_frac_max": 0.9408921131521656,
+        "power_mean_w": 160.05151898734178
+       },
+       "2": {
+        "samples": 79,
+        "util_mean": 0.0,
+        "util_max": 0.0,
+        "mem_used_mib_max": 0.0,
+        "mem_total_mib": 143771.0,
+        "mem_frac_max": 0.0,
+        "power_mean_w": 73.26810126582279
+       },
+       "3": {
+        "samples": 79,
+        "util_mean": 0.0,
+        "util_max": 0.0,
+        "mem_used_mib_max": 0.0,
+        "mem_total_mib": 143771.0,
+        "mem_frac_max": 0.0,
+        "power_mean_w": 75.41759493670885
+       }
+      },
+      "vllm": {
+       "ray_vllm_num_requests_running": {
+        "max_replica": 2.0,
+        "max_sum": 2.0,
+        "scrapes": 19
+       },
+       "ray_vllm_kv_cache_usage_perc": {
+        "max_replica": 0.0014155822943322516,
+        "max_sum": 0.0014155822943322516,
+        "scrapes": 19
+       },
+       "ray_vllm_num_requests_waiting_by_reason": {
+        "max_replica": 0.0,
+        "max_sum": 0.0,
+        "scrapes": 19
+       },
+       "ray_vllm_num_requests_waiting": {
+        "max_replica": 0.0,
+        "max_sum": 0.0,
+        "scrapes": 19
+       }
+      }
+     }
+    },
+    {
+     "streams": 8,
+     "realtime": true,
+     "summary": {
+      "clips_due": 480,
+      "requests": 480,
+      "status_counts": {
+       "ok": 480
+      },
+      "dropped_client": 0,
+      "answered": 480,
+      "answered_share": 1.0,
+      "answers_per_s": 16.0,
+      "latency_ms": {
+       "count": 480,
+       "mean_ms": 342.5403152902921,
+       "p50_ms": 344.58673000335693,
+       "p95_ms": 390.30165672302246,
+       "p99_ms": 405.5493402481079,
+       "max_ms": 452.85892486572266
+      },
+      "server_ms": {
+       "count": 480,
+       "mean_ms": 335.7047085960706,
+       "p50_ms": 338.2359743118286,
+       "p95_ms": 383.7656259536743,
+       "p99_ms": 396.7045593261718,
+       "max_ms": 444.3960189819336
+      }
+     },
+     "window": [
+      1797021887.7588465,
+      1797021927.8391328
+     ],
+     "gpu": {
+      "nvidia_smi": {
+       "0": {
+        "samples": 79,
+        "util_mean": 35.822784810126585,
+        "util_max": 100.0,
+        "mem_used_mib_max": 135939.0,
+        "mem_total_mib": 143771.0,
+        "mem_frac_max": 0.9455244799020665,
+        "power_mean_w": 182.96974683544303
+       },
+       "1": {
+        "samples": 79,
+        "util_mean": 38.59493670886076,
+        "util_max": 100.0,
+        "mem_used_mib_max": 135989.0,
+        "mem_total_mib": 143771.0,
+        "mem_frac_max": 0.9458722551835905,
+        "power_mean_w": 181.82898734177215
+       },
+       "2": {
+        "samples": 79,
+        "util_mean": 0.0,
+        "util_max": 0.0,
+        "mem_used_mib_max": 0.0,
+        "mem_total_mib": 143771.0,
+        "mem_frac_max": 0.0,
+        "power_mean_w": 73.34556962025317
+       },
+       "3": {
+        "samples": 79,
+        "util_mean": 0.0,
+        "util_max": 0.0,
+        "mem_used_mib_max": 0.0,
+        "mem_total_mib": 143771.0,
+        "mem_frac_max": 0.0,
+        "power_mean_w": 75.70696202531646
+       }
+      },
+      "vllm": {
+       "ray_vllm_num_requests_running": {
+        "max_replica": 0.0,
+        "max_sum": 0.0,
+        "scrapes": 20
+       },
+       "ray_vllm_kv_cache_usage_perc": {
+        "max_replica": 0.0,
+        "max_sum": 0.0,
+        "scrapes": 20
+       },
+       "ray_vllm_num_requests_waiting_by_reason": {
+        "max_replica": 0.0,
+        "max_sum": 0.0,
+        "scrapes": 20
+       },
+       "ray_vllm_num_requests_waiting": {
+        "max_replica": 0.0,
+        "max_sum": 0.0,
+        "scrapes": 20
+       }
+      }
+     }
+    },
+    {
+     "streams": 12,
+     "realtime": true,
+     "summary": {
+      "clips_due": 720,
+      "requests": 720,
+      "status_counts": {
+       "ok": 720
+      },
+      "dropped_client": 0,
+      "answered": 720,
+      "answered_share": 1.0,
+      "answers_per_s": 24.0,
+      "latency_ms": {
+       "count": 720,
+       "mean_ms": 377.5434782107671,
+       "p50_ms": 376.1892318725586,
+       "p95_ms": 444.1799879074096,
+       "p99_ms": 458.398814201355,
+       "max_ms": 466.77517890930176
+      },
+      "server_ms": {
+       "count": 720,
+       "mean_ms": 368.00862020916406,
+       "p50_ms": 368.277907371521,
+       "p95_ms": 434.02061462402344,
+       "p99_ms": 445.30861616134644,
+       "max_ms": 451.5101909637451
+      }
+     },
+     "window": [
+      1797021927.839361,
+      1797021968.0367882
+     ],
+     "gpu": {
+      "nvidia_smi": {
+       "0": {
+        "samples": 80,
+        "util_mean": 59.4375,
+        "util_max": 100.0,
+        "mem_used_mib_max": 136325.0,
+        "mem_total_mib": 143771.0,
+        "mem_frac_max": 0.9482093050754324,
+        "power_mean_w": 200.50062499999999
+       },
+       "1": {
+        "samples": 80,
+        "util_mean": 57.3,
+        "util_max": 100.0,
+        "mem_used_mib_max": 136255.0,
+        "mem_total_mib": 143771.0,
+        "mem_frac_max": 0.9477224196812988,
+        "power_mean_w": 202.35675
+       },
+       "2": {
+        "samples": 80,
+        "util_mean": 0.0,
+        "util_max": 0.0,
+        "mem_used_mib_max": 0.0,
+        "mem_total_mib": 143771.0,
+        "mem_frac_max": 0.0,
+        "power_mean_w": 73.386
+       },
+       "3": {
+        "samples": 80,
+        "util_mean": 0.0,
+        "util_max": 0.0,
+        "mem_used_mib_max": 0.0,
+        "mem_total_mib": 143771.0,
+        "mem_frac_max": 0.0,
+        "power_mean_w": 75.814375
+       }
+      },
+      "vllm": {
+       "ray_vllm_num_requests_running": {
+        "max_replica": 5.0,
+        "max_sum": 5.0,
+        "scrapes": 19
+       },
+       "ray_vllm_kv_cache_usage_perc": {
+        "max_replica": 0.0035934012086894507,
+        "max_sum": 0.0035934012086894507,
+        "scrapes": 19
+       },
+       "ray_vllm_num_requests_waiting_by_reason": {
+        "max_replica": 0.0,
+        "max_sum": 0.0,
+        "scrapes": 19
+       },
+       "ray_vllm_num_requests_waiting": {
+        "max_replica": 0.0,
+        "max_sum": 0.0,
+        "scrapes": 19
+       }
+      }
+     }
+    },
+    {
+     "streams": 16,
+     "realtime": true,
+     "summary": {
+      "clips_due": 960,
+      "requests": 960,
+      "status_counts": {
+       "ok": 960
+      },
+      "dropped_client": 0,
+      "answered": 960,
+      "answered_share": 1.0,
+      "answers_per_s": 32.0,
+      "latency_ms": {
+       "count": 960,
+       "mean_ms": 414.2806296547254,
+       "p50_ms": 418.28453540802,
+       "p95_ms": 493.799352645874,
+       "p99_ms": 505.0851774215698,
+       "max_ms": 509.63401794433594
+      },
+      "server_ms": {
+       "count": 960,
+       "mean_ms": 401.42280633250874,
+       "p50_ms": 406.2434434890747,
+       "p95_ms": 478.1685709953308,
+       "p99_ms": 487.81787872314453,
+       "max_ms": 492.05636978149414
+      }
+     },
+     "window": [
+      1797021968.0371153,
+      1797022008.3231385
+     ],
+     "gpu": {
+      "nvidia_smi": {
+       "0": {
+        "samples": 80,
+        "util_mean": 61.025,
+        "util_max": 100.0,
+        "mem_used_mib_max": 136469.0,
+        "mem_total_mib": 143771.0,
+        "mem_frac_max": 0.9492108978862218,
+        "power_mean_w": 219.22937499999998
+       },
+       "1": {
+        "samples": 80,
+        "util_mean": 55.8375,
+        "util_max": 100.0,
+        "mem_used_mib_max": 136255.0,
+        "mem_total_mib": 143771.0,
+        "mem_frac_max": 0.9477224196812988,
+        "power_mean_w": 218.63112500000003
+       },
+       "2": {
+        "samples": 80,
+        "util_mean": 0.0,
+        "util_max": 0.0,
+        "mem_used_mib_max": 0.0,
+        "mem_total_mib": 143771.0,
+        "mem_frac_max": 0.0,
+        "power_mean_w": 73.32575
+       },
+       "3": {
+        "samples": 80,
+        "util_mean": 0.0,
+        "util_max": 0.0,
+        "mem_used_mib_max": 0.0,
+        "mem_total_mib": 143771.0,
+        "mem_frac_max": 0.0,
+        "power_mean_w": 75.60974999999999
+       }
+      },
+      "vllm": {
+       "ray_vllm_num_requests_running": {
+        "max_replica": 11.0,
+        "max_sum": 16.0,
+        "scrapes": 19
+       },
+       "ray_vllm_kv_cache_usage_perc": {
+        "max_replica": 0.007459029781673676,
+        "max_sum": 0.010997985517504194,
+        "scrapes": 19
+       },
+       "ray_vllm_num_requests_waiting_by_reason": {
+        "max_replica": 0.0,
+        "max_sum": 0.0,
+        "scrapes": 19
+       },
+       "ray_vllm_num_requests_waiting": {
+        "max_replica": 0.0,
+        "max_sum": 0.0,
+        "scrapes": 19
+       }
+      }
+     }
+    },
+    {
+     "streams": 32,
+     "realtime": false,
+     "summary": {
+      "clips_due": 1920,
+      "requests": 1712,
+      "status_counts": {
+       "ok": 1712
+      },
+      "dropped_client": 208,
+      "answered": 1712,
+      "answered_share": 0.8916666666666667,
+      "answers_per_s": 57.06666666666667,
+      "latency_ms": {
+       "count": 1712,
+       "mean_ms": 757.425119247392,
+       "p50_ms": 751.3719797134399,
+       "p95_ms": 1049.8227000236511,
+       "p99_ms": 1129.159181118012,
+       "max_ms": 1192.864179611206
+      },
+      "server_ms": {
+       "count": 1712,
+       "mean_ms": 548.8924808869853,
+       "p50_ms": 541.4944887161255,
+       "p95_ms": 647.7104783058167,
+       "p99_ms": 665.8044528961182,
+       "max_ms": 707.1313858032227
+      }
+     },
+     "window": [
+      1797022008.32337,
+      1797022048.5380278
+     ],
+     "gpu": {
+      "nvidia_smi": {
+       "0": {
+        "samples": 80,
+        "util_mean": 63.55,
+        "util_max": 100.0,
+        "mem_used_mib_max": 136469.0,
+        "mem_total_mib": 143771.0,
+        "mem_frac_max": 0.9492108978862218,
+        "power_mean_w": 267.191
+       },
+       "1": {
+        "samples": 80,
+        "util_mean": 64.25,
+        "util_max": 100.0,
+        "mem_used_mib_max": 136565.0,
+        "mem_total_mib": 143771.0,
+        "mem_frac_max": 0.9498786264267481,
+        "power_mean_w": 260.23400000000004
+       },
+       "2": {
+        "samples": 80,
+        "util_mean": 0.0,
+        "util_max": 0.0,
+        "mem_used_mib_max": 0.0,
+        "mem_total_mib": 143771.0,
+        "mem_frac_max": 0.0,
+        "power_mean_w": 73.33574999999999
+       },
+       "3": {
+        "samples": 80,
+        "util_mean": 0.0,
+        "util_max": 0.0,
+        "mem_used_mib_max": 0.0,
+        "mem_total_mib": 143771.0,
+        "mem_frac_max": 0.0,
+        "power_mean_w": 75.65125
+       }
+      },
+      "vllm": {
+       "ray_vllm_num_requests_running": {
+        "max_replica": 17.0,
+        "max_sum": 32.0,
+        "scrapes": 20
+       },
+       "ray_vllm_kv_cache_usage_perc": {
+        "max_replica": 0.012032449501823916,
+        "max_sum": 0.022159307453585186,
+        "scrapes": 20
+       },
+       "ray_vllm_num_requests_waiting_by_reason": {
+        "max_replica": 0.0,
+        "max_sum": 0.0,
+        "scrapes": 20
+       },
+       "ray_vllm_num_requests_waiting": {
+        "max_replica": 0.0,
+        "max_sum": 0.0,
+        "scrapes": 20
+       }
+      }
+     }
+    },
+    {
+     "streams": 64,
+     "realtime": false,
+     "summary": {
+      "clips_due": 3840,
+      "requests": 2409,
+      "status_counts": {
+       "ok": 2409
+      },
+      "dropped_client": 1431,
+      "answered": 2409,
+      "answered_share": 0.62734375,
+      "answers_per_s": 80.3,
+      "latency_ms": {
+       "count": 2409,
+       "mean_ms": 1037.7425555620712,
+       "p50_ms": 1038.9726161956787,
+       "p95_ms": 1322.1149444580078,
+       "p99_ms": 1386.030673980713,
+       "max_ms": 1427.5217056274414
+      },
+      "server_ms": {
+       "count": 2409,
+       "mean_ms": 782.2037684368166,
+       "p50_ms": 772.7525234222412,
+       "p95_ms": 919.9788570404053,
+       "p99_ms": 951.4660835266114,
+       "max_ms": 993.2551383972168
+      }
+     },
+     "window": [
+      1797022048.5382547,
+      1797022088.7445776
+     ],
+     "gpu": {
+      "nvidia_smi": {
+       "0": {
+        "samples": 80,
+        "util_mean": 64.25,
+        "util_max": 98.0,
+        "mem_used_mib_max": 137429.0,
+        "mem_total_mib": 143771.0,
+        "mem_frac_max": 0.9558881832914844,
+        "power_mean_w": 307.41825
+       },
+       "1": {
+        "samples": 80,
+        "util_mean": 63.7625,
+        "util_max": 100.0,
+        "mem_used_mib_max": 137665.0,
+        "mem_total_mib": 143771.0,
+        "mem_frac_max": 0.957529682620278,
+        "power_mean_w": 303.128125
+       },
+       "2": {
+        "samples": 80,
+        "util_mean": 0.0,
+        "util_max": 0.0,
+        "mem_used_mib_max": 0.0,
+        "mem_total_mib": 143771.0,
+        "mem_frac_max": 0.0,
+        "power_mean_w": 73.39500000000001
+       },
+       "3": {
+        "samples": 80,
+        "util_mean": 0.0,
+        "util_max": 0.0,
+        "mem_used_mib_max": 0.0,
+        "mem_total_mib": 143771.0,
+        "mem_frac_max": 0.0,
+        "power_mean_w": 75.7335
+       }
+      },
+      "vllm": {
+       "ray_vllm_num_requests_running": {
+        "max_replica": 32.0,
+        "max_sum": 64.0,
+        "scrapes": 19
+       },
+       "ray_vllm_kv_cache_usage_perc": {
+        "max_replica": 0.02259487123645665,
+        "max_sum": 0.0451897424729133,
+        "scrapes": 19
+       },
+       "ray_vllm_num_requests_waiting_by_reason": {
+        "max_replica": 0.0,
+        "max_sum": 0.0,
+        "scrapes": 19
+       },
+       "ray_vllm_num_requests_waiting": {
+        "max_replica": 0.0,
+        "max_sum": 0.0,
+        "scrapes": 19
+       }
+      }
+     }
+    }
+   ],
+   "max_realtime_streams": 16,
+   "peak_answers_per_s": 80.3,
+   "peak_answers_per_s_per_gpu": 40.15
+  },
+  "4": {
+   "ready_s": 37.15849280357361,
+   "levels": [
+    {
+     "streams": 8,
+     "realtime": true,
+     "summary": {
+      "clips_due": 480,
+      "requests": 475,
+      "status_counts": {
+       "ok": 475
+      },
+      "dropped_client": 5,
+      "answered": 475,
+      "answered_share": 0.9895833333333334,
+      "answers_per_s": 15.833333333333334,
+      "latency_ms": {
+       "count": 475,
+       "mean_ms": 348.25663867749665,
+       "p50_ms": 335.9506130218506,
+       "p95_ms": 464.6685361862185,
+       "p99_ms": 998.8349914550756,
+       "max_ms": 1318.8161849975586
+      },
+      "server_ms": {
+       "count": 475,
+       "mean_ms": 329.10148369638546,
+       "p50_ms": 327.0249366760254,
+       "p95_ms": 353.18825244903564,
+       "p99_ms": 888.9593553543091,
+       "max_ms": 907.6893329620361
+      }
+     },
+     "window": [
+      1797022128.9229107,
+      1797022169.1656246
+     ],
+     "gpu": {
+      "nvidia_smi": {
+       "0": {
+        "samples": 79,
+        "util_mean": 18.70886075949367,
+        "util_max": 100.0,
+        "mem_used_mib_max": 135223.0,
+        "mem_total_mib": 143771.0,
+        "mem_frac_max": 0.9405443378706415,
+        "power_mean_w": 164.34316455696202
+       },
+       "1": {
+        "samples": 79,
+        "util_mean": 29.974683544303797,
+        "util_max": 100.0,
+        "mem_used_mib_max": 135249.0,
+        "mem_total_mib": 143771.0,
+        "mem_frac_max": 0.9407251810170341,
+        "power_mean_w": 161.00962025316457
+       },
+       "2": {
+        "samples": 79,
+        "util_mean": 27.379746835443036,
+        "util_max": 100.0,
+        "mem_used_mib_max": 135245.0,
+        "mem_total_mib": 143771.0,
+        "mem_frac_max": 0.9406973589945121,
+        "power_mean_w": 157.0253164556962
+       },
+       "3": {
+        "samples": 79,
+        "util_mean": 22.734177215189874,
+        "util_max": 99.0,
+        "mem_used_mib_max": 135265.0,
+        "mem_total_mib": 143771.0,
+        "mem_frac_max": 0.9408364691071217,
+        "power_mean_w": 163.0594936708861
+       }
+      },
+      "vllm": {
+       "ray_vllm_num_requests_running": {
+        "max_replica": 0.0,
+        "max_sum": 0.0,
+        "scrapes": 20
+       },
+       "ray_vllm_kv_cache_usage_perc": {
+        "max_replica": 0.0,
+        "max_sum": 0.0,
+        "scrapes": 20
+       },
+       "ray_vllm_num_requests_waiting_by_reason": {
+        "max_replica": 0.0,
+        "max_sum": 0.0,
+        "scrapes": 20
+       },
+       "ray_vllm_num_requests_waiting": {
+        "max_replica": 0.0,
+        "max_sum": 0.0,
+        "scrapes": 20
+       }
+      }
+     }
+    },
+    {
+     "streams": 16,
+     "realtime": true,
+     "summary": {
+      "clips_due": 960,
+      "requests": 960,
+      "status_counts": {
+       "ok": 960
+      },
+      "dropped_client": 0,
+      "answered": 960,
+      "answered_share": 1.0,
+      "answers_per_s": 32.0,
+      "latency_ms": {
+       "count": 960,
+       "mean_ms": 351.7936920126279,
+       "p50_ms": 355.79872131347656,
+       "p95_ms": 412.401282787323,
+       "p99_ms": 434.3841099739073,
+       "max_ms": 477.33426094055176
+      },
+      "server_ms": {
+       "count": 960,
+       "mean_ms": 340.5694678425789,
+       "p50_ms": 345.32642364501953,
+       "p95_ms": 400.5321383476257,
+       "p99_ms": 416.2013053894043,
+       "max_ms": 457.37600326538086
+      }
+     },
+     "window": [
+      1797022169.1658418,
+      1797022209.5278153
+     ],
+     "gpu": {
+      "nvidia_smi": {
+       "0": {
+        "samples": 80,
+        "util_mean": 30.4375,
+        "util_max": 100.0,
+        "mem_used_mib_max": 135863.0,
+        "mem_total_mib": 143771.0,
+        "mem_frac_max": 0.9449958614741498,
+        "power_mean_w": 182.87125
+       },
+       "1": {
+        "samples": 80,
+        "util_mean": 44.65,
+        "util_max": 100.0,
+        "mem_used_mib_max": 135867.0,
+        "mem_total_mib": 143771.0,
+        "mem_frac_max": 0.9450236834966718,
+        "power_mean_w": 181.294
+       },
+       "2": {
+        "samples": 79,
+        "util_mean": 27.17721518987342,
+        "util_max": 100.0,
+        "mem_used_mib_max": 135781.0,
+        "mem_total_mib": 143771.0,
+        "mem_frac_max": 0.9444255100124503,
+        "power_mean_w": 177.30481012658228
+       },
+       "3": {
+        "samples": 79,
+        "util_mean": 41.41772151898734,
+        "util_max": 100.0,
+        "mem_used_mib_max": 135867.0,
+        "mem_total_mib": 143771.0,
+        "mem_frac_max": 0.9450236834966718,
+        "power_mean_w": 180.6851898734177
+       }
+      },
+      "vllm": {
+       "ray_vllm_num_requests_running": {
+        "max_replica": 7.0,
+        "max_sum": 16.0,
+        "scrapes": 19
+       },
+       "ray_vllm_kv_cache_usage_perc": {
+        "max_replica": 0.00457341972015024,
+        "max_sum": 0.01088909457178644,
+        "scrapes": 19
+       },
+       "ray_vllm_num_requests_waiting_by_reason": {
+        "max_replica": 0.0,
+        "max_sum": 0.0,
+        "scrapes": 19
+       },
+       "ray_vllm_num_requests_waiting": {
+        "max_replica": 0.0,
+        "max_sum": 0.0,
+        "scrapes": 19
+       }
+      }
+     }
+    },
+    {
+     "streams": 24,
+     "realtime": true,
+     "summary": {
+      "clips_due": 1440,
+      "requests": 1440,
+      "status_counts": {
+       "ok": 1440
+      },
+      "dropped_client": 0,
+      "answered": 1440,
+      "answered_share": 1.0,
+      "answers_per_s": 48.0,
+      "latency_ms": {
+       "count": 1440,
+       "mean_ms": 387.17085586653815,
+       "p50_ms": 386.1196041107178,
+       "p95_ms": 466.26683473587036,
+       "p99_ms": 486.8113994598386,
+       "max_ms": 509.2015266418457
+      },
+      "server_ms": {
+       "count": 1440,
+       "mean_ms": 372.0160709487067,
+       "p50_ms": 372.33054637908936,
+       "p95_ms": 448.6079931259155,
+       "p99_ms": 466.32755041122437,
+       "max_ms": 476.50671005249023
+      }
+     },
+     "window": [
+      1797022209.5280404,
+      1797022249.9862814
+     ],
+     "gpu": {
+      "nvidia_smi": {
+       "0": {
+        "samples": 80,
+        "util_mean": 42.625,
+        "util_max": 100.0,
+        "mem_used_mib_max": 136129.0,
+        "mem_total_mib": 143771.0,
+        "mem_frac_max": 0.9468460259718581,
+        "power_mean_w": 200.583
+       },
+       "1": {
+        "samples": 80,
+        "util_mean": 49.9125,
+        "util_max": 100.0,
+        "mem_used_mib_max": 136153.0,
+        "mem_total_mib": 143771.0,
+        "mem_frac_max": 0.9470129581069896,
+        "power_mean_w": 199.800125
+       },
+       "2": {
+        "samples": 80,
+        "util_mean": 64.075,
+        "util_max": 100.0,
+        "mem_used_mib_max": 135901.0,
+        "mem_total_mib": 143771.0,
+        "mem_frac_max": 0.9452601706881082,
+        "power_mean_w": 198.077
+       },
+       "3": {
+        "samples": 80,
+        "util_mean": 49.65,
+        "util_max": 100.0,
+        "mem_used_mib_max": 136445.0,
+        "mem_total_mib": 143771.0,
+        "mem_frac_max": 0.9490439657510903,
+        "power_mean_w": 203.862125
+       }
+      },
+      "vllm": {
+       "ray_vllm_num_requests_running": {
+        "max_replica": 11.0,
+        "max_sum": 24.0,
+        "scrapes": 20
+       },
+       "ray_vllm_kv_cache_usage_perc": {
+        "max_replica": 0.007459029781673676,
+        "max_sum": 0.016986987531986686,
+        "scrapes": 20
+       },
+       "ray_vllm_num_requests_waiting_by_reason": {
+        "max_replica": 0.0,
+        "max_sum": 0.0,
+        "scrapes": 20
+       },
+       "ray_vllm_num_requests_waiting": {
+        "max_replica": 0.0,
+        "max_sum": 0.0,
+        "scrapes": 20
+       }
+      }
+     }
+    },
+    {
+     "streams": 32,
+     "realtime": false,
+     "summary": {
+      "clips_due": 1920,
+      "requests": 1919,
+      "status_counts": {
+       "ok": 1919
+      },
+      "dropped_client": 1,
+      "answered": 1919,
+      "answered_share": 0.9994791666666667,
+      "answers_per_s": 63.96666666666667,
+      "latency_ms": {
+       "count": 1919,
+       "mean_ms": 422.2377053519722,
+       "p50_ms": 420.5610752105713,
+       "p95_ms": 508.37223529815674,
+       "p99_ms": 564.5630121231077,
+       "max_ms": 580.4417133331299
+      },
+      "server_ms": {
+       "count": 1919,
+       "mean_ms": 402.81264405501514,
+       "p50_ms": 400.6514549255371,
+       "p95_ms": 483.81495475769043,
+       "p99_ms": 541.5782594680786,
+       "max_ms": 560.9111785888672
+      }
+     },
+     "window": [
+      1797022249.9865131,
+      1797022290.5825517
+     ],
+     "gpu": {
+      "nvidia_smi": {
+       "0": {
+        "samples": 80,
+        "util_mean": 72.2125,
+        "util_max": 100.0,
+        "mem_used_mib_max": 136609.0,
+        "mem_total_mib": 143771.0,
+        "mem_frac_max": 0.9501846686744893,
+        "power_mean_w": 217.14749999999998
+       },
+       "1": {
+        "samples": 80,
+        "util_mean": 70.5625,
+        "util_max": 100.0,
+        "mem_used_mib_max": 136625.0,
+        "mem_total_mib": 143771.0,
+        "mem_frac_max": 0.950295956764577,
+        "power_mean_w": 220.850875
+       },
+       "2": {
+        "samples": 80,
+        "util_mean": 72.4625,
+        "util_max": 100.0,
+        "mem_used_mib_max": 136451.0,
+        "mem_total_mib": 143771.0,
+        "mem_frac_max": 0.9490856987848731,
+        "power_mean_w": 219.27512499999997
+       },
+       "3": {
+        "samples": 80,
+        "util_mean": 69.3875,
+        "util_max": 100.0,
+        "mem_used_mib_max": 136635.0,
+        "mem_total_mib": 143771.0,
+        "mem_frac_max": 0.9503655118208818,
+        "power_mean_w": 219.044
+       }
+      },
+      "vllm": {
+       "ray_vllm_num_requests_running": {
+        "max_replica": 14.0,
+        "max_sum": 32.0,
+        "scrapes": 19
+       },
+       "ray_vllm_kv_cache_usage_perc": {
+        "max_replica": 0.00952795775031301,
+        "max_sum": 0.022649316709315692,
+        "scrapes": 19
+       },
+       "ray_vllm_num_requests_waiting_by_reason": {
+        "max_replica": 0.0,
+        "max_sum": 0.0,
+        "scrapes": 19
+       },
+       "ray_vllm_num_requests_waiting": {
+        "max_replica": 0.0,
+        "max_sum": 0.0,
+        "scrapes": 19
+       }
+      }
+     }
+    },
+    {
+     "streams": 64,
+     "realtime": false,
+     "summary": {
+      "clips_due": 3840,
+      "requests": 3301,
+      "status_counts": {
+       "ok": 3301
+      },
+      "dropped_client": 539,
+      "answered": 3301,
+      "answered_share": 0.8596354166666667,
+      "answers_per_s": 110.03333333333333,
+      "latency_ms": {
+       "count": 3301,
+       "mean_ms": 801.2092002266575,
+       "p50_ms": 797.1315383911133,
+       "p95_ms": 1090.6181335449219,
+       "p99_ms": 1145.3688144683838,
+       "max_ms": 1234.1954708099365
+      },
+      "server_ms": {
+       "count": 3301,
+       "mean_ms": 569.0630485490755,
+       "p50_ms": 567.4886703491211,
+       "p95_ms": 677.5050163269043,
+       "p99_ms": 707.665205001831,
+       "max_ms": 785.8452796936035
+      }
+     },
+     "window": [
+      1797022290.5827806,
+      1797022331.0774498
+     ],
+     "gpu": {
+      "nvidia_smi": {
+       "0": {
+        "samples": 79,
+        "util_mean": 63.63291139240506,
+        "util_max": 100.0,
+        "mem_used_mib_max": 136609.0,
+        "mem_total_mib": 143771.0,
+        "mem_frac_max": 0.9501846686744893,
+        "power_mean_w": 261.86468354430383
+       },
+       "1": {
+        "samples": 79,
+        "util_mean": 62.77215189873418,
+        "util_max": 99.0,
+        "mem_used_mib_max": 136625.0,
+        "mem_total_mib": 143771.0,
+        "mem_frac_max": 0.950295956764577,
+        "power_mean_w": 252.61848101265824
+       },
+       "2": {
+        "samples": 79,
+        "util_mean": 63.734177215189874,
+        "util_max": 100.0,
+        "mem_used_mib_max": 136451.0,
+        "mem_total_mib": 143771.0,
+        "mem_frac_max": 0.9490856987848731,
+        "power_mean_w": 256.14822784810127
+       },
+       "3": {
+        "samples": 79,
+        "util_mean": 63.936708860759495,
+        "util_max": 99.0,
+        "mem_used_mib_max": 136635.0,
+        "mem_total_mib": 143771.0,
+        "mem_frac_max": 0.9503655118208818,
+        "power_mean_w": 259.4784810126582
+       }
+      },
+      "vllm": {
+       "ray_vllm_num_requests_running": {
+        "max_replica": 17.0,
+        "max_sum": 63.0,
+        "scrapes": 19
+       },
+       "ray_vllm_kv_cache_usage_perc": {
+        "max_replica": 0.011651331191811387,
+        "max_sum": 0.043774160178581045,
+        "scrapes": 19
+       },
+       "ray_vllm_num_requests_waiting_by_reason": {
+        "max_replica": 1.0,
+        "max_sum": 1.0,
+        "scrapes": 19
+       },
+       "ray_vllm_num_requests_waiting": {
+        "max_replica": 1.0,
+        "max_sum": 1.0,
+        "scrapes": 19
+       }
+      }
+     }
+    }
+   ],
+   "max_realtime_streams": 24,
+   "peak_answers_per_s": 110.03333333333333,
+   "peak_answers_per_s_per_gpu": 27.508333333333333
+  }
+ },
+ "kill": {
+  "replicas": 4,
+  "streams": 32,
+  "kill_at_s": 30.096367120742798,
+  "killed_pids": 3,
+  "detected_s": 0.7037920951843262,
+  "replica_back_s": 29.85696268081665,
+  "failed_requests_after_kill": 0,
+  "failed_status_counts": {},
+  "answers_before": 1899,
+  "answers_after": 7644,
+  "max_latency_after_kill_ms": 1006.1595439910889,
+  "summary": {
+   "clips_due": 9600,
+   "requests": 9551,
+   "status_counts": {
+    "ok": 9543,
+    "http_500": 8
+   },
+   "dropped_client": 49,
+   "answered": 9543,
+   "answered_share": 0.9940625,
+   "answers_per_s": 63.62,
+   "latency_ms": {
+    "count": 9543,
+    "mean_ms": 426.61557544343293,
+    "p50_ms": 420.3786849975586,
+    "p95_ms": 519.3013191223145,
+    "p99_ms": 631.2551498413086,
+    "max_ms": 1172.7368831634521
+   },
+   "server_ms": {
+    "count": 9543,
+    "mean_ms": 403.9608413888563,
+    "p50_ms": 400.036096572876,
+    "p95_ms": 490.75610637664795,
+    "p99_ms": 582.8929853439331,
+    "max_ms": 1128.3600330352783
+   }
+  },
+  "timeline": {
+   "t0": 1797020820.1182775,
+   "bin_s": 1.0,
+   "ok": [
+    0,
+    65,
+    78,
+    49,
+    83,
+    64,
+    64,
+    64,
+    64,
+    51,
+    68,
+    73,
+    55,
+    73,
+    64,
+    64,
+    61,
+    61,
+    70,
+    64,
+    64,
+    64,
+    64,
+    64,
+    64,
+    64,
+    64,
+    64,
+    58,
+    70,
+    47,
+    73,
+    60,
+    68,
+    64,
+    64,
+    59,
+    60,
+    62,
+    72,
+    67,
+    57,
+    68,
+    50,
+    71,
+    56,
+    82,
+    43,
+    83,
+    47,
+    62,
+    85,
+    64,
+    57,
+    71,
+    64,
+    64,
+    46,
+    82,
+    64,
+    49,
+    72,
+    64,
+    67,
+    64,
+    64,
+    64,
+    64,
+    64,
+    62,
+    66,
+    57,
+    66,
+    69,
+    64,
+    64,
+    56,
+    72,
+    64,
+    64,
+    64,
+    64,
+    64,
+    64,
+    64,
+    55,
+    73,
+    64,
+    64,
+    64,
+    64,
+    64,
+    62,
+    66,
+    64,
+    64,
+    64,
+    64,
+    64,
+    64,
+    64,
+    64,
+    64,
+    64,
+    64,
+    64,
+    58,
+    70,
+    58,
+    66,
+    68,
+    64,
+    64,
+    64,
+    57,
+    71,
+    64,
+    64,
+    64,
+    64,
+    64,
+    59,
+    69,
+    64,
+    64,
+    64,
+    57,
+    65,
+    70,
+    64,
+    64,
+    64,
+    64,
+    64,
+    58,
+    64,
+    55,
+    70,
+    73,
+    64,
+    64,
+    64,
+    64,
+    64,
+    64,
+    64,
+    43,
+    85,
+    64,
+    64,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "failed": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    8,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "max_latency_ms": [
+    0.0,
+    1172.7368831634521,
+    1118.8974380493164,
+    669.3189144134521,
+    600.3737449645996,
+    523.1997966766357,
+    509.0451240539551,
+    467.95034408569336,
+    529.5112133026123,
+    464.54572677612305,
+    521.876335144043,
+    532.7651500701904,
+    500.2133846282959,
+    528.6386013031006,
+    492.62166023254395,
+    487.0882034301758,
+    506.14070892333984,
+    509.8550319671631,
+    586.2786769866943,
+    495.0714111328125,
+    488.01517486572266,
+    497.82276153564453,
+    508.7101459503174,
+    558.9971542358398,
+    477.9384136199951,
+    470.93892097473145,
+    524.5602130889893,
+    473.250150680542,
+    484.39979553222656,
+    518.3529853820801,
+    480.2372455596924,
+    540.8010482788086,
+    536.419153213501,
+    508.61597061157227,
+    496.63376808166504,
+    578.7861347198486,
+    622.0531463623047,
+    522.6554870605469,
+    557.905912399292,
+    610.4564666748047,
+    537.5492572784424,
+    496.506929397583,
+    597.3577499389648,
+    504.2529106140137,
+    601.6185283660889,
+    520.9131240844727,
+    588.2837772369385,
+    514.4915580749512,
+    633.3572864532471,
+    500.5078315734863,
+    588.9506340026855,
+    655.7607650756836,
+    576.5724182128906,
+    512.0279788970947,
+    515.66481590271,
+    603.7180423736572,
+    508.6982250213623,
+    494.1706657409668,
+    592.9665565490723,
+    525.0391960144043,
+    997.9028701782227,
+    1006.1595439910889,
+    816.8745040893555,
+    599.9641418457031,
+    490.48423767089844,
+    464.56217765808105,
+    493.85571479797363,
+    471.83895111083984,
+    494.1434860229492,
+    497.04480171203613,
+    556.0524463653564,
+    499.7532367706299,
+    518.0764198303223,
+    514.0588283538818,
+    472.3811149597168,
+    524.005651473999,
+    487.5345230102539,
+    520.5795764923096,
+    465.3928279876709,
+    469.9270725250244,
+    514.7726535797119,
+    470.27587890625,
+    479.27117347717285,
+    496.7193603515625,
+    505.9223175048828,
+    473.45852851867676,
+    524.5366096496582,
+    454.3766975402832,
+    461.83180809020996,
+    519.0584659576416,
+    477.3368835449219,
+    518.7826156616211,
+    497.52306938171387,
+    505.8305263519287,
+    510.9694004058838,
+    479.4020652770996,
+    485.7923984527588,
+    456.10928535461426,
+    486.9658946990967,
+    454.09321784973145,
+    471.62938117980957,
+    475.9557247161865,
+    480.9114933013916,
+    483.8700294494629,
+    505.10478019714355,
+    525.261402130127,
+    498.78525733947754,
+    511.34729385375977,
+    495.9402084350586,
+    508.0909729003906,
+    508.8763236999512,
+    498.7637996673584,
+    451.60388946533203,
+    483.11924934387207,
+    498.9593029022217,
+    515.0260925292969,
+    498.1575012207031,
+    471.9998836517334,
+    491.23549461364746,
+    497.96485900878906,
+    482.8636646270752,
+    496.2766170501709,
+    510.1950168609619,
+    565.6847953796387,
+    480.4039001464844,
+    445.2497959136963,
+    491.8386936187744,
+    514.4674777984619,
+    531.3267707824707,
+    487.58506774902344,
+    482.8066825866699,
+    495.4996109008789,
+    470.2341556549072,
+    485.1877689361572,
+    499.753475189209,
+    513.9639377593994,
+    521.2624073028564,
+    592.7996635437012,
+    521.1803913116455,
+    472.6130962371826,
+    491.8830394744873,
+    623.5392093658447,
+    493.27898025512695,
+    442.38829612731934,
+    468.0178165435791,
+    488.7382984161377,
+    499.5157718658447,
+    619.1427707672119,
+    464.979887008667,
+    473.8314151763916,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "replica_states": [
+   [
+    1797020810.1180391,
+    4
+   ],
+   [
+    1797020810.3732216,
+    4
+   ],
+   [
+    1797020810.6289709,
+    4
+   ],
+   [
+    1797020810.8858366,
+    4
+   ],
+   [
+    1797020811.141235,
+    4
+   ],
+   [
+    1797020811.3953588,
+    4
+   ],
+   [
+    1797020811.6492908,
+    4
+   ],
+   [
+    1797020811.903066,
+    4
+   ],
+   [
+    1797020812.1571596,
+    4
+   ],
+   [
+    1797020812.411064,
+    4
+   ],
+   [
+    1797020812.6649528,
+    4
+   ],
+   [
+    1797020812.9187653,
+    4
+   ],
+   [
+    1797020813.1726112,
+    4
+   ],
+   [
+    1797020813.426428,
+    4
+   ],
+   [
+    1797020813.6803644,
+    4
+   ],
+   [
+    1797020813.9341726,
+    4
+   ],
+   [
+    1797020814.1879828,
+    4
+   ],
+   [
+    1797020814.441933,
+    4
+   ],
+   [
+    1797020814.6958342,
+    4
+   ],
+   [
+    1797020814.9496796,
+    4
+   ],
+   [
+    1797020815.2034822,
+    4
+   ],
+   [
+    1797020815.4573185,
+    4
+   ],
+   [
+    1797020815.7112129,
+    4
+   ],
+   [
+    1797020815.9649756,
+    4
+   ],
+   [
+    1797020816.2188742,
+    4
+   ],
+   [
+    1797020816.472812,
+    4
+   ],
+   [
+    1797020816.7266297,
+    4
+   ],
+   [
+    1797020816.9804974,
+    4
+   ],
+   [
+    1797020817.234344,
+    4
+   ],
+   [
+    1797020817.4883633,
+    4
+   ],
+   [
+    1797020817.7422194,
+    4
+   ],
+   [
+    1797020817.99666,
+    4
+   ],
+   [
+    1797020818.2504442,
+    4
+   ],
+   [
+    1797020818.5043838,
+    4
+   ],
+   [
+    1797020818.7582078,
+    4
+   ],
+   [
+    1797020819.012032,
+    4
+   ],
+   [
+    1797020819.2659116,
+    4
+   ],
+   [
+    1797020819.519783,
+    4
+   ],
+   [
+    1797020819.7736695,
+    4
+   ],
+   [
+    1797020820.0275843,
+    4
+   ],
+   [
+    1797020820.2814515,
+    4
+   ],
+   [
+    1797020820.536031,
+    4
+   ],
+   [
+    1797020820.7908158,
+    4
+   ],
+   [
+    1797020821.0463266,
+    4
+   ],
+   [
+    1797020821.3006828,
+    4
+   ],
+   [
+    1797020821.5563717,
+    4
+   ],
+   [
+    1797020821.812227,
+    4
+   ],
+   [
+    1797020822.0681362,
+    4
+   ],
+   [
+    1797020822.322821,
+    4
+   ],
+   [
+    1797020822.578962,
+    4
+   ],
+   [
+    1797020822.8345773,
+    4
+   ],
+   [
+    1797020823.0906367,
+    4
+   ],
+   [
+    1797020823.3460038,
+    4
+   ],
+   [
+    1797020823.6020424,
+    4
+   ],
+   [
+    1797020823.8566132,
+    4
+   ],
+   [
+    1797020824.1125672,
+    4
+   ],
+   [
+    1797020824.3670087,
+    4
+   ],
+   [
+    1797020824.6227942,
+    4
+   ],
+   [
+    1797020824.8778539,
+    4
+   ],
+   [
+    1797020825.133713,
+    4
+   ],
+   [
+    1797020825.3907716,
+    4
+   ],
+   [
+    1797020825.6461072,
+    4
+   ],
+   [
+    1797020825.902271,
+    4
+   ],
+   [
+    1797020826.158008,
+    4
+   ],
+   [
+    1797020826.41392,
+    4
+   ],
+   [
+    1797020826.6695092,
+    4
+   ],
+   [
+    1797020826.9255004,
+    4
+   ],
+   [
+    1797020827.180398,
+    4
+   ],
+   [
+    1797020827.4364977,
+    4
+   ],
+   [
+    1797020827.6910245,
+    4
+   ],
+   [
+    1797020827.9469497,
+    4
+   ],
+   [
+    1797020828.2014902,
+    4
+   ],
+   [
+    1797020828.457384,
+    4
+   ],
+   [
+    1797020828.7118309,
+    4
+   ],
+   [
+    1797020828.9676087,
+    4
+   ],
+   [
+    1797020829.2219672,
+    4
+   ],
+   [
+    1797020829.4779987,
+    4
+   ],
+   [
+    1797020829.7322967,
+    4
+   ],
+   [
+    1797020829.9881558,
+    4
+   ],
+   [
+    1797020830.2425032,
+    4
+   ],
+   [
+    1797020830.497856,
+    4
+   ],
+   [
+    1797020830.7522795,
+    4
+   ],
+   [
+    1797020831.008089,
+    4
+   ],
+   [
+    1797020831.2623582,
+    4
+   ],
+   [
+    1797020831.5183926,
+    4
+   ],
+   [
+    1797020831.7728834,
+    4
+   ],
+   [
+    1797020832.0287576,
+    4
+   ],
+   [
+    1797020832.2833323,
+    4
+   ],
+   [
+    1797020832.5393257,
+    4
+   ],
+   [
+    1797020832.7936127,
+    4
+   ],
+   [
+    1797020833.0492263,
+    4
+   ],
+   [
+    1797020833.303506,
+    4
+   ],
+   [
+    1797020833.5594552,
+    4
+   ],
+   [
+    1797020833.8137212,
+    4
+   ],
+   [
+    1797020834.06937,
+    4
+   ],
+   [
+    1797020834.323669,
+    4
+   ],
+   [
+    1797020834.5793917,
+    4
+   ],
+   [
+    1797020834.8337376,
+    4
+   ],
+   [
+    1797020835.0896618,
+    4
+   ],
+   [
+    1797020835.3441277,
+    4
+   ],
+   [
+    1797020835.5999064,
+    4
+   ],
+   [
+    1797020835.854296,
+    4
+   ],
+   [
+    1797020836.110044,
+    4
+   ],
+   [
+    1797020836.3645005,
+    4
+   ],
+   [
+    1797020836.6201894,
+    4
+   ],
+   [
+    1797020836.8745048,
+    4
+   ],
+   [
+    1797020837.1304178,
+    4
+   ],
+   [
+    1797020837.3850362,
+    4
+   ],
+   [
+    1797020837.6406832,
+    4
+   ],
+   [
+    1797020837.895956,
+    4
+   ],
+   [
+    1797020838.1507285,
+    4
+   ],
+   [
+    1797020838.4064536,
+    4
+   ],
+   [
+    1797020838.6616492,
+    4
+   ],
+   [
+    1797020838.9193766,
+    4
+   ],
+   [
+    1797020839.1745734,
+    4
+   ],
+   [
+    1797020839.4309142,
+    4
+   ],
+   [
+    1797020839.6860023,
+    4
+   ],
+   [
+    1797020839.942998,
+    4
+   ],
+   [
+    1797020840.197507,
+    4
+   ],
+   [
+    1797020840.4534712,
+    4
+   ],
+   [
+    1797020840.708068,
+    4
+   ],
+   [
+    1797020840.9641223,
+    4
+   ],
+   [
+    1797020841.2185898,
+    4
+   ],
+   [
+    1797020841.4746828,
+    4
+   ],
+   [
+    1797020841.7290592,
+    4
+   ],
+   [
+    1797020841.9848878,
+    4
+   ],
+   [
+    1797020842.239143,
+    4
+   ],
+   [
+    1797020842.4951115,
+    4
+   ],
+   [
+    1797020842.7496057,
+    4
+   ],
+   [
+    1797020843.0052857,
+    4
+   ],
+   [
+    1797020843.2596626,
+    4
+   ],
+   [
+    1797020843.5152712,
+    4
+   ],
+   [
+    1797020843.7699192,
+    4
+   ],
+   [
+    1797020844.0256653,
+    4
+   ],
+   [
+    1797020844.2800105,
+    4
+   ],
+   [
+    1797020844.5359871,
+    4
+   ],
+   [
+    1797020844.7905033,
+    4
+   ],
+   [
+    1797020845.0464149,
+    4
+   ],
+   [
+    1797020845.3007514,
+    4
+   ],
+   [
+    1797020845.5564966,
+    4
+   ],
+   [
+    1797020845.810805,
+    4
+   ],
+   [
+    1797020846.066466,
+    4
+   ],
+   [
+    1797020846.320862,
+    4
+   ],
+   [
+    1797020846.5766532,
+    4
+   ],
+   [
+    1797020846.8311255,
+    4
+   ],
+   [
+    1797020847.0869493,
+    4
+   ],
+   [
+    1797020847.3414063,
+    4
+   ],
+   [
+    1797020847.597057,
+    4
+   ],
+   [
+    1797020847.8514717,
+    4
+   ],
+   [
+    1797020848.107404,
+    4
+   ],
+   [
+    1797020848.3621166,
+    4
+   ],
+   [
+    1797020848.6181433,
+    4
+   ],
+   [
+    1797020848.8730764,
+    4
+   ],
+   [
+    1797020849.1289806,
+    4
+   ],
+   [
+    1797020849.383434,
+    4
+   ],
+   [
+    1797020849.6387503,
+    4
+   ],
+   [
+    1797020849.8946996,
+    4
+   ],
+   [
+    1797020850.1496637,
+    4
+   ],
+   [
+    1797020850.4069483,
+    4
+   ],
+   [
+    1797020850.6626763,
+    4
+   ],
+   [
+    1797020850.9184368,
+    3
+   ],
+   [
+    1797020851.1747591,
+    3
+   ],
+   [
+    1797020851.4310853,
+    3
+   ],
+   [
+    1797020851.686444,
+    3
+   ],
+   [
+    1797020851.9430764,
+    3
+   ],
+   [
+    1797020852.1978793,
+    3
+   ],
+   [
+    1797020852.453987,
+    3
+   ],
+   [
+    1797020852.7089782,
+    3
+   ],
+   [
+    1797020852.96507,
+    3
+   ],
+   [
+    1797020853.2201796,
+    3
+   ],
+   [
+    1797020853.4763517,
+    3
+   ],
+   [
+    1797020853.7312863,
+    3
+   ],
+   [
+    1797020853.9874527,
+    3
+   ],
+   [
+    1797020854.2425058,
+    3
+   ],
+   [
+    1797020854.4986136,
+    3
+   ],
+   [
+    1797020854.753674,
+    3
+   ],
+   [
+    1797020855.0098157,
+    3
+   ],
+   [
+    1797020855.2656877,
+    3
+   ],
+   [
+    1797020855.5218475,
+    3
+   ],
+   [
+    1797020855.7768023,
+    3
+   ],
+   [
+    1797020856.032959,
+    3
+   ],
+   [
+    1797020856.2876794,
+    3
+   ],
+   [
+    1797020856.5437396,
+    3
+   ],
+   [
+    1797020856.7983165,
+    3
+   ],
+   [
+    1797020857.0544114,
+    3
+   ],
+   [
+    1797020857.3092706,
+    3
+   ],
+   [
+    1797020857.5654898,
+    3
+   ],
+   [
+    1797020857.8202815,
+    3
+   ],
+   [
+    1797020858.0765004,
+    3
+   ],
+   [
+    1797020858.3313093,
+    3
+   ],
+   [
+    1797020858.5874984,
+    3
+   ],
+   [
+    1797020858.8421905,
+    3
+   ],
+   [
+    1797020859.0982664,
+    3
+   ],
+   [
+    1797020859.3529062,
+    3
+   ],
+   [
+    1797020859.608962,
+    3
+   ],
+   [
+    1797020859.863619,
+    3
+   ],
+   [
+    1797020860.1197388,
+    3
+   ],
+   [
+    1797020860.3756492,
+    3
+   ],
+   [
+    1797020860.6313572,
+    3
+   ],
+   [
+    1797020860.8870625,
+    3
+   ],
+   [
+    1797020861.143099,
+    3
+   ],
+   [
+    1797020861.4013054,
+    3
+   ],
+   [
+    1797020861.657376,
+    3
+   ],
+   [
+    1797020861.915924,
+    3
+   ],
+   [
+    1797020862.171361,
+    3
+   ],
+   [
+    1797020862.429778,
+    3
+   ],
+   [
+    1797020862.6854656,
+    3
+   ],
+   [
+    1797020862.9417694,
+    3
+   ],
+   [
+    1797020863.1975052,
+    3
+   ],
+   [
+    1797020863.4538357,
+    3
+   ],
+   [
+    1797020863.7088475,
+    3
+   ],
+   [
+    1797020863.965072,
+    3
+   ],
+   [
+    1797020864.2197986,
+    3
+   ],
+   [
+    1797020864.4759188,
+    3
+   ],
+   [
+    1797020864.7307985,
+    3
+   ],
+   [
+    1797020864.986804,
+    3
+   ],
+   [
+    1797020865.2415059,
+    3
+   ],
+   [
+    1797020865.4973195,
+    3
+   ],
+   [
+    1797020865.751932,
+    3
+   ],
+   [
+    1797020866.0076756,
+    3
+   ],
+   [
+    1797020866.262175,
+    3
+   ],
+   [
+    1797020866.5179942,
+    3
+   ],
+   [
+    1797020866.7726254,
+    3
+   ],
+   [
+    1797020867.0284595,
+    3
+   ],
+   [
+    1797020867.2831664,
+    3
+   ],
+   [
+    1797020867.5391376,
+    3
+   ],
+   [
+    1797020867.7941496,
+    3
+   ],
+   [
+    1797020868.0502107,
+    3
+   ],
+   [
+    1797020868.305122,
+    3
+   ],
+   [
+    1797020868.5618742,
+    3
+   ],
+   [
+    1797020868.816693,
+    3
+   ],
+   [
+    1797020869.0731227,
+    3
+   ],
+   [
+    1797020869.3286307,
+    3
+   ],
+   [
+    1797020869.585167,
+    3
+   ],
+   [
+    1797020869.8405716,
+    3
+   ],
+   [
+    1797020870.0968802,
+    3
+   ],
+   [
+    1797020870.3523896,
+    3
+   ],
+   [
+    1797020870.6090727,
+    3
+   ],
+   [
+    1797020870.863715,
+    3
+   ],
+   [
+    1797020871.1194422,
+    3
+   ],
+   [
+    1797020871.3743083,
+    3
+   ],
+   [
+    1797020871.630157,
+    3
+   ],
+   [
+    1797020871.8854861,
+    3
+   ],
+   [
+    1797020872.1412764,
+    3
+   ],
+   [
+    1797020872.3981605,
+    3
+   ],
+   [
+    1797020872.653811,
+    3
+   ],
+   [
+    1797020872.9108562,
+    3
+   ],
+   [
+    1797020873.1666868,
+    3
+   ],
+   [
+    1797020873.4240212,
+    3
+   ],
+   [
+    1797020873.6797369,
+    3
+   ],
+   [
+    1797020873.9357173,
+    3
+   ],
+   [
+    1797020874.1908383,
+    3
+   ],
+   [
+    1797020874.4468515,
+    3
+   ],
+   [
+    1797020874.701916,
+    3
+   ],
+   [
+    1797020874.9579523,
+    3
+   ],
+   [
+    1797020875.2129335,
+    3
+   ],
+   [
+    1797020875.4698296,
+    3
+   ],
+   [
+    1797020875.7253098,
+    3
+   ],
+   [
+    1797020875.9819326,
+    3
+   ],
+   [
+    1797020876.237431,
+    3
+   ],
+   [
+    1797020876.4933388,
+    3
+   ],
+   [
+    1797020876.7482905,
+    3
+   ],
+   [
+    1797020877.0042858,
+    3
+   ],
+   [
+    1797020877.2594419,
+    3
+   ],
+   [
+    1797020877.5154276,
+    3
+   ],
+   [
+    1797020877.7703426,
+    3
+   ],
+   [
+    1797020878.0261827,
+    3
+   ],
+   [
+    1797020878.2812006,
+    3
+   ],
+   [
+    1797020878.5377038,
+    3
+   ],
+   [
+    1797020878.792906,
+    3
+   ],
+   [
+    1797020879.049104,
+    3
+   ],
+   [
+    1797020879.304432,
+    3
+   ],
+   [
+    1797020879.560477,
+    3
+   ],
+   [
+    1797020879.8153539,
+    3
+   ],
+   [
+    1797020880.0716074,
+    4
+   ],
+   [
+    1797020880.3267846,
+    4
+   ],
+   [
+    1797020880.5829573,
+    4
+   ],
+   [
+    1797020880.8378127,
+    4
+   ],
+   [
+    1797020881.093844,
+    4
+   ],
+   [
+    1797020881.349345,
+    4
+   ],
+   [
+    1797020881.605426,
+    4
+   ],
+   [
+    1797020881.8620117,
+    4
+   ],
+   [
+    1797020882.1180315,
+    4
+   ],
+   [
+    1797020882.3736444,
+    4
+   ],
+   [
+    1797020882.6297555,
+    4
+   ],
+   [
+    1797020882.8853092,
+    4
+   ],
+   [
+    1797020883.1414428,
+    4
+   ],
+   [
+    1797020883.397394,
+    4
+   ],
+   [
+    1797020883.652687,
+    4
+   ],
+   [
+    1797020883.908581,
+    4
+   ],
+   [
+    1797020884.1637135,
+    4
+   ],
+   [
+    1797020884.4196572,
+    4
+   ],
+   [
+    1797020884.674658,
+    4
+   ],
+   [
+    1797020884.9305637,
+    4
+   ],
+   [
+    1797020885.185673,
+    4
+   ],
+   [
+    1797020885.4412057,
+    4
+   ],
+   [
+    1797020885.69606,
+    4
+   ],
+   [
+    1797020885.9521406,
+    4
+   ],
+   [
+    1797020886.207963,
+    4
+   ],
+   [
+    1797020886.4642158,
+    4
+   ],
+   [
+    1797020886.7190042,
+    4
+   ],
+   [
+    1797020886.9748936,
+    4
+   ],
+   [
+    1797020887.2295048,
+    4
+   ],
+   [
+    1797020887.4854574,
+    4
+   ],
+   [
+    1797020887.7402005,
+    4
+   ],
+   [
+    1797020887.9961164,
+    4
+   ],
+   [
+    1797020888.25074,
+    4
+   ],
+   [
+    1797020888.5066142,
+    4
+   ],
+   [
+    1797020888.761221,
+    4
+   ],
+   [
+    1797020889.0172756,
+    4
+   ],
+   [
+    1797020889.2718964,
+    4
+   ],
+   [
+    1797020889.5279384,
+    4
+   ],
+   [
+    1797020889.7827895,
+    4
+   ],
+   [
+    1797020890.0385907,
+    4
+   ],
+   [
+    1797020890.2932286,
+    4
+   ],
+   [
+    1797020890.5492735,
+    4
+   ],
+   [
+    1797020890.8041966,
+    4
+   ],
+   [
+    1797020891.0600798,
+    4
+   ],
+   [
+    1797020891.3148286,
+    4
+   ],
+   [
+    1797020891.5707147,
+    4
+   ],
+   [
+    1797020891.825278,
+    4
+   ],
+   [
+    1797020892.0807943,
+    4
+   ],
+   [
+    1797020892.335252,
+    4
+   ],
+   [
+    1797020892.591376,
+    4
+   ],
+   [
+    1797020892.8464077,
+    4
+   ],
+   [
+    1797020893.1025023,
+    4
+   ],
+   [
+    1797020893.3576026,
+    4
+   ],
+   [
+    1797020893.6140072,
+    4
+   ],
+   [
+    1797020893.868669,
+    4
+   ],
+   [
+    1797020894.1246367,
+    4
+   ],
+   [
+    1797020894.379606,
+    4
+   ],
+   [
+    1797020894.6354291,
+    4
+   ],
+   [
+    1797020894.8917522,
+    4
+   ],
+   [
+    1797020895.1482477,
+    4
+   ],
+   [
+    1797020895.4043431,
+    4
+   ],
+   [
+    1797020895.6601725,
+    4
+   ],
+   [
+    1797020895.9163945,
+    4
+   ],
+   [
+    1797020896.1717215,
+    4
+   ],
+   [
+    1797020896.4281676,
+    4
+   ],
+   [
+    1797020896.6836355,
+    4
+   ],
+   [
+    1797020896.9400065,
+    4
+   ],
+   [
+    1797020897.1954737,
+    4
+   ],
+   [
+    1797020897.452321,
+    4
+   ],
+   [
+    1797020897.707365,
+    4
+   ],
+   [
+    1797020897.9641378,
+    4
+   ],
+   [
+    1797020898.2188215,
+    4
+   ],
+   [
+    1797020898.4745984,
+    4
+   ],
+   [
+    1797020898.729274,
+    4
+   ],
+   [
+    1797020898.9852538,
+    4
+   ],
+   [
+    1797020899.2400022,
+    4
+   ],
+   [
+    1797020899.495948,
+    4
+   ],
+   [
+    1797020899.750735,
+    4
+   ],
+   [
+    1797020900.00683,
+    4
+   ],
+   [
+    1797020900.2618368,
+    4
+   ],
+   [
+    1797020900.5177968,
+    4
+   ],
+   [
+    1797020900.7724838,
+    4
+   ],
+   [
+    1797020901.0292678,
+    4
+   ],
+   [
+    1797020901.2848017,
+    4
+   ],
+   [
+    1797020901.5415685,
+    4
+   ],
+   [
+    1797020901.7963476,
+    4
+   ],
+   [
+    1797020902.0531912,
+    4
+   ],
+   [
+    1797020902.3086178,
+    4
+   ],
+   [
+    1797020902.565393,
+    4
+   ],
+   [
+    1797020902.8208272,
+    4
+   ],
+   [
+    1797020903.0768924,
+    4
+   ],
+   [
+    1797020903.3317516,
+    4
+   ],
+   [
+    1797020903.5885012,
+    4
+   ],
+   [
+    1797020903.8432546,
+    4
+   ],
+   [
+    1797020904.0992746,
+    4
+   ],
+   [
+    1797020904.354044,
+    4
+   ],
+   [
+    1797020904.6101153,
+    4
+   ],
+   [
+    1797020904.864707,
+    4
+   ],
+   [
+    1797020905.120628,
+    4
+   ],
+   [
+    1797020905.3754857,
+    4
+   ],
+   [
+    1797020905.632331,
+    4
+   ],
+   [
+    1797020905.8882437,
+    4
+   ],
+   [
+    1797020906.1450148,
+    4
+   ],
+   [
+    1797020906.4010448,
+    4
+   ],
+   [
+    1797020906.6568654,
+    4
+   ],
+   [
+    1797020906.9130664,
+    4
+   ],
+   [
+    1797020907.168856,
+    4
+   ],
+   [
+    1797020907.4254785,
+    4
+   ],
+   [
+    1797020907.6815777,
+    4
+   ],
+   [
+    1797020907.9378166,
+    4
+   ],
+   [
+    1797020908.1932616,
+    4
+   ],
+   [
+    1797020908.4494228,
+    4
+   ],
+   [
+    1797020908.7047675,
+    4
+   ],
+   [
+    1797020908.961059,
+    4
+   ],
+   [
+    1797020909.2157342,
+    4
+   ],
+   [
+    1797020909.4716914,
+    4
+   ],
+   [
+    1797020909.7260928,
+    4
+   ],
+   [
+    1797020909.982173,
+    4
+   ],
+   [
+    1797020910.2372081,
+    4
+   ],
+   [
+    1797020910.4934852,
+    4
+   ],
+   [
+    1797020910.747984,
+    4
+   ],
+   [
+    1797020911.004321,
+    4
+   ],
+   [
+    1797020911.2590215,
+    4
+   ],
+   [
+    1797020911.5152879,
+    4
+   ],
+   [
+    1797020911.7697701,
+    4
+   ],
+   [
+    1797020912.0252564,
+    4
+   ],
+   [
+    1797020912.2796574,
+    4
+   ],
+   [
+    1797020912.5358477,
+    4
+   ],
+   [
+    1797020912.790258,
+    4
+   ],
+   [
+    1797020913.0460598,
+    4
+   ],
+   [
+    1797020913.3003538,
+    4
+   ],
+   [
+    1797020913.5560865,
+    4
+   ],
+   [
+    1797020913.8104303,
+    4
+   ],
+   [
+    1797020914.0661938,
+    4
+   ],
+   [
+    1797020914.3205986,
+    4
+   ],
+   [
+    1797020914.5763931,
+    4
+   ],
+   [
+    1797020914.8306296,
+    4
+   ],
+   [
+    1797020915.0863984,
+    4
+   ],
+   [
+    1797020915.340822,
+    4
+   ],
+   [
+    1797020915.5964994,
+    4
+   ],
+   [
+    1797020915.8512695,
+    4
+   ],
+   [
+    1797020916.1071942,
+    4
+   ],
+   [
+    1797020916.3617272,
+    4
+   ],
+   [
+    1797020916.617498,
+    4
+   ],
+   [
+    1797020916.871922,
+    4
+   ],
+   [
+    1797020917.1276784,
+    4
+   ],
+   [
+    1797020917.3832455,
+    4
+   ],
+   [
+    1797020917.639018,
+    4
+   ],
+   [
+    1797020917.8958316,
+    4
+   ],
+   [
+    1797020918.1514568,
+    4
+   ],
+   [
+    1797020918.4080946,
+    4
+   ],
+   [
+    1797020918.663404,
+    4
+   ],
+   [
+    1797020918.9200745,
+    4
+   ],
+   [
+    1797020919.1750622,
+    4
+   ],
+   [
+    1797020919.4308674,
+    4
+   ],
+   [
+    1797020919.685509,
+    4
+   ],
+   [
+    1797020919.941123,
+    4
+   ],
+   [
+    1797020920.1958385,
+    4
+   ],
+   [
+    1797020920.451684,
+    4
+   ],
+   [
+    1797020920.7064168,
+    4
+   ],
+   [
+    1797020920.962398,
+    4
+   ],
+   [
+    1797020921.2170644,
+    4
+   ],
+   [
+    1797020921.4728856,
+    4
+   ],
+   [
+    1797020921.7275045,
+    4
+   ],
+   [
+    1797020921.9833217,
+    4
+   ],
+   [
+    1797020922.2378433,
+    4
+   ],
+   [
+    1797020922.4935005,
+    4
+   ],
+   [
+    1797020922.74792,
+    4
+   ],
+   [
+    1797020923.0036483,
+    4
+   ],
+   [
+    1797020923.258163,
+    4
+   ],
+   [
+    1797020923.5138803,
+    4
+   ],
+   [
+    1797020923.7726994,
+    4
+   ],
+   [
+    1797020924.0284507,
+    4
+   ],
+   [
+    1797020924.283034,
+    4
+   ],
+   [
+    1797020924.538763,
+    4
+   ],
+   [
+    1797020924.7933607,
+    4
+   ],
+   [
+    1797020925.049152,
+    4
+   ],
+   [
+    1797020925.3037283,
+    4
+   ],
+   [
+    1797020925.5591562,
+    4
+   ],
+   [
+    1797020925.813504,
+    4
+   ],
+   [
+    1797020926.069153,
+    4
+   ],
+   [
+    1797020926.323748,
+    4
+   ],
+   [
+    1797020926.5795,
+    4
+   ],
+   [
+    1797020926.8341358,
+    4
+   ],
+   [
+    1797020927.089814,
+    4
+   ],
+   [
+    1797020927.3444102,
+    4
+   ],
+   [
+    1797020927.6001997,
+    4
+   ],
+   [
+    1797020927.8547537,
+    4
+   ],
+   [
+    1797020928.110008,
+    4
+   ],
+   [
+    1797020928.364408,
+    4
+   ],
+   [
+    1797020928.6200867,
+    4
+   ],
+   [
+    1797020928.8745816,
+    4
+   ],
+   [
+    1797020929.1295,
+    4
+   ],
+   [
+    1797020929.3839953,
+    4
+   ],
+   [
+    1797020929.6397173,
+    4
+   ],
+   [
+    1797020929.8954048,
+    4
+   ],
+   [
+    1797020930.1504364,
+    4
+   ],
+   [
+    1797020930.4064229,
+    4
+   ],
+   [
+    1797020930.6617286,
+    4
+   ],
+   [
+    1797020930.9177582,
+    4
+   ],
+   [
+    1797020931.173024,
+    4
+   ],
+   [
+    1797020931.4293041,
+    4
+   ],
+   [
+    1797020931.6846137,
+    4
+   ],
+   [
+    1797020931.9407535,
+    4
+   ],
+   [
+    1797020932.1955044,
+    4
+   ],
+   [
+    1797020932.4520204,
+    4
+   ],
+   [
+    1797020932.706711,
+    4
+   ],
+   [
+    1797020932.9629831,
+    4
+   ],
+   [
+    1797020933.2175856,
+    4
+   ],
+   [
+    1797020933.4732149,
+    4
+   ],
+   [
+    1797020933.7277415,
+    4
+   ],
+   [
+    1797020933.9833682,
+    4
+   ],
+   [
+    1797020934.238047,
+    4
+   ],
+   [
+    1797020934.4937189,
+    4
+   ],
+   [
+    1797020934.748336,
+    4
+   ],
+   [
+    1797020935.0038843,
+    4
+   ],
+   [
+    1797020935.258317,
+    4
+   ],
+   [
+    1797020935.5138125,
+    4
+   ],
+   [
+    1797020935.7682545,
+    4
+   ],
+   [
+    1797020936.0238292,
+    4
+   ],
+   [
+    1797020936.2783217,
+    4
+   ],
+   [
+    1797020936.5338724,
+    4
+   ],
+   [
+    1797020936.7884018,
+    4
+   ],
+   [
+    1797020937.043989,
+    4
+   ],
+   [
+    1797020937.298506,
+    4
+   ],
+   [
+    1797020937.5541153,
+    4
+   ],
+   [
+    1797020937.8087115,
+    4
+   ],
+   [
+    1797020938.0642455,
+    4
+   ],
+   [
+    1797020938.3187144,
+    4
+   ],
+   [
+    1797020938.5739386,
+    4
+   ],
+   [
+    1797020938.8283596,
+    4
+   ],
+   [
+    1797020939.0837958,
+    4
+   ],
+   [
+    1797020939.3382125,
+    4
+   ],
+   [
+    1797020939.593715,
+    4
+   ],
+   [
+    1797020939.848212,
+    4
+   ],
+   [
+    1797020940.103391,
+    4
+   ],
+   [
+    1797020940.3577878,
+    4
+   ],
+   [
+    1797020940.612876,
+    4
+   ],
+   [
+    1797020940.869145,
+    4
+   ],
+   [
+    1797020941.1244986,
+    4
+   ],
+   [
+    1797020941.3790693,
+    4
+   ],
+   [
+    1797020941.6341412,
+    4
+   ],
+   [
+    1797020941.888956,
+    4
+   ],
+   [
+    1797020942.143903,
+    4
+   ],
+   [
+    1797020942.3987174,
+    4
+   ],
+   [
+    1797020942.6538384,
+    4
+   ],
+   [
+    1797020942.909012,
+    4
+   ],
+   [
+    1797020943.1636486,
+    4
+   ],
+   [
+    1797020943.418815,
+    4
+   ],
+   [
+    1797020943.6739244,
+    4
+   ],
+   [
+    1797020943.9290633,
+    4
+   ],
+   [
+    1797020944.184076,
+    4
+   ],
+   [
+    1797020944.439922,
+    4
+   ],
+   [
+    1797020944.6953785,
+    4
+   ],
+   [
+    1797020944.95133,
+    4
+   ],
+   [
+    1797020945.2058804,
+    4
+   ],
+   [
+    1797020945.4617548,
+    4
+   ],
+   [
+    1797020945.716597,
+    4
+   ],
+   [
+    1797020945.972575,
+    4
+   ],
+   [
+    1797020946.227194,
+    4
+   ],
+   [
+    1797020946.48312,
+    4
+   ],
+   [
+    1797020946.7378209,
+    4
+   ],
+   [
+    1797020946.993756,
+    4
+   ],
+   [
+    1797020947.2482529,
+    4
+   ],
+   [
+    1797020947.5041533,
+    4
+   ],
+   [
+    1797020947.7587821,
+    4
+   ],
+   [
+    1797020948.0144987,
+    4
+   ],
+   [
+    1797020948.2690637,
+    4
+   ],
+   [
+    1797020948.52476,
+    4
+   ],
+   [
+    1797020948.7793543,
+    4
+   ],
+   [
+    1797020949.035247,
+    4
+   ],
+   [
+    1797020949.289827,
+    4
+   ],
+   [
+    1797020949.545729,
+    4
+   ],
+   [
+    1797020949.8004408,
+    4
+   ],
+   [
+    1797020950.056914,
+    4
+   ],
+   [
+    1797020950.3115041,
+    4
+   ],
+   [
+    1797020950.5680957,
+    4
+   ],
+   [
+    1797020950.822503,
+    4
+   ],
+   [
+    1797020951.0790133,
+    4
+   ],
+   [
+    1797020951.333636,
+    4
+   ],
+   [
+    1797020951.5901904,
+    4
+   ],
+   [
+    1797020951.844792,
+    4
+   ],
+   [
+    1797020952.101366,
+    4
+   ],
+   [
+    1797020952.3559127,
+    4
+   ],
+   [
+    1797020952.612423,
+    4
+   ],
+   [
+    1797020952.8670182,
+    4
+   ],
+   [
+    1797020953.1235013,
+    4
+   ],
+   [
+    1797020953.3783813,
+    4
+   ],
+   [
+    1797020953.634579,
+    4
+   ],
+   [
+    1797020953.8898118,
+    4
+   ],
+   [
+    1797020954.1461408,
+    4
+   ],
+   [
+    1797020954.4034338,
+    4
+   ],
+   [
+    1797020954.6586952,
+    4
+   ],
+   [
+    1797020954.9146073,
+    4
+   ],
+   [
+    1797020955.1698177,
+    4
+   ],
+   [
+    1797020955.425774,
+    4
+   ],
+   [
+    1797020955.6830564,
+    4
+   ],
+   [
+    1797020955.9391284,
+    4
+   ],
+   [
+    1797020956.1944096,
+    4
+   ],
+   [
+    1797020956.45026,
+    4
+   ],
+   [
+    1797020956.705158,
+    4
+   ],
+   [
+    1797020956.9611025,
+    4
+   ],
+   [
+    1797020957.2158935,
+    4
+   ],
+   [
+    1797020957.4718173,
+    4
+   ],
+   [
+    1797020957.726895,
+    4
+   ],
+   [
+    1797020957.9827974,
+    4
+   ],
+   [
+    1797020958.237846,
+    4
+   ],
+   [
+    1797020958.4937558,
+    4
+   ],
+   [
+    1797020958.748354,
+    4
+   ],
+   [
+    1797020959.0043032,
+    4
+   ],
+   [
+    1797020959.258843,
+    4
+   ],
+   [
+    1797020959.5147529,
+    4
+   ],
+   [
+    1797020959.7695878,
+    4
+   ],
+   [
+    1797020960.0254204,
+    4
+   ],
+   [
+    1797020960.2799935,
+    4
+   ],
+   [
+    1797020960.5358047,
+    4
+   ],
+   [
+    1797020960.7904215,
+    4
+   ],
+   [
+    1797020961.0464153,
+    4
+   ],
+   [
+    1797020961.3011973,
+    4
+   ],
+   [
+    1797020961.5571566,
+    4
+   ],
+   [
+    1797020961.811661,
+    4
+   ],
+   [
+    1797020962.0673983,
+    4
+   ],
+   [
+    1797020962.3221438,
+    4
+   ],
+   [
+    1797020962.5779808,
+    4
+   ],
+   [
+    1797020962.832485,
+    4
+   ],
+   [
+    1797020963.0882447,
+    4
+   ],
+   [
+    1797020963.34276,
+    4
+   ],
+   [
+    1797020963.5984795,
+    4
+   ],
+   [
+    1797020963.8529296,
+    4
+   ],
+   [
+    1797020964.1096957,
+    4
+   ],
+   [
+    1797020964.3643415,
+    4
+   ],
+   [
+    1797020964.6209967,
+    4
+   ],
+   [
+    1797020964.8755045,
+    4
+   ],
+   [
+    1797020965.1321933,
+    4
+   ],
+   [
+    1797020965.3873062,
+    4
+   ],
+   [
+    1797020965.6437624,
+    4
+   ],
+   [
+    1797020965.8997865,
+    4
+   ],
+   [
+    1797020966.1561644,
+    4
+   ],
+   [
+    1797020966.4124403,
+    4
+   ],
+   [
+    1797020966.668792,
+    4
+   ],
+   [
+    1797020966.9249146,
+    4
+   ],
+   [
+    1797020967.1795902,
+    4
+   ],
+   [
+    1797020967.436012,
+    4
+   ],
+   [
+    1797020967.6926997,
+    4
+   ],
+   [
+    1797020967.9488406,
+    4
+   ],
+   [
+    1797020968.2046416,
+    4
+   ],
+   [
+    1797020968.4607224,
+    4
+   ],
+   [
+    1797020968.7164478,
+    4
+   ],
+   [
+    1797020968.9724662,
+    4
+   ],
+   [
+    1797020969.2279732,
+    4
+   ],
+   [
+    1797020969.4838896,
+    4
+   ],
+   [
+    1797020969.7384005,
+    4
+   ],
+   [
+    1797020969.9943056,
+    4
+   ]
+  ],
+  "window": [
+   1797020810.1184063,
+   1797020970.261664
+  ],
+  "gpu": {
+   "nvidia_smi": {
+    "0": {
+     "samples": 318,
+     "util_mean": 69.95283018867924,
+     "util_max": 100.0,
+     "mem_used_mib_max": 136241.0,
+     "mem_total_mib": 143771.0,
+     "mem_frac_max": 0.9476250426024719,
+     "power_mean_w": 253.36106918238997
+    },
+    "1": {
+     "samples": 318,
+     "util_mean": 54.9874213836478,
+     "util_max": 100.0,
+     "mem_used_mib_max": 136409.0,
+     "mem_total_mib": 143771.0,
+     "mem_frac_max": 0.948793567548393,
+     "power_mean_w": 220.48603773584904
+    },
+    "2": {
+     "samples": 318,
+     "util_mean": 72.41823899371069,
+     "util_max": 100.0,
+     "mem_used_mib_max": 136623.0,
+     "mem_total_mib": 143771.0,
+     "mem_frac_max": 0.950282045753316,
+     "power_mean_w": 257.2773270440252
+    },
+    "3": {
+     "samples": 318,
+     "util_mean": 71.75157232704403,
+     "util_max": 100.0,
+     "mem_used_mib_max": 136327.0,
+     "mem_total_mib": 143771.0,
+     "mem_frac_max": 0.9482232160866935,
+     "power_mean_w": 261.33267295597483
+    }
+   },
+   "vllm": {
+    "ray_vllm_num_requests_running": {
+     "max_replica": 21.0,
+     "max_sum": 21.0,
+     "scrapes": 74
+    },
+    "ray_vllm_kv_cache_usage_perc": {
+     "max_replica": 0.01486361409048842,
+     "max_sum": 0.01486361409048842,
+     "scrapes": 74
+    },
+    "ray_vllm_num_requests_waiting_by_reason": {
+     "max_replica": 0.0,
+     "max_sum": 0.0,
+     "scrapes": 74
+    },
+    "ray_vllm_num_requests_waiting": {
+     "max_replica": 0.0,
+     "max_sum": 0.0,
+     "scrapes": 74
+    }
+   }
+  }
+ },
+ "netem": {
+  "local_size": [
+   320,
+   180
+  ],
+  "remote_replicas": 3,
+  "rows": [
+   {
+    "rtt_ms": 0,
+    "jitter_ms": 0.0,
+    "streams": 16,
+    "remote": {
+     "clips_due": 1440,
+     "requests": 1427,
+     "status_counts": {
+      "ok": 1427
+     },
+     "dropped_client": 13,
+     "answered": 1427,
+     "answered_share": 0.9909722222222223,
+     "answers_per_s": 31.711111111111112,
+     "latency_ms": {
+      "count": 1427,
+      "mean_ms": 377.63778764047066,
+      "p50_ms": 366.04762077331543,
+      "p95_ms": 449.0368366241455,
+      "p99_ms": 960.954418182373,
+      "max_ms": 1293.196439743042
+     },
+     "server_ms": {
+      "count": 1427,
+      "mean_ms": 354.4127165895287,
+      "p50_ms": 346.0350036621094,
+      "p95_ms": 421.7193841934204,
+      "p99_ms": 801.0338163375854,
+      "max_ms": 986.2780570983887
+     }
+    },
+    "local": {
+     "clips_due": 1440,
+     "requests": 1433,
+     "status_counts": {
+      "ok": 1433
+     },
+     "dropped_client": 7,
+     "answered": 1433,
+     "answered_share": 0.9951388888888889,
+     "answers_per_s": 31.844444444444445,
+     "latency_ms": {
+      "count": 1433,
+      "mean_ms": 421.96506315898165,
+      "p50_ms": 395.5056667327881,
+      "p95_ms": 469.04139518737793,
+      "p99_ms": 949.210300445557,
+      "max_ms": 1081.8121433258057
+     },
+     "server_ms": {
+      "count": 1433,
+      "mean_ms": 391.7122724084528,
+      "p50_ms": 375.92601776123047,
+      "p95_ms": 429.22210693359375,
+      "p99_ms": 719.6959495544476,
+      "max_ms": 1052.1059036254883
+     }
+    },
+    "age_remote_only": {
+     "ticks": 1376,
+     "with_decision": 1376,
+     "age_ms": {
+      "count": 1376,
+      "mean_ms": 503.6337209302326,
+      "p50_ms": 500.0,
+      "p95_ms": 500.0,
+      "p99_ms": 500.0,
+      "max_ms": 1500.0
+     },
+     "over_deadline": {
+      "k": 6,
+      "n": 1376,
+      "rate": 0.00436046511627907,
+      "ci95": [
+       0.0019999262648641015,
+       0.009480710673116663
+      ]
+     },
+     "local_share": 0.0
+    },
+    "age_with_fallback": {
+     "ticks": 1376,
+     "with_decision": 1376,
+     "age_ms": {
+      "count": 1376,
+      "mean_ms": 502.18023255813955,
+      "p50_ms": 500.0,
+      "p95_ms": 500.0,
+      "p99_ms": 500.0,
+      "max_ms": 1000.0
+     },
+     "over_deadline": {
+      "k": 6,
+      "n": 1376,
+      "rate": 0.00436046511627907,
+      "ci95": [
+       0.0019999262648641015,
+       0.009480710673116663
+      ]
+     },
+     "local_share": 0.0029069767441860465
+    },
+    "window": [
+     1797021039.6119394,
+     1797021094.6666298
+    ],
+    "gpu": {
+     "nvidia_smi": {
+      "0": {
+       "samples": 110,
+       "util_mean": 37.40909090909091,
+       "util_max": 100.0,
+       "mem_used_mib_max": 135917.0,
+       "mem_total_mib": 143771.0,
+       "mem_frac_max": 0.9453714587781958,
+       "power_mean_w": 203.80263636363637
+      },
+      "1": {
+       "samples": 110,
+       "util_mean": 43.763636363636365,
+       "util_max": 100.0,
+       "mem_used_mib_max": 136133.0,
+       "mem_total_mib": 143771.0,
+       "mem_frac_max": 0.9468738479943799,
+       "power_mean_w": 201.02063636363636
+      },
+      "2": {
+       "samples": 110,
+       "util_mean": 40.82727272727273,
+       "util_max": 100.0,
+       "mem_used_mib_max": 135921.0,
+       "mem_total_mib": 143771.0,
+       "mem_frac_max": 0.9453992808007178,
+       "power_mean_w": 197.00581818181817
+      },
+      "3": {
+       "samples": 110,
+       "util_mean": 59.38181818181818,
+       "util_max": 100.0,
+       "mem_used_mib_max": 135561.0,
+       "mem_total_mib": 143771.0,
+       "mem_frac_max": 0.9428952987737443,
+       "power_mean_w": 229.17945454545455
+      }
+     },
+     "vllm": {
+      "ray_vllm_num_requests_running": {
+       "max_replica": 0.0,
+       "max_sum": 0.0,
+       "scrapes": 22
+      },
+      "ray_vllm_kv_cache_usage_perc": {
+       "max_replica": 0.0,
+       "max_sum": 0.0,
+       "scrapes": 22
+      },
+      "ray_vllm_num_requests_waiting_by_reason": {
+       "max_replica": 0.0,
+       "max_sum": 0.0,
+       "scrapes": 22
+      },
+      "ray_vllm_num_requests_waiting": {
+       "max_replica": 0.0,
+       "max_sum": 0.0,
+       "scrapes": 22
+      }
+     }
+    }
+   },
+   {
+    "rtt_ms": 50,
+    "jitter_ms": 10.0,
+    "streams": 16,
+    "remote": {
+     "clips_due": 1440,
+     "requests": 1440,
+     "status_counts": {
+      "ok": 1440
+     },
+     "dropped_client": 0,
+     "answered": 1440,
+     "answered_share": 1.0,
+     "answers_per_s": 32.0,
+     "latency_ms": {
+      "count": 1440,
+      "mean_ms": 382.15991655985516,
+      "p50_ms": 384.40048694610596,
+      "p95_ms": 427.42137908935547,
+      "p99_ms": 441.7563509941101,
+      "max_ms": 458.65774154663086
+     },
+     "server_ms": {
+      "count": 1440,
+      "mean_ms": 324.85514283180237,
+      "p50_ms": 327.1545171737671,
+      "p95_ms": 368.125319480896,
+      "p99_ms": 374.4686269760131,
+      "max_ms": 401.3171195983887
+     }
+    },
+    "local": {
+     "clips_due": 1440,
+     "requests": 1440,
+     "status_counts": {
+      "ok": 1440
+     },
+     "dropped_client": 0,
+     "answered": 1440,
+     "answered_share": 1.0,
+     "answers_per_s": 32.0,
+     "latency_ms": {
+      "count": 1440,
+      "mean_ms": 400.4451658990648,
+      "p50_ms": 388.5037899017334,
+      "p95_ms": 441.11911058425903,
+      "p99_ms": 446.9708824157714,
+      "max_ms": 460.9808921813965
+     },
+     "server_ms": {
+      "count": 1440,
+      "mean_ms": 384.385723206732,
+      "p50_ms": 371.8196153640747,
+      "p95_ms": 424.13381338119507,
+      "p99_ms": 428.7984585762024,
+      "max_ms": 434.0691566467285
+     }
+    },
+    "age_remote_only": {
+     "ticks": 1376,
+     "with_decision": 1376,
+     "age_ms": {
+      "count": 1376,
+      "mean_ms": 500.0,
+      "p50_ms": 500.0,
+      "p95_ms": 500.0,
+      "p99_ms": 500.0,
+      "max_ms": 500.0
+     },
+     "over_deadline": {
+      "k": 0,
+      "n": 1376,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.002783985650045112
+      ]
+     },
+     "local_share": 0.0
+    },
+    "age_with_fallback": {
+     "ticks": 1376,
+     "with_decision": 1376,
+     "age_ms": {
+      "count": 1376,
+      "mean_ms": 500.0,
+      "p50_ms": 500.0,
+      "p95_ms": 500.0,
+      "p99_ms": 500.0,
+      "max_ms": 500.0
+     },
+     "over_deadline": {
+      "k": 0,
+      "n": 1376,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.002783985650045112
+      ]
+     },
+     "local_share": 0.0
+    },
+    "window": [
+     1797021095.741091,
+     1797021150.7984016
+    ],
+    "gpu": {
+     "nvidia_smi": {
+      "0": {
+       "samples": 110,
+       "util_mean": 53.75454545454546,
+       "util_max": 100.0,
+       "mem_used_mib_max": 135917.0,
+       "mem_total_mib": 143771.0,
+       "mem_frac_max": 0.9453714587781958,
+       "power_mean_w": 204.15145454545456
+      },
+      "1": {
+       "samples": 110,
+       "util_mean": 46.654545454545456,
+       "util_max": 100.0,
+       "mem_used_mib_max": 136133.0,
+       "mem_total_mib": 143771.0,
+       "mem_frac_max": 0.9468738479943799,
+       "power_mean_w": 201.48627272727273
+      },
+      "2": {
+       "samples": 110,
+       "util_mean": 30.863636363636363,
+       "util_max": 100.0,
+       "mem_used_mib_max": 135921.0,
+       "mem_total_mib": 143771.0,
+       "mem_frac_max": 0.9453992808007178,
+       "power_mean_w": 200.96036363636364
+      },
+      "3": {
+       "samples": 110,
+       "util_mean": 53.56363636363636,
+       "util_max": 100.0,
+       "mem_used_mib_max": 135561.0,
+       "mem_total_mib": 143771.0,
+       "mem_frac_max": 0.9428952987737443,
+       "power_mean_w": 232.64309090909092
+      }
+     },
+     "vllm": {
+      "ray_vllm_num_requests_running": {
+       "max_replica": 16.0,
+       "max_sum": 28.0,
+       "scrapes": 26
+      },
+      "ray_vllm_kv_cache_usage_perc": {
+       "max_replica": 0.007404584308814743,
+       "max_sum": 0.015952523547667075,
+       "scrapes": 26
+      },
+      "ray_vllm_num_requests_waiting_by_reason": {
+       "max_replica": 0.0,
+       "max_sum": 0.0,
+       "scrapes": 26
+      },
+      "ray_vllm_num_requests_waiting": {
+       "max_replica": 0.0,
+       "max_sum": 0.0,
+       "scrapes": 26
+      }
+     }
+    }
+   },
+   {
+    "rtt_ms": 150,
+    "jitter_ms": 30.0,
+    "streams": 16,
+    "remote": {
+     "clips_due": 1440,
+     "requests": 1428,
+     "status_counts": {
+      "ok": 1428
+     },
+     "dropped_client": 12,
+     "answered": 1428,
+     "answered_share": 0.9916666666666667,
+     "answers_per_s": 31.733333333333334,
+     "latency_ms": {
+      "count": 1428,
+      "mean_ms": 502.3738070696342,
+      "p50_ms": 501.95205211639404,
+      "p95_ms": 588.5611772537233,
+      "p99_ms": 639.0221285820008,
+      "max_ms": 1015.7394409179688
+     },
+     "server_ms": {
+      "count": 1428,
+      "mean_ms": 323.49510119408785,
+      "p50_ms": 322.75068759918213,
+      "p95_ms": 379.7656297683716,
+      "p99_ms": 391.82459354400635,
+      "max_ms": 415.19641876220703
+     }
+    },
+    "local": {
+     "clips_due": 1440,
+     "requests": 1440,
+     "status_counts": {
+      "ok": 1440
+     },
+     "dropped_client": 0,
+     "answered": 1440,
+     "answered_share": 1.0,
+     "answers_per_s": 32.0,
+     "latency_ms": {
+      "count": 1440,
+      "mean_ms": 399.3393922845523,
+      "p50_ms": 385.7541084289551,
+      "p95_ms": 438.0820155143738,
+      "p99_ms": 441.8316984176636,
+      "max_ms": 447.0248222351074
+     },
+     "server_ms": {
+      "count": 1440,
+      "mean_ms": 382.73890200588437,
+      "p50_ms": 369.08578872680664,
+      "p95_ms": 420.96455097198486,
+      "p99_ms": 425.0055193901062,
+      "max_ms": 432.1732521057129
+     }
+    },
+    "age_remote_only": {
+     "ticks": 1376,
+     "with_decision": 1376,
+     "age_ms": {
+      "count": 1376,
+      "mean_ms": 756.1773255813954,
+      "p50_ms": 1000.0,
+      "p95_ms": 1000.0,
+      "p99_ms": 1000.0,
+      "max_ms": 1500.0
+     },
+     "over_deadline": {
+      "k": 704,
+      "n": 1376,
+      "rate": 0.5116279069767442,
+      "ci95": [
+       0.4852209062815006,
+       0.5379701638196611
+      ]
+     },
+     "local_share": 0.0
+    },
+    "age_with_fallback": {
+     "ticks": 1376,
+     "with_decision": 1376,
+     "age_ms": {
+      "count": 1376,
+      "mean_ms": 500.0,
+      "p50_ms": 500.0,
+      "p95_ms": 500.0,
+      "p99_ms": 500.0,
+      "max_ms": 500.0
+     },
+     "over_deadline": {
+      "k": 0,
+      "n": 1376,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.002783985650045112
+      ]
+     },
+     "local_share": 0.5116279069767442
+    },
+    "window": [
+     1797021152.1108832,
+     1797021207.2212913
+    ],
+    "gpu": {
+     "nvidia_smi": {
+      "0": {
+       "samples": 110,
+       "util_mean": 49.518181818181816,
+       "util_max": 99.0,
+       "mem_used_mib_max": 135917.0,
+       "mem_total_mib": 143771.0,
+       "mem_frac_max": 0.9453714587781958,
+       "power_mean_w": 210.14181818181817
+      },
+      "1": {
+       "samples": 110,
+       "util_mean": 53.59090909090909,
+       "util_max": 100.0,
+       "mem_used_mib_max": 136133.0,
+       "mem_total_mib": 143771.0,
+       "mem_frac_max": 0.9468738479943799,
+       "power_mean_w": 205.01427272727273
+      },
+      "2": {
+       "samples": 110,
+       "util_mean": 45.3,
+       "util_max": 100.0,
+       "mem_used_mib_max": 135921.0,
+       "mem_total_mib": 143771.0,
+       "mem_frac_max": 0.9453992808007178,
+       "power_mean_w": 207.38381818181819
+      },
+      "3": {
+       "samples": 110,
+       "util_mean": 46.10909090909091,
+       "util_max": 99.0,
+       "mem_used_mib_max": 135561.0,
+       "mem_total_mib": 143771.0,
+       "mem_frac_max": 0.9428952987737443,
+       "power_mean_w": 235.53972727272728
+      }
+     },
+     "vllm": {
+      "ray_vllm_num_requests_running": {
+       "max_replica": 16.0,
+       "max_sum": 27.0,
+       "scrapes": 26
+      },
+      "ray_vllm_kv_cache_usage_perc": {
+       "max_replica": 0.007404584308814743,
+       "max_sum": 0.015408068819077858,
+       "scrapes": 26
+      },
+      "ray_vllm_num_requests_waiting_by_reason": {
+       "max_replica": 0.0,
+       "max_sum": 0.0,
+       "scrapes": 26
+      },
+      "ray_vllm_num_requests_waiting": {
+       "max_replica": 0.0,
+       "max_sum": 0.0,
+       "scrapes": 26
+      }
+     }
+    }
+   },
+   {
+    "rtt_ms": 300,
+    "jitter_ms": 60.0,
+    "streams": 16,
+    "remote": {
+     "clips_due": 1440,
+     "requests": 1146,
+     "status_counts": {
+      "ok": 1146
+     },
+     "dropped_client": 294,
+     "answered": 1146,
+     "answered_share": 0.7958333333333333,
+     "answers_per_s": 25.466666666666665,
+     "latency_ms": {
+      "count": 1146,
+      "mean_ms": 872.2791218216714,
+      "p50_ms": 875.5185604095459,
+      "p95_ms": 1148.2662558555603,
+      "p99_ms": 1231.9871425628662,
+      "max_ms": 1367.0954704284668
+     },
+     "server_ms": {
+      "count": 1146,
+      "mean_ms": 316.6062288883469,
+      "p50_ms": 317.59440898895264,
+      "p95_ms": 372.01231718063354,
+      "p99_ms": 386.52685880661005,
+      "max_ms": 410.30073165893555
+     }
+    },
+    "local": {
+     "clips_due": 1440,
+     "requests": 1440,
+     "status_counts": {
+      "ok": 1440
+     },
+     "dropped_client": 0,
+     "answered": 1440,
+     "answered_share": 1.0,
+     "answers_per_s": 32.0,
+     "latency_ms": {
+      "count": 1440,
+      "mean_ms": 401.2310983406173,
+      "p50_ms": 387.62104511260986,
+      "p95_ms": 440.5237913131714,
+      "p99_ms": 443.25706005096436,
+      "max_ms": 448.32682609558105
+     },
+     "server_ms": {
+      "count": 1440,
+      "mean_ms": 384.3538004491064,
+      "p50_ms": 370.7982301712036,
+      "p95_ms": 423.41952323913574,
+      "p99_ms": 426.80439472198486,
+      "max_ms": 431.24938011169434
+     }
+    },
+    "age_remote_only": {
+     "ticks": 1376,
+     "with_decision": 1376,
+     "age_ms": {
+      "count": 1376,
+      "mean_ms": 1197.6744186046512,
+      "p50_ms": 1000.0,
+      "p95_ms": 1500.0,
+      "p99_ms": 1500.0,
+      "max_ms": 2000.0
+     },
+     "over_deadline": {
+      "k": 1368,
+      "n": 1376,
+      "rate": 0.9941860465116279,
+      "ci95": [
+       0.9885694020948518,
+       0.9970510772045221
+      ]
+     },
+     "local_share": 0.0
+    },
+    "age_with_fallback": {
+     "ticks": 1376,
+     "with_decision": 1376,
+     "age_ms": {
+      "count": 1376,
+      "mean_ms": 500.0,
+      "p50_ms": 500.0,
+      "p95_ms": 500.0,
+      "p99_ms": 500.0,
+      "max_ms": 500.0
+     },
+     "over_deadline": {
+      "k": 0,
+      "n": 1376,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.002783985650045112
+      ]
+     },
+     "local_share": 0.9941860465116279
+    },
+    "window": [
+     1797021208.6223767,
+     1797021263.8694282
+    ],
+    "gpu": {
+     "nvidia_smi": {
+      "0": {
+       "samples": 110,
+       "util_mean": 73.28181818181818,
+       "util_max": 100.0,
+       "mem_used_mib_max": 135917.0,
+       "mem_total_mib": 143771.0,
+       "mem_frac_max": 0.9453714587781958,
+       "power_mean_w": 215.38218181818183
+      },
+      "1": {
+       "samples": 110,
+       "util_mean": 73.3,
+       "util_max": 100.0,
+       "mem_used_mib_max": 136133.0,
+       "mem_total_mib": 143771.0,
+       "mem_frac_max": 0.9468738479943799,
+       "power_mean_w": 211.11672727272727
+      },
+      "2": {
+       "samples": 110,
+       "util_mean": 72.57272727272728,
+       "util_max": 100.0,
+       "mem_used_mib_max": 135921.0,
+       "mem_total_mib": 143771.0,
+       "mem_frac_max": 0.9453992808007178,
+       "power_mean_w": 213.0487272727273
+      },
+      "3": {
+       "samples": 110,
+       "util_mean": 73.0909090909091,
+       "util_max": 100.0,
+       "mem_used_mib_max": 135561.0,
+       "mem_total_mib": 143771.0,
+       "mem_frac_max": 0.9428952987737443,
+       "power_mean_w": 233.31099999999998
+      }
+     },
+     "vllm": {
+      "ray_vllm_num_requests_running": {
+       "max_replica": 5.0,
+       "max_sum": 10.0,
+       "scrapes": 26
+      },
+      "ray_vllm_kv_cache_usage_perc": {
+       "max_replica": 0.0034300647901126524,
+       "max_sum": 0.006969020525943281,
+       "scrapes": 26
+      },
+      "ray_vllm_num_requests_waiting_by_reason": {
+       "max_replica": 0.0,
+       "max_sum": 0.0,
+       "scrapes": 26
+      },
+      "ray_vllm_num_requests_waiting": {
+       "max_replica": 0.0,
+       "max_sum": 0.0,
+       "scrapes": 26
+      }
+     }
+    }
+   }
+  ]
+ },
+ "overload": {
+  "fresh": {
+   "streams": 128,
+   "server_max_age_s": 0.5,
+   "summary": {
+    "clips_due": 15360,
+    "requests": 9319,
+    "status_counts": {
+     "ok": 9237,
+     "stale": 82
+    },
+    "dropped_client": 6041,
+    "answered": 9237,
+    "answered_share": 0.6013671875,
+    "answers_per_s": 153.95,
+    "latency_ms": {
+     "count": 9237,
+     "mean_ms": 1068.3820608491517,
+     "p50_ms": 1066.6844844818115,
+     "p95_ms": 1365.3339862823489,
+     "p99_ms": 1490.8179283142072,
+     "max_ms": 1762.9809379577637
+    },
+    "server_ms": {
+     "count": 9237,
+     "mean_ms": 818.8260986366945,
+     "p50_ms": 811.561107635498,
+     "p95_ms": 970.4702377319336,
+     "p99_ms": 1221.0276508331297,
+     "max_ms": 1706.2902450561523
+    }
+   },
+   "age": {
+    "ticks": 14848,
+    "with_decision": 14848,
+    "age_ms": {
+     "count": 14848,
+     "mean_ms": 1487.8771551724137,
+     "p50_ms": 1500.0,
+     "p95_ms": 2000.0,
+     "p99_ms": 2000.0,
+     "max_ms": 2500.0
+    },
+    "over_deadline": {
+     "k": 14836,
+     "n": 14848,
+     "rate": 0.9991918103448276,
+     "ci95": [
+      0.9985877806064277,
+      0.9995376061412097
+     ]
+    },
+    "local_share": 0.0
+   },
+   "timeline": {
+    "t0": 1797021321.6366987,
+    "bin_s": 1.0,
+    "ok": [
+     0,
+     142,
+     165,
+     159,
+     162,
+     156,
+     160,
+     153,
+     157,
+     158,
+     157,
+     163,
+     146,
+     159,
+     155,
+     160,
+     149,
+     148,
+     156,
+     150,
+     156,
+     160,
+     164,
+     150,
+     157,
+     153,
+     154,
+     160,
+     147,
+     165,
+     151,
+     153,
+     152,
+     160,
+     160,
+     150,
+     159,
+     150,
+     158,
+     163,
+     149,
+     155,
+     157,
+     150,
+     160,
+     159,
+     158,
+     149,
+     164,
+     151,
+     154,
+     156,
+     157,
+     154,
+     154,
+     159,
+     154,
+     157,
+     158,
+     205,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "failed": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "max_latency_ms": [
+     0.0,
+     1762.9809379577637,
+     1361.7324829101562,
+     1418.8263416290283,
+     1424.809455871582,
+     1448.0056762695312,
+     1493.4794902801514,
+     1458.0438137054443,
+     1468.0836200714111,
+     1475.3003120422363,
+     1398.4737396240234,
+     1453.8733959197998,
+     1443.4359073638916,
+     1464.3394947052002,
+     1442.9028034210205,
+     1544.217824935913,
+     1450.8638381958008,
+     1459.9761962890625,
+     1491.9822216033936,
+     1454.6394348144531,
+     1435.2517127990723,
+     1412.9903316497803,
+     1384.3867778778076,
+     1412.4138355255127,
+     1481.3203811645508,
+     1462.3172283172607,
+     1462.3515605926514,
+     1397.5410461425781,
+     1451.2243270874023,
+     1454.4358253479004,
+     1473.712682723999,
+     1434.2126846313477,
+     1413.8612747192383,
+     1413.1085872650146,
+     1445.3036785125732,
+     1399.4879722595215,
+     1425.879955291748,
+     1430.1974773406982,
+     1365.6558990478516,
+     1440.4146671295166,
+     1459.1643810272217,
+     1402.9064178466797,
+     1405.541181564331,
+     1421.363353729248,
+     1358.2723140716553,
+     1421.5292930603027,
+     1388.580322265625,
+     1434.9315166473389,
+     1406.0370922088623,
+     1463.317632675171,
+     1413.1016731262207,
+     1423.3736991882324,
+     1482.771873474121,
+     1504.8396587371826,
+     1551.877737045288,
+     1500.8349418640137,
+     1441.4849281311035,
+     1392.6916122436523,
+     1462.4097347259521,
+     1459.3853950500488,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "window": [
+    1797021311.6140528,
+    1797021381.6444352
+   ],
+   "gpu": {
+    "nvidia_smi": {
+     "0": {
+      "samples": 140,
+      "util_mean": 70.65714285714286,
+      "util_max": 100.0,
+      "mem_used_mib_max": 137697.0,
+      "mem_total_mib": 143771.0,
+      "mem_frac_max": 0.9577522588004534,
+      "power_mean_w": 327.56228571428574
+     },
+     "1": {
+      "samples": 140,
+      "util_mean": 69.55,
+      "util_max": 100.0,
+      "mem_used_mib_max": 136011.0,
+      "mem_total_mib": 143771.0,
+      "mem_frac_max": 0.9460252763074611,
+      "power_mean_w": 318.4177857142857
+     },
+     "2": {
+      "samples": 140,
+      "util_mean": 70.58571428571429,
+      "util_max": 100.0,
+      "mem_used_mib_max": 137697.0,
+      "mem_total_mib": 143771.0,
+      "mem_frac_max": 0.9577522588004534,
+      "power_mean_w": 321.3137857142857
+     },
+     "3": {
+      "samples": 140,
+      "util_mean": 69.79285714285714,
+      "util_max": 98.0,
+      "mem_used_mib_max": 137311.0,
+      "mem_total_mib": 143771.0,
+      "mem_frac_max": 0.9550674336270876,
+      "power_mean_w": 322.6067142857143
+     }
+    },
+    "vllm": {
+     "ray_vllm_num_requests_running": {
+      "max_replica": 34.0,
+      "max_sum": 122.0,
+      "scrapes": 30
+     },
+     "ray_vllm_kv_cache_usage_perc": {
+      "max_replica": 0.023683780693635303,
+      "max_sum": 0.08493493765993365,
+      "scrapes": 30
+     },
+     "ray_vllm_num_requests_waiting_by_reason": {
+      "max_replica": 0.0,
+      "max_sum": 0.0,
+      "scrapes": 30
+     },
+     "ray_vllm_num_requests_waiting": {
+      "max_replica": 0.0,
+      "max_sum": 0.0,
+      "scrapes": 30
+     }
+    }
+   }
+  },
+  "queue": {
+   "streams": 128,
+   "server_max_age_s": null,
+   "summary": {
+    "clips_due": 15360,
+    "requests": 15360,
+    "status_counts": {
+     "ok": 15360
+    },
+    "dropped_client": 0,
+    "answered": 15360,
+    "answered_share": 1.0,
+    "answers_per_s": 256.0,
+    "latency_ms": {
+     "count": 15360,
+     "mean_ms": 1853.4657527847837,
+     "p50_ms": 1887.4000310897827,
+     "p95_ms": 2442.863607406616,
+     "p99_ms": 3391.2010765075684,
+     "max_ms": 4273.295879364014
+    },
+    "server_ms": {
+     "count": 15360,
+     "mean_ms": 1760.462488885969,
+     "p50_ms": 1794.0150499343872,
+     "p95_ms": 2343.703770637512,
+     "p99_ms": 3248.54704618454,
+     "max_ms": 4035.6523990631104
+    }
+   },
+   "age": {
+    "ticks": 14848,
+    "with_decision": 14392,
+    "age_ms": {
+     "count": 14392,
+     "mean_ms": 1994.9277376320179,
+     "p50_ms": 2000.0,
+     "p95_ms": 2500.0,
+     "p99_ms": 2500.0,
+     "max_ms": 4000.0
+    },
+    "over_deadline": {
+     "k": 14385,
+     "n": 14392,
+     "rate": 0.9995136186770428,
+     "ci95": [
+      0.99899627872916,
+      0.9997643731666164
+     ]
+    },
+    "local_share": 0.0
+   },
+   "timeline": {
+    "t0": 1797021434.7580245,
+    "bin_s": 1.0,
+    "ok": [
+     0,
+     0,
+     1,
+     411,
+     455,
+     351,
+     155,
+     390,
+     152,
+     332,
+     248,
+     154,
+     256,
+     312,
+     321,
+     145,
+     224,
+     250,
+     282,
+     318,
+     134,
+     315,
+     321,
+     294,
+     176,
+     189,
+     308,
+     315,
+     210,
+     233,
+     222,
+     325,
+     287,
+     222,
+     235,
+     333,
+     298,
+     176,
+     207,
+     250,
+     335,
+     302,
+     154,
+     172,
+     343,
+     302,
+     276,
+     193,
+     192,
+     299,
+     308,
+     213,
+     261,
+     232,
+     292,
+     238,
+     254,
+     294,
+     192,
+     273,
+     428,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "failed": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "max_latency_ms": [
+     0.0,
+     0.0,
+     948.6558437347412,
+     3945.9245204925537,
+     4273.295879364014,
+     2482.3977947235107,
+     2037.0376110076904,
+     2242.8925037384033,
+     1996.4523315429688,
+     2151.5092849731445,
+     2099.898338317871,
+     1995.2912330627441,
+     2216.109275817871,
+     2383.436441421509,
+     2401.0674953460693,
+     2332.4179649353027,
+     2348.1667041778564,
+     2487.513780593872,
+     2499.4146823883057,
+     2502.673625946045,
+     2498.300552368164,
+     2584.746837615967,
+     2376.2242794036865,
+     2463.8328552246094,
+     2440.5055046081543,
+     2290.813446044922,
+     2407.3195457458496,
+     2396.868944168091,
+     2397.519588470459,
+     2467.7090644836426,
+     2324.2690563201904,
+     2379.056930541992,
+     2486.727237701416,
+     2111.3431453704834,
+     2136.2218856811523,
+     2132.615089416504,
+     2083.214521408081,
+     1986.7541790008545,
+     2125.182628631592,
+     2499.680757522583,
+     2427.7260303497314,
+     2417.7355766296387,
+     2461.141347885132,
+     2383.683681488037,
+     2474.09725189209,
+     2399.8820781707764,
+     2456.5508365631104,
+     2321.8884468078613,
+     2405.6637287139893,
+     2428.1840324401855,
+     2421.8194484710693,
+     2497.2000122070312,
+     2484.75980758667,
+     2370.2499866485596,
+     2414.3459796905518,
+     2525.272846221924,
+     2331.0465812683105,
+     2488.5544776916504,
+     2347.508192062378,
+     2327.9688358306885,
+     2316.3156509399414,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "window": [
+    1797021424.7351835,
+    1797021495.7920327
+   ],
+   "gpu": {
+    "nvidia_smi": {
+     "0": {
+      "samples": 142,
+      "util_mean": 77.71126760563381,
+      "util_max": 100.0,
+      "mem_used_mib_max": 137701.0,
+      "mem_total_mib": 143771.0,
+      "mem_frac_max": 0.9577800808229754,
+      "power_mean_w": 436.0974647887324
+     },
+     "1": {
+      "samples": 142,
+      "util_mean": 76.16901408450704,
+      "util_max": 100.0,
+      "mem_used_mib_max": 137701.0,
+      "mem_total_mib": 143771.0,
+      "mem_frac_max": 0.9577800808229754,
+      "power_mean_w": 437.88746478873236
+     },
+     "2": {
+      "samples": 142,
+      "util_mean": 79.02112676056338,
+      "util_max": 100.0,
+      "mem_used_mib_max": 137701.0,
+      "mem_total_mib": 143771.0,
+      "mem_frac_max": 0.9577800808229754,
+      "power_mean_w": 438.21169014084506
+     },
+     "3": {
+      "samples": 142,
+      "util_mean": 78.69718309859155,
+      "util_max": 100.0,
+      "mem_used_mib_max": 137809.0,
+      "mem_total_mib": 143771.0,
+      "mem_frac_max": 0.9585312754310674,
+      "power_mean_w": 438.9058450704225
+     }
+    },
+    "vllm": {
+     "ray_vllm_num_requests_running": {
+      "max_replica": 168.0,
+      "max_sum": 578.0,
+      "scrapes": 31
+     },
+     "ray_vllm_kv_cache_usage_perc": {
+      "max_replica": 0.11433549300375678,
+      "max_sum": 0.39157184080143737,
+      "scrapes": 31
+     },
+     "ray_vllm_num_requests_waiting_by_reason": {
+      "max_replica": 19.0,
+      "max_sum": 19.0,
+      "scrapes": 31
+     },
+     "ray_vllm_num_requests_waiting": {
+      "max_replica": 19.0,
+      "max_sum": 19.0,
+      "scrapes": 31
+     }
+    }
+   }
+  }
+ },
+ "job": "26245389",
+ "settings": {
+  "adapter": "$IMV_DATA/policy_api/runs/26237187/lora/seed0",
+  "run": "$IMV_DATA/policy_api/runs/bench_26245389",
+  "out": "./integrations/policy_api/results/serving.json",
+  "gpu_csv": "$IMV_DATA/policy_api/runs/bench_26245389/gpu.csv",
+  "stages": "scale",
+  "port": 8000,
+  "metrics_port": 8090,
+  "rate": 2.0,
+  "deadline_s": 0.5,
+  "gpu_mem": 0.95,
+  "max_ongoing": 256,
+  "replicas": [
+   1,
+   2,
+   4
+  ],
+  "stream_levels": [
+   2,
+   4,
+   6,
+   8,
+   16,
+   32,
+   64,
+   128
+  ],
+  "level_s": 30.0,
+  "fallback_streams": 16,
+  "kill_at_s": 30.0,
+  "kill_run_s": 150.0,
+  "netem_streams": 16,
+  "netem_s": 45.0,
+  "rtt_ms": [
+   0,
+   50,
+   150,
+   300
+  ],
+  "jitter_frac": 0.2,
+  "local_size": [
+   320,
+   180
+  ],
+  "overload_s": 60.0,
+  "timeout_s": 30.0,
+  "client_workers": 16,
+  "host_note": "whole node of this job; no other job on the GPUs",
+  "keep": true
+ },
+ "host": {
+  "gpus": "0,1,2,3",
+  "note": "whole node of this job; no other job on the GPUs"
+ },
+ "runs": [
+  {
+   "job": "26245208",
+   "stages": [
+    "latency",
+    "scale",
+    "kill",
+    "netem",
+    "overload"
+   ],
+   "settings": {
+    "adapter": "$IMV_DATA/policy_api/runs/26237187/lora/seed0",
+    "run": "$IMV_DATA/policy_api/runs/bench_26245208",
+    "out": "./integrations/policy_api/results/serving.json",
+    "gpu_csv": "$IMV_DATA/policy_api/runs/bench_26245208/gpu.csv",
+    "stages": "latency,scale,kill,netem,overload",
+    "port": 8000,
+    "metrics_port": 8090,
+    "rate": 2.0,
+    "deadline_s": 0.5,
+    "gpu_mem": 0.95,
+    "max_ongoing": 256,
+    "replicas": [
+     1,
+     2,
+     4
+    ],
+    "stream_levels": [
+     8,
+     16,
+     32,
+     64,
+     96,
+     128,
+     192,
+     256,
+     384
+    ],
+    "level_s": 30.0,
+    "fallback_streams": 16,
+    "kill_at_s": 30.0,
+    "kill_run_s": 150.0,
+    "netem_streams": 16,
+    "netem_s": 45.0,
+    "rtt_ms": [
+     0,
+     50,
+     150,
+     300
+    ],
+    "jitter_frac": 0.2,
+    "local_size": [
+     320,
+     180
+    ],
+    "overload_s": 60.0,
+    "timeout_s": 30.0,
+    "client_workers": 16,
+    "host_note": "whole node of this job; no other job on the GPUs",
+    "keep": false
+   },
+   "host": {
+    "gpus": "0,1,2,3",
+    "note": "whole node of this job; no other job on the GPUs"
+   }
+  },
+  {
+   "job": "26245389",
+   "stages": [
+    "scale"
+   ],
+   "settings": {
+    "adapter": "$IMV_DATA/policy_api/runs/26237187/lora/seed0",
+    "run": "$IMV_DATA/policy_api/runs/bench_26245389",
+    "out": "./integrations/policy_api/results/serving.json",
+    "gpu_csv": "$IMV_DATA/policy_api/runs/bench_26245389/gpu.csv",
+    "stages": "scale",
+    "port": 8000,
+    "metrics_port": 8090,
+    "rate": 2.0,
+    "deadline_s": 0.5,
+    "gpu_mem": 0.95,
+    "max_ongoing": 256,
+    "replicas": [
+     1,
+     2,
+     4
+    ],
+    "stream_levels": [
+     2,
+     4,
+     6,
+     8,
+     16,
+     32,
+     64,
+     128
+    ],
+    "level_s": 30.0,
+    "fallback_streams": 16,
+    "kill_at_s": 30.0,
+    "kill_run_s": 150.0,
+    "netem_streams": 16,
+    "netem_s": 45.0,
+    "rtt_ms": [
+     0,
+     50,
+     150,
+     300
+    ],
+    "jitter_frac": 0.2,
+    "local_size": [
+     320,
+     180
+    ],
+    "overload_s": 60.0,
+    "timeout_s": 30.0,
+    "client_workers": 16,
+    "host_note": "whole node of this job; no other job on the GPUs",
+    "keep": true
+   },
+   "host": {
+    "gpus": "0,1,2,3",
+    "note": "whole node of this job; no other job on the GPUs"
+   }
+  }
+ ]
+}

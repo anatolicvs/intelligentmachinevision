@@ -1,0 +1,218 @@
+{
+ "job": "26017373",
+ "host": "node-552a",
+ "seed": 7,
+ "pythonhashseed": "random",
+ "xla_gpu_deterministic_ops": false,
+ "simulator_alone": {
+  "same_states": true,
+  "same_images": false,
+  "image_differences": {
+   "agentview_step1": {
+    "values": 196608,
+    "different_values": 0,
+    "largest_difference": 0
+   },
+   "wrist_step1": {
+    "values": 196608,
+    "different_values": 0,
+    "largest_difference": 0
+   },
+   "agentview_step150": {
+    "values": 196608,
+    "different_values": 3,
+    "largest_difference": 1
+   },
+   "wrist_step150": {
+    "values": 196608,
+    "different_values": 0,
+    "largest_difference": 0
+   }
+  },
+  "hash_after_step": [
+   {
+    "1": {
+     "states": "68149d33b2ed2325",
+     "images": "5998015067321fba"
+    },
+    "10": {
+     "states": "32d50eefd8042d27",
+     "images": "21ba2b27b6b6c053"
+    },
+    "11": {
+     "states": "b04d9554b4659297",
+     "images": "55984cdd75c79ac9"
+    },
+    "50": {
+     "states": "6e8792a64baaad83",
+     "images": "94103cba7407bade"
+    },
+    "150": {
+     "states": "a450335baee3534f",
+     "images": "94d5f78367d4613f"
+    }
+   },
+   {
+    "1": {
+     "states": "68149d33b2ed2325",
+     "images": "5998015067321fba"
+    },
+    "10": {
+     "states": "32d50eefd8042d27",
+     "images": "ab9218c8e0996cbd"
+    },
+    "11": {
+     "states": "b04d9554b4659297",
+     "images": "ee4849438e16f871"
+    },
+    "50": {
+     "states": "6e8792a64baaad83",
+     "images": "a1117a5f7f6f9aa7"
+    },
+    "150": {
+     "states": "a450335baee3534f",
+     "images": "eb44fd4d7ca6de84"
+    }
+   }
+  ]
+ },
+ "trials_per_task": 1,
+ "tasks": 10,
+ "openpi_against_ours": {
+  "same_result": 9,
+  "same_result_and_steps": 2,
+  "mean_step_difference": 24.5
+ },
+ "ours_against_ours_again": {
+  "same_result": 9,
+  "same_result_and_steps": 2,
+  "mean_step_difference": 30.6
+ },
+ "openpi_against_ours_again": {
+  "same_result": 8,
+  "same_result_and_steps": 1,
+  "mean_step_difference": 52.9
+ },
+ "mean_steps": {
+  "openpi": 136.8,
+  "ours": 113.9,
+  "ours2": 130.5
+ },
+ "successes": {
+  "openpi": 9,
+  "ours": 10,
+  "ours2": 9
+ },
+ "rows": [
+  {
+   "suite": "libero_goal",
+   "task_id": 0,
+   "task": "open the middle drawer of the cabinet",
+   "openpi_success": true,
+   "openpi_steps": 127,
+   "ours_success": true,
+   "ours_steps": 126,
+   "ours2_success": true,
+   "ours2_steps": 126
+  },
+  {
+   "suite": "libero_goal",
+   "task_id": 1,
+   "task": "put the bowl on the stove",
+   "openpi_success": true,
+   "openpi_steps": 88,
+   "ours_success": true,
+   "ours_steps": 88,
+   "ours2_success": true,
+   "ours2_steps": 87
+  },
+  {
+   "suite": "libero_goal",
+   "task_id": 2,
+   "task": "put the wine bottle on top of the cabinet",
+   "openpi_success": true,
+   "openpi_steps": 81,
+   "ours_success": true,
+   "ours_steps": 81,
+   "ours2_success": true,
+   "ours2_steps": 81
+  },
+  {
+   "suite": "libero_goal",
+   "task_id": 3,
+   "task": "open the top drawer and put the bowl inside",
+   "openpi_success": true,
+   "openpi_steps": 198,
+   "ours_success": true,
+   "ours_steps": 196,
+   "ours2_success": true,
+   "ours2_steps": 199
+  },
+  {
+   "suite": "libero_goal",
+   "task_id": 4,
+   "task": "put the bowl on top of the cabinet",
+   "openpi_success": false,
+   "openpi_steps": 300,
+   "ours_success": true,
+   "ours_steps": 137,
+   "ours2_success": true,
+   "ours2_steps": 90
+  },
+  {
+   "suite": "libero_goal",
+   "task_id": 5,
+   "task": "push the plate to the front of the stove",
+   "openpi_success": true,
+   "openpi_steps": 137,
+   "ours_success": true,
+   "ours_steps": 133,
+   "ours2_success": true,
+   "ours2_steps": 127
+  },
+  {
+   "suite": "libero_goal",
+   "task_id": 6,
+   "task": "put the cream cheese in the bowl",
+   "openpi_success": true,
+   "openpi_steps": 84,
+   "ours_success": true,
+   "ours_steps": 88,
+   "ours2_success": true,
+   "ours2_steps": 86
+  },
+  {
+   "suite": "libero_goal",
+   "task_id": 7,
+   "task": "turn on the stove",
+   "openpi_success": true,
+   "openpi_steps": 77,
+   "ours_success": true,
+   "ours_steps": 81,
+   "ours2_success": true,
+   "ours2_steps": 87
+  },
+  {
+   "suite": "libero_goal",
+   "task_id": 8,
+   "task": "put the bowl on the plate",
+   "openpi_success": true,
+   "openpi_steps": 80,
+   "ours_success": true,
+   "ours_steps": 73,
+   "ours2_success": false,
+   "ours2_steps": 300
+  },
+  {
+   "suite": "libero_goal",
+   "task_id": 9,
+   "task": "put the wine bottle on the rack",
+   "openpi_success": true,
+   "openpi_steps": 196,
+   "ours_success": true,
+   "ours_steps": 136,
+   "ours2_success": true,
+   "ours2_steps": 122
+  }
+ ]
+}

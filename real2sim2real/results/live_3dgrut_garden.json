@@ -1,0 +1,42 @@
+{
+ "kind": "live_3dgrut_view",
+ "scene": "Mip-NeRF 360 garden (images_8, 185 photos; no license stated: data and renders stay out of git)",
+ "commit": "4b4ddd7cf0fb",
+ "gpu": "NVIDIA A100-PCIE-40GB (shared with another job)",
+ "config": "apps/colmap_3dgut.yaml, n_iterations 4000, dataset.downsample_factor 8",
+ "tool": "real2sim2real/tools/train_3dgrut_live.py in the ArtiFixer container (3DGRUT 6e91363), viser 1.1.1",
+ "run1_with_browser": {
+  "n_steps": 4000,
+  "n_epochs": 25,
+  "training_time_s": 191.88,
+  "it_per_s": 20.85,
+  "live_frames": 10,
+  "live_steps": [
+   2060,
+   2750
+  ],
+  "frame_ms_median": 12.473290000343695,
+  "frame_ms_max": 39.66763000062201,
+  "gaussians_at_first_live_frame": 484249,
+  "gaussians_at_last_live_frame": 825485
+ },
+ "run2_test_pass": {
+  "n_steps": 4000,
+  "n_epochs": 25,
+  "training_time_s": 116.64,
+  "it_per_s": 34.29,
+  "test_psnr": 27.137,
+  "test_ssim": 0.868,
+  "test_lpips": 0.151,
+  "test_psnr_std": 1.967,
+  "gaussians_final": 1130226,
+  "tensorboard": "$TENSORBOARD_ROOT/real2sim2real/garden_3dgut_live"
+ },
+ "checkpoint_view": {
+  "file": "ckpt_last.pt of run 2",
+  "gaussians": 1130226,
+  "frame_ms_3dgrut_backend": 14.4,
+  "frame_ms_gsplat_backend": 5.5,
+  "source": "viewer info line of the two screenshots (960 px long side)"
+ }
+}

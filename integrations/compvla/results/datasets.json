@@ -1,0 +1,213 @@
+{
+ "folder": "$IMV_DATA/compvla/datasets",
+ "source": "CompVLA demonstrations, CC BY 4.0",
+ "splits": {
+  "train": {
+   "folder": "lerobot",
+   "tasks": {
+    "Erase": {
+     "converted": "100 episodes, 1392 s, official code 8393e22",
+     "codebase_version": "v3.0",
+     "robot_type": "franka_research_3",
+     "fps": 10,
+     "episodes": 100,
+     "frames": 32277,
+     "seconds": 3227.7,
+     "state_size": 13,
+     "action_size": 26,
+     "cameras": [
+      "observation.images.end_effector",
+      "observation.images.front",
+      "observation.images.front_right"
+     ],
+     "image_shape": [
+      480,
+      640,
+      3
+     ],
+     "video_files": 5,
+     "gigabytes": 0.61
+    },
+    "Pivot": {
+     "converted": "100 episodes, 1077 s, official code 8393e22",
+     "codebase_version": "v3.0",
+     "robot_type": "franka_research_3",
+     "fps": 10,
+     "episodes": 100,
+     "frames": 23482,
+     "seconds": 2348.2,
+     "state_size": 13,
+     "action_size": 26,
+     "cameras": [
+      "observation.images.end_effector",
+      "observation.images.front",
+      "observation.images.front_right"
+     ],
+     "image_shape": [
+      480,
+      640,
+      3
+     ],
+     "video_files": 4,
+     "gigabytes": 0.6
+    },
+    "PnP": {
+     "converted": "100 episodes, 971 s, official code 8393e22",
+     "codebase_version": "v3.0",
+     "robot_type": "franka_research_3",
+     "fps": 10,
+     "episodes": 100,
+     "frames": 22051,
+     "seconds": 2205.1,
+     "state_size": 13,
+     "action_size": 26,
+     "cameras": [
+      "observation.images.end_effector",
+      "observation.images.front",
+      "observation.images.front_right"
+     ],
+     "image_shape": [
+      480,
+      640,
+      3
+     ],
+     "video_files": 4,
+     "gigabytes": 0.56
+    },
+    "Dispense": {
+     "converted": "100 episodes, 1025 s, official code 8393e22",
+     "codebase_version": "v3.0",
+     "robot_type": "franka_research_3",
+     "fps": 10,
+     "episodes": 100,
+     "frames": 22682,
+     "seconds": 2268.2,
+     "state_size": 13,
+     "action_size": 26,
+     "cameras": [
+      "observation.images.end_effector",
+      "observation.images.front",
+      "observation.images.front_right"
+     ],
+     "image_shape": [
+      480,
+      640,
+      3
+     ],
+     "video_files": 4,
+     "gigabytes": 0.59
+    }
+   },
+   "episodes": 400,
+   "frames": 100492,
+   "gigabytes": 2.36
+  },
+  "heldout": {
+   "folder": "lerobot_heldout",
+   "tasks": {
+    "Erase": {
+     "converted": "7 episodes, 125 s, official code 8393e22",
+     "codebase_version": "v3.0",
+     "robot_type": "franka_research_3",
+     "fps": 10,
+     "episodes": 7,
+     "frames": 2756,
+     "seconds": 275.6,
+     "state_size": 13,
+     "action_size": 26,
+     "cameras": [
+      "observation.images.end_effector",
+      "observation.images.front",
+      "observation.images.front_right"
+     ],
+     "image_shape": [
+      480,
+      640,
+      3
+     ],
+     "video_files": 3,
+     "gigabytes": 0.05
+    },
+    "Pivot": {
+     "converted": "15 episodes, 158 s, official code 8393e22",
+     "codebase_version": "v3.0",
+     "robot_type": "franka_research_3",
+     "fps": 10,
+     "episodes": 15,
+     "frames": 3341,
+     "seconds": 334.1,
+     "state_size": 13,
+     "action_size": 26,
+     "cameras": [
+      "observation.images.end_effector",
+      "observation.images.front",
+      "observation.images.front_right"
+     ],
+     "image_shape": [
+      480,
+      640,
+      3
+     ],
+     "video_files": 3,
+     "gigabytes": 0.09
+    },
+    "PnP": {
+     "converted": "9 episodes, 85 s, official code 8393e22",
+     "codebase_version": "v3.0",
+     "robot_type": "franka_research_3",
+     "fps": 10,
+     "episodes": 9,
+     "frames": 1769,
+     "seconds": 176.9,
+     "state_size": 13,
+     "action_size": 26,
+     "cameras": [
+      "observation.images.end_effector",
+      "observation.images.front",
+      "observation.images.front_right"
+     ],
+     "image_shape": [
+      480,
+      640,
+      3
+     ],
+     "video_files": 3,
+     "gigabytes": 0.05
+    },
+    "Dispense": {
+     "converted": "11 episodes, 255 s, official code 8393e22",
+     "codebase_version": "v3.0",
+     "robot_type": "franka_research_3",
+     "fps": 10,
+     "episodes": 11,
+     "frames": 2596,
+     "seconds": 259.6,
+     "state_size": 13,
+     "action_size": 26,
+     "cameras": [
+      "observation.images.end_effector",
+      "observation.images.front",
+      "observation.images.front_right"
+     ],
+     "image_shape": [
+      480,
+      640,
+      3
+     ],
+     "video_files": 3,
+     "gigabytes": 0.07
+    }
+   },
+   "episodes": 42,
+   "frames": 10462,
+   "gigabytes": 0.26
+  }
+ },
+ "missing": [],
+ "train_frames_equal_label_lesson": {
+  "Erase": true,
+  "Pivot": true,
+  "PnP": true,
+  "Dispense": true
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "files": {
+  "test_lab.py": {
+   "tests": 20,
+   "passed": 20,
+   "failed": 0,
+   "seconds": 44.029999999999994
+  },
+  "test_logic.py": {
+   "tests": 37,
+   "passed": 37,
+   "failed": 0,
+   "seconds": 0.345
+  },
+  "test_stream.py": {
+   "tests": 6,
+   "passed": 6,
+   "failed": 0,
+   "seconds": 0.272
+  }
+ }
+}

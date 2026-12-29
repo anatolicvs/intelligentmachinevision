@@ -1,0 +1,15 @@
+# Lesson metadata, read by physical_ai/course.py (lesson_meta) and physical_ai/check.py.
+id = "lesson07_sensors"
+title = "Sensors: a depth pixel and a lidar beam are both one ray"
+env = "newton"                    # Newton SensorCamera, MuJoCo 3.17 and pxr in one interpreter
+tier = 2
+markers = ["gpu"]
+budget_tests_s = 120              # measured on a warm Warp kernel cache; a cold cache adds about 15 s of compiles
+
+[forbid]                          # the tests use these packages as the oracles of Ex 1 to Ex 3
+intrinsics = ["pxr", "newton", "warp"]
+camera_rays = ["pxr", "newton", "warp"]
+project = ["pxr", "newton", "warp"]
+cast = ["newton", "warp", "mujoco", "pxr"]
+render = ["newton", "warp", "mujoco", "pxr"]
+scan = ["newton", "warp", "mujoco", "pxr"]

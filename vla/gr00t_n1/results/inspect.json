@@ -1,0 +1,555 @@
+{
+ "source": "inspect_model.run",
+ "env": {
+  "python": "3.10.22",
+  "torch": "2.5.1+cu124",
+  "slurm_job": "26235944",
+  "gpu": "NVIDIA H200 NVL",
+  "gpu_memory_gib": 139.8
+ },
+ "model": "nvidia/GR00T-N1-2B@fc879581ca32f4f6d6e02cf0cc80452f6b0c3873",
+ "param_count": {
+  "total": 2190016752,
+  "vision_tower": 412442352,
+  "mlp1_vision_to_llm": 13644800,
+  "llm_kept_layers": 906045440,
+  "backbone_linear_2048_to_1536": 3147264,
+  "dit": 537803776,
+  "state_encoder": 52510720,
+  "action_encoder": 228212736,
+  "action_decoder": 34636800,
+  "position_embedding": 1572864
+ },
+ "settings": {
+  "llm_layers_in_config": 24,
+  "llm_layers_kept": 12,
+  "llm_hidden": 2048,
+  "vision_layers": 27,
+  "vision_hidden": 1152,
+  "image_tokens_per_frame": 64,
+  "dit_layers": 16,
+  "dit_heads": 32,
+  "dit_head_dim": 48,
+  "dit_interleave_self_attention": true,
+  "dit_block_kinds": [
+   "cross",
+   "self",
+   "cross",
+   "self",
+   "cross",
+   "self",
+   "cross",
+   "self",
+   "cross",
+   "self",
+   "cross",
+   "self",
+   "cross",
+   "self",
+   "cross",
+   "self"
+  ],
+  "dit_norm_type": "ada_norm",
+  "action_horizon": 16,
+  "max_action_dim": 32,
+  "max_state_dim": 64,
+  "num_embodiment_slots": 32,
+  "params_per_embodiment_slot": 9855008,
+  "num_timestep_buckets": 1000,
+  "num_inference_timesteps_in_config": 16,
+  "num_inference_timesteps_used": 4,
+  "noise_beta_alpha": 1.5,
+  "noise_beta_beta": 1.0,
+  "noise_s": 0.999,
+  "weights_dtype": "torch.bfloat16",
+  "slots_with_nonzero_bias": [
+   17,
+   18,
+   19,
+   20,
+   24,
+   27,
+   28,
+   29,
+   30,
+   31
+  ]
+ },
+ "embodiment_slots": [
+  {
+   "slot": 0,
+   "state_l1_W_std": 0.02,
+   "action_w1_W_std": 0.02007,
+   "decoder_l2_W_std": 0.02009,
+   "state_l1_b_absmax": 0.0,
+   "action_w1_b_absmax": 0.0,
+   "decoder_l2_b_absmax": 0.0
+  },
+  {
+   "slot": 1,
+   "state_l1_W_std": 0.01996,
+   "action_w1_W_std": 0.01997,
+   "decoder_l2_W_std": 0.02,
+   "state_l1_b_absmax": 0.0,
+   "action_w1_b_absmax": 0.0,
+   "decoder_l2_b_absmax": 0.0
+  },
+  {
+   "slot": 2,
+   "state_l1_W_std": 0.02003,
+   "action_w1_W_std": 0.02011,
+   "decoder_l2_W_std": 0.01998,
+   "state_l1_b_absmax": 0.0,
+   "action_w1_b_absmax": 0.0,
+   "decoder_l2_b_absmax": 0.0
+  },
+  {
+   "slot": 3,
+   "state_l1_W_std": 0.02009,
+   "action_w1_W_std": 0.01994,
+   "decoder_l2_W_std": 0.02012,
+   "state_l1_b_absmax": 0.0,
+   "action_w1_b_absmax": 0.0,
+   "decoder_l2_b_absmax": 0.0
+  },
+  {
+   "slot": 4,
+   "state_l1_W_std": 0.01993,
+   "action_w1_W_std": 0.02,
+   "decoder_l2_W_std": 0.01994,
+   "state_l1_b_absmax": 0.0,
+   "action_w1_b_absmax": 0.0,
+   "decoder_l2_b_absmax": 0.0
+  },
+  {
+   "slot": 5,
+   "state_l1_W_std": 0.02002,
+   "action_w1_W_std": 0.01994,
+   "decoder_l2_W_std": 0.02005,
+   "state_l1_b_absmax": 0.0,
+   "action_w1_b_absmax": 0.0,
+   "decoder_l2_b_absmax": 0.0
+  },
+  {
+   "slot": 6,
+   "state_l1_W_std": 0.01994,
+   "action_w1_W_std": 0.02004,
+   "decoder_l2_W_std": 0.02006,
+   "state_l1_b_absmax": 0.0,
+   "action_w1_b_absmax": 0.0,
+   "decoder_l2_b_absmax": 0.0
+  },
+  {
+   "slot": 7,
+   "state_l1_W_std": 0.01996,
+   "action_w1_W_std": 0.02019,
+   "decoder_l2_W_std": 0.02011,
+   "state_l1_b_absmax": 0.0,
+   "action_w1_b_absmax": 0.0,
+   "decoder_l2_b_absmax": 0.0
+  },
+  {
+   "slot": 8,
+   "state_l1_W_std": 0.02001,
+   "action_w1_W_std": 0.01994,
+   "decoder_l2_W_std": 0.02001,
+   "state_l1_b_absmax": 0.0,
+   "action_w1_b_absmax": 0.0,
+   "decoder_l2_b_absmax": 0.0
+  },
+  {
+   "slot": 9,
+   "state_l1_W_std": 0.02004,
+   "action_w1_W_std": 0.02007,
+   "decoder_l2_W_std": 0.01996,
+   "state_l1_b_absmax": 0.0,
+   "action_w1_b_absmax": 0.0,
+   "decoder_l2_b_absmax": 0.0
+  },
+  {
+   "slot": 10,
+   "state_l1_W_std": 0.02,
+   "action_w1_W_std": 0.02007,
+   "decoder_l2_W_std": 0.01994,
+   "state_l1_b_absmax": 0.0,
+   "action_w1_b_absmax": 0.0,
+   "decoder_l2_b_absmax": 0.0
+  },
+  {
+   "slot": 11,
+   "state_l1_W_std": 0.01999,
+   "action_w1_W_std": 0.02014,
+   "decoder_l2_W_std": 0.02005,
+   "state_l1_b_absmax": 0.0,
+   "action_w1_b_absmax": 0.0,
+   "decoder_l2_b_absmax": 0.0
+  },
+  {
+   "slot": 12,
+   "state_l1_W_std": 0.01988,
+   "action_w1_W_std": 0.01997,
+   "decoder_l2_W_std": 0.02,
+   "state_l1_b_absmax": 0.0,
+   "action_w1_b_absmax": 0.0,
+   "decoder_l2_b_absmax": 0.0
+  },
+  {
+   "slot": 13,
+   "state_l1_W_std": 0.02003,
+   "action_w1_W_std": 0.01995,
+   "decoder_l2_W_std": 0.02007,
+   "state_l1_b_absmax": 0.0,
+   "action_w1_b_absmax": 0.0,
+   "decoder_l2_b_absmax": 0.0
+  },
+  {
+   "slot": 14,
+   "state_l1_W_std": 0.01996,
+   "action_w1_W_std": 0.01995,
+   "decoder_l2_W_std": 0.02006,
+   "state_l1_b_absmax": 0.0,
+   "action_w1_b_absmax": 0.0,
+   "decoder_l2_b_absmax": 0.0
+  },
+  {
+   "slot": 15,
+   "state_l1_W_std": 0.01994,
+   "action_w1_W_std": 0.02,
+   "decoder_l2_W_std": 0.01997,
+   "state_l1_b_absmax": 0.0,
+   "action_w1_b_absmax": 0.0,
+   "decoder_l2_b_absmax": 0.0
+  },
+  {
+   "slot": 16,
+   "state_l1_W_std": 0.02001,
+   "action_w1_W_std": 0.02,
+   "decoder_l2_W_std": 0.01998,
+   "state_l1_b_absmax": 0.0,
+   "action_w1_b_absmax": 0.0,
+   "decoder_l2_b_absmax": 0.0
+  },
+  {
+   "slot": 17,
+   "state_l1_W_std": 0.04528,
+   "action_w1_W_std": 0.10294,
+   "decoder_l2_W_std": 0.02006,
+   "state_l1_b_absmax": 0.16016,
+   "action_w1_b_absmax": 0.03662,
+   "decoder_l2_b_absmax": 0.13379
+  },
+  {
+   "slot": 18,
+   "state_l1_W_std": 0.0625,
+   "action_w1_W_std": 0.11353,
+   "decoder_l2_W_std": 0.02221,
+   "state_l1_b_absmax": 0.17773,
+   "action_w1_b_absmax": 0.05615,
+   "decoder_l2_b_absmax": 0.22266
+  },
+  {
+   "slot": 19,
+   "state_l1_W_std": 0.02344,
+   "action_w1_W_std": 0.07862,
+   "decoder_l2_W_std": 0.01976,
+   "state_l1_b_absmax": 0.10889,
+   "action_w1_b_absmax": 0.00879,
+   "decoder_l2_b_absmax": 0.00446
+  },
+  {
+   "slot": 20,
+   "state_l1_W_std": 0.04997,
+   "action_w1_W_std": 0.12925,
+   "decoder_l2_W_std": 0.02072,
+   "state_l1_b_absmax": 0.1709,
+   "action_w1_b_absmax": 0.05322,
+   "decoder_l2_b_absmax": 0.17871
+  },
+  {
+   "slot": 21,
+   "state_l1_W_std": 0.01998,
+   "action_w1_W_std": 0.01995,
+   "decoder_l2_W_std": 0.01987,
+   "state_l1_b_absmax": 0.0,
+   "action_w1_b_absmax": 0.0,
+   "decoder_l2_b_absmax": 0.0
+  },
+  {
+   "slot": 22,
+   "state_l1_W_std": 0.02002,
+   "action_w1_W_std": 0.02,
+   "decoder_l2_W_std": 0.01983,
+   "state_l1_b_absmax": 0.0,
+   "action_w1_b_absmax": 0.0,
+   "decoder_l2_b_absmax": 0.0
+  },
+  {
+   "slot": 23,
+   "state_l1_W_std": 0.01991,
+   "action_w1_W_std": 0.01996,
+   "decoder_l2_W_std": 0.02002,
+   "state_l1_b_absmax": 0.0,
+   "action_w1_b_absmax": 0.0,
+   "decoder_l2_b_absmax": 0.0
+  },
+  {
+   "slot": 24,
+   "state_l1_W_std": 0.13413,
+   "action_w1_W_std": 0.1738,
+   "decoder_l2_W_std": 0.02407,
+   "state_l1_b_absmax": 0.05347,
+   "action_w1_b_absmax": 0.12793,
+   "decoder_l2_b_absmax": 0.25391
+  },
+  {
+   "slot": 25,
+   "state_l1_W_std": 0.02018,
+   "action_w1_W_std": 0.02009,
+   "decoder_l2_W_std": 0.01999,
+   "state_l1_b_absmax": 0.0,
+   "action_w1_b_absmax": 0.0,
+   "decoder_l2_b_absmax": 0.0
+  },
+  {
+   "slot": 26,
+   "state_l1_W_std": 0.01993,
+   "action_w1_W_std": 0.02012,
+   "decoder_l2_W_std": 0.01992,
+   "state_l1_b_absmax": 0.0,
+   "action_w1_b_absmax": 0.0,
+   "decoder_l2_b_absmax": 0.0
+  },
+  {
+   "slot": 27,
+   "state_l1_W_std": 0.01992,
+   "action_w1_W_std": 0.07509,
+   "decoder_l2_W_std": 0.02189,
+   "state_l1_b_absmax": 0.0,
+   "action_w1_b_absmax": 0.01093,
+   "decoder_l2_b_absmax": 0.00357
+  },
+  {
+   "slot": 28,
+   "state_l1_W_std": 0.04002,
+   "action_w1_W_std": 0.11712,
+   "decoder_l2_W_std": 0.02117,
+   "state_l1_b_absmax": 0.15332,
+   "action_w1_b_absmax": 0.04565,
+   "decoder_l2_b_absmax": 0.16016
+  },
+  {
+   "slot": 29,
+   "state_l1_W_std": 0.0424,
+   "action_w1_W_std": 0.10299,
+   "decoder_l2_W_std": 0.02443,
+   "state_l1_b_absmax": 0.16895,
+   "action_w1_b_absmax": 0.07275,
+   "decoder_l2_b_absmax": 0.05737
+  },
+  {
+   "slot": 30,
+   "state_l1_W_std": 0.07243,
+   "action_w1_W_std": 0.10828,
+   "decoder_l2_W_std": 0.02265,
+   "state_l1_b_absmax": 0.08594,
+   "action_w1_b_absmax": 0.05298,
+   "decoder_l2_b_absmax": 0.11084
+  },
+  {
+   "slot": 31,
+   "state_l1_W_std": 0.01995,
+   "action_w1_W_std": 0.1552,
+   "decoder_l2_W_std": 0.02449,
+   "state_l1_b_absmax": 0.0,
+   "action_w1_b_absmax": 0.17383,
+   "decoder_l2_b_absmax": 0.31445
+  }
+ ],
+ "call": {
+  "episode": 0,
+  "step": 0,
+  "raw_observation": {
+   "video.ego_view": {
+    "shape": [
+     1,
+     256,
+     256,
+     3
+    ],
+    "dtype": "uint8"
+   },
+   "state.left_arm": {
+    "shape": [
+     1,
+     7
+    ],
+    "dtype": "float64"
+   },
+   "state.right_arm": {
+    "shape": [
+     1,
+     7
+    ],
+    "dtype": "float64"
+   },
+   "state.left_hand": {
+    "shape": [
+     1,
+     6
+    ],
+    "dtype": "float64"
+   },
+   "state.right_hand": {
+    "shape": [
+     1,
+     6
+    ],
+    "dtype": "float64"
+   },
+   "action.left_arm": {
+    "shape": [
+     16,
+     7
+    ],
+    "dtype": "float64"
+   },
+   "action.right_arm": {
+    "shape": [
+     16,
+     7
+    ],
+    "dtype": "float64"
+   },
+   "action.left_hand": {
+    "shape": [
+     16,
+     6
+    ],
+    "dtype": "float64"
+   },
+   "action.right_hand": {
+    "shape": [
+     16,
+     6
+    ],
+    "dtype": "float64"
+   },
+   "annotation.human.action.task_description": {
+    "list": [
+     "pick the pear from the counter and place it in the plate"
+    ]
+   }
+  },
+  "model_input": {
+   "state": {
+    "shape": [
+     1,
+     1,
+     64
+    ],
+    "dtype": "torch.float64"
+   },
+   "state_mask": {
+    "shape": [
+     1,
+     1,
+     64
+    ],
+    "dtype": "torch.bool"
+   },
+   "embodiment_id": {
+    "shape": [
+     1
+    ],
+    "dtype": "torch.int64"
+   },
+   "pixel_values": {
+    "shape": [
+     1,
+     3,
+     224,
+     224
+    ],
+    "dtype": "torch.bfloat16"
+   },
+   "input_ids": {
+    "shape": [
+     1,
+     99
+    ],
+    "dtype": "torch.int64"
+   },
+   "attention_mask": {
+    "shape": [
+     1,
+     99
+    ],
+    "dtype": "torch.int64"
+   }
+  },
+  "embodiment_id": 24,
+  "state_dims_used": 52,
+  "prompt_without_image_tokens": "<|im_start|>system\nYou are a helpful  assistant .<|im_end|>\n<|im_start|>user\n <img> </img> \npick the pear from the counter and place it in the plate<|im_end|>\n<|im_start|> assistant \n",
+  "image_context_tokens": 64,
+  "sequence_length": 99,
+  "backbone_features": {
+   "shape": [
+    1,
+    99,
+    1536
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  "action_pred_normalized": {
+   "shape": [
+    1,
+    16,
+    32
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  "action_dims_used": 26,
+  "action_pred_range_used_dims": [
+   -1.0078125,
+   0.9609375
+  ],
+  "action_pred_range_padded_dims": [
+   -1.3125,
+   3.21875
+  ],
+  "action_groups": {
+   "action.left_arm": {
+    "shape": [
+     16,
+     7
+    ],
+    "dtype": "float64"
+   },
+   "action.right_arm": {
+    "shape": [
+     16,
+     7
+    ],
+    "dtype": "float64"
+   },
+   "action.left_hand": {
+    "shape": [
+     16,
+     6
+    ],
+    "dtype": "float64"
+   },
+   "action.right_hand": {
+    "shape": [
+     16,
+     6
+    ],
+    "dtype": "float64"
+   }
+  },
+  "batch_of_8": {
+   "row0_vs_single_max_abs_diff": 0.01171875,
+   "rows_other_noise_max_abs_diff": 0.33829689025878906
+  }
+ }
+}

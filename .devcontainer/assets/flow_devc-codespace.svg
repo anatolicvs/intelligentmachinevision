@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1070 644" width="1070" height="644" role="img" aria-labelledby="devc-codespace-title devc-codespace-desc">
+<title id="devc-codespace-title">From a Codespace link to a running notebook or lesson</title>
+<desc id="devc-codespace-desc">The codespaces.new link starts the image devcontainers/python 3.12. setup.sh installs pixi, then the notebook environment. Then marimo edit NOTEBOOK.py serves a notebook on port 2718, and pixi run --frozen TASK runs a lesson; the lesson environment installs on first use.</desc>
+<defs><marker id="devc-codespace-head" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#1b1b1b"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<path d="M190.0 146.0 L336.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#devc-codespace-head)"/>
+<path d="M460.0 146.0 L606.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#devc-codespace-head)"/>
+<path d="M730.0 146.0 L876.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#devc-codespace-head)"/>
+<path d="M730.0 146.0 L795.0 146.0 Q805.0 146.0 805.0 156.0 L805.0 450.0 Q805.0 460.0 815.0 460.0 L876.0 460.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#devc-codespace-head)"/>
+<rect x="70.0" y="86.0" width="120" height="120" fill="#db6a2a"/>
+<g transform="translate(89.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="14" width="84" height="72" rx="6"/><path d="M8 32 H92" stroke-width="4"/><circle cx="18" cy="23" r="3.5" fill="#fff" stroke="none"/><circle cx="29" cy="23" r="3.5" fill="#fff" stroke="none"/><circle cx="40" cy="23" r="3.5" fill="#fff" stroke="none"/><path d="M20 48 H54 M20 60 H48 M20 72 H58" stroke-width="4"/><rect x="62" y="46" width="20" height="28" rx="2"/></g></g>
+<text x="130" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Codespace link</text>
+<text x="130" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">codespaces.new</text>
+<rect x="340.0" y="86.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(359.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M50 8 L90 28 V72 L50 92 L10 72 V28 Z M10 28 L50 48 L90 28 M50 48 V92"/><path d="M30 18 L70 38 V54" stroke-width="4"/></g></g>
+<text x="400" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Image</text>
+<text x="400" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">devcontainers/python 3.12</text>
+<rect x="610.0" y="86.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(629.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="14" width="84" height="72" rx="6"/><path d="M8 30 H92" stroke-width="4"/><path d="M22 46 L36 56 L22 66 M44 68 H66"/></g></g>
+<text x="670" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">setup.sh</text>
+<text x="670" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">pixi, then notebook env</text>
+<rect x="880.0" y="86.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(899.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><rect x="14" y="10" width="54" height="74" rx="5"/><path d="M25 28 H57 M25 42 H57 M25 56 H44" stroke-width="4"/><path d="M50 80 L80 50 L91 61 L61 91 Z" fill="#f2b200"/><path d="M50 80 L45 96 L61 91" fill="#f2b200"/><path d="M74 56 L85 67" stroke-width="4"/></g></g>
+<text x="940" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Notebook</text>
+<text x="940" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">marimo edit, port 2718</text>
+<rect x="880.0" y="400.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(899.2 419.2) scale(0.8160)"><g stroke="none"><rect x="44" y="6" width="12" height="18" rx="2" fill="#fff" transform="rotate(0 50 50)"/><rect x="44" y="6" width="12" height="18" rx="2" fill="#fff" transform="rotate(45 50 50)"/><rect x="44" y="6" width="12" height="18" rx="2" fill="#fff" transform="rotate(90 50 50)"/><rect x="44" y="6" width="12" height="18" rx="2" fill="#fff" transform="rotate(135 50 50)"/><rect x="44" y="6" width="12" height="18" rx="2" fill="#fff" transform="rotate(180 50 50)"/><rect x="44" y="6" width="12" height="18" rx="2" fill="#fff" transform="rotate(225 50 50)"/><rect x="44" y="6" width="12" height="18" rx="2" fill="#fff" transform="rotate(270 50 50)"/><rect x="44" y="6" width="12" height="18" rx="2" fill="#fff" transform="rotate(315 50 50)"/><circle cx="50" cy="50" r="28" fill="#fff"/><circle cx="50" cy="50" r="12" fill="#f2b200"/></g></g>
+<text x="940" y="560.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Lesson task</text>
+<text x="940" y="586.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">env installs on first use</text>
+<text x="940" y="610.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#1f5fa8" text-anchor="middle">pixi run --frozen TASK</text>
+</svg>

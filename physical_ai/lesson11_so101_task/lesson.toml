@@ -1,0 +1,10 @@
+# Lesson metadata, read by physical_ai/course.py (lesson_meta) and physical_ai/check.py.
+id = "lesson11_so101_task"
+title = "The SO-101 vial task as a contract: action, observation, success"
+env = "pora"                      # MuJoCo 4.0.1 with the Menagerie SO-101, NumPy, SciPy (the oracle of Ex 3)
+tier = 1
+markers = []
+budget_tests_s = 120
+
+[forbid]                          # the tests use scipy.stats.fisher_exact as the oracle of fisher_p
+fisher_p = ["scipy", "math.comb"]

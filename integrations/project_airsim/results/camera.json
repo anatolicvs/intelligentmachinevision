@@ -1,0 +1,207 @@
+{
+ "static_largest_error_percent": 0.07522567703109613,
+ "range_image_zero_beyond_m": 2.55859375,
+ "static": [
+  {
+   "height_m": 0.7,
+   "planar_center_m": 0.69970703125,
+   "range_zero_share": 0.0,
+   "range_largest_m": 1.0869140625,
+   "range_over_geometry_p99_error": 0.0011722489576429939
+  },
+  {
+   "height_m": 1.9,
+   "planar_center_m": 1.8994140625,
+   "range_zero_share": 0.1607888888888889,
+   "range_largest_m": 2.55859375,
+   "range_over_geometry_p99_error": 0.001271754729721626
+  },
+  {
+   "height_m": 2.3,
+   "planar_center_m": 2.298828125,
+   "range_zero_share": 0.6914444444444444,
+   "range_largest_m": 2.55859375,
+   "range_over_geometry_p99_error": 0.0010798058397356934
+  },
+  {
+   "height_m": 5.3,
+   "planar_center_m": 5.296875,
+   "range_zero_share": 1.0,
+   "range_largest_m": 0.0
+  },
+  {
+   "height_m": 10.7,
+   "planar_center_m": 10.6953125,
+   "range_zero_share": 1.0,
+   "range_largest_m": 0.0
+  },
+  {
+   "height_m": 21.3,
+   "planar_center_m": 21.296875,
+   "range_zero_share": 1.0,
+   "range_largest_m": 0.0
+  },
+  {
+   "height_m": 42.1,
+   "planar_center_m": 42.09375,
+   "range_zero_share": 1.0,
+   "range_largest_m": 0.0
+  },
+  {
+   "height_m": 63.7,
+   "planar_center_m": 63.65625,
+   "range_zero_share": 1.0,
+   "range_largest_m": 0.0
+  },
+  {
+   "height_m": 80.3,
+   "planar_center_m": 80.25,
+   "range_zero_share": 1.0,
+   "range_largest_m": 0.0
+  },
+  {
+   "height_m": 99.7,
+   "planar_center_m": 99.625,
+   "range_zero_share": 1.0,
+   "range_largest_m": 0.0
+  }
+ ],
+ "climb": {
+  "busy GPU": [
+   {
+    "width": 400,
+    "height": 225,
+    "commanded_speed_m_s": 2.0,
+    "climb_rate_m_s": 2.0187352484665335,
+    "frames": 21,
+    "frame_interval_ms": 164.99999999999997,
+    "lag_ms": 166.0118305635024,
+    "error_own_label_m": 0.3380619805017663,
+    "error_label_before_m": 0.003005841340876081
+   },
+   {
+    "width": 400,
+    "height": 225,
+    "commanded_speed_m_s": 5.0,
+    "climb_rate_m_s": 5.046165987030623,
+    "frames": 23,
+    "frame_interval_ms": 163.36363636363637,
+    "lag_ms": 165.00404247605687,
+    "error_own_label_m": 0.8415272016320838,
+    "error_label_before_m": 0.008809141972867314
+   },
+   {
+    "width": 1920,
+    "height": 1080,
+    "commanded_speed_m_s": 2.0,
+    "climb_rate_m_s": 2.014691295945338,
+    "frames": 19,
+    "frame_interval_ms": 188.00000000000003,
+    "lag_ms": 190.3143442963099,
+    "error_own_label_m": 0.4081634163768697,
+    "error_label_before_m": 0.004648931100862555
+   },
+   {
+    "width": 1920,
+    "height": 1080,
+    "commanded_speed_m_s": 5.0,
+    "climb_rate_m_s": 5.0495221578282745,
+    "frames": 21,
+    "frame_interval_ms": 178.50000000000006,
+    "lag_ms": 179.66044200351732,
+    "error_own_label_m": 0.9173159169942761,
+    "error_label_before_m": 0.00518002065662575
+   },
+   {
+    "width": 3840,
+    "height": 2160,
+    "commanded_speed_m_s": 2.0,
+    "climb_rate_m_s": 2.0244044960587964,
+    "frames": 15,
+    "frame_interval_ms": 237.42857142857147,
+    "lag_ms": 239.32301120563613,
+    "error_own_label_m": 0.4863452597568913,
+    "error_label_before_m": 0.0027864147568901184
+   },
+   {
+    "width": 3840,
+    "height": 2160,
+    "commanded_speed_m_s": 5.0,
+    "climb_rate_m_s": 5.033160570176124,
+    "frames": 19,
+    "frame_interval_ms": 154.00000000000003,
+    "lag_ms": 154.94640561421298,
+    "error_own_label_m": 0.8171092696144672,
+    "error_label_before_m": 0.005360430980672207
+   }
+  ],
+  "idle GPU": [
+   {
+    "width": 400,
+    "height": 225,
+    "commanded_speed_m_s": 2.0,
+    "climb_rate_m_s": 2.0062070571794104,
+    "frames": 88,
+    "frame_interval_ms": 26.44186046511628,
+    "lag_ms": 28.039882553628402,
+    "error_own_label_m": 0.06593490801828943,
+    "error_label_before_m": 0.0042365872699263295
+   },
+   {
+    "width": 400,
+    "height": 225,
+    "commanded_speed_m_s": 5.0,
+    "climb_rate_m_s": 5.037570755564187,
+    "frames": 180,
+    "frame_interval_ms": 22.382022471910116,
+    "lag_ms": 23.52006749068916,
+    "error_own_label_m": 0.1191520483291901,
+    "error_label_before_m": 0.007457800497529692
+   },
+   {
+    "width": 1920,
+    "height": 1080,
+    "commanded_speed_m_s": 2.0,
+    "climb_rate_m_s": 2.015495469210227,
+    "frames": 101,
+    "frame_interval_ms": 39.18,
+    "lag_ms": 41.25836694057513,
+    "error_own_label_m": 0.0835113728116093,
+    "error_label_before_m": 0.004824350223657335
+   },
+   {
+    "width": 1920,
+    "height": 1080,
+    "commanded_speed_m_s": 5.0,
+    "climb_rate_m_s": 5.041971139296578,
+    "frames": 91,
+    "frame_interval_ms": 45.0,
+    "lag_ms": 45.967550114522766,
+    "error_own_label_m": 0.23498626616423487,
+    "error_label_before_m": 0.006716408016975275
+   },
+   {
+    "width": 3840,
+    "height": 2160,
+    "commanded_speed_m_s": 2.0,
+    "climb_rate_m_s": 2.0170093404615415,
+    "frames": 73,
+    "frame_interval_ms": 54.91666666666668,
+    "lag_ms": 56.711049960859256,
+    "error_own_label_m": 0.1147981439261896,
+    "error_label_before_m": 0.004516269904396468
+   },
+   {
+    "width": 3840,
+    "height": 2160,
+    "commanded_speed_m_s": 5.0,
+    "climb_rate_m_s": 5.036386378964583,
+    "frames": 68,
+    "frame_interval_ms": 55.81818181818182,
+    "lag_ms": 56.92807460230405,
+    "error_own_label_m": 0.28796403196016235,
+    "error_label_before_m": 0.006991603690480581
+   }
+  ]
+ }
+}

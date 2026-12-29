@@ -1,0 +1,120 @@
+{
+ "tensorflow": "2.11.1",
+ "config": {
+  "num_layers": 8,
+  "layer_size": 128,
+  "num_heads": 8,
+  "feed_forward_size": 512,
+  "dropout_rate": 0.1,
+  "vocab_size": 256,
+  "token_embedding_size": 512,
+  "time_sequence_length": 6,
+  "use_token_learner": true
+ },
+ "action_order": [
+  "terminate_episode",
+  "world_vector",
+  "rotation_delta",
+  "gripper_closedness_action",
+  "base_displacement_vertical_rotation",
+  "base_displacement_vector"
+ ],
+ "build_seconds": 4.9,
+ "params": {
+  "all_variables": 35339431,
+  "trainable": 35252128,
+  "non_trainable": 87303,
+  "image_tokenizer_trainable": 15744160,
+  "efficientnet_with_inner_film_trainable": 14398040,
+  "inner_film_layers": 26,
+  "inner_film_trainable": 3701808,
+  "conv1x1_trainable": 786432,
+  "final_film_trainable": 525312,
+  "token_learner_trainable": 34376,
+  "transformer_trainable": 19376384,
+  "action_token_emb_trainable": 131584
+ },
+ "tokens": {
+  "tokens_per_context_image": 8,
+  "tokens_per_action": 11,
+  "tokens_per_step": 19,
+  "tokens_per_window": 114,
+  "state_spec": {
+   "context_image_tokens": [
+    6,
+    8,
+    1,
+    512
+   ],
+   "action_tokens": [
+    6,
+    11,
+    1,
+    1
+   ],
+   "seq_idx": [
+    1,
+    1,
+    1,
+    1
+   ]
+  }
+ },
+ "feature_map": {
+  "rt1_encoder_output_for_256x320_input": [
+   1,
+   9,
+   9,
+   512
+  ],
+  "fixed_300x300_graph_output_shape": [
+   null,
+   10,
+   10,
+   1536
+  ],
+  "unknown_size_graph_output_on_300x300": [
+   1,
+   9,
+   9,
+   1536
+  ]
+ },
+ "attention_mask": {
+  "shape": [
+   114,
+   114
+  ],
+  "upper_triangle_ones": 0,
+  "act_to_act_ones": 0,
+  "act_to_img_same_or_earlier_step_ones": 1848,
+  "act_to_img_same_or_earlier_step_pairs": 1848,
+  "img_to_act_earlier_step_ones": 1320,
+  "img_to_act_earlier_step_pairs": 1320
+ },
+ "action_invariance": {
+  "max_abs_output_diff_as_released": 0.0,
+  "max_abs_output_diff_without_line_635": 9.54386043548584
+ },
+ "inference_loop": {
+  "transformer_calls_per_inference_call": 11,
+  "loop_logits_shape": [
+   1,
+   11,
+   256
+  ],
+  "max_abs_diff_loop_vs_single_pass_logits": 0.0
+ },
+ "loss_scale": {
+  "loss_shape": [
+   2,
+   6
+  ],
+  "expected_ratio_b_t_tokens_per_step": 228,
+  "measured_ratio_min": 227.99998474121094,
+  "measured_ratio_max": 228.00003051757812,
+  "mean_token_cross_entropy_random_init": 11.111605644226074,
+  "log_vocab": 5.545177444479562
+ },
+ "total_seconds": 11.2
+}

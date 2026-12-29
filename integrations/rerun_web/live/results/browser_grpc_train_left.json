@@ -1,0 +1,66 @@
+{
+ "url": "http://127.0.0.1:9300/?transport=grpc",
+ "transport": "grpc",
+ "instruction": "lift the cube and hold it on the left",
+ "goal": "left",
+ "console_errors": [],
+ "shots": [
+  {
+   "step": 164,
+   "png": "grpc_train_left_step164.png",
+   "flat": false
+  },
+  {
+   "step": 294,
+   "png": "grpc_train_left_step294.png",
+   "flat": false
+  },
+  {
+   "step": "final",
+   "png": "grpc_train_left_final.png",
+   "flat": false
+  }
+ ],
+ "active_matches": 2,
+ "samples": 2,
+ "browser": "155.0.8059.39",
+ "viewer_ready_s": 0.83,
+ "session": {
+  "id": "146efcdb7096",
+  "recording_id": "live_146efcdb7096",
+  "status": "queued",
+  "position": 0,
+  "seed": 10000
+ },
+ "first_running_s": 8.01,
+ "episode_wall_s": 17.4,
+ "status": "done",
+ "verdict_episode": "success",
+ "outcome": {
+  "goal": "left",
+  "cube": [
+   0.252,
+   0.0841,
+   0.1544
+  ],
+  "dist": {
+   "left": 0.0077,
+   "right": 0.1742
+  },
+  "nearest": "left",
+  "success": true,
+  "seed": 10000,
+  "steps": 300,
+  "success_radius": 0.05
+ },
+ "result_text": "Instruction\t\u201clift the cube and hold it on the left\u201d\nStatus\tdone\nResult\tsuccess\nCube ended nearest to\tleft goal\nDistance left / right\t0.008 m / 0.174 m\nvLLM embedding\t38.2 ms\nAction p50 / p95\t27.8 / 42.2 ms\nQueue wait\t0.00 s\nEpisode\t11.59 s\nText vector on the left-right axis\t2.080",
+ "final_active_matches": true,
+ "stream_bytes": 0,
+ "opened": [
+  "server",
+  "live_146efcdb7096"
+ ],
+ "change_3d": 2.66,
+ "change_cameras": 115.22,
+ "verdict": "ok"
+}

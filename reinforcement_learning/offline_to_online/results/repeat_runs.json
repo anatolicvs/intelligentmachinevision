@@ -1,0 +1,190 @@
+{
+ "source": "slurms/rl_repeat_runs.sh with reinforcement_learning/kaggle/compare_repeats.py",
+ "pairs": {
+  "antsoccer_offline_a10_k1000000_sd2": {
+   "job": "26292576",
+   "gpu": "NVIDIA H200 NVL",
+   "cpu": "AMD EPYC 9475F 48-Core Processor",
+   "mode": "default",
+   "against": "second run of this job",
+   "weights_equal": false,
+   "equal_tensors": 0,
+   "tensors": 108,
+   "max_abs_diff": 7.542234182357788,
+   "curve_equal": false,
+   "final_success": [
+    0.33,
+    0.54
+   ],
+   "seconds": [
+    3055,
+    3045
+   ]
+  },
+  "antsoccer_offline_a10_k1000000_sd2__stored": {
+   "job": "26292576",
+   "gpu": "NVIDIA H200 NVL",
+   "cpu": "AMD EPYC 9475F 48-Core Processor",
+   "mode": "default",
+   "against": "published run",
+   "weights_equal": false,
+   "equal_tensors": 0,
+   "tensors": 108,
+   "max_abs_diff": 4.364758849143982,
+   "curve_equal": false,
+   "final_success": [
+    0.33,
+    0.6
+   ],
+   "seconds": null
+  },
+  "antsoccer_offline_a10_k1000000_sd2_exact": {
+   "job": "26301128",
+   "gpu": "NVIDIA A100-PCIE-40GB",
+   "cpu": "AMD EPYC 75F3 32-Core Processor",
+   "mode": "exact",
+   "against": "second run of this job",
+   "weights_equal": true,
+   "equal_tensors": 108,
+   "tensors": 108,
+   "max_abs_diff": 0.0,
+   "curve_equal": true,
+   "final_success": [
+    0.62,
+    0.62
+   ],
+   "seconds": [
+    3306,
+    3296
+   ]
+  },
+  "antsoccer_offline_a10_k1000000_sd2_exact__stored": {
+   "job": "26301128",
+   "gpu": "NVIDIA A100-PCIE-40GB",
+   "cpu": "AMD EPYC 75F3 32-Core Processor",
+   "mode": "exact",
+   "against": "published run",
+   "weights_equal": false,
+   "equal_tensors": 0,
+   "tensors": 108,
+   "max_abs_diff": 10.39697015285492,
+   "curve_equal": false,
+   "final_success": [
+    0.62,
+    0.6
+   ],
+   "seconds": null
+  },
+  "cube-double_yours_utd2_sd2": {
+   "job": "26292576",
+   "gpu": "NVIDIA H200 NVL",
+   "cpu": "AMD EPYC 9475F 48-Core Processor",
+   "mode": "default",
+   "against": "second run of this job",
+   "weights_equal": false,
+   "equal_tensors": 0,
+   "tensors": 108,
+   "max_abs_diff": 12.244300842285156,
+   "curve_equal": false,
+   "final_success": [
+    0.98,
+    1.0
+   ],
+   "seconds": [
+    3509,
+    3507
+   ]
+  },
+  "cube-double_yours_utd2_sd2__stored": {
+   "job": "26292576",
+   "gpu": "NVIDIA H200 NVL",
+   "cpu": "AMD EPYC 9475F 48-Core Processor",
+   "mode": "default",
+   "against": "published run",
+   "weights_equal": false,
+   "equal_tensors": 0,
+   "tensors": 108,
+   "max_abs_diff": 8.879759073257446,
+   "curve_equal": false,
+   "final_success": [
+    0.98,
+    1.0
+   ],
+   "seconds": null
+  },
+  "cube-double_yours_utd2_sd2_default": {
+   "job": "26301128",
+   "gpu": "NVIDIA A100-PCIE-40GB",
+   "cpu": "AMD EPYC 75F3 32-Core Processor",
+   "mode": "default",
+   "against": "second run of this job",
+   "weights_equal": false,
+   "equal_tensors": 0,
+   "tensors": 108,
+   "max_abs_diff": 19.318145275115967,
+   "curve_equal": false,
+   "final_success": [
+    1.0,
+    0.97
+   ],
+   "seconds": [
+    2795,
+    2768
+   ]
+  },
+  "cube-double_yours_utd2_sd2_default__stored": {
+   "job": "26301128",
+   "gpu": "NVIDIA A100-PCIE-40GB",
+   "cpu": "AMD EPYC 75F3 32-Core Processor",
+   "mode": "default",
+   "against": "published run",
+   "weights_equal": false,
+   "equal_tensors": 0,
+   "tensors": 108,
+   "max_abs_diff": 10.819667997770011,
+   "curve_equal": false,
+   "final_success": [
+    1.0,
+    1.0
+   ],
+   "seconds": null
+  },
+  "cube-double_yours_utd2_sd2_exact": {
+   "job": "26301128",
+   "gpu": "NVIDIA A100-PCIE-40GB",
+   "cpu": "AMD EPYC 75F3 32-Core Processor",
+   "mode": "exact",
+   "against": "second run of this job",
+   "weights_equal": true,
+   "equal_tensors": 108,
+   "tensors": 108,
+   "max_abs_diff": 0.0,
+   "curve_equal": true,
+   "final_success": [
+    1.0,
+    1.0
+   ],
+   "seconds": [
+    3017,
+    2990
+   ]
+  },
+  "cube-double_yours_utd2_sd2_exact__stored": {
+   "job": "26301128",
+   "gpu": "NVIDIA A100-PCIE-40GB",
+   "cpu": "AMD EPYC 75F3 32-Core Processor",
+   "mode": "exact",
+   "against": "published run",
+   "weights_equal": false,
+   "equal_tensors": 0,
+   "tensors": 108,
+   "max_abs_diff": 37.92820715904236,
+   "curve_equal": false,
+   "final_success": [
+    1.0,
+    1.0
+   ],
+   "seconds": null
+  }
+ }
+}

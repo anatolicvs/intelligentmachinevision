@@ -1,0 +1,8 @@
+{
+  "arms": {
+    "arm": {"profile": "so101-sim-only-no-real-arm", "profile_arm": "arm"}
+  },
+  "controllers": {
+    "main": {"arms": ["arm"], "deployment": {"mode": "simulator"}}
+  }
+}

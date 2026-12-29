@@ -1,0 +1,3 @@
+# The packages that RL post-training adds to the two Nemotron-VLA environments (one overlay for each).
+ray==2.61.0
+prometheus-client==0.26.0

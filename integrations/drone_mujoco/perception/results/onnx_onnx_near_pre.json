@@ -1,0 +1,199 @@
+{
+ "model": "gate-corner keypoint network (ResNet-18 trunk, 3 deconvolutions, soft-argmax)",
+ "training_config": {
+  "name": "near_n16000_pre_s2",
+  "group": "near",
+  "pretrained": true,
+  "n_train": 16000,
+  "steps": 6000,
+  "epochs": null,
+  "batch": 64,
+  "optimizer": "adamw",
+  "lr": 0.001,
+  "lr_ref_batch": null,
+  "weight_decay": 0.05,
+  "schedule": "warmup_cosine",
+  "warmup_frac": 0.05,
+  "aug": "full",
+  "train_split": "train_near",
+  "eval_every": 200,
+  "seed": 2
+ },
+ "opset": 17,
+ "files": {
+  "gate_keypoints_b1.onnx": {
+   "batch": 1,
+   "sha256": "17cb326cc40a3549da2b4f646c635350a0d16cd0f92aa513b5b0f273cdbf8066"
+  },
+  "gate_keypoints_dyn.onnx": {
+   "batch": "dynamic",
+   "sha256": "da603c33443e3e879e590bd1e83d3c1c5de314e48a0d4638d98c8a75447c5396"
+  }
+ },
+ "inputs": [
+  {
+   "name": "image",
+   "dtype": "float32",
+   "shape": [
+    "batch",
+    3,
+    192,
+    256
+   ],
+   "layout": "NCHW, RGB"
+  }
+ ],
+ "outputs": [
+  {
+   "name": "corners",
+   "dtype": "float32",
+   "shape": [
+    "batch",
+    4,
+    2
+   ],
+   "meaning": "pixel (u, v) of the 4 outer gate-face corners in the input image; pixel centres at integers"
+  },
+  {
+   "name": "score",
+   "dtype": "float32",
+   "shape": [
+    "batch",
+    4
+   ],
+   "meaning": "peak of each softmax heatmap"
+  }
+ ],
+ "normalization": {
+  "steps": [
+   "uint8 RGB HWC",
+   "to float, divide by 255",
+   "subtract mean, divide by std",
+   "transpose to CHW"
+  ],
+  "mean": [
+   0.485,
+   0.456,
+   0.406
+  ],
+  "std": [
+   0.229,
+   0.224,
+   0.225
+  ]
+ },
+ "corner_order": [
+  "top_left",
+  "top_right",
+  "bottom_right",
+  "bottom_left"
+ ],
+ "corner_points_gate_frame_m": [
+  [
+   0.05,
+   -0.65,
+   0.7000000000000001
+  ],
+  [
+   0.05,
+   0.65,
+   0.7000000000000001
+  ],
+  [
+   0.05,
+   0.65,
+   -0.7000000000000001
+  ],
+  [
+   0.05,
+   -0.65,
+   -0.7000000000000001
+  ]
+ ],
+ "camera_K_for_input": [
+  [
+   96.00000000000001,
+   0.0,
+   127.5
+  ],
+  [
+   0.0,
+   96.00000000000001,
+   95.5
+  ],
+  [
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "camera": "front camera of the X2, fovy 90 deg, rendered at 256 x 192",
+ "parity_onnxruntime_cpu_vs_torch_cpu": {
+  "b1": {
+   "1": {
+    "corners_max_abs_px": 3.814697265625e-05,
+    "score_max_abs": 3.8743019104003906e-07
+   },
+   "ort_cpu_ms_batch1": 16.751666758209467
+  },
+  "dynamic": {
+   "1": {
+    "corners_max_abs_px": 3.814697265625e-05,
+    "score_max_abs": 3.8743019104003906e-07
+   },
+   "7": {
+    "corners_max_abs_px": 3.814697265625e-05,
+    "score_max_abs": 7.152557373046875e-07
+   },
+   "32": {
+    "corners_max_abs_px": 4.57763671875e-05,
+    "score_max_abs": 7.152557373046875e-07
+   },
+   "64": {
+    "corners_max_abs_px": 4.57763671875e-05,
+    "score_max_abs": 7.450580596923828e-07
+   },
+   "ort_cpu_ms_batch1": 17.41942122578621
+  }
+ },
+ "latency_onnxruntime_cpu": {
+  "cpu": "Intel(R) Xeon(R) Silver 4114 CPU @ 2.20GHz",
+  "logical_cpus": 40,
+  "batch1": [
+   {
+    "threads": 1,
+    "median_ms": 106.04921611957252,
+    "p90_ms": 120.10325025767088
+   },
+   {
+    "threads": 4,
+    "median_ms": 29.679990373551846,
+    "p90_ms": 41.255456721410155
+   }
+  ]
+ },
+ "accuracy_onnxruntime_cpu": {
+  "test_iid": {
+   "images": 2000,
+   "corner_err_px_mean": 0.683236837387085,
+   "pose_ok_rate": 0.854,
+   "pose_ok_ci95": [
+    0.8378457315026715,
+    0.8687969492361654
+   ]
+  },
+  "course": {
+   "images": 1000,
+   "corner_err_px_mean": 0.7220534682273865,
+   "pose_ok_rate": 0.928,
+   "pose_ok_ci95": [
+    0.9102878591617453,
+    0.9424363156483045
+   ]
+  }
+ },
+ "weights_terms": "ImageNet-pretrained trunk (torchvision ResNet18_Weights.IMAGENET1K_V1): non-commercial research and education only",
+ "onnx": "1.23.2",
+ "onnxruntime": "1.32.0",
+ "torch": "2.15.0+cu132"
+}

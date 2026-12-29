@@ -1,0 +1,186 @@
+{
+ "label": "ours_pixi_default",
+ "tests": 37,
+ "passed": 22,
+ "failed": 0,
+ "error": 0,
+ "skipped": 15,
+ "seconds": 0.59,
+ "per_file": {
+  "test_action_tokens_parity": {
+   "passed": 14,
+   "skipped": 15
+  },
+  "test_rt_action_tokens": {
+   "passed": 8
+  }
+ },
+ "skip_messages": [
+  "needs the RT-1 environment of install_env.sh"
+ ],
+ "test_results": [
+  {
+   "id": "integrations.robotics_transformer.tests.test_action_tokens_parity::test_upstream_golden_float_tokens[eager]",
+   "result": "passed"
+  },
+  {
+   "id": "integrations.robotics_transformer.tests.test_action_tokens_parity::test_upstream_golden_float_tokens[graph]",
+   "result": "passed"
+  },
+  {
+   "id": "integrations.robotics_transformer.tests.test_action_tokens_parity::test_upstream_golden_onehot_tokens",
+   "result": "passed"
+  },
+  {
+   "id": "integrations.robotics_transformer.tests.test_action_tokens_parity::test_upstream_round_trip_two_decimals[eager]",
+   "result": "passed"
+  },
+  {
+   "id": "integrations.robotics_transformer.tests.test_action_tokens_parity::test_upstream_round_trip_two_decimals[graph]",
+   "result": "passed"
+  },
+  {
+   "id": "integrations.robotics_transformer.tests.test_action_tokens_parity::test_tokenize_computes_in_float32",
+   "result": "passed"
+  },
+  {
+   "id": "integrations.robotics_transformer.tests.test_action_tokens_parity::test_edge_values_reach_every_bin_edge[-1.0-1.0]",
+   "result": "passed"
+  },
+  {
+   "id": "integrations.robotics_transformer.tests.test_action_tokens_parity::test_edge_values_reach_every_bin_edge[-1.5707964-1.5707964]",
+   "result": "passed"
+  },
+  {
+   "id": "integrations.robotics_transformer.tests.test_action_tokens_parity::test_edge_values_reach_every_bin_edge[-3.1415927-3.1415927]",
+   "result": "passed"
+  },
+  {
+   "id": "integrations.robotics_transformer.tests.test_action_tokens_parity::test_bounds_from_data_keeps_a_float32_range",
+   "result": "passed"
+  },
+  {
+   "id": "integrations.robotics_transformer.tests.test_action_tokens_parity::test_our_spec_equals_the_released_spec",
+   "result": "passed"
+  },
+  {
+   "id": "integrations.robotics_transformer.tests.test_action_tokens_parity::test_rt1_layout_and_mode_token",
+   "result": "passed"
+  },
+  {
+   "id": "integrations.robotics_transformer.tests.test_action_tokens_parity::test_modes_differ_only_near_bin_edges",
+   "result": "passed"
+  },
+  {
+   "id": "integrations.robotics_transformer.tests.test_action_tokens_parity::test_bad_mode_and_bad_shapes_raise",
+   "result": "passed"
+  },
+  {
+   "id": "integrations.robotics_transformer.tests.test_action_tokens_parity::test_tokenize_parity_with_upstream[eager]",
+   "result": "skipped",
+   "message": "needs the RT-1 environment of install_env.sh"
+  },
+  {
+   "id": "integrations.robotics_transformer.tests.test_action_tokens_parity::test_tokenize_parity_with_upstream[graph]",
+   "result": "skipped",
+   "message": "needs the RT-1 environment of install_env.sh"
+  },
+  {
+   "id": "integrations.robotics_transformer.tests.test_action_tokens_parity::test_upstream_eager_and_graph_tokens_differ",
+   "result": "skipped",
+   "message": "needs the RT-1 environment of install_env.sh"
+  },
+  {
+   "id": "integrations.robotics_transformer.tests.test_action_tokens_parity::test_detokenize_parity_with_upstream[eager]",
+   "result": "skipped",
+   "message": "needs the RT-1 environment of install_env.sh"
+  },
+  {
+   "id": "integrations.robotics_transformer.tests.test_action_tokens_parity::test_detokenize_parity_with_upstream[graph]",
+   "result": "skipped",
+   "message": "needs the RT-1 environment of install_env.sh"
+  },
+  {
+   "id": "integrations.robotics_transformer.tests.test_action_tokens_parity::test_tokenize_parity_per_dimension_bounds[eager-1]",
+   "result": "skipped",
+   "message": "needs the RT-1 environment of install_env.sh"
+  },
+  {
+   "id": "integrations.robotics_transformer.tests.test_action_tokens_parity::test_tokenize_parity_per_dimension_bounds[eager-7]",
+   "result": "skipped",
+   "message": "needs the RT-1 environment of install_env.sh"
+  },
+  {
+   "id": "integrations.robotics_transformer.tests.test_action_tokens_parity::test_tokenize_parity_per_dimension_bounds[eager-8]",
+   "result": "skipped",
+   "message": "needs the RT-1 environment of install_env.sh"
+  },
+  {
+   "id": "integrations.robotics_transformer.tests.test_action_tokens_parity::test_tokenize_parity_per_dimension_bounds[eager-16]",
+   "result": "skipped",
+   "message": "needs the RT-1 environment of install_env.sh"
+  },
+  {
+   "id": "integrations.robotics_transformer.tests.test_action_tokens_parity::test_tokenize_parity_per_dimension_bounds[eager-100]",
+   "result": "skipped",
+   "message": "needs the RT-1 environment of install_env.sh"
+  },
+  {
+   "id": "integrations.robotics_transformer.tests.test_action_tokens_parity::test_tokenize_parity_per_dimension_bounds[graph-1]",
+   "result": "skipped",
+   "message": "needs the RT-1 environment of install_env.sh"
+  },
+  {
+   "id": "integrations.robotics_transformer.tests.test_action_tokens_parity::test_tokenize_parity_per_dimension_bounds[graph-2]",
+   "result": "skipped",
+   "message": "needs the RT-1 environment of install_env.sh"
+  },
+  {
+   "id": "integrations.robotics_transformer.tests.test_action_tokens_parity::test_tokenize_parity_per_dimension_bounds[graph-7]",
+   "result": "skipped",
+   "message": "needs the RT-1 environment of install_env.sh"
+  },
+  {
+   "id": "integrations.robotics_transformer.tests.test_action_tokens_parity::test_graph_mode_limit_is_the_tf_reciprocal",
+   "result": "skipped",
+   "message": "needs the RT-1 environment of install_env.sh"
+  },
+  {
+   "id": "integrations.robotics_transformer.tests.test_action_tokens_parity::test_upstream_detokenize_needs_scalar_bounds",
+   "result": "skipped",
+   "message": "needs the RT-1 environment of install_env.sh"
+  },
+  {
+   "id": "vla.tests.test_rt_action_tokens::test_bounds_map_to_first_and_last_bin",
+   "result": "passed"
+  },
+  {
+   "id": "vla.tests.test_rt_action_tokens::test_out_of_range_actions_are_clipped",
+   "result": "passed"
+  },
+  {
+   "id": "vla.tests.test_rt_action_tokens::test_floor_quantization_error_is_at_most_one_bin",
+   "result": "passed"
+  },
+  {
+   "id": "vla.tests.test_rt_action_tokens::test_rt2_text_round_trip",
+   "result": "passed"
+  },
+  {
+   "id": "vla.tests.test_rt_action_tokens::test_invalid_strings_are_rejected[1 2 3]",
+   "result": "passed"
+  },
+  {
+   "id": "vla.tests.test_rt_action_tokens::test_invalid_strings_are_rejected[0 1 2 3 4 5 6 256]",
+   "result": "passed"
+  },
+  {
+   "id": "vla.tests.test_rt_action_tokens::test_invalid_strings_are_rejected[2 1 1 1 1 1 1 1]",
+   "result": "passed"
+  },
+  {
+   "id": "vla.tests.test_rt_action_tokens::test_invalid_strings_are_rejected[pick up the can]",
+   "result": "passed"
+  }
+ ]
+}

@@ -1,0 +1,126 @@
+# Python packages of real2sim2real. uv reads this file, and pixi.toml installs the same two lists from it.
+#
+#   core   the testbed without a GPU: scenes, physics, robots, tests      Python 3.12, MuJoCo 4.0.1
+#   demo   cameras, masks, 3D Gaussians and robots on one GPU             Python 3.13, MuJoCo 4.2.0, PyTorch 2.9.1
+#
+# The two lists need different versions of MuJoCo, so one environment holds one of them.
+# With uv, from the root of the repository:
+#
+#   uv run --project real2sim2real --extra core python -m real2sim2real.openarm.run --help
+#
+# With pixi, see pixi.toml. The lists repeat envs/core.in and envs/demo.in.
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "real2sim2real"
+version = "0.1.0"
+description = "From a phone film to a physics scene to a robot policy."
+requires-python = ">=3.12,<3.14"
+dependencies = []
+
+[project.optional-dependencies]
+core = [
+  "mujoco==4.0.1",
+  "numpy>=2.1,<2.4",
+  "scipy>=1.14",
+  "pyyaml>=6.0",
+  "pillow>=11.0",
+  "trimesh>=4.5",
+  "coacd>=1.0.7",
+  "plyfile>=1.1",
+  "onnxruntime>=1.20",
+  "pytest>=8.3",
+  "av>=14.0",               # reads videos, FFmpeg is inside the wheel
+  "shapely>=2.0",
+  "mapbox-earcut>=1.0",     # cuts polygons into triangles for trimesh
+  "usd-core>=25.11",        # reads the USD files of the R2S2R objects
+  "dm-tree>=0.1.8",         # openpi-client needs this package and the next two
+  "msgpack>=1.0.5",
+  "websockets>=11.0",
+  "spz",                    # from Git, see [tool.uv.sources]: the name "spz" on PyPI is another project
+  "openpi-client",          # from Git
+]
+demo = [
+  "torch==2.9.1",
+  "torchvision==0.24.1",
+  "transformers==5.24.1",   # Qwen3-VL, Florence-2 and SAM 2
+  "accelerate>=1.16",       # loads these networks straight onto the graphics card
+  "huggingface-hub>=2.8",
+  "safetensors>=0.8",
+  "gsplat==1.5.3",          # draws the 3D Gaussians, compiles its CUDA code at the first use
+  "ninja>=1.13",
+  "mujoco==4.2.0",
+  "pycolmap==4.2.1",
+  "einops>=0.8",
+  "numpy>=2.3",
+  "scipy>=1.18",
+  "scikit-image>=0.26",
+  "opencv-python-headless>=5.1",
+  "pillow>=12",
+  "lpips==0.1.4",
+  "matplotlib>=3.11",
+  "pandas>=3.1",
+  "imageio[ffmpeg]>=2.39",
+  "ipykernel>=7.4",
+  "ipywidgets>=8.1",
+  "psutil>=7.2",            # how much memory is free
+  "anywidget==0.11.0",      # the upload button and the live window
+  # The notebook copies the code of 3DGRUT-ArtiFixer and ArtiFixer from GitHub. These packages are for 3DGRUT ...
+  "slangtorch==1.3.20",     # compiles its programs for the graphics card. Versions 1.3.21 and 1.3.22 fail
+  "hydra-core>=1.3",
+  "addict>=2.4",
+  "torchmetrics>=1.9",
+  "kornia>=0.9",
+  "dataclasses-json>=0.6",
+  "msgpack>=1.2",
+  "polyscope>=2.7",
+  "scikit-learn>=1.10",
+  "tensorboard>=2.22",
+  # ... and these for ArtiFixer
+  "diffusers>=0.43",
+  "h5py>=3.16",
+  "ftfy>=6.3",
+  "nbclient>=0.11",
+  "nbformat>=5.11",
+  "pip",                    # the first cell of the notebook calls it
+  "jupyterlab>=4.4",        # opens the notebook in the browser
+]
+vggt = ["vggt"]             # from Git. A list of its own, because pixi installs it by a task (see pixi.toml)
+
+# An editable install puts the root of the repository on the Python path. Thus `import real2sim2real` works,
+# and so do the imports from integrations/, perception/ and tools/.
+[tool.hatch.build]
+dev-mode-dirs = [".."]
+
+[tool.hatch.build.targets.wheel]
+only-include = ["core", "plugins", "robots", "__init__.py"]
+
+[tool.uv]
+conflicts = [[{ extra = "core" }, { extra = "demo" }], [{ extra = "core" }, { extra = "vggt" }]]
+environments = ["sys_platform == 'linux' and platform_machine == 'x86_64'"]
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu126" }
+torchvision = { index = "pytorch-cu126" }
+spz = { git = "https://github.com/nianticlabs/spz.git", rev = "467602e5fb483717f1b83a7cc3b63a11d1f1b6ab" }
+openpi-client = { git = "https://github.com/Physical-Intelligence/openpi.git", rev = "215abfb217dbac7d5f1273282331b9b1866c0479", subdirectory = "packages/openpi-client" }
+vggt = { git = "https://github.com/facebookresearch/vggt", rev = "a288dd0f14786c93483e45524328726ab7b1b4ce" }
+
+# These PyTorch wheels run on cards from the V100 to the H200.
+[[tool.uv.index]]
+name = "pytorch-cu126"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true
+
+# openpi-client and VGGT ask for numpy<2, and VGGT for a second copy of OpenCV. Both run with the versions above.
+[[tool.uv.dependency-metadata]]
+name = "openpi-client"
+version = "0.1.0"
+requires-dist = ["dm-tree>=0.1.8", "msgpack>=1.0.5", "numpy>=1.22.4", "pillow>=9.0.0", "websockets>=11.0"]
+
+[[tool.uv.dependency-metadata]]
+name = "vggt"
+version = "0.0.1"
+requires-dist = ["numpy", "pillow", "huggingface-hub", "einops", "safetensors", "torch", "torchvision"]

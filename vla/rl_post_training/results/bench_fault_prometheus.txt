@@ -1,0 +1,89 @@
+# HELP rl_env_steps_total Environment steps of finished episodes
+# TYPE rl_env_steps_total counter
+rl_env_steps_total{algo="grpo",mode="async",run="bench_fault"} 38400.0
+# HELP rl_env_steps_created Environment steps of finished episodes
+# TYPE rl_env_steps_created gauge
+rl_env_steps_created{algo="grpo",mode="async",run="bench_fault"} 1.7967427619002273e+09
+# HELP rl_episodes_total Finished episodes
+# TYPE rl_episodes_total counter
+rl_episodes_total{algo="grpo",mode="async",run="bench_fault"} 128.0
+# HELP rl_episodes_created Finished episodes
+# TYPE rl_episodes_created gauge
+rl_episodes_created{algo="grpo",mode="async",run="bench_fault"} 1.7967427619002805e+09
+# HELP rl_env_steps_per_second Env steps per second over the last iteration
+# TYPE rl_env_steps_per_second gauge
+rl_env_steps_per_second{algo="grpo",mode="async",run="bench_fault"} 210.00623254348406
+# HELP rl_inference_latency_seconds Server time of one request: queue and GPU
+# TYPE rl_inference_latency_seconds histogram
+rl_inference_latency_seconds_bucket{algo="grpo",le="0.002",mode="async",run="bench_fault"} 0.0
+rl_inference_latency_seconds_bucket{algo="grpo",le="0.005",mode="async",run="bench_fault"} 0.0
+rl_inference_latency_seconds_bucket{algo="grpo",le="0.01",mode="async",run="bench_fault"} 0.0
+rl_inference_latency_seconds_bucket{algo="grpo",le="0.015",mode="async",run="bench_fault"} 0.0
+rl_inference_latency_seconds_bucket{algo="grpo",le="0.02",mode="async",run="bench_fault"} 0.0
+rl_inference_latency_seconds_bucket{algo="grpo",le="0.03",mode="async",run="bench_fault"} 6.0
+rl_inference_latency_seconds_bucket{algo="grpo",le="0.05",mode="async",run="bench_fault"} 1676.0
+rl_inference_latency_seconds_bucket{algo="grpo",le="0.075",mode="async",run="bench_fault"} 32217.0
+rl_inference_latency_seconds_bucket{algo="grpo",le="0.1",mode="async",run="bench_fault"} 38462.0
+rl_inference_latency_seconds_bucket{algo="grpo",le="0.2",mode="async",run="bench_fault"} 38504.0
+rl_inference_latency_seconds_bucket{algo="grpo",le="0.5",mode="async",run="bench_fault"} 38547.0
+rl_inference_latency_seconds_bucket{algo="grpo",le="1.0",mode="async",run="bench_fault"} 38547.0
+rl_inference_latency_seconds_bucket{algo="grpo",le="+Inf",mode="async",run="bench_fault"} 38547.0
+rl_inference_latency_seconds_count{algo="grpo",mode="async",run="bench_fault"} 38547.0
+rl_inference_latency_seconds_sum{algo="grpo",mode="async",run="bench_fault"} 2605.9838203317486
+# HELP rl_inference_latency_seconds_created Server time of one request: queue and GPU
+# TYPE rl_inference_latency_seconds_created gauge
+rl_inference_latency_seconds_created{algo="grpo",mode="async",run="bench_fault"} 1.7967427914804456e+09
+# HELP rl_inference_batch_size Requests in one GPU call
+# TYPE rl_inference_batch_size histogram
+rl_inference_batch_size_bucket{algo="grpo",le="1.0",mode="async",run="bench_fault"} 416.0
+rl_inference_batch_size_bucket{algo="grpo",le="2.0",mode="async",run="bench_fault"} 1007.0
+rl_inference_batch_size_bucket{algo="grpo",le="4.0",mode="async",run="bench_fault"} 1316.0
+rl_inference_batch_size_bucket{algo="grpo",le="8.0",mode="async",run="bench_fault"} 2527.0
+rl_inference_batch_size_bucket{algo="grpo",le="12.0",mode="async",run="bench_fault"} 4037.0
+rl_inference_batch_size_bucket{algo="grpo",le="16.0",mode="async",run="bench_fault"} 4935.0
+rl_inference_batch_size_bucket{algo="grpo",le="24.0",mode="async",run="bench_fault"} 4935.0
+rl_inference_batch_size_bucket{algo="grpo",le="32.0",mode="async",run="bench_fault"} 4935.0
+rl_inference_batch_size_bucket{algo="grpo",le="48.0",mode="async",run="bench_fault"} 4935.0
+rl_inference_batch_size_bucket{algo="grpo",le="64.0",mode="async",run="bench_fault"} 4935.0
+rl_inference_batch_size_bucket{algo="grpo",le="96.0",mode="async",run="bench_fault"} 4935.0
+rl_inference_batch_size_bucket{algo="grpo",le="128.0",mode="async",run="bench_fault"} 4935.0
+rl_inference_batch_size_bucket{algo="grpo",le="+Inf",mode="async",run="bench_fault"} 4935.0
+rl_inference_batch_size_count{algo="grpo",mode="async",run="bench_fault"} 4935.0
+rl_inference_batch_size_sum{algo="grpo",mode="async",run="bench_fault"} 38547.0
+# HELP rl_inference_batch_size_created Requests in one GPU call
+# TYPE rl_inference_batch_size_created gauge
+rl_inference_batch_size_created{algo="grpo",mode="async",run="bench_fault"} 1.796742791508208e+09
+# HELP rl_policy_staleness Learner version minus behavior version, per sample
+# TYPE rl_policy_staleness histogram
+rl_policy_staleness_bucket{algo="grpo",le="0.0",mode="async",run="bench_fault"} 37943.0
+rl_policy_staleness_bucket{algo="grpo",le="1.0",mode="async",run="bench_fault"} 38400.0
+rl_policy_staleness_bucket{algo="grpo",le="2.0",mode="async",run="bench_fault"} 38400.0
+rl_policy_staleness_bucket{algo="grpo",le="3.0",mode="async",run="bench_fault"} 38400.0
+rl_policy_staleness_bucket{algo="grpo",le="4.0",mode="async",run="bench_fault"} 38400.0
+rl_policy_staleness_bucket{algo="grpo",le="8.0",mode="async",run="bench_fault"} 38400.0
+rl_policy_staleness_bucket{algo="grpo",le="+Inf",mode="async",run="bench_fault"} 38400.0
+rl_policy_staleness_count{algo="grpo",mode="async",run="bench_fault"} 38400.0
+rl_policy_staleness_sum{algo="grpo",mode="async",run="bench_fault"} 457.0
+# HELP rl_policy_staleness_created Learner version minus behavior version, per sample
+# TYPE rl_policy_staleness_created gauge
+rl_policy_staleness_created{algo="grpo",mode="async",run="bench_fault"} 1.7967427915252104e+09
+# HELP rl_reward Mean reward component of the last batch
+# TYPE rl_reward gauge
+rl_reward{algo="grpo",component="lift",mode="async",run="bench_fault"} 1.0
+rl_reward{algo="grpo",component="side",mode="async",run="bench_fault"} 0.5
+rl_reward{algo="grpo",component="place",mode="async",run="bench_fault"} 0.5
+# HELP rl_success_rate Success rate of the last batch (training instructions)
+# TYPE rl_success_rate gauge
+rl_success_rate{algo="grpo",mode="async",run="bench_fault"} 0.5
+# HELP rl_learner_version Weight version of the learner
+# TYPE rl_learner_version gauge
+rl_learner_version{algo="grpo",mode="async",run="bench_fault"} 4.0
+# HELP rl_env_actor_restarts_total Env actors that died and came back
+# TYPE rl_env_actor_restarts_total counter
+rl_env_actor_restarts_total{algo="grpo",mode="async",run="bench_fault"} 1.0
+# HELP rl_env_actor_restarts_created Env actors that died and came back
+# TYPE rl_env_actor_restarts_created gauge
+rl_env_actor_restarts_created{algo="grpo",mode="async",run="bench_fault"} 1.7967427935103724e+09
+# HELP rl_learner_update_seconds Seconds of the last learner update
+# TYPE rl_learner_update_seconds gauge
+rl_learner_update_seconds{algo="grpo",mode="async",run="bench_fault"} 0.673

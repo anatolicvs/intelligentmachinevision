@@ -1,0 +1,229 @@
+{
+ "source": "arXiv 2612.21930, Tables 3 to 5 and appendix D",
+ "robot": [
+  {
+   "policy": "pi0.5",
+   "split": "in-distribution",
+   "successes": 81,
+   "trials": 88,
+   "wilson95": [
+    0.8447994519714657,
+    0.9609356397516751
+   ]
+  },
+  {
+   "policy": "pi0.5",
+   "split": "lighting",
+   "successes": 39,
+   "trials": 44,
+   "wilson95": [
+    0.7602056485186641,
+    0.950472924104325
+   ]
+  },
+  {
+   "policy": "pi0.5",
+   "split": "new objects",
+   "successes": 32,
+   "trials": 40,
+   "wilson95": [
+    0.6524239261814333,
+    0.8950013502683314
+   ]
+  },
+  {
+   "policy": "INTACT",
+   "split": "in-distribution",
+   "successes": 71,
+   "trials": 88,
+   "wilson95": [
+    0.7122274050169833,
+    0.875741445699903
+   ]
+  },
+  {
+   "policy": "INTACT",
+   "split": "lighting",
+   "successes": 19,
+   "trials": 44,
+   "wilson95": [
+    0.29682504164854573,
+    0.5777610925944561
+   ]
+  },
+  {
+   "policy": "INTACT",
+   "split": "new objects",
+   "successes": 20,
+   "trials": 40,
+   "wilson95": [
+    0.35199278797099753,
+    0.6480072120290025
+   ]
+  },
+  {
+   "policy": "code policy",
+   "split": "in-distribution",
+   "successes": 72,
+   "trials": 88,
+   "wilson95": [
+    0.7248754936722209,
+    0.884869981145291
+   ]
+  },
+  {
+   "policy": "code policy",
+   "split": "lighting",
+   "successes": 26,
+   "trials": 44,
+   "wilson95": [
+    0.44409492646606574,
+    0.7231235612099317
+   ]
+  },
+  {
+   "policy": "code policy",
+   "split": "new objects",
+   "successes": 21,
+   "trials": 40,
+   "wilson95": [
+    0.37497106853929735,
+    0.6706477044981831
+   ]
+  },
+  {
+   "policy": "pi0.5, layout randomization only",
+   "split": "in-distribution",
+   "successes": 50,
+   "trials": 88,
+   "wilson95": [
+    0.46398482983322936,
+    0.6666749147705233
+   ]
+  },
+  {
+   "policy": "pi0.5, layout randomization only",
+   "split": "lighting",
+   "successes": 18,
+   "trials": 44,
+   "wilson95": [
+    0.2768764387900683,
+    0.5559050735339343
+   ]
+  },
+  {
+   "policy": "pi0.5, layout randomization only",
+   "split": "new objects",
+   "successes": 22,
+   "trials": 40,
+   "wilson95": [
+    0.39828829888440775,
+    0.6929492471905531
+   ]
+  },
+  {
+   "policy": "pi0.5, earlier expert",
+   "split": "in-distribution",
+   "successes": 64,
+   "trials": 88,
+   "wilson95": [
+    0.6261859859635164,
+    0.8093464960489922
+   ]
+  },
+  {
+   "policy": "pi0.5, earlier expert",
+   "split": "lighting",
+   "successes": 33,
+   "trials": 44,
+   "wilson95": [
+    0.6055915019158504,
+    0.8542593391931426
+   ]
+  },
+  {
+   "policy": "pi0.5, earlier expert",
+   "split": "new objects",
+   "successes": 19,
+   "trials": 40,
+   "wilson95": [
+    0.32935229550181694,
+    0.6250289314607027
+   ]
+  }
+ ],
+ "full randomization against layout only": [
+  {
+   "split": "in-distribution",
+   "a": "81/88",
+   "b": "50/88",
+   "difference_points": 35.22727272727273,
+   "fisher_p": 8.489467586488187e-08
+  },
+  {
+   "split": "lighting",
+   "a": "39/44",
+   "b": "18/44",
+   "difference_points": 47.72727272727273,
+   "fisher_p": 4.373008230300378e-06
+  },
+  {
+   "split": "new objects",
+   "a": "32/40",
+   "b": "22/40",
+   "difference_points": 25.0,
+   "fisher_p": 0.03068273321042293
+  }
+ ],
+ "refined expert against earlier expert": [
+  {
+   "split": "in-distribution",
+   "a": "81/88",
+   "b": "64/88",
+   "difference_points": 19.318181818181817,
+   "fisher_p": 0.0012629850745884048
+  },
+  {
+   "split": "lighting",
+   "a": "39/44",
+   "b": "33/44",
+   "difference_points": 13.636363636363637,
+   "fisher_p": 0.16576141870087935
+  },
+  {
+   "split": "new objects",
+   "a": "32/40",
+   "b": "19/40",
+   "difference_points": 32.5,
+   "fisher_p": 0.004827424752786167
+  }
+ ],
+ "1200 simulated against 180 teleoperated": [
+  {
+   "split": "in-distribution",
+   "a": "58/60",
+   "b": "59/60",
+   "difference_points": -1.6666666666666667,
+   "fisher_p": 1.0
+  },
+  {
+   "split": "lighting",
+   "a": "40/44",
+   "b": "42/44",
+   "difference_points": -4.545454545454546,
+   "fisher_p": 0.6763361763483956
+  },
+  {
+   "split": "new objects",
+   "a": "37/40",
+   "b": "36/40",
+   "difference_points": 2.5,
+   "fisher_p": 1.0
+  }
+ ],
+ "gate": {
+  "perfect_trials_needed_for_95": 73,
+  "perfect_trials_needed_for_90": 35,
+  "lower_bound_of_4_of_4": 0.5100999795960008
+ }
+}

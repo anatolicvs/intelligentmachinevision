@@ -1,0 +1,473 @@
+{
+ "source": "arXiv 2511.04665 v1, Figure 4 (figures/exp-curve.pdf), decoded by paper_figure.py",
+ "points": [
+  {
+   "task": "toy_packing",
+   "policy": "DP",
+   "iteration": 1000,
+   "domain": "sim",
+   "episodes": 20,
+   "successes": 2,
+   "gap_points": 0.003
+  },
+  {
+   "task": "toy_packing",
+   "policy": "DP",
+   "iteration": 3000,
+   "domain": "sim",
+   "episodes": 20,
+   "successes": 7,
+   "gap_points": 0.003
+  },
+  {
+   "task": "toy_packing",
+   "policy": "DP",
+   "iteration": 5000,
+   "domain": "sim",
+   "episodes": 20,
+   "successes": 15,
+   "gap_points": 0.003
+  },
+  {
+   "task": "toy_packing",
+   "policy": "DP",
+   "iteration": 7000,
+   "domain": "sim",
+   "episodes": 20,
+   "successes": 7,
+   "gap_points": 0.003
+  },
+  {
+   "task": "toy_packing",
+   "policy": "DP",
+   "iteration": 16000,
+   "domain": "sim",
+   "episodes": 20,
+   "successes": 9,
+   "gap_points": 0.003
+  },
+  {
+   "task": "toy_packing",
+   "policy": "DP",
+   "iteration": 1000,
+   "domain": "real",
+   "episodes": 20,
+   "successes": 3,
+   "gap_points": 0.003
+  },
+  {
+   "task": "toy_packing",
+   "policy": "DP",
+   "iteration": 3000,
+   "domain": "real",
+   "episodes": 20,
+   "successes": 7,
+   "gap_points": 0.003
+  },
+  {
+   "task": "toy_packing",
+   "policy": "DP",
+   "iteration": 5000,
+   "domain": "real",
+   "episodes": 20,
+   "successes": 14,
+   "gap_points": 0.003
+  },
+  {
+   "task": "toy_packing",
+   "policy": "DP",
+   "iteration": 7000,
+   "domain": "real",
+   "episodes": 20,
+   "successes": 8,
+   "gap_points": 0.003
+  },
+  {
+   "task": "toy_packing",
+   "policy": "DP",
+   "iteration": 16000,
+   "domain": "real",
+   "episodes": 20,
+   "successes": 10,
+   "gap_points": 0.003
+  },
+  {
+   "task": "toy_packing",
+   "policy": "SmolVLA",
+   "iteration": 1000,
+   "domain": "sim",
+   "episodes": 20,
+   "successes": 0,
+   "gap_points": 0.003
+  },
+  {
+   "task": "toy_packing",
+   "policy": "SmolVLA",
+   "iteration": 3000,
+   "domain": "sim",
+   "episodes": 20,
+   "successes": 1,
+   "gap_points": 0.003
+  },
+  {
+   "task": "toy_packing",
+   "policy": "SmolVLA",
+   "iteration": 5000,
+   "domain": "sim",
+   "episodes": 20,
+   "successes": 3,
+   "gap_points": 0.003
+  },
+  {
+   "task": "toy_packing",
+   "policy": "SmolVLA",
+   "iteration": 10000,
+   "domain": "sim",
+   "episodes": 20,
+   "successes": 6,
+   "gap_points": 0.003
+  },
+  {
+   "task": "toy_packing",
+   "policy": "SmolVLA",
+   "iteration": 20000,
+   "domain": "sim",
+   "episodes": 20,
+   "successes": 5,
+   "gap_points": 0.003
+  },
+  {
+   "task": "toy_packing",
+   "policy": "SmolVLA",
+   "iteration": 1000,
+   "domain": "real",
+   "episodes": 20,
+   "successes": 0,
+   "gap_points": 0.003
+  },
+  {
+   "task": "toy_packing",
+   "policy": "SmolVLA",
+   "iteration": 3000,
+   "domain": "real",
+   "episodes": 20,
+   "successes": 2,
+   "gap_points": 0.003
+  },
+  {
+   "task": "toy_packing",
+   "policy": "SmolVLA",
+   "iteration": 5000,
+   "domain": "real",
+   "episodes": 20,
+   "successes": 7,
+   "gap_points": 0.003
+  },
+  {
+   "task": "toy_packing",
+   "policy": "SmolVLA",
+   "iteration": 10000,
+   "domain": "real",
+   "episodes": 20,
+   "successes": 7,
+   "gap_points": 0.003
+  },
+  {
+   "task": "toy_packing",
+   "policy": "SmolVLA",
+   "iteration": 20000,
+   "domain": "real",
+   "episodes": 20,
+   "successes": 6,
+   "gap_points": 0.003
+  },
+  {
+   "task": "rope_routing",
+   "policy": "ACT",
+   "iteration": 300,
+   "domain": "sim",
+   "episodes": 27,
+   "successes": 5,
+   "gap_points": -0.0
+  },
+  {
+   "task": "rope_routing",
+   "policy": "ACT",
+   "iteration": 500,
+   "domain": "sim",
+   "episodes": 27,
+   "successes": 10,
+   "gap_points": -0.0
+  },
+  {
+   "task": "rope_routing",
+   "policy": "ACT",
+   "iteration": 700,
+   "domain": "sim",
+   "episodes": 27,
+   "successes": 15,
+   "gap_points": -0.0
+  },
+  {
+   "task": "rope_routing",
+   "policy": "ACT",
+   "iteration": 1000,
+   "domain": "sim",
+   "episodes": 27,
+   "successes": 19,
+   "gap_points": -0.0
+  },
+  {
+   "task": "rope_routing",
+   "policy": "ACT",
+   "iteration": 4000,
+   "domain": "sim",
+   "episodes": 27,
+   "successes": 20,
+   "gap_points": -0.0
+  },
+  {
+   "task": "rope_routing",
+   "policy": "ACT",
+   "iteration": 7000,
+   "domain": "sim",
+   "episodes": 27,
+   "successes": 22,
+   "gap_points": -0.0
+  },
+  {
+   "task": "rope_routing",
+   "policy": "ACT",
+   "iteration": 300,
+   "domain": "real",
+   "episodes": 27,
+   "successes": 10,
+   "gap_points": -0.0
+  },
+  {
+   "task": "rope_routing",
+   "policy": "ACT",
+   "iteration": 500,
+   "domain": "real",
+   "episodes": 27,
+   "successes": 12,
+   "gap_points": -0.0
+  },
+  {
+   "task": "rope_routing",
+   "policy": "ACT",
+   "iteration": 700,
+   "domain": "real",
+   "episodes": 27,
+   "successes": 15,
+   "gap_points": -0.0
+  },
+  {
+   "task": "rope_routing",
+   "policy": "ACT",
+   "iteration": 1000,
+   "domain": "real",
+   "episodes": 27,
+   "successes": 21,
+   "gap_points": -0.0
+  },
+  {
+   "task": "rope_routing",
+   "policy": "ACT",
+   "iteration": 4000,
+   "domain": "real",
+   "episodes": 27,
+   "successes": 26,
+   "gap_points": -0.0
+  },
+  {
+   "task": "rope_routing",
+   "policy": "ACT",
+   "iteration": 7000,
+   "domain": "real",
+   "episodes": 27,
+   "successes": 26,
+   "gap_points": -0.0
+  },
+  {
+   "task": "rope_routing",
+   "policy": "Pi-0",
+   "iteration": 10000,
+   "domain": "sim",
+   "episodes": 27,
+   "successes": 17,
+   "gap_points": -0.0
+  },
+  {
+   "task": "rope_routing",
+   "policy": "Pi-0",
+   "iteration": 20000,
+   "domain": "sim",
+   "episodes": 27,
+   "successes": 26,
+   "gap_points": -0.0
+  },
+  {
+   "task": "rope_routing",
+   "policy": "Pi-0",
+   "iteration": 29999,
+   "domain": "sim",
+   "episodes": 27,
+   "successes": 24,
+   "gap_points": -0.0
+  },
+  {
+   "task": "rope_routing",
+   "policy": "Pi-0",
+   "iteration": 10000,
+   "domain": "real",
+   "episodes": 27,
+   "successes": 15,
+   "gap_points": -0.0
+  },
+  {
+   "task": "rope_routing",
+   "policy": "Pi-0",
+   "iteration": 20000,
+   "domain": "real",
+   "episodes": 27,
+   "successes": 23,
+   "gap_points": -0.0
+  },
+  {
+   "task": "rope_routing",
+   "policy": "Pi-0",
+   "iteration": 29999,
+   "domain": "real",
+   "episodes": 27,
+   "successes": 20,
+   "gap_points": -0.0
+  },
+  {
+   "task": "t_block_pushing",
+   "policy": "DP",
+   "iteration": 1000,
+   "domain": "sim",
+   "episodes": 16,
+   "successes": 5,
+   "gap_points": -0.003
+  },
+  {
+   "task": "t_block_pushing",
+   "policy": "DP",
+   "iteration": 3000,
+   "domain": "sim",
+   "episodes": 16,
+   "successes": 12,
+   "gap_points": -0.003
+  },
+  {
+   "task": "t_block_pushing",
+   "policy": "DP",
+   "iteration": 5000,
+   "domain": "sim",
+   "episodes": 16,
+   "successes": 12,
+   "gap_points": -0.003
+  },
+  {
+   "task": "t_block_pushing",
+   "policy": "DP",
+   "iteration": 7000,
+   "domain": "sim",
+   "episodes": 16,
+   "successes": 14,
+   "gap_points": -0.003
+  },
+  {
+   "task": "t_block_pushing",
+   "policy": "DP",
+   "iteration": 1000,
+   "domain": "real",
+   "episodes": 16,
+   "successes": 5,
+   "gap_points": -0.003
+  },
+  {
+   "task": "t_block_pushing",
+   "policy": "DP",
+   "iteration": 3000,
+   "domain": "real",
+   "episodes": 16,
+   "successes": 12,
+   "gap_points": -0.003
+  },
+  {
+   "task": "t_block_pushing",
+   "policy": "DP",
+   "iteration": 5000,
+   "domain": "real",
+   "episodes": 16,
+   "successes": 13,
+   "gap_points": -0.003
+  },
+  {
+   "task": "t_block_pushing",
+   "policy": "DP",
+   "iteration": 7000,
+   "domain": "real",
+   "episodes": 16,
+   "successes": 15,
+   "gap_points": -0.003
+  },
+  {
+   "task": "t_block_pushing",
+   "policy": "Pi-0",
+   "iteration": 10000,
+   "domain": "sim",
+   "episodes": 16,
+   "successes": 9,
+   "gap_points": -0.003
+  },
+  {
+   "task": "t_block_pushing",
+   "policy": "Pi-0",
+   "iteration": 20000,
+   "domain": "sim",
+   "episodes": 16,
+   "successes": 12,
+   "gap_points": -0.003
+  },
+  {
+   "task": "t_block_pushing",
+   "policy": "Pi-0",
+   "iteration": 29999,
+   "domain": "sim",
+   "episodes": 16,
+   "successes": 15,
+   "gap_points": -0.003
+  },
+  {
+   "task": "t_block_pushing",
+   "policy": "Pi-0",
+   "iteration": 10000,
+   "domain": "real",
+   "episodes": 16,
+   "successes": 7,
+   "gap_points": -0.003
+  },
+  {
+   "task": "t_block_pushing",
+   "policy": "Pi-0",
+   "iteration": 20000,
+   "domain": "real",
+   "episodes": 16,
+   "successes": 11,
+   "gap_points": -0.003
+  },
+  {
+   "task": "t_block_pushing",
+   "policy": "Pi-0",
+   "iteration": 29999,
+   "domain": "real",
+   "episodes": 16,
+   "successes": 13,
+   "gap_points": -0.003
+  }
+ ]
+}

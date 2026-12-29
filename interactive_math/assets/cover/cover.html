@@ -1,0 +1,22 @@
+<!doctype html><meta charset="utf-8"><title>Book cover</title><style>
+@font-face{font-family:C;font-weight:700;src:url(barlow-condensed-latin-700-normal.woff2)}
+@font-face{font-family:B;font-weight:500;src:url(barlow-latin-500-normal.woff2)}
+*{box-sizing:border-box;margin:0}
+body{width:2400px;height:3610px;padding:215px 190px 190px;background:#141416;color:#f4f2ee;display:flex;flex-direction:column}
+h1{font:700 100px/1 C;text-transform:uppercase}
+h1 span{display:block;width:max-content;white-space:nowrap}
+.pic{position:relative;height:1290px;margin:64px 0 70px;border-radius:40px;overflow:hidden}
+.pic img{display:block;width:2020px;height:1290px}
+.pic::after{content:"";position:absolute;inset:0;background:radial-gradient(130% 120% at 50% 45%,transparent 62%,rgba(16,16,18,.32))}
+p{font:500 98px/1.3 B;max-width:2020px;text-wrap:balance}
+.by{margin-top:auto;font:500 104px/1 B;text-align:right}
+</style>
+<h1><span>Intelligent</span><span>Machine Vision</span><span>for Robots</span></h1>
+<div class="pic"><img src="arm.png" alt=""></div>
+<p>From the first pixel to a robot that sees, decides and moves. Every formula runs in your browser.</p>
+<div class="by">Aytac Oezkan</div>
+<script>
+// Each line of the title fills the width of the picture. Capital letters are 0.7 em high.
+document.fonts.load('700 100px C').then(() => { for (const s of document.querySelectorAll('h1 span')) {
+  const px = 100 * 2020 / s.getBoundingClientRect().width; s.style.font = `700 ${px}px/.8 C`; s.style.marginBottom = '22px'; } });
+</script>

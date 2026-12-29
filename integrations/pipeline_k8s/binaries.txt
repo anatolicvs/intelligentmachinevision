@@ -1,0 +1,11 @@
+# Pinned downloads of install.sh for the nodes: the official kubelet and the runtime under it.
+# The control plane comes from integrations/ros_k8s/binaries.txt (the same Kubernetes version).
+# name                       sha256 of the download                                            member in the archive          url
+kubelet                      a5ff029af81e589483737d40bf1e1a755bdee0cc84eebddcb270999cfbe209cf  -                              https://dl.k8s.io/v1.37.4/bin/linux/amd64/kubelet
+containerd                   3c04696609939393e9943924009ce39177bdf0718d742b35796cb2b42adcbf05  bin/containerd                 https://github.com/containerd/containerd/releases/download/v2.4.3/containerd-static-2.4.3-linux-amd64.tar.gz
+containerd-shim-runc-v2      3c04696609939393e9943924009ce39177bdf0718d742b35796cb2b42adcbf05  bin/containerd-shim-runc-v2    https://github.com/containerd/containerd/releases/download/v2.4.3/containerd-static-2.4.3-linux-amd64.tar.gz
+ctr                          3c04696609939393e9943924009ce39177bdf0718d742b35796cb2b42adcbf05  bin/ctr                        https://github.com/containerd/containerd/releases/download/v2.4.3/containerd-static-2.4.3-linux-amd64.tar.gz
+crun                         5774caf8c8829ddd80581b8cb43b49ead741bc07d647c80b857d66674764bae7  -                              https://github.com/containers/crun/releases/download/1.32/crun-1.32-linux-amd64
+cni/bridge                   ce8603d6a1bd448efba5bd6dc44f38dce349f821aa57e1bb354b52628ebf1853  ./bridge                       https://github.com/containernetworking/plugins/releases/download/v1.10.0/cni-plugins-linux-amd64-v1.10.0.tgz
+cni/host-local               ce8603d6a1bd448efba5bd6dc44f38dce349f821aa57e1bb354b52628ebf1853  ./host-local                   https://github.com/containernetworking/plugins/releases/download/v1.10.0/cni-plugins-linux-amd64-v1.10.0.tgz
+cni/loopback                 ce8603d6a1bd448efba5bd6dc44f38dce349f821aa57e1bb354b52628ebf1853  ./loopback                     https://github.com/containernetworking/plugins/releases/download/v1.10.0/cni-plugins-linux-amd64-v1.10.0.tgz

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1340 596" width="1340" height="596" role="img" aria-labelledby="il-kaggle-build-title il-kaggle-build-desc">
+<title id="il-kaggle-build-title">How the two imitation learning notebooks are built and run</title>
+<desc id="il-kaggle-build-desc">build_il_notebooks.py reads the lesson files and the results files of the repository and writes two notebooks: the code sits in %%writefile cells and the expected numbers are inside. A notebook runs on Kaggle with Run All, with the weights, samples and held-out episodes from the Hugging Face Hub. On the cluster, jupyter nbconvert runs it in an empty folder and the result goes to proof/proof.json.</desc>
+<defs><marker id="il-kaggle-build-head" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#1b1b1b"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<path d="M190.0 146.0 L336.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#il-kaggle-build-head)"/>
+<path d="M180.0 436.0 L255.0 436.0 Q265.0 436.0 265.0 426.0 L265.0 156.0 Q265.0 146.0 275.0 146.0 L336.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#il-kaggle-build-head)"/>
+<path d="M460.0 146.0 L616.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#il-kaggle-build-head)"/>
+<path d="M720.0 146.0 L876.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#il-kaggle-build-head)"/>
+<path d="M720.0 146.0 L795.0 146.0 Q805.0 146.0 805.0 156.0 L805.0 426.0 Q805.0 436.0 815.0 436.0 L876.0 436.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#il-kaggle-build-head)"/>
+<path d="M1160.0 146.0 L1004.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#il-kaggle-build-head)"/>
+<path d="M1000.0 436.0 L1156.0 436.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#il-kaggle-build-head)"/>
+<rect x="70.0" y="86.0" width="120" height="120" fill="#db6a2a"/>
+<g transform="translate(89.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 26 H38 L46 34 H92 V84 H8 Z M8 42 H92"/></g></g>
+<text x="130" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Lesson files</text>
+<text x="130" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">of the repository</text>
+<rect x="80.0" y="386.0" width="100" height="100" fill="#5ba829"/>
+<g transform="translate(96.0 402.0) scale(0.6800)"><g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"><path d="M14 10 V86 H92" stroke-width="5"/><path d="M22 22 C30 56 40 64 52 68 S76 74 88 75" stroke-width="5"/><path d="M22 78 C34 74 42 60 52 46 S72 26 88 24" stroke-width="4" stroke-dasharray="7 6"/></g></g>
+<text x="130" y="536.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Results files</text>
+<text x="130" y="562.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">of the repository</text>
+<rect x="340.0" y="86.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(359.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M34 22 L10 50 L34 78 M66 22 L90 50 L66 78 M56 14 L44 86" stroke-width="6"/></g></g>
+<text x="400" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Build</text>
+<text x="400" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">build_il_notebooks.py</text>
+<rect x="620.0" y="96.0" width="100" height="100" fill="#5ba829"/>
+<g transform="translate(636.0 112.0) scale(0.6800)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 8 H60 L80 28 V92 H20 Z M60 8 V28 H80"/><path d="M32 44 H68 M32 58 H68 M32 72 H56" stroke-width="4"/></g></g>
+<text x="670" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Two notebooks</text>
+<text x="670" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">%%writefile cells</text>
+<rect x="880.0" y="86.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(899.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M26 74 C10 74 8 52 24 48 C22 30 46 22 56 36 C62 24 84 28 82 46 C96 48 96 74 78 74 Z"/><path d="M50 88 V56 M40 66 L50 56 L60 66" stroke-width="5"/></g></g>
+<text x="940" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Kaggle</text>
+<text x="940" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">Run All</text>
+<rect x="1160.0" y="96.0" width="100" height="100" fill="#5ba829"/>
+<g transform="translate(1176.0 112.0) scale(0.6800)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"><ellipse cx="50" cy="22" rx="30" ry="10"/><path d="M20 22 V76 C20 90 80 90 80 76 V22"/><path d="M20 40 C20 54 80 54 80 40"/><path d="M20 58 C20 72 80 72 80 58"/></g></g>
+<text x="1210" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Hugging Face Hub</text>
+<text x="1210" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">weights, episodes</text>
+<rect x="880.0" y="376.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(899.2 395.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="14" width="84" height="72" rx="6"/><path d="M8 30 H92" stroke-width="4"/><path d="M22 46 L36 56 L22 66 M44 68 H66"/></g></g>
+<text x="940" y="536.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Cluster</text>
+<text x="940" y="562.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">nbconvert, empty folder</text>
+<rect x="1160.0" y="386.0" width="100" height="100" fill="#5ba829"/>
+<g transform="translate(1176.0 402.0) scale(0.6800)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M44 10 L78 28 L44 46 L10 28 Z"/><path d="M10 28 V66 L44 86 V46"/><path d="M78 28 V44"/><circle cx="72" cy="70" r="20" fill="#5ba829"/><path d="M62 70 L70 78 L83 62" stroke-width="6"/></g></g>
+<text x="1210" y="536.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Proof</text>
+<text x="1210" y="562.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">proof/proof.json</text>
+</svg>

@@ -1,0 +1,35 @@
+:root {color-scheme: light; --bg: #ffffff; --panel: #f4f6f9; --line: #d9dee6; --text: #191919; --soft: #555b66; --accent: #1f6fcb; --on: #ffffff; --bar: #257de0; --good: #0a7a2a; --bad: #b3261e}
+@media (prefers-color-scheme: dark) {:root {color-scheme: dark; --bg: #15171a; --panel: #1e2126; --line: #343a43; --text: #efefef; --soft: #a9b0bb; --accent: #6aaef5; --on: #10151c; --bar: #338ced; --good: #4fc870; --bad: #ff8a80}}
+* {box-sizing: border-box}
+body {margin: 0 auto; max-width: 1120px; padding: 24px 20px 60px; background: var(--bg); color: var(--text); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif}
+h1 {font-size: clamp(1.5rem, 4vw, 2.1rem); line-height: 1.2; margin: 0 0 8px}
+h2 {font-size: 1.35rem; margin: 44px 0 8px} h3 {margin: 26px 0 4px; font-size: 1.05rem}
+header p, section > p {max-width: 78ch; margin: 0 0 12px}
+a {color: var(--accent)} nav {display: flex; flex-wrap: wrap; gap: 6px 20px; margin-bottom: 18px}
+.play {display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 14px 20px}
+#view {position: relative; aspect-ratio: 4 / 3; background: #878c93; border-radius: 12px; overflow: hidden; touch-action: pan-y}
+#view canvas {display: block; width: 100%; height: 100%}
+#loading {position: absolute; inset: 0; display: grid; place-items: center; color: #111; background: #c9ced5; text-align: center; padding: 20px}
+#clock {position: absolute; left: 12px; bottom: 8px; margin: 0; color: #fff; text-shadow: 0 1px 3px #000; font-variant-numeric: tabular-nums}
+#verdict {min-height: 3.2em; margin: 10px 0 0; font-weight: 600} #verdict.good {color: var(--good)} #verdict.bad {color: var(--bad)}
+form {display: flex; flex-direction: column; gap: 8px}
+fieldset {border: 0; padding: 0; margin: 0} legend, form > label {font-weight: 600; padding: 0; margin-top: 4px}
+#scenes label {display: flex; gap: 8px; padding: 9px 10px; margin-top: 6px; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; line-height: 1.35}
+#scenes label:has(input:checked) {border-color: var(--accent); background: var(--panel)}
+output {float: right; font-variant-numeric: tabular-nums} input[type=range] {width: 100%; accent-color: var(--accent); height: 24px; margin: 0}
+button {font: inherit; padding: 9px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--text); cursor: pointer}
+#run {background: var(--accent); border-color: var(--accent); color: var(--on); font-weight: 700} button:disabled {opacity: .5; cursor: default}
+:focus-visible {outline: 3px solid var(--accent); outline-offset: 2px}
+.presets {display: flex; gap: 8px} .presets button {flex: 1; padding: 5px 6px; font-size: .9rem}
+.hint, figcaption {color: var(--soft); font-size: .92rem; margin: 0} .wide, .play > figure, #tests {grid-column: 1 / -1}
+figure {margin: 0} #chart {width: 100%; height: 150px; display: block}
+#testHead {font-size: 1.05rem; margin: 6px 0} #testRows {margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 4px 18px; font-size: .95rem}
+#testRows b.good {color: var(--good)} #testRows b.bad {color: var(--bad)}
+.facts {display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-top: 30px}
+.facts div {border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px} .facts b {display: block; font-size: 1.6rem}
+img, video {max-width: 100%; border-radius: 8px} img {background: #fff; padding: 8px} .two {display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 18px}
+table {width: 100%; border-collapse: collapse; margin: 6px 0} th, td {text-align: left; padding: 7px 12px 7px 0; border-bottom: 1px solid var(--line); vertical-align: middle}
+.bars td:nth-child(2) {width: 40%} .bars td:nth-child(n+3) {white-space: nowrap; font-variant-numeric: tabular-nums}
+.track {height: 12px; background: var(--panel)} .track i {display: block; height: 12px; background: var(--bar); border-radius: 0 4px 4px 0}
+@media (max-width: 800px) {.play, .two {grid-template-columns: minmax(0, 1fr)} .bars td:nth-child(2) {width: 28%} td, th {padding-right: 8px; font-size: .92rem}}
+@media (max-width: 520px) {.bars td:nth-child(2), .bars th:nth-child(2) {display: none}}

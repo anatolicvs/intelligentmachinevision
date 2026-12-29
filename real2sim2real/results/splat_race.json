@@ -1,0 +1,105 @@
+{
+ "what": "one iPhone video, 96 photos to learn from (AnySplat: 64), the same hidden photos for all, 224 x 224 pixels, NVIDIA L40S (TokenGS: NVIDIA RTX A6000)",
+ "hidden_photos": 14,
+ "rows": [
+  {
+   "name": "3DGUT + ArtiFixer3D",
+   "needs": "cameras, more minutes",
+   "time": "not measured here",
+   "gaussians": null,
+   "psnr": 33.992,
+   "ssim": 0.967,
+   "lpips": 0.064
+  },
+  {
+   "name": "Splatfacto (nerfstudio)",
+   "needs": "cameras, minutes",
+   "time": "145 with program start",
+   "gaussians": 238279,
+   "psnr": 31.814,
+   "ssim": 0.958,
+   "lpips": 0.077
+  },
+  {
+   "name": "3DGUT",
+   "needs": "cameras, minutes",
+   "time": "not measured here",
+   "gaussians": null,
+   "psnr": 31.407,
+   "ssim": 0.956,
+   "lpips": 0.079
+  },
+  {
+   "name": "gsplat, our own loop",
+   "needs": "cameras, a minute",
+   "time": "38",
+   "gaussians": 536126,
+   "psnr": 30.788,
+   "ssim": 0.948,
+   "lpips": 0.09
+  },
+  {
+   "name": "ReCoSplat",
+   "needs": "cameras",
+   "time": "2",
+   "gaussians": 1725137,
+   "psnr": 25.032,
+   "ssim": 0.863,
+   "lpips": 0.132
+  },
+  {
+   "name": "ReMemSplat",
+   "needs": "cameras, rough depth",
+   "time": "9",
+   "gaussians": 500237,
+   "psnr": 24.424,
+   "ssim": 0.807,
+   "lpips": 0.213
+  },
+  {
+   "name": "Splatfacto, cameras may move",
+   "needs": "cameras, minutes",
+   "time": "204 with program start",
+   "gaussians": 256502,
+   "psnr": 22.948,
+   "ssim": 0.728,
+   "lpips": 0.126
+  },
+  {
+   "name": "TokenGS, tuned on this scene",
+   "needs": "cameras, rough depth",
+   "time": "53",
+   "gaussians": 1835008,
+   "psnr": 22.226,
+   "ssim": 0.848,
+   "lpips": 0.16
+  },
+  {
+   "name": "ReCoSplat, finds the cameras itself",
+   "needs": "photos, focal length",
+   "time": "2",
+   "gaussians": 1721524,
+   "psnr": 19.451,
+   "ssim": 0.57,
+   "lpips": 0.223
+  },
+  {
+   "name": "TokenGS",
+   "needs": "cameras, rough depth",
+   "time": "12",
+   "gaussians": 1835008,
+   "psnr": 17.405,
+   "ssim": 0.604,
+   "lpips": 0.358
+  },
+  {
+   "name": "AnySplat",
+   "needs": "photos only",
+   "time": "5",
+   "gaussians": 6124762,
+   "psnr": 14.649,
+   "ssim": 0.331,
+   "lpips": 0.419
+  }
+ ]
+}

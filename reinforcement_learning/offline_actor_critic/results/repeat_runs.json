@@ -1,0 +1,190 @@
+{
+ "source": "slurms/rl_repeat_runs.sh with reinforcement_learning/kaggle/compare_repeats.py",
+ "pairs": {
+  "fql_antsoccer_a10_sd10_exact": {
+   "job": "26292576",
+   "gpu": "NVIDIA H200 NVL",
+   "cpu": "AMD EPYC 9475F 48-Core Processor",
+   "mode": "exact",
+   "against": "second run of this job",
+   "weights_equal": true,
+   "equal_tensors": 60,
+   "tensors": 60,
+   "max_abs_diff": 0.0,
+   "curve_equal": true,
+   "final_success": [
+    0.38,
+    0.38
+   ],
+   "seconds": [
+    7525,
+    7314
+   ]
+  },
+  "fql_antsoccer_a10_sd10_exact__stored": {
+   "job": "26292576",
+   "gpu": "NVIDIA H200 NVL",
+   "cpu": "AMD EPYC 9475F 48-Core Processor",
+   "mode": "exact",
+   "against": "published run",
+   "weights_equal": false,
+   "equal_tensors": 0,
+   "tensors": 60,
+   "max_abs_diff": 63.71889007091522,
+   "curve_equal": false,
+   "final_success": [
+    0.38,
+    0.48
+   ],
+   "seconds": null
+  },
+  "fql_cube_a100_sd10_default": {
+   "job": "26292576",
+   "gpu": "NVIDIA H200 NVL",
+   "cpu": "AMD EPYC 9475F 48-Core Processor",
+   "mode": "default",
+   "against": "second run of this job",
+   "weights_equal": false,
+   "equal_tensors": 0,
+   "tensors": 60,
+   "max_abs_diff": 5.696460098028183,
+   "curve_equal": false,
+   "final_success": [
+    0.98,
+    1.0
+   ],
+   "seconds": [
+    6698,
+    6693
+   ]
+  },
+  "fql_cube_a100_sd10_default__stored": {
+   "job": "26292576",
+   "gpu": "NVIDIA H200 NVL",
+   "cpu": "AMD EPYC 9475F 48-Core Processor",
+   "mode": "default",
+   "against": "published run",
+   "weights_equal": false,
+   "equal_tensors": 0,
+   "tensors": 60,
+   "max_abs_diff": 4.113329887390137,
+   "curve_equal": false,
+   "final_success": [
+    0.98,
+    0.98
+   ],
+   "seconds": null
+  },
+  "fql_cube_a100_sd10_exact": {
+   "job": "26292576",
+   "gpu": "NVIDIA H200 NVL",
+   "cpu": "AMD EPYC 9475F 48-Core Processor",
+   "mode": "exact",
+   "against": "second run of this job",
+   "weights_equal": true,
+   "equal_tensors": 60,
+   "tensors": 60,
+   "max_abs_diff": 0.0,
+   "curve_equal": true,
+   "final_success": [
+    0.98,
+    0.98
+   ],
+   "seconds": [
+    7289,
+    7452
+   ]
+  },
+  "fql_cube_a100_sd10_exact__stored": {
+   "job": "26292576",
+   "gpu": "NVIDIA H200 NVL",
+   "cpu": "AMD EPYC 9475F 48-Core Processor",
+   "mode": "exact",
+   "against": "published run",
+   "weights_equal": false,
+   "equal_tensors": 0,
+   "tensors": 60,
+   "max_abs_diff": 12.104104787111282,
+   "curve_equal": false,
+   "final_success": [
+    0.98,
+    0.98
+   ],
+   "seconds": null
+  },
+  "iql_cube_a1_sd10_default": {
+   "job": "26292576",
+   "gpu": "NVIDIA H200 NVL",
+   "cpu": "AMD EPYC 9475F 48-Core Processor",
+   "mode": "default",
+   "against": "second run of this job",
+   "weights_equal": false,
+   "equal_tensors": 0,
+   "tensors": 60,
+   "max_abs_diff": 8.529942631721497,
+   "curve_equal": false,
+   "final_success": [
+    0.88,
+    0.94
+   ],
+   "seconds": [
+    4556,
+    4553
+   ]
+  },
+  "iql_cube_a1_sd10_default__stored": {
+   "job": "26292576",
+   "gpu": "NVIDIA H200 NVL",
+   "cpu": "AMD EPYC 9475F 48-Core Processor",
+   "mode": "default",
+   "against": "published run",
+   "weights_equal": false,
+   "equal_tensors": 0,
+   "tensors": 60,
+   "max_abs_diff": 8.04991364479065,
+   "curve_equal": false,
+   "final_success": [
+    0.88,
+    0.9
+   ],
+   "seconds": null
+  },
+  "sacbc_cube_a300_sd10_default": {
+   "job": "26292576",
+   "gpu": "NVIDIA H200 NVL",
+   "cpu": "AMD EPYC 9475F 48-Core Processor",
+   "mode": "default",
+   "against": "second run of this job",
+   "weights_equal": false,
+   "equal_tensors": 0,
+   "tensors": 51,
+   "max_abs_diff": 5.384847640991211,
+   "curve_equal": false,
+   "final_success": [
+    0.92,
+    0.96
+   ],
+   "seconds": [
+    5029,
+    5038
+   ]
+  },
+  "sacbc_cube_a300_sd10_default__stored": {
+   "job": "26292576",
+   "gpu": "NVIDIA H200 NVL",
+   "cpu": "AMD EPYC 9475F 48-Core Processor",
+   "mode": "default",
+   "against": "published run",
+   "weights_equal": false,
+   "equal_tensors": 0,
+   "tensors": 51,
+   "max_abs_diff": 5.192827999591827,
+   "curve_equal": false,
+   "final_success": [
+    0.92,
+    0.94
+   ],
+   "seconds": null
+  }
+ }
+}

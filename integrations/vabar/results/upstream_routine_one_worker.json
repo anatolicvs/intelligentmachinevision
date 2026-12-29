@@ -1,0 +1,191 @@
+{
+ "source": "slurms/vabar_routine.sh: upstream code of third_party/VABAR, unchanged",
+ "job": "26172195",
+ "host": "node-3ae1",
+ "gpu": "NVIDIA A100 80GB PCIe",
+ "gpu_mib": 81920,
+ "driver": "595.91.07",
+ "upstream_commit": "64b594e",
+ "verify": {
+  "cable_insertion_L1": {
+   "instances": 30,
+   "compared": 30,
+   "matched": 30,
+   "nothing_recorded": 0,
+   "bad": 0,
+   "largest_difference": 0.0
+  },
+  "cable_insertion_L2": {
+   "instances": 30,
+   "compared": 30,
+   "matched": 30,
+   "nothing_recorded": 0,
+   "bad": 0,
+   "largest_difference": 0.0
+  },
+  "cable_routing_L1": {
+   "instances": 30,
+   "compared": 0,
+   "matched": 0,
+   "nothing_recorded": 30,
+   "bad": 0,
+   "largest_difference": null
+  },
+  "cable_routing_L2": {
+   "instances": 30,
+   "compared": 0,
+   "matched": 0,
+   "nothing_recorded": 30,
+   "bad": 0,
+   "largest_difference": null
+  },
+  "gear_meshing_L1": {
+   "instances": 30,
+   "compared": 0,
+   "matched": 0,
+   "nothing_recorded": 30,
+   "bad": 0,
+   "largest_difference": null
+  },
+  "gear_meshing_L2": {
+   "instances": 30,
+   "compared": 0,
+   "matched": 0,
+   "nothing_recorded": 30,
+   "bad": 0,
+   "largest_difference": null
+  },
+  "syringe_packing_L1": {
+   "instances": 30,
+   "compared": 0,
+   "matched": 0,
+   "nothing_recorded": 30,
+   "bad": 0,
+   "largest_difference": null
+  },
+  "syringe_packing_L2": {
+   "instances": 30,
+   "compared": 0,
+   "matched": 0,
+   "nothing_recorded": 30,
+   "bad": 0,
+   "largest_difference": null
+  },
+  "tool_hanging_L1": {
+   "instances": 30,
+   "compared": 30,
+   "matched": 30,
+   "nothing_recorded": 0,
+   "bad": 0,
+   "largest_difference": 4.7e-17
+  },
+  "tool_hanging_L2": {
+   "instances": 30,
+   "compared": 30,
+   "matched": 30,
+   "nothing_recorded": 0,
+   "bad": 0,
+   "largest_difference": 4.7e-17
+  },
+  "tool_sorting_L1": {
+   "instances": 30,
+   "compared": 0,
+   "matched": 0,
+   "nothing_recorded": 30,
+   "bad": 0,
+   "largest_difference": null
+  },
+  "tool_sorting_L2": {
+   "instances": 30,
+   "compared": 0,
+   "matched": 0,
+   "nothing_recorded": 30,
+   "bad": 0,
+   "largest_difference": null
+  }
+ },
+ "routine": {
+  "tool_hanging/L1": {
+   "episodes": [
+    {
+     "task": "tool_hanging/wrenches_level1",
+     "episode": 1,
+     "success": true,
+     "reward": 1.0,
+     "total": 1,
+     "done": 1,
+     "steps": 1051,
+     "sim_s": 17.516666666666666,
+     "wall_s": 11.458,
+     "close_kind": "success",
+     "reason": "",
+     "error": "",
+     "held_s": 1.0166666666666089,
+     "goal": {
+      "goal.0.0.encloses": true,
+      "goal.0.0.offset": 0.011627686623755571,
+      "goal.0.0.clearance": 0.010516313376244429,
+      "goal.0.0": true,
+      "goal.0.1.force": 0.9810343238533754,
+      "goal.0.1.force.instant": 0.9810343238533754,
+      "goal.0.1": true,
+      "goal.0.2.speed": 0.0074262978347955,
+      "goal.0.2": true,
+      "goal.0.3.distance": 0.303940899635254,
+      "goal.0.3": true,
+      "goal.0": true,
+      "goal": true
+     }
+    },
+    {
+     "task": "tool_hanging/wrenches_level1",
+     "episode": 5,
+     "success": true,
+     "reward": 1.0,
+     "total": 1,
+     "done": 1,
+     "steps": 998,
+     "sim_s": 16.633333333333333,
+     "wall_s": 10.598,
+     "close_kind": "success",
+     "reason": "",
+     "error": "",
+     "held_s": 1.016666666666648,
+     "goal": {
+      "goal.0.0.encloses": true,
+      "goal.0.0.offset": 0.012916902234532956,
+      "goal.0.0.clearance": 0.009227097765467044,
+      "goal.0.0": true,
+      "goal.0.1.force": 1.0243594224739219,
+      "goal.0.1.force.instant": 0.9804573412046699,
+      "goal.0.1": true,
+      "goal.0.2.speed": 0.053516397734212476,
+      "goal.0.2": true,
+      "goal.0.3.distance": 0.24266963226942892,
+      "goal.0.3": true,
+      "goal.0": true,
+      "goal": true
+     }
+    }
+   ],
+   "instances": 2,
+   "solved": 2,
+   "instance_rate": 1.0,
+   "instance_interval": [
+    0.34237195288961925,
+    1.0
+   ],
+   "objects": 2,
+   "objects_done": 2,
+   "object_rate": 1.0,
+   "object_interval": [
+    0.34237195288961925,
+    1.0
+   ],
+   "median_cycle_s": 17.075,
+   "wall_s_sum": 22.056,
+   "exit_code": 1,
+   "job_seconds": 42
+  }
+ }
+}

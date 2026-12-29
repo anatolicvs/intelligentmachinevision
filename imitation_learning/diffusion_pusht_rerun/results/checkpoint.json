@@ -1,0 +1,18 @@
+{
+ "repo_id": "anatolicvs/diffusion-pusht-rerun-20k",
+ "step": 20000,
+ "files": {
+  "config.json": {
+   "bytes": 1078,
+   "sha256": "19557b49fb440a2e62cf27cb362c2960480d6947808c65a78b63ea53c7509b58"
+  },
+  "config.yaml": {
+   "bytes": 2930,
+   "sha256": "7ca4fb05fe65b53cbbdd1344986928ea4cd41b570140a5ae8f9b6bc73626f202"
+  },
+  "model.safetensors": {
+   "bytes": 1050862408,
+   "sha256": "47743874d3624c7c026ed6e5fb27c582cd9d975105160f02b300c2b6a1a356a9"
+  }
+ }
+}

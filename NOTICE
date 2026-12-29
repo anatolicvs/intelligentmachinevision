@@ -1,0 +1,494 @@
+intelligentmachinevision
+Copyright 2026 Aytac Oezkan
+
+This repository is a non-profit, open-source testbed for current robot-learning technologies.
+Its original work is licensed under the Apache License, Version 2.0 (file LICENSE).
+Apache License 2.0 (January 2004) is the newest version of the Apache License.
+
+The Apache License does NOT cover the third-party material below. That material keeps its own terms.
+
+1. The git submodules under third_party/: each keeps its own license. third_party/REFERENCES.md lists them.
+2. The lessons in mobile_robotics/ read course material at run time from a local folder outside this
+   repository. The code contains none of that material.
+3. fundamentals/iterative_mpc/figures/: 07_mujoco_strip.png and 08_mujoco_obstacle.gif show the MuSHR car
+   model of prl-mushr/mushr_mujoco_ros (BSD-3-Clause), loaded from third_party/mpc_python. The model files are
+   not in git.
+4. third_party/sketchvlm is a submodule: a pointer only. The upstream repository has no license file.
+   vla/sketch_lab/ holds no upstream file. Its method follows the paper (arXiv 2604.22875). Its tests import
+   the upstream code when the submodule is present.
+5. third_party/genz-lio is a submodule: a pointer only. The upstream program has the license GPL-2.0-only.
+   fundamentals/lidar_inertial_odometry/ holds no file and no translated function of it (commit 51527d0). The
+   method (leaf-size controller, residuals, variances, candidate voxels) and its default numbers follow the
+   paper GenZ-LIO (arXiv 2603.16273). The upstream program runs from its own wheel outside this repository.
+   data/upstream_results.json holds numbers that the program produced.
+6. third_party/ai4animationpy is a submodule: a pointer only. Its license is CC BY-NC 4.0: no commercial use.
+   integrations/ai4animation/ holds no upstream file and no upstream motion data. Its methods (codebook
+   matching, periodic autoencoder, run-time loop of 16 frames over 0.5 s) follow the papers of Starke et al.
+   (SIGGRAPH 2024, 2022) and facebookresearch/ai4animationpy at commit 0feae69 (Copyright (c) Meta Platforms,
+   Inc. and affiliates). We wrote the code ourselves from the equations. results/upstream_check.json holds
+   numbers that the upstream programs wrote. The figures show the Unitree Go1 model of MuJoCo Menagerie
+   (BSD-3-Clause, Copyright (c) 2016-2022 HangZhou YuShu TECHNOLOGY CO.,LTD. ("Unitree Robotics")).
+7. third_party/vipe is a submodule: a pointer only. The ViPE code has the license Apache-2.0 (Copyright
+   2025-2026 NVIDIA CORPORATION & AFFILIATES). The submodule also holds vendored code under CC BY-NC 4.0
+   (UniDepth), CC BY-NC-SA 4.0 (UniK3D), AGPL-3.0 (Segment and Track Anything) and the DINOv3 License; see its
+   THIRD_PARTY_LICENSES.md. integrations/vipe/ holds no upstream file and no translated function. We wrote the
+   code ourselves from the paper (arXiv 2508.10934). Two tests load upstream functions from the submodule at
+   run time. results/upstream_vipe.json holds numbers that the upstream program wrote for its sample video
+   assets/examples/DynamicRobot.mp4. figures/upstream_paths.png shows camera paths only, no video frame. The
+   runs used only weights with permissive licenses (MIT, Apache-2.0, BSD-3-Clause); the weights stay outside
+   the repository.
+8. third_party/lingbot-vla is a submodule: a pointer only. Its code has the license Apache-2.0 (Copyright
+   [2026] [Robbyant Team]; LEGAL.md: the Chinese comments govern when comments conflict). vla/lingbot_vla/
+   holds no upstream file and no copied function. We wrote the code from the paper (arXiv 2601.18692) and the
+   code at commit 4eb34b7. The tests import the upstream code when the submodule is present. The checkpoints
+   robbyant/lingbot-vla-4b* are not in git. Their model card says Apache-2.0; the weights continue
+   Qwen/Qwen2.5-VL-3B-Instruct (Qwen Research License). vla/lingbot_vla/results/real_model.json holds numbers
+   that the upstream model produced on frames of hxma/RoboTwin-LeRobot-v3.0 (tag apache-2.0, a conversion of
+   RoboTwin 2.0, MIT).
+9. third_party/asimov-1 is a submodule: a pointer only. Its hardware, CAD and model files have the license
+   CERN-OHL-S-2.0; its software has the license GPL-2.0. integrations/asimov_1/ holds no upstream file and no
+   translated upstream code: it reads the MJCF and the URDF from the submodule at run time. model.py holds
+   specification numbers of the manual at https://docs.asimov.inc (actuator ratings, joint ranges), each with
+   its page. demo.py draws images of the upstream meshes; this repository holds none of them.
+10. third_party/nemotron-vla is a submodule: a pointer only. Its code has the license MIT (Copyright (c) 2026
+   Keivalya Pandya). vla/nemotron_vla/ holds no upstream file: upstream.py reads models.py from the pinned
+   commit 2221539 at run time and uses its classes unchanged. train.py and metaworld_stage.py follow the
+   training loop of utils.py and the collection loop of collect_multitask.py (MIT); we wrote them again with
+   seeds and pins. No model weights are in git. fetch.py downloads them at run time from Hugging Face, each
+   with its SHA-256: nvidia/RADIO (radio-v2.5-b_half.pth.tar) and its code NVlabs/RADIO have the NVIDIA Source
+   Code License for RADIO: use only "non-commercially", "for research or evaluation purposes only" (LICENSE,
+   lines 49-51). nvidia/NVIDIA-Nemotron-Nano-9B-v2 has the NVIDIA Open Model License. The checkpoints that the
+   lesson trains use features of both models; they stay out of git and the research-or-evaluation limit of
+   RADIO applies to them. vla/nemotron_vla/kaggle/ holds our notebook builder, our client deploy_subset.py and
+   a notebook that carries only lesson files (Apache-2.0). The notebook downloads RADIO, models.py (MIT,
+   commit 2221539), MuJoCo Playground and MuJoCo Menagerie at run time from their own sources, each checked by
+   its SHA-256 or commit. reference/ and proof/ hold numbers that our model produced in simulation.
+11. third_party/VLSplat is a submodule: a pointer only. The upstream repository (yuntaeJ/VLSplat, commit
+   e70b805) has no license file at its root. Its README (lines 147 to 152) asks users to "follow the original
+   3D Gaussian Splatting license terms, which restrict use to non-commercial research", and file headers such
+   as train_vlsplat.py (lines 1 to 6) say "All rights reserved" (Gaussian-Grouping, Inria). Its submodules
+   diff-gaussian-rasterization (LICENSE.md) and simple-knn (header of ext.cpp) have the Gaussian-Splatting
+   license of Inria and MPII: non-commercial research and evaluation only. GLM in the rasterizer is MIT or
+   Happy Bunny. clip_refine/ has its own Apache-2.0 LICENSE file. integrations/vlsplat/ holds no upstream file
+   and no translated upstream code: the lesson modules are our own code from the paper (arXiv 2611.01939) and
+   from formulas read in the code. crosscheck.py, pipeline.py and masks_gdino_sam2.py import or run the
+   upstream files from the submodule copy at run time. The CUDA extensions are built outside git. No model
+   weights and no data are in git: install.sh downloads them at run time, each weight file with its SHA-256:
+   SAM2.1 Hiera-L and the SAM2 code (Apache-2.0), IDEA-Research/grounding-dino-tiny (Apache-2.0),
+   timm/vit_large_patch14_clip_224.openai (Apache-2.0 on its model card; the OpenAI CLIP code is MIT), and the
+   Hypersim scene ai_048_010 (Apple, CC BY-SA 3.0). figures/hypersim_masks.png and figures/upstream_eval.png
+   show images and labels of that scene. They keep the license CC BY-SA 3.0, and the Apache-2.0 license of
+   this repository does not cover them. results/upstream_hypersim.json holds numbers that we measured on that
+   scene.
+12. third_party/lerobot-rerun-train-viz is a submodule: a pointer only. Its code (rerun-io/lerobot, branch
+   alexander/train_viz, commit 4e3c0ef, a fork of huggingface/lerobot) has the license Apache-2.0.
+   imitation_learning/diffusion_pusht_rerun/ holds no upstream file and no copied function: install_env.sh
+   exports the pinned commit outside git with `git archive`, and run_upstream.py runs its train.py and eval.py
+   unchanged. env/pyproject.toml and env/uv.lock take the package versions of the fork's poetry.lock. No data
+   and no weights are in git. fetch.py downloads them at run time, each with its SHA-256: the data set
+   lerobot/pusht (commit c1df3ab, branch v1.5; MIT on its card on the main branch, no license field at the
+   pinned commit) and the reference policy lerobot/diffusion_pusht (commit 859723f, branch v1.1, Apache-2.0).
+   results/ holds numbers that we measured with both, and numbers of the reference's eval_info.json and
+   eval_pc_success.csv. results/eval_ours_seed100000.mp4 shows our policy in the PushT simulation of gym-pusht
+   (Apache-2.0). The weights that the lesson trains (staged as anatolicvs/diffusion-pusht-rerun-20k) are not
+   in git. The part imitation_learning/diffusion_pusht_rerun/lerobot07/ repeats the run with LeRobot 0.7.0
+   from PyPI (Apache-2.0). It holds no file of LeRobot: run07.py changes three functions in memory. The script
+   fetch07.py downloads the same two Hub repositories at other revisions, each file with its SHA-256. The data
+   set lerobot/pusht is at tag v3.0 (commit b1c3ecb). The policy lerobot/diffusion_pusht is at branch main
+   (commit 046fc28). The folder lerobot07/results/ holds numbers that we measured with both. Its video shows
+   our policy in gym-pusht 0.1.8. The 26 policies that this part trains are not in git.
+13. integrations/drone_mujoco/scene/ and integrations/drone_mujoco/rl/: the gate sizes and the fixed-track
+   coordinates are facts read from dg7s/AutonomousDroneMujoco at commit 8b1e8eb (no license); no upstream file
+   or code is copied. The Skydio X2 model comes from MuJoCo Menagerie (Apache-2.0, assets from Skydio) at
+   commit 526cc49, loaded at run time. tau-intelligence/MuJoCo-drones-gym (MIT) was read only.
+14. third_party/GDPO is a plain clone, not a submodule, and not in git (NVlabs/GDPO, commit 4ad86b4,
+   2026-05-20). Its license is unclear: the LICENSE file is Apache-2.0 (added in commit 0675950, 2026-01-05;
+   the GitHub API reports apache-2.0), but README.md (lines 193 to 196) says "This work is made available
+   under the NVIDIA Source Code License-NC". reinforcement_learning/gdpo/ holds no upstream file and no copied
+   or translated function: advantages.py, advantages_torch.py, collapse.py, reach_task.py, experiment.py and
+   explore.py are our own code from the equations of the paper (arXiv 2601.05242, CC BY 4.0; a copy is
+   research/gdpo_2601.05242.pdf). collapse.py holds the plotted values of Figure 3 of the paper.
+   install_gsm8k_env.sh exports the pinned commit outside git with `git archive`, and slurms/gdpo_gsm8k.sh
+   runs its open-r1 gsm8k.py and its TRL 0.18.0 fork unchanged. gsm8k_eval.py imports the prompt and the
+   reward functions of that copy at run time. No model weights and no data are in git: the script downloads
+   Qwen/Qwen2.5-1.5B-Instruct (Apache-2.0) and openai/gsm8k (MIT) at run time. results/ holds numbers that we
+   measured with them; gsm8k_report.py holds end values read from the figure imgs/gsm8k_gdpo.png of the
+   upstream README.
+15. third_party/ray is a plain clone, not a submodule, and not in git (ray-project/ray, tag ray-2.61.0, commit
+   57eb444; Apache-2.0). reinforcement_learning/rllib/ holds no upstream file: it imports Ray and RLlib from
+   the installed package at run time. results/ holds numbers that we measured. The SO-101 scene comes at run
+   time from MuJoCo Playground and MuJoCo Menagerie (both Apache-2.0).
+16. third_party/rerun_0.37.1 and third_party/vllm_0.35.0 are plain clones, not submodules, and not in git
+   (rerun-io/rerun tag 0.37.1, commit 99d2315, MIT or Apache-2.0; vllm-project/vllm v0.35.0, commit 4cc0dd4,
+   Apache-2.0). integrations/rerun_web/ holds no upstream file: it uses the installed rerun-sdk and vllm
+   packages, and build_site.py downloads the web viewer (npm @rerun-io/web-viewer 0.37.1, MIT) at build time
+   and checks its SHA-512. The SO-101 meshes (MuJoCo Menagerie, Apache-2.0), Nemotron Nano 9B v2 (NVIDIA Open
+   Model License) and the Nemotron-VLA checkpoint (research or evaluation only, because it needs RADIO) load
+   at run time. results/ holds numbers that we measured.
+17. third_party/OpenRLHF is a plain clone, not a submodule, and not in git (OpenRLHF/OpenRLHF, commit 83b31ec,
+   2026-11-27, version 0.12.0, Apache-2.0). reinforcement_learning/openrlhf/ holds no upstream file. Only
+   patches/0001-send-tokenizer-to-each-engine-once.patch quotes context lines of two upstream files
+   (openrlhf/trainer/ppo_utils/samples_generator.py, openrlhf/trainer/ray/vllm_engine.py); its 13 new lines
+   are ours. install_env.sh exports the pinned commit outside git with `git archive` and applies this patch.
+   slurms/openrlhf_pipeline.sh runs train_rm, train_dpo and train_ppo_ray of that copy. upstream.py reads
+   named functions from the copy at run time and runs them unchanged. chat.py writes again the prompt and
+   reward-model text formats of the pinned commit (files and lines named in chat.py). No model weights and no
+   data are in git: fetch.py downloads Qwen/Qwen2.5-0.5B-Instruct (Apache-2.0),
+   HuggingFaceH4/ultrafeedback_binarized (MIT), Skywork/Skywork-Reward-V2-Qwen3-1.7B (Apache-2.0),
+   OpenAssistant/reward-model-deberta-v3-large-v2 (MIT) and the kernel kernels-community/flash-attn2
+   (BSD-3-Clause) at run time. results/ holds numbers that we measured with them. The trained weights are on
+   Hugging Face (anatolicvs/qwen2.5-0.5b-rlhf-openrlhf and anatolicvs/qwen2.5-0.5b-rm-openrlhf, Apache-2.0),
+   not in git.
+18. third_party/EpiFlow is a plain clone, not a submodule, and not in git (tau-intelligence/EpiFlow, commit
+   099bda2). It has no license file, and its data files have none either. reinforcement_learning/epiflow/
+   holds no upstream file and no copied or translated function: epiflow.py, baselines.py and toy.py are our
+   own code from the equations of the paper (arXiv 2602.08054); boat.py follows its Appendix B.1.
+   upstream_boat.py and upstream_probe.py run the upstream code unchanged, outside git. results/ holds numbers
+   that we measured; results/upstream_main_failures.png plots outcomes of our runs of that code and holds no
+   upstream code or data. No weights trained on the upstream data are in git or published.
+   integrations/drone_mujoco/safe_offline/ trains only on data that this repository makes
+   (integrations/drone_mujoco/rl/dataset.py and safe_offline/scripted.py); its policies are on Hugging Face
+   (anatolicvs/x2-gates-epiflow, Apache-2.0).
+19. third_party/AnySplat is a plain clone, not a submodule, and not in git (Sage-PhysicalAI/AnySplat, commit
+   5f5e208). Its root license is MIT, but 27 files carry CC BY-NC-SA 4.0 headers (Naver), and
+   src/model/encoder/vggt/ falls under the VGGT code license (CC BY-NC 4.0, later the VGGT License).
+   integrations/anysplat/ holds no upstream file and no copied or translated function: upstream.py imports the
+   clone at run time, and splat_math.py is our own NumPy code from the 3DGS equations, tested against gsplat
+   1.4.0 (Apache-2.0). The weights lhjiang/anysplat (MIT label, initialized from VGGT-1B, CC BY-NC 4.0) and
+   the Eyeful Tower images (MIT) download at run time and are not redistributed. results/ holds numbers that
+   we measured; the figures show MuJoCo renders only.
+20. third_party/mujofil is a plain clone, not a submodule, and not in git (tau-intelligence/mujofil, commit
+   339a0fa, Apache-2.0). integrations/mujofil/ and integrations/drone_mujoco/splat/ hold no upstream file:
+   they use the installed mujofil 0.2.6 wheel and gsplat 1.5.3 (Apache-2.0; it bundles GLM, MIT). The Mip-NeRF
+   360 captures (CC BY 4.0, Barron et al. 2022) download at run time into a folder outside git; results/ holds
+   numbers measured on them and no image. The Skydio X2 model loads from MuJoCo Menagerie (Apache-2.0).
+21. integrations/drone_mujoco/perception/ downloads the torchvision ResNet18_Weights.IMAGENET1K_V1 weights at
+   run time and does not redistribute them. Networks fine-tuned from them (the `pre` runs and their ONNX
+   export) fall under the ImageNet terms of access: non-commercial research and education only. They stay
+   outside git and are not published. The Skydio X2 model loads from MuJoCo Menagerie (Apache-2.0); no file is
+   copied.
+22. integrations/cuvslam/ calls the cuVSLAM Python wheel 17.0.1 (NVIDIA Community License, NVIDIA CORPORATION
+   & AFFILIATES, nvidia-isaac/cuVSLAM). The repository holds no cuVSLAM file: setup.sh downloads the wheel
+   from the GitHub release into a folder outside git, and third_party/cuVSLAM is a plain clone, not in git.
+   The license allows use on NVIDIA platforms only. integrations/cuvslam/ holds no upstream code; it calls the
+   public Python API. euroc.py downloads two EuRoC sequences (Burri et al. 2016, ETH Research Collection
+   doi:10.3929/ethz-b-000690084, In Copyright, non-commercial use permitted) into a folder outside git. The
+   repository holds only the error numbers measured on them, no image and no ground-truth file.
+23. third_party/AnyFlow is a submodule: a pointer only. Its code (NVlabs/AnyFlow, commit 4574824) has the
+   license Apache-2.0. The folder integrations/anyflow/ holds no upstream file. Its file wan_anyflow.py
+   follows the settings of inference_wan_t2v in AnyFlow2.0/demo.py (lines 105 to 121). It imports the upstream
+   classes at run time. No model weights and no generated clips are in git. The script install_env.sh
+   downloads three weight sets at run time. They are Wan-AI/Wan2.1-T2V-14B-Diffusers (revision 38ec498,
+   Apache-2.0), the Wan LoRA of dc-ai/AnyFlow2-LoRA-Collections (revision 273d88c, Apache-2.0) and
+   laion/CLIP-ViT-H-14-laion2B-s32B-b79K (revision 1c2b849, MIT). The MiniMax H3 models of the upstream Space
+   have the MiniMax H3 Community License. The lesson does not use them. The folder results/ holds numbers that
+   we measured with these weights.
+24. reinforcement_learning/offline_actor_critic/src/ holds starter code of Berkeley CS 185/285, Spring 2026,
+   with our changes. It is the code of the offline RL assignment (berkeleydeeprlcourse/homework_spring2026,
+   commit 59e40fc). Its license is MIT (Copyright (c) 2026 berkeleydeeprlcourse). The license text is in
+   src/LICENSE of that lesson. The files pyproject.toml and uv.lock of the lesson come from the same commit,
+   with changes. Each change in src/ has a `Lesson change` comment. The changes are the algorithm updates of
+   the three agents, the logging and the data folder. The other files of the lesson are our own work. No data
+   and no weights are in git. The script install_env.sh downloads two OGBench data sets at run time:
+   cube-single-play-v0 and antsoccer-arena-navigate-v0. The folder results/ holds numbers that we measured.
+   The final policies are on Hugging Face (anatolicvs/ogbench-offline-actor-critic, Apache-2.0, with the MIT
+   text of the starter code), not in git.
+25. reinforcement_learning/llm_agent_rl/ holds only our own code. The script install_env.sh downloads the base
+   model Qwen/Qwen2.5-0.5B-Instruct (revision 7ae5576, Apache-2.0) at run time. No weights are in git. The
+   weights that the lesson trains stay outside git. The folder results/ holds numbers that we measured with
+   the model. The trained weights are on Hugging Face (anatolicvs/qwen2.5-0.5b-grid-agent-rl, Apache-2.0), not
+   in git.
+26. reinforcement_learning/offline_to_online/src/ holds starter code of Berkeley CS 185/285, Spring 2026, with
+   our solutions. It is the code of the default final project "Offline to Online RL". The source is
+   berkeleydeeprlcourse/homework_spring2026 at commit 59e40fc, folder final_project_offline_online/problem.
+   Its license is MIT (Copyright (c) 2026 berkeleydeeprlcourse). The license text is in LICENSE-MIT of that
+   lesson. We added files to src/, for example agents/qcfql_agent.py and infrastructure/run_lock.py. The files
+   pyproject.toml and uv.lock of the lesson start from the files of the same folder, with additions. No data
+   and no weights are in git. The OGBench data sets download at run time. The final policies are on Hugging
+   Face (anatolicvs/ogbench-offline-to-online, Apache-2.0, with the MIT text of the starter code), not in git.
+27. integrations/policy_api/ holds no third-party file. The script fetch.py downloads two videos at run time
+   and checks the SHA-256. They come from the blog post "Announcing our API beta" (Physical Intelligence,
+   2026-10-13). The videos carry no license. No video and no frame is in git. The stored notebooks show the
+   boxes on a gray canvas. The file reference/labels.json holds labels of frames of these videos. An optional
+   third video (YouTube Qxo5OFgVT4M, Earth Work KH) has a copyright. The user supplies it, and it is never in
+   git. Three models download at run time, and the repository does not redistribute them. They are
+   Qwen/Qwen3.5-397B-A17B-FP8 (revision ea5b4f8, Apache-2.0), Qwen/Qwen3-VL-2B-Instruct (revision 8964489,
+   Apache-2.0) and florence-community/Florence-2-large (revision 4271c66, MIT). The notebook demo.ipynb also
+   calls the FLUX 3 Action weights of vla/flux3_action/ (FLUX Kommunity License, gated). The LoRA adapters
+   that the folder trains stay outside git. The code uses installed packages and holds no file of them. The
+   packages are vLLM 0.35.0, Ray 2.61.0, PyAV, PEFT and Kornia. More packages are ONNX, ONNX Runtime, TensorRT
+   11.5, NVIDIA ModelOpt and ROS 2 Jazzy with Cyclone DDS. The part cv/ can download the DISK, LightGlue and
+   LoFTR weights through Kornia at run time. Each package and each weight file keeps its own license. The
+   folder results/ holds numbers that we measured.
+28. vla/flux3_action/ holds no upstream file and no model weights. The FLUX 3 Action weights have the FLUX
+   Kommunity License (gated). The script fetch.py downloads them at run time with a token of the user. They
+   are black-forest-labs/flux-3-action-droid (revision 7305ef6) and two parts of
+   black-forest-labs/flux-3-action-base (revision 62878e2): the video VAE and the text encoder. The text
+   encoder is an unmodified copy of Qwen3-VL-4B-Instruct (Apache-2.0). The code comes from LeRobot 0.7.0
+   (Apache-2.0, installed) and from black-forest-labs/flux-action (commit aea7863, Apache-2.0), archived at
+   run time. Two more sources download at run time. They are the DROID sample nvidia/Cosmos3-DROID (revision
+   5c11a20, OpenMDW-1.1) and the keep ranges of KarlP/droid (revision bcb840c, no license tag). The Franka
+   model comes from the submodule third_party/mujoco_menagerie (Apache-2.0). The LoRA adapters that the lesson
+   trains stay outside git. The folder results/ holds numbers and figures that we measured.
+29. vla/gr00t_n1/ holds no upstream file. The script install_env.sh clones NVIDIA/Isaac-GR00T outside git (tag
+   n1-release, commit 755876a, Apache-2.0). The lesson runs this code unchanged. The file flow_euler.py writes
+   the inference loop of its action head again. No model weights and no data are in git. The script fetch.py
+   downloads nvidia/GR00T-N1-2B (revision fc87958) at run time. The weights have the NVIDIA OneWay
+   Noncommercial License: use "for research or evaluation purposes only". The script also downloads the
+   CanSort subset of nvidia/PhysicalAI-Robotics-GR00T-X-Embodiment-Sim (revision ea7ac0b, CC BY 4.0). The
+   post-trained models of the lesson derive from these weights: research or evaluation only. They stay outside
+   git. The folder results/ holds numbers and figures that we measured on these data.
+30. perception/recosplat/ holds no upstream file. The submodule third_party/ReCoSplat points to
+   peelstnac/ReCoSplat (commit 2aed81e), which states no license; all rights stay with its authors. The script
+   install_env.sh runs a git archive copy outside git, and the Kaggle notebook clones the code at run time;
+   neither copy is redistributed. The weights chfrn/ReCoSplat (revision 5d0da4d) carry the MIT tag of their
+   model card; they are downloaded at run time and are not in git. The upstream evaluation compiles
+   diff-gaussian-rasterization-w-pose (Inria and MPII, non-commercial research license) as a run-time
+   dependency. RealEstate10K frames are loaded for the evaluation and not stored. The folder results/ holds
+   numbers and figures that we measured.
+31. integrations/ros_k8s/ holds no upstream file. The questions and two ideas come from fujitatomoya/ros_k8s
+   at commit ce1f4c7 (CC BY 4.0, Tomoya Fujita): two Fast DDS discovery servers behind Service names, and the
+   node label nodetype. The lab reads the manifests of that submodule at run time. The script install.sh
+   downloads Kubernetes v1.37.4, etcd v3.7.5, CoreDNS v1.14.6 and two OpenKruise v1.9.2 CRD files (all
+   Apache-2.0) with pinned SHA-256 checks; they stay outside git. The script image_check.sh pulls the image
+   ros:jazzy at run time. The folder results/ holds numbers that we measured.
+32. perception/rememsplat/ holds no upstream file and no copied or translated function. upstream.py and
+   benchmark.py import a git archive of third_party/ReMemSplat (cvlab-kaist/ReMemSplat, commit 329e0a9,
+   Apache-2.0) and of cvg/resplat (commit cae7ddc, MIT, with its pointops extension) at run time. blend.py,
+   memory.py and flatland.py are our own NumPy code from the equations of the paper, tested against the
+   released functions. The weights honggyuAn/ReMemSplat (CC BY-NC 4.0, with the Depth Anything 3 Giant weights
+   inside) and DA3NESTED-GIANT-LARGE (CC BY-NC 4.0) download at run time and are not redistributed:
+   non-commercial use only. TartanAir and TartanAir V2 (CC BY 4.0, Carnegie Mellon University) download at run
+   time; figures/tartanair_renders.png shows cropped and resized TartanAir V2 pictures with credit. The other
+   figures show MuJoCo renders and plots of our measurements.
+33. reinforcement_learning/post_training/ holds no upstream file. recipes.py imports a git archive of
+   third_party/post-training-cookbook (togethercomputer/post-training-cookbook, commit 2c14662, Apache-2.0) at
+   run time and calls its loops unchanged. local_session.py and losses.py are our code from the documentation
+   and the papers. The models Qwen/Qwen3.5-2B, Qwen3.5-0.8B and Qwen3.5-0.8B-Base (Apache-2.0) and the
+   datasets GSM8K (MIT), HelpSteer3 (CC BY 4.0), No Robots (CC BY-NC 4.0), DeepMath-103K (MIT), RLVR-IFeval
+   (ODC-BY) and 24-game (Apache-2.0) download at run time and are not in git. The LoRA adapters stay outside
+   git; the ones trained on No Robots are non-commercial. The folder results/ holds numbers and figures that
+   we measured.
+34. real2sim2real/ holds no upstream file. At run time it calls, and never copies: gsplat 1.5.3 (Apache-2.0),
+   pycolmap (BSD-3-Clause), Depth Anything 3 (ByteDance-Seed/Depth-Anything-3, commit 3d835ec, Apache-2.0)
+   with the DA3METRIC-LARGE weights (Apache-2.0), Florence-2-large (MIT) and SAM 2.1 hiera-large (Apache-2.0)
+   through transformers (Apache-2.0), SPZ (nianticlabs/spz, MIT, built from the submodule), openpi and
+   openpi-client (Apache-2.0) with the pi05_base and pi05_droid weights (Gemma Terms of Use, which also cover
+   LoRA adapters trained from them), and the MuJoCo Menagerie TidyBot (base MIT; Kinova Gen3 and Robotiq 2F-85
+   BSD) from the submodule at commit c78175e. Robot meshes are copied into scene folders outside git. 3D
+   object packages from R2S2R by the InSpatio Team (https://huggingface.co/datasets/inspatio/R2S2R), release
+   2026.12.14.1-rc5, revision b55ed8110c49dcb213a4a52eba2279dbb91ef213, CC BY 4.0
+   (https://creativecommons.org/licenses/by/4.0/). They are not in this repository:
+   real2sim2real/plugins/objects_r2s2r.py downloads them. Changes: converted from USD to OBJ, textures baked
+   into one atlas per object, collision recomputed with CoACD, friction mapped for MuJoCo. The object IDs are
+   listed in SELECTION in that file. The capture layout follows the public SpAItial capture bundle
+   documentation and spaitial-ai/spaitial-capture-prototype (MIT-0); the file names of the simulation export
+   follow the public Proxima-1 export documentation. No SpAItial code or data is included. The no-shortcut
+   audit follows the build rules of NVlabs/Recova (Apache-2.0). real2sim2real/recovery/ takes its idea of
+   recovery as a separate skill; the code is our own. Ideas from PointsCoder/OpenReal2Sim (MIT: mask choice by
+   box fit, support slab, CoACD scene build, and the pose, rest and motion rules in
+   real2sim2real/core/placement.py and real2sim2real/openreal2sim/) and inspatio/InSpatio-R2S2R (Apache-2.0:
+   settle and grip gates) are our own code. The Polycam reader follows the file format that nerfstudio
+   (Apache-2.0) reads in polycam_utils.py. The public scan third_party/vggt/examples/kitchen (the Mip-NeRF 360
+   "kitchen" scene, shipped with VGGT) is read at run time; no picture of it is in git. The SpAItial benchmark
+   (real2sim2real/experiments/spaitial_bench.py) downloads the kitchen scene of the Eyeful Tower dataset
+   (facebookresearch/EyefulTower, VR-NeRF; README licence MIT since 2026-03-11) at run time: undistorted
+   COLMAP images, poses, splits.json and the reference mesh. No picture or mesh of it is in git.
+   real2sim2real/experiments/kitchen_methods.py uses lpips 0.1.4 (BSD-2-Clause) with the torchvision AlexNet
+   weights (BSD-3-Clause), and pixel_sharpness.py uses embreex (BSD-2-Clause) through trimesh (MIT). The
+   capture validator of spaitial-ai/spaitial-capture-prototype (MIT-0) runs from a copy outside git. The
+   SpAItial Echo-3 reconstruction is a paid API call (SpAItial terms apply); its outputs stay outside git. The kitchen of real2sim2real/docs/comparisons.md was trained on photos of the Eyeful Tower dataset (Meta, MIT license). The comparison of camera programs
+   (real2sim2real/experiments/cameras_unseen_films.py) downloads films of TUM RGB-D (CC BY 4.0). No picture of
+   them is in git, only numbers. real2sim2real/foveate.py uses the sampling rule of FOVI-Dex (arXiv
+   2612.35975) and of the foveated camera of Isaac Lab; the code is our own. TokenGS (nv-tlabs/TokenGS, commit
+   6b18f0e, Apache-2.0) and Isaac Lab demos (isaac-sim/isaaclab_demos, commit 4209cb7, Apache-2.0 with the
+   exceptions in its NOTICE) are submodules, called at run time and never copied. The TokenGS weights
+   (jiaweir/tokengs, NVIDIA Internal Scientific Research and Development Model License) download at run time.
+   Isaac Lab 3.1 (BSD-3-Clause) and its OVRTX renderer (NVIDIA terms) run in a container that this repository
+   does not hold. The G1 walking controller (real2sim2real/robots/g1_loco/) imports MuJoCo Playground
+   (google-deepmind/ mujoco_playground, rss2025 tree of the submodule, Apache-2.0): its Joystick environment,
+   reward terms, gait clock, training wrapper and PPO settings; the joint gains and the knees_bent pose come
+   from its g1_mjx_feetonly.xml. The robot model is unitree_g1/g1_with_hands.xml of MuJoCo Menagerie
+   (BSD-3-Clause), changed in code through MjSpec. The trained weights stay outside git.
+35. third_party/openarm, third_party/openarm_description and third_party/openarm_mujoco are submodules:
+   pointers only (enactic/openarm commit 2f5eaf8, enactic/openarm_description commit 1717c4f,
+   enactic/openarm_mujoco commit e7deade). Their code, robot descriptions and meshes have the license
+   Apache-2.0 (Copyright 2025-2026 Enactic, Inc.). real2sim2real/robots/openarm.py loads the OpenArm 2.0 MJCF
+   from the submodule at run time and copies the meshes of v2/assets into scene folders outside git.
+   real2sim2real/openarm/urdf.py expands the xacro files with xacro (BSD-3-Clause) in a temporary environment;
+   the URDF stays outside git. No OpenArm file is in this repository. ArtiFixer and 3DGRUT-ArtiFixer
+   (nv-tlabs, Apache-2.0) are submodules (commits 753543c and 6e91363), called at run time and never copied.
+   The plugins recon.3dgrut and refine.artifixer, artifixer_scene.py, experiments/artifixer_bench*.py,
+   envs/artifixer.sh and real2sim2real/slurms/artifixer_bench.sh follow their interfaces; no code is copied.
+   The ArtiFixer weights (nvidia/ArtiFixer, revision 4d82a14) have the NVIDIA OneWay Noncommercial License:
+   envs/artifixer.sh downloads them at run time and this repository does not hold them. Their outputs on the
+   Eyeful Tower kitchen are on the Hugging Face Hub under the same license, for research or evaluation only.
+   The container ghcr.io/nv-tlabs/artifixer is pulled at run time. plugins/colmap_bin.py reads and writes the
+   COLMAP binary format from its public description (https://colmap.github.io/format.html); no code is copied.
+   export.isaac_usd loads the USDZ exporter of 3DGRUT-ArtiFixer (threedgrut/export/) at run time.
+   tools/view_splat.py and tools/train_3dgrut_live.py follow the render loop of threedgrut_playground (own
+   code). tools/isaac_usd_check.py runs inside the Isaac Sim 6.2 image and calls
+   isaacsim.replicator.nurec_utils (Apache-2.0 headers); tools/isaac_converter_oracle.py imports
+   usd_convert_gsplat 0.1.26 (Apache-2.0) from a folder that the user copies out of the image. The user pulls
+   the image under the NVIDIA Isaac Sim license. viser (Apache-2.0) runs the viewer. The remove-and-hold
+   scenario reads the Mip-NeRF 360 scene counter (Barron et al., CVPR 2022,
+   https://jonbarron.info/mipnerf360/, no license stated) at run time. Its photos, splats, meshes,
+   demonstrations and trained weights stay outside git and off the Hub; the files
+   real2sim2real/results/mipnerf360_*.json and pi05_*_mip360hold*.json hold numbers only.
+36. integrations/mlsysbook/ and interactive_math/mlsys/ hold no upstream file and no copied text, figure or
+   code. They cite the book "Machine Learning Systems" (Vijay Janapa Reddi, harvard-edge/cs249r_book, commit
+   5d08bfc05, text CC BY-NC-ND 4.0; labs, slides and the remaining curriculum CC BY-NC-SA 4.0) by volume,
+   chapter, section and line, and write the standard formulas as own code. At run time install_env.sh makes a
+   git archive of the submodule folders tinytorch/ (TinyTorch, MIT, President and Fellows of Harvard College
+   and the TinyTorch contributors) and mlsysim/ (MLSys·im, Apache-2.0, Vijay Janapa Reddi and contributors)
+   outside git; the jobs run them unchanged. The notebook test test_tinytorch_docstring_example and the lesson
+   test of the same name check one example of the TinyTorch module 15 docstring (scale 0.0118, zero point
+   -43). results/datasheets_mlsysim.json holds datasheet values read from the MLSys·im hardware registry, with
+   the source that the registry names for each device. Tiny Shakespeare (public domain) downloads at run time.
+   The folder results/ holds numbers that we measured.
+37. third_party/Stereo_VO is a submodule: a pointer only. Its code and course text have the license MIT
+   (Copyright 2026 Timothée Fréville). integrations/stereo_vo/ holds no upstream file: build.sh links the
+   submodule into a workspace outside the repository. integrations/stereo_vo/numpy_vo/ is our own NumPy code;
+   it follows the stages and the default parameters of twin_vo (commit 374efde) and names the upstream lines
+   it follows. The KITTI images and KITTI-derived files of the submodule (course/assets/img/,
+   course/labs/lab09_ros_camera/calibration/) are CC BY-NC-SA 3.0; this repository uses no KITTI data.
+38. third_party/InternNav is a submodule: a pointer only (InternRobotics/InternNav commit 7a5c624, MIT).
+   integrations/internnav/ copies no InternNav code. It downloads part of the dataset
+   InternRobotics/InternData-N1 (commit 7b05993; Hub tag CC BY-SA 4.0, license form CC BY-NC-SA 4.0, treated
+   as CC BY-NC-SA 4.0) at run time. No dataset file, feature file or trained weight is in this repository; the
+   results files hold numbers only. The trained weights are on the Hugging Face Hub under CC BY-NC-SA 4.0,
+   with attribution to Shanghai AI Laboratory. CLIP ViT-B/32 (openai/CLIP, MIT) and the ResNet-18 weights of
+   torchvision (BSD-3-Clause) are downloaded at run time.
+39. third_party/real2sim-eval is a submodule: a pointer only (kywind/real2sim-eval commit 8bd7091, MIT). Its
+   nested submodule policy/ is shuosha/policy_training (commit 32abb1a, MIT). Its
+   third-party/diff-gaussian-rasterization-w-depth has the Gaussian-Splatting License of Inria and MPII
+   (research and evaluation only, no commercial use). real2sim2real/softbody_eval/install_env.sh builds it
+   outside the repository. run_eval.py writes the episode loop of experiments/eval_policy.py again and imports
+   the success rules at run time. No upstream file is in this repository. The policies, twins and scans of
+   shashuo0104 on the Hugging Face Hub (MIT) stay outside git. real2sim2real/softbody_eval/assets/episodes.png
+   shows four frames that we rendered from those scans. results/paper_figure4.json holds success counts read
+   from Figure 4 of arXiv 2511.04665 (CC BY 4.0).
+40. third_party/pelorus is a submodule: a pointer only (uos/pelorus commit a660b4f, MIT OR Apache-2.0,
+   Osnabrück University). integrations/pelorus/ holds no upstream file. serve.py follows the idea of the
+   upstream web/serve.py. integrations/pelorus/assets/browser_sim_loop.png shows the upstream web page with
+   our own simulated recording.
+41. real2sim2real/benchmarks/omniworld/ holds no upstream file, no game frame and no copied code. At run time
+   it reads the metadata and benchmark/geometric_prediction of the OmniWorld dataset
+   (InternRobotics/OmniWorld, revision 4e34897a2fcf8e1cc44b1ae8d2bbd0188c8f2841, CC BY-NC-SA 4.0; the game
+   frames remain the property of the game publishers), the VGGT code (submodule third_party/vggt, VGGT License
+   v1) and the VGGT-1B weights (facebook/VGGT-1B, revision 860abec7937da0a4c03c41d3c269c366e82abdf9, CC BY-NC
+   4.0). Data, weights and anything trained on them stay outside git. The results file holds numbers only.
+42. integrations/pipeline_k8s/ holds no upstream file. The script install.sh downloads the kubelet v1.37.4,
+   containerd v2.4.3 and the CNI plugins v1.10.0 (all Apache-2.0) and crun 1.32 (GPL-2.0-or-later) with pinned
+   SHA-256 checks. build_image.sh builds an image from python:3.12-slim-bookworm with MuJoCo (Apache-2.0) and
+   NumPy (BSD-3-Clause), and an own copy of the Kubernetes pause image (Apache-2.0). Binaries and images stay
+   outside git. The scene is downloaded from the dataset anatolicvs/openarm-r2s-scenes. The folder results/
+   holds numbers that we measured.
+43. real2sim2real/core/mmp_preview.py, robots/openarm_preview.py, plugins/robot_openarm_preview.py and
+   openarm/preview_benchmark.py are our own code. The idea of a preview before execution comes from arXiv
+   2612.29337 (Coumans, Heiden, Birchfield; paper CC BY-NC-ND 4.0, no text or figure copied). envs/mmp.sh
+   installs the PyPI wheels metamorphysics 0.1.27 (Zlib), pytinydiffsim 0.9.19 and pytinydiffsim-cubins 0.9.19
+   (Apache-2.0). The repository holds no file of them.
+44. third_party/NablaEngine is a submodule: a pointer only (sailab-ai/NablaEngine commit 906577d, Apache-2.0).
+   real2sim2real/benchmarks/nabla/ is our own code and holds no upstream file. It calls the package at run
+   time.
+45. real2sim2real/plugins/poses_lingbot.py is our own code. At run time it calls LingBot-Map 1.0
+   (Robbyant/lingbot-map commit 238d9d7, Apache-2.0) with the weights robbyant/lingbot-map, revision
+   832df2c9083d335a0b0eb02859a35ae577ad37ed (Apache-2.0). The idea came from FeedForward for LichtFeld Studio
+   (Draftmode25, commit 1f7f06e, GPL-3.0). We read that plugin and copied no code from it.
+46. third_party/Dex and third_party/DexRL are submodules: pointers only (NVlabs/Dex commit 03df2eb,
+   NVlabs/DexRL commit ea404ae, both v1.0.0, NVIDIA License: research or evaluation only, on NVIDIA
+   processors). real2sim2real/rl/ is our own code and holds no upstream file. train.py and evaluate.py call
+   DexRL at run time, and openarm_lift_ppo.yaml names three model blocks of its configs/ folder. Whoever runs
+   them needs to follow the license of DexRL. Policies trained with it are for research or evaluation.
+47. third_party/REAL is a submodule: a pointer only (Sage-PhysicalAI/REAL commit 9c36204, MIT, Copyright 2026
+   REAL Contributors). integrations/real_agents/ is our own code and holds no upstream file. It reads the task
+   files and runs parts of the upstream code at run time. The outputs of real_agents.ipynb quote a few task
+   descriptions. paper_data.py holds numbers of the paper (arXiv 2607.13653).
+48. integrations/vggt/ and real2sim2real/plugins/poses_vggt.py are our own code. mini_vggt.py is written from
+   the paper (arXiv 2503.11651) and from the names of the released tensors, and tests compare it with the
+   official code. No upstream file is copied. At run time the code calls the submodule third_party/vggt (VGGT
+   License v1) and the weights facebook/VGGT-1B, revision 860abec7937da0a4c03c41d3c269c366e82abdf9 (CC BY-NC
+   4.0, research only). eth3d.py downloads the training scenes of ETH3D (Schoeps et al., CVPR 2017, CC
+   BY-NC-SA 4.0); lab.py also reads Mip-NeRF 360. Weights, photos and laser data stay outside git. results/
+   holds numbers that we measured and values quoted from the paper. assets/room/ holds our own renders.
+
+Work adapted from Apache-2.0 projects (their notices apply to the adapted parts):
+- integrations/asimov_1/: actuators.template_gains and actuators.torque_speed_limits write again the gain rule of
+  asset_zoo/robots/unitree_g1/g1_constants.py (lines 112 to 123) and the DC clip of actuator/dc_actuator.py
+  (lines 44 to 49) of mjlab 1.6.1 (Apache-2.0, The MjLab Developers). mjlab_task.py imports the mjlab G1
+  velocity task and changes only the robot items.
+- isaac-sim/: tutorials adapted from turtlebot3-lime-isaac-sim (Apache-2.0).
+- integrations/turtlebot3_lime/: model/upstream_facts.json holds the numbers of the robot description and the bounds
+  of its meshes from an-robotics/turtlebot3-lime-isaac-sim at commit 15eb2f6 (Apache-2.0, Copyright 2026 An
+  (an-robotics)); that description comes from ROBOTIS-JAPAN-GIT/turtlebot3_lime (Apache-2.0). room.py holds the
+  numbers of isaac/common/scene.py. arm.top_down_ik, perception.long_object, perception.round_object, the base laws
+  in skills.py and mission.pick_and_place follow scripts/mission.py; sensors.scan_fix follows scripts/scan_fix.py;
+  skills.follow_route and mapping.compare_maps follow isaac/14_slam.py; mission.build_patrol_tree follows
+  scripts/patrol.py. We rewrote each part for MuJoCo. No upstream file and no mesh is in this folder.
+- interactive_math/real2sim2real/76_actuation_gap.py: two short joint logs of a real SO-101 arm, about 320 values of
+  the motions prbs_excitation and backlash_detection, from SAGE (isaac-sim2real/sage, commit 5b31cfa, Apache-2.0).
+  physical_ai/lesson14_actuation_gap/ downloads the SAGE logs at run time and holds none of them.
+- vla/tutorials/: the concept tutorials adapted from urdf2vla (Apache-2.0); vla/urdf2vla/: see item 31.
+- assets/readme/: renders of the SO-ARM100 arm by The Robot Studio (Apache-2.0), model from
+  MuJoCo Menagerie (Apache-2.0). See assets/readme/CREDITS.md.
+- fundamentals/physics_priors/{results/catalog_extract.json, READING_LIST.md, MAP.md}: titles, years, venues,
+  links and labels of 73 selected references, and README line numbers, copied from the catalog
+  TUM-AVS/survey-physics-embedded-robot-learning at commit 1c59576 (Apache-2.0; authors per its CITATION.cff:
+  Piccinini et al.). The selection, the counts and the map are ours. No upstream figure is copied.
+- integrations/vabar/: the sampler follows the method of VABAR tasks/tool_hanging/layouts.py (Apache-2.0);
+  paper_data.py holds numbers of the VABAR paper (arXiv 2611.06881, CC BY 4.0).
+- integrations/dimos/: the refusal text, the protocol answers and the tool-record layout in mechanism.py, and the module
+  patterns in dimos_app.py, follow dimensionalOS/dimos at commit c9c5595 (Apache-2.0, Copyright 2025 Dimensional Inc.).
+  No upstream file is copied. The robot model comes from MuJoCo Menagerie (Apache-2.0) through its submodule.
+- integrations/video_to_data/: the functions of wrench.py, segment.py and the helper wrench in ground.py follow the
+  math of nvidia-isaac/video_to_data at commit 1e862a8 (Apache-2.0, Copyright (c) 2026 NVIDIA CORPORATION &
+  AFFILIATES). No upstream file is copied. results/upstream_oracle.json holds statistics computed from the
+  CC BY 4.0 sample sequence of that repository.
+- integrations/robotics_transformer/patches/tensor2robot-ed816f4-tf2.patch: a patch for google-research/tensor2robot
+  at commit ed816f4 (Apache-2.0, Copyright 2022 The Tensor2Robot Authors). It holds lines of utils/tensorspec_utils.py.
+- vla/vla_lab/rt_action_tokens.py: a NumPy port of tokenizers/action_tokenizer.py of
+  google-research/robotics_transformer at commit 4569641 (Apache-2.0, Copyright 2022 Google LLC).
+- fundamentals/mujoco_basics/tutorial.ipynb: the MuJoCo tutorial notebook of google-deepmind/mujoco
+  (Apache-2.0, commit 4fd02699). We changed cells 0, 2 and 92 so that it runs in the pixi environment of
+  this repository; cell 0 states the changes.
+- vla/vla_lab/compvla_methods.py: the label rule and the twist integration follow datasets_convert/utils.py and
+  models/compvla/pytorch_compvla.py of compvla/CompVLA at commit 8393e22 (Apache-2.0). We wrote the file from the
+  paper and tested it against that code.
+
+Work that follows MIT-licensed projects (their copyright notices apply to the adapted parts):
+- fundamentals/iterative_mpc/: the formulation of the controller (model, cost, limits, iteration, corridor), the
+  track and all default numbers follow mcarfagno/mpc_python at commit 540012d (MIT, Copyright (c) 2022 mcarfagno).
+  We wrote the code ourselves and tested it against that code. The folder holds no file of that project.
+- integrations/rua/: the compiler rules and diagnostic texts in jobs.py, the plant loop in plant.py and server.json
+  follow Hebbian-Robotics/rua at commit 3aca310 (MIT, Copyright (c) 2026 Hebbian Robotics). No upstream file is copied.
+- integrations/project_airsim/: the drone equations in physics.py follow physics/src/fast_physics.cpp and the rotor
+  model of iamaisim/ProjectAirSim at commit c229568 (MIT, Copyright (c) Microsoft Corporation). We wrote the code
+  ourselves and tested it against the built program. No upstream file is copied. figures/blocks.jpg is our own picture
+  of the released "Blocks" environment 1.1.0; the program itself is not in git.
+- fundamentals/mppi/: the teaching order, the moving-average smoothing and the form of the animations follow
+  MizuhoAOKI/python_simple_mppi at commit ee3e3bf (MIT, Copyright (c) 2023 MizuhoAOKI). The folder holds no upstream file.
+- integrations/xsoma/: five functions follow the structure of functions of nico-bohlinger/xsoma at commit 411e629
+  (MIT, Copyright (c) 2026 Nico Bohlinger). No upstream file is copied.
+- fundamentals/gpu_mpc/: the method (Schur complement, GBD-PCG, symmetric stair preconditioner, line search) follows
+  A2R-Lab/MPCGPU at commit 3a55f78 (MIT, Copyright (c) 2026 MPCGPU contributors) and its paper. We wrote the code
+  ourselves. The folder holds no source file of that project. data/iiwa_schur_n64.npz and
+  figures/mpcgpu_upstream_results.json hold numbers that the upstream programs wrote.
+
+Results computed from CC BY 4.0 data (attribution):
+- vla/figures/compvla/labels.json and labels.png, and the files in integrations/compvla/results/ and
+  integrations/compvla/figures/: statistics, test results and plots of the CompVLA demonstration data set
+  (Kim et al., 2026, https://compvla.github.io , CC BY 4.0). The data set itself is not in git.
+  Model weights that we train from lerobot/pi0_base (Gemma license) are not in git either.
+- interactive_math/deploy/countries.py reads the "IP to Country Lite" list of DB-IP (https://db-ip.com , CC BY 4.0)
+  when it builds the web site, and writes the address ranges of the countries in interactive_math/deploy/config.env
+  for the web server. interactive_math/deploy/countries.lock.json holds the address and the SHA-256 of the list.
+  The list itself is not in git. The page that the web server gives to a reader of another country carries the link
+  "IP Geolocation by DB-IP".
+
+Original work on the topics of GPL-3.0 courses (no GPL material is in this repository):
+- interactive_math/linear_algebra/, interactive_math/math_for_robotics/ and interactive_math/ballbot/: our own
+  notebooks on the topics of the University of Michigan Robotics courses ROB 101 (michiganrobotics/rob101 at commit
+  c23224a), ROB 501 (michiganrobotics/rob501 at commit 3d11b01) and ROB 311 (michiganrobotics/rob311 at commit
+  6861e24), all GPL-3.0. The notebooks cite facts and numbers of the lectures by lecture and page. The text, the code
+  and the figures are ours. No course file is copied, and the clones in third_party/ are not in git.

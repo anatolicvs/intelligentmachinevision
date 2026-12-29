@@ -1,0 +1,26 @@
+{
+ "job": "26188122",
+ "gpu_util": {
+  "0": {
+   "mean_util_pct": 46.516666666666666,
+   "peak_mem_mib": 120532.0,
+   "samples": 60
+  },
+  "1": {
+   "mean_util_pct": 46.9,
+   "peak_mem_mib": 67052.0,
+   "samples": 60
+  },
+  "2": {
+   "mean_util_pct": 18.283333333333335,
+   "peak_mem_mib": 125748.0,
+   "samples": 60
+  },
+  "3": {
+   "mean_util_pct": 96.4,
+   "peak_mem_mib": 54237.0,
+   "samples": 60
+  }
+ },
+ "note": "Cancelled after 55 min. GPUs 0-2 ran the composite benchmarks; GPU 3 ran the learner sweep (it stopped on an illegal memory access, then rendered the lesson data with mujoco.Renderer: under 7 images/s on the 2 graphics TPCs of the H200). The perception data of this job used the gsplat calls above the SH limit and was deleted; the perception experiment moved to an L40S job (slurms/drone_splat_perception.sh). Reruns of the failed and affected cells and of the learner ran as job steps in this allocation before the cancel."
+}

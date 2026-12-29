@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 330" width="940" height="330" role="img" aria-labelledby="mr-s03-bayes-step-title mr-s03-bayes-step-desc">
+<title id="mr-s03-bayes-step-title">One step of the Bayes filter</title>
+<desc id="mr-s03-bayes-step-desc">The action u turns the prior P(x0) into the prediction P(x1 given u): the sum over x0 of P(x1 given u, x0) P(x0). The reading z turns the prediction into the posterior P(x1 given z, u): multiply by P(z given x1) and normalize.</desc>
+<defs><marker id="mr-s03-bayes-step-head" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#1b1b1b"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<path d="M190.0 146.0 L406.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#mr-s03-bayes-step-head)"/><rect x="256.0" y="116.0" width="84.0" height="22" fill="#ffffff"/><text x="298.0" y="132.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="15" font-style="italic" fill="#1b1b1b" text-anchor="middle">action u</text>
+<path d="M530.0 146.0 L756.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#mr-s03-bayes-step-head)"/><rect x="596.5" y="116.0" width="93.0" height="22" fill="#ffffff"/><text x="643.0" y="132.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="15" font-style="italic" fill="#1b1b1b" text-anchor="middle">reading z</text>
+<rect x="70.0" y="86.0" width="120" height="120" fill="#db6a2a"/>
+<g transform="translate(89.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"><path d="M14 10 V86 H92" stroke-width="5"/><path d="M22 22 C30 56 40 64 52 68 S76 74 88 75" stroke-width="5"/><path d="M22 78 C34 74 42 60 52 46 S72 26 88 24" stroke-width="4" stroke-dasharray="7 6"/></g></g>
+<text x="130" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Prior</text>
+<text x="130" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">P(x0)</text>
+<rect x="410.0" y="86.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(429.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M80 18 H22 L54 50 L22 82 H80" stroke-width="7"/></g></g>
+<text x="470" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Prediction</text>
+<text x="470" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">P(x1 given u)</text>
+<text x="470" y="296.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#1f5fa8" text-anchor="middle">sum over x0: P(x1 | u, x0) P(x0)</text>
+<rect x="760.0" y="96.0" width="100" height="100" fill="#5ba829"/>
+<g transform="translate(776.0 112.0) scale(0.6800)"><g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"><path d="M14 10 V86 H92" stroke-width="5"/><path d="M22 22 C30 56 40 64 52 68 S76 74 88 75" stroke-width="5"/><path d="M22 78 C34 74 42 60 52 46 S72 26 88 24" stroke-width="4" stroke-dasharray="7 6"/></g></g>
+<text x="810" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Posterior</text>
+<text x="810" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">P(x1 given z, u)</text>
+<text x="810" y="296.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#1f5fa8" text-anchor="middle">times P(z | x1), normalize</text>
+</svg>

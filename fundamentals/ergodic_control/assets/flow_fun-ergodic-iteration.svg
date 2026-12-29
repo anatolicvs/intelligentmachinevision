@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1610 374" width="1610" height="374" role="img" aria-labelledby="fun-ergodic-iteration-title fun-ergodic-iteration-desc">
+<title id="fun-ergodic-iteration-title">One iteration of the ergodic trajectory optimization</title>
+<desc id="fun-ergodic-iteration-desc">Start from the controls u. Roll out the path (trajopt.rollout). Compute the gradients a and b of ErgodicCost (4.56). Solve the LQR problem (4.54) with closed_loop.lqr.lqr_affine. That gives the change v of the controls. A backtracking line search takes u + alpha v (page 61), and the next iteration starts from the new controls.</desc>
+<defs><marker id="fun-ergodic-iteration-head" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#1b1b1b"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<path d="M190.0 146.0 L336.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#fun-ergodic-iteration-head)"/>
+<path d="M460.0 146.0 L606.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#fun-ergodic-iteration-head)"/>
+<path d="M730.0 146.0 L876.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#fun-ergodic-iteration-head)"/>
+<path d="M1000.0 146.0 L1146.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#fun-ergodic-iteration-head)"/>
+<path d="M1270.0 146.0 L1416.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#fun-ergodic-iteration-head)"/>
+<path d="M1480.0 310.0 L1480.0 324.0 Q1480.0 334.0 1470.0 334.0 L140.0 334.0 Q130.0 334.0 130.0 324.0 L130.0 312.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#fun-ergodic-iteration-head)"/><rect x="749.5" y="325.0" width="111.0" height="22" fill="#ffffff"/><text x="805.0" y="341.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="15" font-style="italic" fill="#1b1b1b" text-anchor="middle">u + alpha v</text>
+<rect x="70.0" y="86.0" width="120" height="120" fill="#db6a2a"/>
+<g transform="translate(89.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="50" r="38"/><path d="M50 14 V22" transform="rotate(-120 50 50)" stroke-width="4"/><path d="M50 14 V22" transform="rotate(-80 50 50)" stroke-width="4"/><path d="M50 14 V22" transform="rotate(-40 50 50)" stroke-width="4"/><path d="M50 14 V22" transform="rotate(0 50 50)" stroke-width="4"/><path d="M50 14 V22" transform="rotate(40 50 50)" stroke-width="4"/><path d="M50 14 V22" transform="rotate(80 50 50)" stroke-width="4"/><path d="M50 14 V22" transform="rotate(120 50 50)" stroke-width="4"/><path d="M50 50 L72 28" stroke-width="6"/><circle cx="50" cy="50" r="7" fill="#fff"/></g></g>
+<text x="130" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Controls u</text>
+<rect x="340.0" y="86.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(359.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-linecap="round"><path d="M12 88 C30 88 32 60 50 58 S70 30 90 28" stroke-width="3" opacity=".7"/><path d="M12 80 C28 80 28 52 46 50 S66 22 88 20" stroke-width="5" stroke-dasharray="9 7"/><circle cx="12" cy="80" r="7" fill="#fff"/><circle cx="46" cy="50" r="7" fill="#fff"/><circle cx="88" cy="20" r="7" fill="#fff"/></g></g>
+<text x="400" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Roll out</text>
+<text x="400" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">the path</text>
+<text x="400" y="296.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#1f5fa8" text-anchor="middle">trajopt.rollout</text>
+<rect x="610.0" y="86.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(629.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M30 84 V14 M22 24 L30 12 L38 24"/><path d="M14 84 H90 M80 76 L92 84 L80 92"/><path d="M46 84 V76 M62 84 V76 M78 84 V78" stroke-width="3.5"/><path d="M30 84 L72 42 M60 40 L74 40 L74 54" stroke-width="4"/></g></g>
+<text x="670" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Gradients a, b</text>
+<text x="670" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">ErgodicCost (4.56)</text>
+<rect x="880.0" y="86.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(899.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 H12 V90 H22 M78 10 H88 V90 H78"/><circle cx="32" cy="28" r="6" fill="#fff" stroke="none"/><circle cx="32" cy="50" r="6" fill="#fff" stroke="none"/><circle cx="32" cy="72" r="6" fill="#fff" stroke="none"/><circle cx="50" cy="28" r="6" fill="#fff" stroke="none"/><circle cx="50" cy="50" r="6" fill="#fff" stroke="none"/><circle cx="50" cy="72" r="6" fill="#fff" stroke="none"/><circle cx="68" cy="28" r="6" fill="#fff" stroke="none"/><circle cx="68" cy="50" r="6" fill="#fff" stroke="none"/><circle cx="68" cy="72" r="6" fill="#fff" stroke="none"/></g></g>
+<text x="940" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">LQR problem</text>
+<text x="940" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">(4.54)</text>
+<text x="940" y="296.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#1f5fa8" text-anchor="middle">closed_loop.lqr.lqr_affine</text>
+<rect x="1150.0" y="86.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(1169.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 88 L60 42" stroke-width="7"/><path d="M72 10 L76 24 L90 28 L76 32 L72 46 L68 32 L54 28 L68 24 Z" fill="#fff"/><path d="M38 18 V28 M33 23 H43 M86 58 V66 M82 62 H90" stroke-width="3.5"/></g></g>
+<text x="1210" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Change v</text>
+<text x="1210" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">of the controls</text>
+<rect x="1420.0" y="86.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(1439.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="42" cy="42" r="26"/><path d="M62 62 L88 88" stroke-width="9"/></g></g>
+<text x="1480" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Line search</text>
+<text x="1480" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">backtracking (page 61)</text>
+</svg>

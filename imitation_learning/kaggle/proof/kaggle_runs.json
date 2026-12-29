@@ -1,0 +1,45 @@
+{
+ "read": "2026-12-08",
+ "source": "kaggle kernels status and kaggle kernels logs, version 1 of each notebook",
+ "bc-vs-dagger-compounding-error": {
+  "version": 1,
+  "status": "COMPLETE",
+  "accelerator": "none",
+  "python": "3.13.18",
+  "numpy": "2.1.3",
+  "reproduced": true,
+  "tests": "3 passed",
+  "slope_bc": 1.822,
+  "slope_dagger": 1.043,
+  "last_log_time_seconds": 100.5
+ },
+ "compvla-hub-inference": {
+  "version": 1,
+  "status": "COMPLETE",
+  "accelerator": "NvidiaTeslaT4",
+  "gpus": [
+   "Tesla T4, 15360 MiB",
+   "Tesla T4, 15360 MiB"
+  ],
+  "gpu_memory_gb": 14.56,
+  "torch": "2.7.1+cu126",
+  "dtype": "bfloat16",
+  "task": "Dispense",
+  "mode": "samples",
+  "files_from": "Hugging Face Hub, anatolicvs/compvla-pi0-finetune, public, no token",
+  "load_seconds": 123.9,
+  "first_chunk_seconds": 15.15,
+  "chunk_seconds": 14.76,
+  "peak_allocated_gb": 8.65,
+  "peak_reserved_gb": 9.16,
+  "peak_ram_gb": 17.08,
+  "mean_difference": 0.0017,
+  "median_difference": 0.0013,
+  "largest_difference": 0.016,
+  "percent_over_0.25": 0.0,
+  "check_passed": true,
+  "tool_seconds": 222,
+  "notebook_seconds": 307,
+  "last_log_time_seconds": 321.8
+ }
+}

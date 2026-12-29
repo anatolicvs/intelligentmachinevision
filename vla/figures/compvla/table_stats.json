@@ -1,0 +1,278 @@
+{
+ "source": "research/compvla_2609.23614.pdf, Tables 1, 3 and 4 (arXiv 2609.23614 v2)",
+ "method": "Wilson interval of each rate and Newcombe interval of each difference, 95 % (vla/vla_lab/benchmark_stats.py)",
+ "assumption": "ours: the pooled episodes of one cell are independent trials with one success chance",
+ "recomputed_average": {
+  "pi0": {
+   "reported": 31.5,
+   "mean_of_three_tasks": 31.5
+  },
+  "ForceVLA": {
+   "reported": 54.4,
+   "mean_of_three_tasks": 54.37
+  },
+  "TA-VLA": {
+   "reported": 26.5,
+   "mean_of_three_tasks": 26.5
+  },
+  "CompVLA": {
+   "reported": 67.1,
+   "mean_of_three_tasks": 67.07
+  }
+ },
+ "gap_to_strongest_baseline_points": 12.7,
+ "table_1": [
+  {
+   "case": "Table 1, Pivot: CompVLA against pi0",
+   "trials_each": 60,
+   "CompVLA": {
+    "successes": 44,
+    "rate_percent": 73.3,
+    "low_percent": 61.0,
+    "high_percent": 82.9
+   },
+   "pi0": {
+    "successes": 19,
+    "rate_percent": 31.7,
+    "low_percent": 21.3,
+    "high_percent": 44.2
+   },
+   "difference_points": 41.7,
+   "difference_low_points": 24.1,
+   "difference_high_points": 55.7,
+   "distinguishable": true
+  },
+  {
+   "case": "Table 1, Pivot: CompVLA against ForceVLA",
+   "trials_each": 60,
+   "CompVLA": {
+    "successes": 44,
+    "rate_percent": 73.3,
+    "low_percent": 61.0,
+    "high_percent": 82.9
+   },
+   "ForceVLA": {
+    "successes": 27,
+    "rate_percent": 45.0,
+    "low_percent": 33.1,
+    "high_percent": 57.5
+   },
+   "difference_points": 28.3,
+   "difference_low_points": 10.8,
+   "difference_high_points": 43.6,
+   "distinguishable": true
+  },
+  {
+   "case": "Table 1, Pivot: CompVLA against TA-VLA",
+   "trials_each": 60,
+   "CompVLA": {
+    "successes": 44,
+    "rate_percent": 73.3,
+    "low_percent": 61.0,
+    "high_percent": 82.9
+   },
+   "TA-VLA": {
+    "successes": 16,
+    "rate_percent": 26.7,
+    "low_percent": 17.1,
+    "high_percent": 39.0
+   },
+   "difference_points": 46.7,
+   "difference_low_points": 29.2,
+   "difference_high_points": 60.1,
+   "distinguishable": true
+  },
+  {
+   "case": "Table 1, Cup Dispense: CompVLA against pi0",
+   "trials_each": 60,
+   "CompVLA": {
+    "successes": 21,
+    "rate_percent": 35.0,
+    "low_percent": 24.2,
+    "high_percent": 47.6
+   },
+   "pi0": {
+    "successes": 27,
+    "rate_percent": 45.0,
+    "low_percent": 33.1,
+    "high_percent": 57.5
+   },
+   "difference_points": -10.0,
+   "difference_low_points": -26.5,
+   "difference_high_points": 7.4,
+   "distinguishable": false
+  },
+  {
+   "case": "Table 1, Cup Dispense: CompVLA against ForceVLA",
+   "trials_each": 60,
+   "CompVLA": {
+    "successes": 21,
+    "rate_percent": 35.0,
+    "low_percent": 24.2,
+    "high_percent": 47.6
+   },
+   "ForceVLA": {
+    "successes": 30,
+    "rate_percent": 50.0,
+    "low_percent": 37.7,
+    "high_percent": 62.3
+   },
+   "difference_points": -15.0,
+   "difference_low_points": -31.4,
+   "difference_high_points": 2.6,
+   "distinguishable": false
+  },
+  {
+   "case": "Table 1, Cup Dispense: CompVLA against TA-VLA",
+   "trials_each": 60,
+   "CompVLA": {
+    "successes": 21,
+    "rate_percent": 35.0,
+    "low_percent": 24.2,
+    "high_percent": 47.6
+   },
+   "TA-VLA": {
+    "successes": 0,
+    "rate_percent": 0.0,
+    "low_percent": 0.0,
+    "high_percent": 6.0
+   },
+   "difference_points": 35.0,
+   "difference_low_points": 22.6,
+   "difference_high_points": 47.6,
+   "distinguishable": true
+  },
+  {
+   "case": "Table 1, PnP: CompVLA against pi0",
+   "trials_each": 60,
+   "CompVLA": {
+    "successes": 46,
+    "rate_percent": 76.7,
+    "low_percent": 64.6,
+    "high_percent": 85.6
+   },
+   "pi0": {
+    "successes": 48,
+    "rate_percent": 80.0,
+    "low_percent": 68.2,
+    "high_percent": 88.2
+   },
+   "difference_points": -3.3,
+   "difference_low_points": -17.9,
+   "difference_high_points": 11.4,
+   "distinguishable": false
+  },
+  {
+   "case": "Table 1, PnP: CompVLA against ForceVLA",
+   "trials_each": 60,
+   "CompVLA": {
+    "successes": 46,
+    "rate_percent": 76.7,
+    "low_percent": 64.6,
+    "high_percent": 85.6
+   },
+   "ForceVLA": {
+    "successes": 27,
+    "rate_percent": 45.0,
+    "low_percent": 33.1,
+    "high_percent": 57.5
+   },
+   "difference_points": 31.7,
+   "difference_low_points": 14.3,
+   "difference_high_points": 46.5,
+   "distinguishable": true
+  },
+  {
+   "case": "Table 1, PnP: CompVLA against TA-VLA",
+   "trials_each": 60,
+   "CompVLA": {
+    "successes": 46,
+    "rate_percent": 76.7,
+    "low_percent": 64.6,
+    "high_percent": 85.6
+   },
+   "TA-VLA": {
+    "successes": 50,
+    "rate_percent": 83.3,
+    "low_percent": 72.0,
+    "high_percent": 90.7
+   },
+   "difference_points": -6.7,
+   "difference_low_points": -20.8,
+   "difference_high_points": 7.8,
+   "distinguishable": false
+  }
+ ],
+ "other_tables": [
+  {
+   "case": "Table 3, Pivot: CompVLA against fixed K",
+   "trials_each": 10,
+   "CompVLA": {
+    "successes": 7,
+    "rate_percent": 70.0,
+    "low_percent": 39.7,
+    "high_percent": 89.2
+   },
+   "fixed K": {
+    "successes": 4,
+    "rate_percent": 40.0,
+    "low_percent": 16.8,
+    "high_percent": 68.7
+   },
+   "difference_points": 30.0,
+   "difference_low_points": -11.8,
+   "difference_high_points": 60.1,
+   "distinguishable": false
+  },
+  {
+   "case": "Table 4, Cup Dispense, reaching: CompVLA against pi0",
+   "trials_each": 40,
+   "CompVLA": {
+    "successes": 18,
+    "rate_percent": 45.0,
+    "low_percent": 30.7,
+    "high_percent": 60.2
+   },
+   "pi0": {
+    "successes": 21,
+    "rate_percent": 52.5,
+    "low_percent": 37.5,
+    "high_percent": 67.1
+   },
+   "difference_points": -7.5,
+   "difference_low_points": -27.9,
+   "difference_high_points": 13.8,
+   "distinguishable": false
+  },
+  {
+   "case": "Table 4, Cup Dispense, pushing: CompVLA against pi0",
+   "trials_each": 40,
+   "CompVLA": {
+    "successes": 37,
+    "rate_percent": 92.5,
+    "low_percent": 80.1,
+    "high_percent": 97.4
+   },
+   "pi0": {
+    "successes": 27,
+    "rate_percent": 67.5,
+    "low_percent": 52.0,
+    "high_percent": 79.9
+   },
+   "difference_points": 25.0,
+   "difference_low_points": 7.5,
+   "difference_high_points": 41.2,
+   "distinguishable": true
+  }
+ ],
+ "cup_dispense_stage_product_percent": {
+  "CompVLA": {
+   "reaching_times_pushing": 41.6,
+   "table_1": 35.0
+  },
+  "pi0": {
+   "reaching_times_pushing": 35.4,
+   "table_1": 45.0
+  }
+ }
+}

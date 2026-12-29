@@ -1,0 +1,565 @@
+{
+ "generated_by": "integrations/modelopt_inference/measure.py",
+ "host": "node-cf22",
+ "slurm_job": "26171641",
+ "hardware": {
+  "cpu": "AMD EPYC 9555 64-Core Processor",
+  "cpus_for_this_process": 128,
+  "device": "cuda",
+  "gpu": "NVIDIA H200 NVL",
+  "gpu_memory_gib": 139.8,
+  "gpu_compute_capability": "9.0",
+  "gpu_count_visible": 4,
+  "cuda_of_pytorch": "13.2"
+ },
+ "versions": {
+  "python": "3.12.16",
+  "torch": "2.15.0+cu132",
+  "nvidia-modelopt": "0.48.0",
+  "onnx": "1.21.0",
+  "onnxruntime": "1.30.0",
+  "numpy": "2.5.5",
+  "tensorrt": "11.5.0.63"
+ },
+ "platform": "Linux-5.14.0-687.66.1.el9_8.x86_64-x86_64-with-glibc2.34",
+ "protocol": {
+  "call": "policy.predict(numpy array) -> numpy array, with the copies to and from the device",
+  "batches": [
+   1,
+   1024
+  ],
+  "calls_at_batch_1": 5000,
+  "cpu_threads": 1,
+  "observations": "held-out observations recorded in simulation"
+ },
+ "models": {
+  "rp1_flat": {
+   "title": "RP1 humanoid, 24 joints, flat-floor walking (PPO, state MLP)",
+   "heldout_observations": 10000,
+   "action_std_heldout": 0.6278983354568481,
+   "files_differ_from_manifest": [],
+   "manifest_sha256": "a5038e87744414e5690b00e07b3f1c75a8c546b836a8de0abfdee80f7c57339a",
+   "engines": {
+    "fp32": {
+     "tensorrt": "11.5.0.63",
+     "bytes": 1253044,
+     "build_seconds": 1.53,
+     "max_batch": 1024,
+     "layers": 9,
+     "layers_with_int8": 0,
+     "layer_names": [
+      "__mye191_0_myl0_0",
+      "__myl_AddMul_myl0_1",
+      "/mlp/mlp.0/Gemm_myl0_2",
+      "__myl_ExpAddGteSele_myl0_3",
+      "/mlp/mlp.2/Gemm_myl0_4",
+      "__myl_ExpAddGteSele_myl0_5",
+      "/mlp/mlp.4/Gemm_myl0_6",
+      "__myl_ExpAddGteSele_myl0_7",
+      "/mlp/mlp.6/Gemm_myl0_8"
+     ]
+    },
+    "int8": {
+     "tensorrt": "11.5.0.63",
+     "bytes": 650756,
+     "build_seconds": 11.35,
+     "max_batch": 1024,
+     "layers": 6,
+     "layers_with_int8": 5,
+     "layer_names": [
+      "__mye347_0_myl0_0",
+      "__myl_AddMulMinMaxRounReplConcCast_myl0_1",
+      "__myl_FcExpAddGteMulMinMaxRounCastMulMinMaxRounCastSele_myl0_2",
+      "__myl_FcExpAddGteMulMinMaxRounCastMulMinMaxRounCastSele_myl0_3",
+      "__myl_FcExpAddGteMulMinMaxRounCastMulMinMaxRounCastSele_myl0_4",
+      "/mlp/mlp.6/Gemm_myl0_5"
+     ]
+    }
+   },
+   "rows": {
+    "pytorch_fp32": {
+     "label": "PyTorch, FP32 checkpoint (baseline)",
+     "file": "model_9000.pt",
+     "device": "cuda",
+     "bytes": 8171381,
+     "load_and_first_call_s": 0.041,
+     "error_vs_baseline": {
+      "rmse": 2.5517556952510914e-07,
+      "mean_abs": 1.8490365885857804e-07,
+      "max_abs": 2.6226043701171875e-06,
+      "rmse_relative_to_action_std": 4.063954641872416e-07
+     },
+     "latency": [
+      {
+       "batch": 1,
+       "calls": 5000,
+       "p50_ms": 0.073281,
+       "p95_ms": 0.0781375,
+       "p99_ms": 0.08110239,
+       "mean_ms": 0.0737970342,
+       "min_ms": 0.071307,
+       "throughput_obs_per_s": 13550.680062424513
+      },
+      {
+       "batch": 1024,
+       "calls": 500,
+       "p50_ms": 0.151057,
+       "p95_ms": 0.156296,
+       "p99_ms": 0.15847501,
+       "mean_ms": 0.15014869800000002,
+       "min_ms": 0.143196,
+       "throughput_obs_per_s": 6819905.957492883
+      }
+     ]
+    },
+    "pytorch_fake_int8": {
+     "label": "PyTorch, ModelOpt restore (simulated INT8)",
+     "file": "policy.modelopt.pth",
+     "device": "cuda",
+     "bytes": 1190071,
+     "load_and_first_call_s": 3.258,
+     "error_vs_baseline": {
+      "rmse": 0.015413655722699324,
+      "mean_abs": 0.011021284847174927,
+      "max_abs": 0.14900219440460205,
+      "rmse_relative_to_action_std": 0.02454796038627964
+     },
+     "latency": [
+      {
+       "batch": 1,
+       "calls": 5000,
+       "p50_ms": 0.3003015,
+       "p95_ms": 0.3088435,
+       "p99_ms": 0.31159760000000003,
+       "mean_ms": 0.30165869359999997,
+       "min_ms": 0.29207,
+       "throughput_obs_per_s": 3315.004742830326
+      },
+      {
+       "batch": 1024,
+       "calls": 500,
+       "p50_ms": 0.384026,
+       "p95_ms": 0.3942465,
+       "p99_ms": 0.39746471,
+       "mean_ms": 0.384814838,
+       "min_ms": 0.370738,
+       "throughput_obs_per_s": 2661020.0514149615
+      }
+     ]
+    },
+    "onnxruntime_fp32": {
+     "label": "ONNX Runtime, FP32",
+     "file": "policy_fp32.onnx",
+     "device": "cuda",
+     "bytes": 1172752,
+     "load_and_first_call_s": 0.059,
+     "error_vs_baseline": {
+      "rmse": 0.0002262206340895306,
+      "mean_abs": 0.00016563831021388373,
+      "max_abs": 0.0026922225952148438,
+      "rmse_relative_to_action_std": 0.0003602815103759397
+     },
+     "latency": [
+      {
+       "batch": 1,
+       "calls": 5000,
+       "p50_ms": 0.060143,
+       "p95_ms": 0.067883,
+       "p99_ms": 0.07043729,
+       "mean_ms": 0.0614772476,
+       "min_ms": 0.058981,
+       "throughput_obs_per_s": 16266.180400698355
+      },
+      {
+       "batch": 1024,
+       "calls": 500,
+       "p50_ms": 0.135436,
+       "p95_ms": 0.14053549999999998,
+       "p99_ms": 0.14406131,
+       "mean_ms": 0.135952692,
+       "min_ms": 0.130168,
+       "throughput_obs_per_s": 7532031.80412198
+      }
+     ]
+    },
+    "onnxruntime_int8": {
+     "label": "ONNX Runtime, INT8 Q/DQ",
+     "file": "policy_int8.onnx",
+     "device": "cuda",
+     "bytes": 310729,
+     "load_and_first_call_s": 0.021,
+     "error_vs_baseline": {
+      "rmse": 0.015414243356562588,
+      "mean_abs": 0.01101330140043962,
+      "max_abs": 0.15142107009887695,
+      "rmse_relative_to_action_std": 0.024548896258538407
+     },
+     "latency": [
+      {
+       "batch": 1,
+       "calls": 5000,
+       "p50_ms": 0.098966,
+       "p95_ms": 0.10368255,
+       "p99_ms": 0.1080781,
+       "mean_ms": 0.0993448414,
+       "min_ms": 0.091395,
+       "throughput_obs_per_s": 10065.947923492282
+      },
+      {
+       "batch": 1024,
+       "calls": 500,
+       "p50_ms": 0.1740935,
+       "p95_ms": 0.1793745,
+       "p99_ms": 0.183536,
+       "mean_ms": 0.174718708,
+       "min_ms": 0.169001,
+       "throughput_obs_per_s": 5860849.199960888
+      }
+     ]
+    },
+    "tensorrt_fp32": {
+     "label": "TensorRT, FP32",
+     "file": "policy_fp32.engine",
+     "device": "cuda",
+     "bytes": 1253044,
+     "load_and_first_call_s": 0.008,
+     "error_vs_baseline": {
+      "rmse": 0.00022630450502539323,
+      "mean_abs": 0.00016566316045743104,
+      "max_abs": 0.0026917457580566406,
+      "rmse_relative_to_action_std": 0.00036041508416584107
+     },
+     "latency": [
+      {
+       "batch": 1,
+       "calls": 5000,
+       "p50_ms": 0.056497,
+       "p95_ms": 0.05927155,
+       "p99_ms": 0.06229511000000001,
+       "mean_ms": 0.056773016399999994,
+       "min_ms": 0.055506,
+       "throughput_obs_per_s": 17614.001569943008
+      },
+      {
+       "batch": 1024,
+       "calls": 500,
+       "p50_ms": 0.1265035,
+       "p95_ms": 0.12942145,
+       "p99_ms": 0.1316419,
+       "mean_ms": 0.126787004,
+       "min_ms": 0.125042,
+       "throughput_obs_per_s": 8076537.560584679
+      }
+     ]
+    },
+    "tensorrt_int8": {
+     "label": "TensorRT, INT8 Q/DQ",
+     "file": "policy_int8.engine",
+     "device": "cuda",
+     "bytes": 650756,
+     "load_and_first_call_s": 0.006,
+     "error_vs_baseline": {
+      "rmse": 0.015413850082992805,
+      "mean_abs": 0.011022030870861167,
+      "max_abs": 0.14900195598602295,
+      "rmse_relative_to_action_std": 0.02454826992665545
+     },
+     "latency": [
+      {
+       "batch": 1,
+       "calls": 5000,
+       "p50_ms": 0.05085,
+       "p95_ms": 0.051721,
+       "p99_ms": 0.05540670000000001,
+       "mean_ms": 0.0509766248,
+       "min_ms": 0.049558,
+       "throughput_obs_per_s": 19616.83426322097
+      },
+      {
+       "batch": 1024,
+       "calls": 500,
+       "p50_ms": 0.104833,
+       "p95_ms": 0.10790349999999999,
+       "p99_ms": 0.1093005,
+       "mean_ms": 0.10504190399999999,
+       "min_ms": 0.10207,
+       "throughput_obs_per_s": 9748490.469098885
+      }
+     ]
+    }
+   }
+  },
+  "so101_vision": {
+   "title": "SO-101 arm, pick a cube from a 16 x 16 camera image (PPO, CNN and MLP)",
+   "heldout_observations": 4000,
+   "action_std_heldout": 4.367169380187988,
+   "files_differ_from_manifest": [],
+   "manifest_sha256": "532f110343278880010acf36e3a167e50a709b8ecfe2d9ae37c628d7e4467c20",
+   "engines": {
+    "fp32": {
+     "tensorrt": "11.5.0.63",
+     "bytes": 1146540,
+     "build_seconds": 3.51,
+     "max_batch": 1024,
+     "layers": 15,
+     "layers_with_int8": 0,
+     "layer_names": [
+      "/Reshape_copy_input",
+      "/Reshape",
+      "/camera/camera.0/Conv",
+      "__mye55_0_myl3_0",
+      "__myl_MoveExpAddGtrEqlOrSele_myl3_1",
+      "/camera/camera.2/Conv",
+      "__mye574_0_myl5_0",
+      "__myl_MoveSlicAddMulExpAddGteSeleReshConc_myl5_1",
+      "/mlp/mlp.0/Gemm_myl5_2",
+      "__myl_ExpAddGteSele_myl5_3",
+      "/mlp/mlp.2/Gemm_myl5_4",
+      "__myl_ExpAddGteSele_myl5_5",
+      "/mlp/mlp.4/Gemm_myl5_6",
+      "__myl_ExpAddGteSele_myl5_7",
+      "/mlp/mlp.6/Gemm_myl5_8"
+     ]
+    },
+    "int8": {
+     "tensorrt": "11.5.0.63",
+     "bytes": 751972,
+     "build_seconds": 12.87,
+     "max_batch": 1024,
+     "layers": 16,
+     "layers_with_int8": 12,
+     "layer_names": [
+      "Reformatting CopyNode for Network Input obs",
+      "/camera/camera.0/input_quantizer/QuantizeLinear",
+      "/Reshape_copy_input",
+      "/Reshape",
+      "Reformatting CopyNode for Input Tensor 0 to cnns.camera.0.weight + /camera/camera.0/Conv",
+      "cnns.camera.0.weight + /camera/camera.0/Conv",
+      "__mye55_0_myl6_0",
+      "__myl_MoveExpAddGtrEqlOrSele_myl6_1",
+      "/camera/camera.2/input_quantizer/QuantizeLinear",
+      "cnns.camera.2.weight + /camera/camera.2/Conv",
+      "__mye730_0_myl9_0",
+      "__myl_MoveSlicAddMulExpAddGteMulMinMaxRounCastMulMinMaxRounCastSeleReshMulMinMaxRounCastConcReplEtc_myl9_1",
+      "__myl_FcExpAddGteMulMinMaxRounCastMulMinMaxRounCastSele_myl9_2",
+      "__myl_FcExpAddGteMulMinMaxRounCastMulMinMaxRounCastSele_myl9_3",
+      "__myl_FcExpAddGteMulMinMaxRounCastMulMinMaxRounCastSele_myl9_4",
+      "/mlp/mlp.6/Gemm_myl9_5"
+     ]
+    }
+   },
+   "rows": {
+    "pytorch_fp32": {
+     "label": "PyTorch, FP32 checkpoint (baseline)",
+     "file": "model_2999.pt",
+     "device": "cuda",
+     "bytes": 5095989,
+     "load_and_first_call_s": 0.051,
+     "error_vs_baseline": {
+      "rmse": 9.991560166929215e-07,
+      "mean_abs": 6.929067118714253e-07,
+      "max_abs": 1.0013580322265625e-05,
+      "rmse_relative_to_action_std": 2.2878325522566127e-07
+     },
+     "latency": [
+      {
+       "batch": 1,
+       "calls": 5000,
+       "p50_ms": 0.121636,
+       "p95_ms": 0.127505,
+       "p99_ms": 0.12971850000000001,
+       "mean_ms": 0.12238078760000001,
+       "min_ms": 0.119234,
+       "throughput_obs_per_s": 8171.217227891087
+      },
+      {
+       "batch": 1024,
+       "calls": 500,
+       "p50_ms": 0.2814355,
+       "p95_ms": 0.2880355,
+       "p99_ms": 0.2912815,
+       "mean_ms": 0.28216591799999996,
+       "min_ms": 0.275538,
+       "throughput_obs_per_s": 3629070.4676813595
+      }
+     ]
+    },
+    "pytorch_fake_int8": {
+     "label": "PyTorch, ModelOpt restore (simulated INT8)",
+     "file": "policy.modelopt.pth",
+     "device": "cuda",
+     "bytes": 1003295,
+     "load_and_first_call_s": 0.013,
+     "error_vs_baseline": {
+      "rmse": 0.14821826595406032,
+      "mean_abs": 0.11348701216559857,
+      "max_abs": 1.082652598619461,
+      "rmse_relative_to_action_std": 0.03393850089709714
+     },
+     "latency": [
+      {
+       "batch": 1,
+       "calls": 5000,
+       "p50_ms": 0.51067,
+       "p95_ms": 0.519182,
+       "p99_ms": 0.5225160999999999,
+       "mean_ms": 0.5120122416,
+       "min_ms": 0.49632,
+       "throughput_obs_per_s": 1953.0783031184462
+      },
+      {
+       "batch": 1024,
+       "calls": 500,
+       "p50_ms": 0.6656275,
+       "p95_ms": 0.6739759999999999,
+       "p99_ms": 0.67683332,
+       "mean_ms": 0.665255216,
+       "min_ms": 0.651092,
+       "throughput_obs_per_s": 1539258.8819626782
+      }
+     ]
+    },
+    "onnxruntime_fp32": {
+     "label": "ONNX Runtime, FP32",
+     "file": "policy_fp32.onnx",
+     "device": "cuda",
+     "bytes": 985304,
+     "load_and_first_call_s": 0.046,
+     "error_vs_baseline": {
+      "rmse": 0.0009248513032029324,
+      "mean_abs": 0.0006245398505901297,
+      "max_abs": 0.010009765625,
+      "rmse_relative_to_action_std": 0.00021176922143430546
+     },
+     "latency": [
+      {
+       "batch": 1,
+       "calls": 5000,
+       "p50_ms": 0.143066,
+       "p95_ms": 0.1515475,
+       "p99_ms": 0.15421229,
+       "mean_ms": 0.14386849059999998,
+       "min_ms": 0.129477,
+       "throughput_obs_per_s": 6950.792323110673
+      },
+      {
+       "batch": 1024,
+       "calls": 500,
+       "p50_ms": 0.2922705,
+       "p95_ms": 0.3006135,
+       "p99_ms": 0.30298809,
+       "mean_ms": 0.292527474,
+       "min_ms": 0.283929,
+       "throughput_obs_per_s": 3500525.9027396515
+      }
+     ]
+    },
+    "onnxruntime_int8": {
+     "label": "ONNX Runtime, INT8 Q/DQ",
+     "file": "policy_int8.onnx",
+     "device": "cuda",
+     "bytes": 267033,
+     "load_and_first_call_s": 0.033,
+     "error_vs_baseline": {
+      "rmse": 0.14807921682948327,
+      "mean_abs": 0.11341913442507696,
+      "max_abs": 1.0825360119342804,
+      "rmse_relative_to_action_std": 0.03390666191417002
+     },
+     "latency": [
+      {
+       "batch": 1,
+       "calls": 5000,
+       "p50_ms": 0.183431,
+       "p95_ms": 0.18838855000000002,
+       "p99_ms": 0.19106239000000003,
+       "mean_ms": 0.183352,
+       "min_ms": 0.173758,
+       "throughput_obs_per_s": 5453.990139185828
+      },
+      {
+       "batch": 1024,
+       "calls": 500,
+       "p50_ms": 0.35226250000000003,
+       "p95_ms": 0.359778,
+       "p99_ms": 0.36311141,
+       "mean_ms": 0.35283889199999996,
+       "min_ms": 0.344502,
+       "throughput_obs_per_s": 2902174.4008877575
+      }
+     ]
+    },
+    "tensorrt_fp32": {
+     "label": "TensorRT, FP32",
+     "file": "policy_fp32.engine",
+     "device": "cuda",
+     "bytes": 1146540,
+     "load_and_first_call_s": 0.009,
+     "error_vs_baseline": {
+      "rmse": 0.000637286826177393,
+      "mean_abs": 0.00044567631759370366,
+      "max_abs": 0.006256103515625,
+      "rmse_relative_to_action_std": 0.0001459237117821452
+     },
+     "latency": [
+      {
+       "batch": 1,
+       "calls": 5000,
+       "p50_ms": 0.080049,
+       "p95_ms": 0.083244,
+       "p99_ms": 0.08570869000000002,
+       "mean_ms": 0.0803427254,
+       "min_ms": 0.078737,
+       "throughput_obs_per_s": 12446.677593040677
+      },
+      {
+       "batch": 1024,
+       "calls": 500,
+       "p50_ms": 0.232073,
+       "p95_ms": 0.236445,
+       "p99_ms": 0.23953402999999998,
+       "mean_ms": 0.240623048,
+       "min_ms": 0.228473,
+       "throughput_obs_per_s": 4255618.938049525
+      }
+     ]
+    },
+    "tensorrt_int8": {
+     "label": "TensorRT, INT8 Q/DQ",
+     "file": "policy_int8.engine",
+     "device": "cuda",
+     "bytes": 751972,
+     "load_and_first_call_s": 0.009,
+     "error_vs_baseline": {
+      "rmse": 0.148220412786176,
+      "mean_abs": 0.11349125438974927,
+      "max_abs": 1.0826527178287506,
+      "rmse_relative_to_action_std": 0.033938992471217344
+     },
+     "latency": [
+      {
+       "batch": 1,
+       "calls": 5000,
+       "p50_ms": 0.08065549999999999,
+       "p95_ms": 0.084346,
+       "p99_ms": 0.08697039000000001,
+       "mean_ms": 0.0810521944,
+       "min_ms": 0.078988,
+       "throughput_obs_per_s": 12337.728884487797
+      },
+      {
+       "batch": 1024,
+       "calls": 500,
+       "p50_ms": 0.32412949999999996,
+       "p95_ms": 0.32860249999999996,
+       "p99_ms": 0.33066200999999995,
+       "mean_ms": 0.324668392,
+       "min_ms": 0.3211,
+       "throughput_obs_per_s": 3153987.3459563632
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,171 @@
+{
+ "meta": {
+  "lesson": "lesson08_synthetic_data",
+  "target": "solution",
+  "date": "2026-11-30",
+  "git": "68f6cbf+dirty",
+  "slurm_job": "26042418",
+  "env": "pora",
+  "python": "3.11.18",
+  "device": "cpu",
+  "cpu": "AMD EPYC 9534 64-Core Processor",
+  "quick": false,
+  "versions": {
+   "numpy": "2.4.6",
+   "scipy": "1.17.1",
+   "scikit-learn": "1.9.1",
+   "ultralytics": "8.4.212"
+  }
+ },
+ "sources": {
+  "randomizer.audit": "audit() of helpers.PAGE_RANDOMIZER (the values of SIM sdg/04 and S2R 09); tests test_ex1_a_normal_light_is_negative_43_percent_of_the_time and test_ex1_visible_share_and_a_constant_uniform",
+  "randomizer.exposure": "exposure_factor(-4, 3); test test_ex1_exposure_stops_are_not_uniform_in_brightness",
+  "randomizer.monte_carlo": "NumPy draws, seed 8",
+  "randomizer.resets": "reset_draws(), SciPy kstest and pearsonr; test test_ex1_one_draw_per_call_couples_the_environments",
+  "labels": "50 scenes of helpers.sample_scene rendered by the lesson 07 solution; boxes_from_ids(), visibility(), to_kitti(); tests test_ex2_*",
+  "ap": "helpers.detector (a model, not a network) on the labels of the 50 scenes; match(), pr_curve(), average_precision(); scikit-learn without the missed objects; tests test_ex3_*",
+  "ap.forms": "ap_forms() of the curve of the model detector; Ultralytics compute_ap; tests test_ext_*",
+  "ap.map": "map_over_iou(), IoU 0.50 to 0.95; test test_ext_ap_falls_when_the_iou_threshold_rises"
+ },
+ "randomizer": {
+  "audit": {
+   "light_intensity": {
+    "mean": 100000.0,
+    "std": 600000.0,
+    "negative_share": 0.43381616738909634,
+    "constant": false
+   },
+   "light_visible": {
+    "mean": 0.25,
+    "std": 0.4330127018922193,
+    "negative_share": 0.0,
+    "constant": false
+   },
+   "object_scale": {
+    "mean": 0.01,
+    "std": 0.0,
+    "negative_share": 0.0,
+    "constant": true
+   },
+   "object_yaw_deg": {
+    "mean": 180.0,
+    "std": 103.92304845413264,
+    "negative_share": 0.0,
+    "constant": false
+   },
+   "dome_exposure_stops": {
+    "mean": -0.5,
+    "std": 2.0207259421636903,
+    "negative_share": 0.5714285714285714,
+    "constant": false
+   },
+   "dome_temperature_k": {
+    "mean": 6000.0,
+    "std": 2020.7259421636902,
+    "negative_share": 0.0,
+    "constant": false
+   }
+  },
+  "exposure": {
+   "darker_share": 0.5714285714285714,
+   "median": 0.7071067811865476,
+   "mean": 1.6359131267223068,
+   "min": 0.0625,
+   "max": 8.0
+  },
+  "monte_carlo": {
+   "draws": 200000,
+   "negative_intensity_share": 0.43277,
+   "darker_share": 0.571175,
+   "mean_factor": 1.633078970751628
+  },
+  "resets": {
+   "per_env": {
+    "ks_pvalues": [
+     0.10354085529912938,
+     0.9203671464951896
+    ],
+    "pearson_r": 0.02279740874456536,
+    "resets": 4000,
+    "envs": 2
+   },
+   "per_call": {
+    "ks_pvalues": [
+     0.23824012754094437,
+     0.23824012754094437
+    ],
+    "pearson_r": 0.9999999999999998,
+    "resets": 4000,
+    "envs": 2
+   }
+  }
+ },
+ "labels": {
+  "scenes": 50,
+  "width": 320,
+  "height": 240,
+  "objects_in_view": 245,
+  "ground_truth": 243,
+  "truncated": 35,
+  "occlusion_mean": 0.024694439873049034,
+  "occlusion_levels": {
+   "0": 228,
+   "1": 13,
+   "2": 4
+  },
+  "render_seconds_per_image": 0.03502290485426784,
+  "example_scene": 10,
+  "example_kitti": [
+   "crate 0.00 0 0.00 215.00 76.00 250.00 120.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00",
+   "ball 0.00 0 0.00 137.00 86.00 168.00 117.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00",
+   "ball 0.09 0 0.00 276.00 144.00 320.00 188.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00",
+   "ball 0.00 2 0.00 143.00 76.00 171.00 99.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00",
+   "crate 0.55 0 0.00 0.00 151.00 78.00 240.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00"
+  ]
+ },
+ "ap": {
+  "n_gt": 243,
+  "model": {
+   "detections": 253,
+   "true_positives": 216,
+   "ap": 0.8620174031992643,
+   "at_threshold_0_5": {
+    "precision": 0.9299065420560748,
+    "recall": 0.8189300411522634
+   },
+   "sklearn_ap_without_missed": 0.9697695785991726
+  },
+  "forms": {
+   "step": 0.8620174031992643,
+   "envelope": 0.8674759819319235,
+   "coco": 0.8603934168053455,
+   "trapezoid": 0.8639973509733989,
+   "ultralytics_compute_ap": 0.8639973509733989
+  },
+  "cautious": {
+   "detections": 76,
+   "true_positives": 76,
+   "ap": 0.31275720164609055,
+   "at_threshold_0_5": {
+    "precision": 1.0,
+    "recall": 0.31275720164609055
+   },
+   "sklearn_ap_without_missed": 1.0000000000000002
+  },
+  "map": {
+   "ap": {
+    "0.50": 0.8620174031992643,
+    "0.55": 0.8620174031992643,
+    "0.60": 0.8268418279575582,
+    "0.65": 0.806494601783562,
+    "0.70": 0.747304833238114,
+    "0.75": 0.5350428783826757,
+    "0.80": 0.23129480468800317,
+    "0.85": 0.05794524272215306,
+    "0.90": 0.003350355871787972,
+    "0.95": 0.0
+   },
+   "mean": 0.49323093510423827
+  }
+ }
+}

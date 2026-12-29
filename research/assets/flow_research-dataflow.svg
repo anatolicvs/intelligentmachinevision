@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1460 644" width="1460" height="644" role="img" aria-labelledby="research-dataflow-title research-dataflow-desc">
+<title id="research-dataflow-title">Two programs that import the code of several papers</title>
+<desc id="research-dataflow-desc">The agent workflow (SpatialClaw, 2606.13673) imports three modules: the nvblox lab (2311.00626, TSDF and ESDF), the model of the reBot-Arm B601-DM with its safety supervisor, and the bispectrum lab (2605.07270, SO(2) invariants). The policy benchmark imports the bispectrum lab, the RoboDojo adapter (2607.04434, WebSocket policy server) and the RoboLab metrics (2604.09860, ISJ and SPARC).</desc>
+<defs><marker id="research-dataflow-head" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#1b1b1b"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<path d="M210.0 146.0 L376.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#research-dataflow-head)"/>
+<path d="M210.0 460.0 L285.0 460.0 Q295.0 460.0 295.0 450.0 L295.0 156.0 Q295.0 146.0 305.0 146.0 L376.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#research-dataflow-head)"/>
+<path d="M670.0 146.0 L504.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#research-dataflow-head)"/>
+<path d="M790.0 146.0 L956.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#research-dataflow-head)"/>
+<path d="M1250.0 146.0 L1084.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#research-dataflow-head)"/>
+<path d="M1250.0 460.0 L1175.0 460.0 Q1165.0 460.0 1165.0 450.0 L1165.0 156.0 Q1165.0 146.0 1155.0 146.0 L1084.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#research-dataflow-head)"/>
+<rect x="90.0" y="86.0" width="120" height="120" fill="#db6a2a"/>
+<g transform="translate(109.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 50 L50 70 L92 50"/><path d="M8 70 L50 90 L92 70"/><path d="M50 10 L92 30 L50 50 L8 30 Z" fill="#fff"/></g></g>
+<text x="150" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">nvblox lab</text>
+<text x="150" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">TSDF and ESDF</text>
+<text x="150" y="296.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#1f5fa8" text-anchor="middle">2311.00626</text>
+<rect x="90.0" y="400.0" width="120" height="120" fill="#db6a2a"/>
+<g transform="translate(109.2 419.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 90 H62 M24 90 V80 H52 V90"/><path d="M38 80 V66 L26 38 L66 20"/><circle cx="38" cy="66" r="6" fill="#fff"/><circle cx="26" cy="38" r="6" fill="#fff"/><path d="M66 20 L76 16 M84 6 L74 10 L80 26 L90 22"/></g></g>
+<text x="150" y="560.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">B601-DM model</text>
+<text x="150" y="586.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">kinematics, torque limits</text>
+<rect x="380.0" y="86.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(399.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="14" width="84" height="72" rx="6"/><path d="M8 30 H92" stroke-width="4"/><path d="M22 46 L36 56 L22 66 M44 68 H66"/></g></g>
+<text x="440" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Agent workflow</text>
+<text x="440" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">robotics_kernel.py</text>
+<text x="440" y="296.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#1f5fa8" text-anchor="middle">2606.13673</text>
+<rect x="670.0" y="86.0" width="120" height="120" fill="#db6a2a"/>
+<g transform="translate(689.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M80 40 C72 18 40 10 22 30 M20 60 C28 82 60 90 78 70"/><path d="M80 18 V40 H58 M20 82 V60 H42"/></g></g>
+<text x="730" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Bispectrum lab</text>
+<text x="730" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">SO(2) invariants</text>
+<text x="730" y="296.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#1f5fa8" text-anchor="middle">2605.07270</text>
+<rect x="960.0" y="86.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(979.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="50" r="38"/><circle cx="50" cy="50" r="24"/><circle cx="50" cy="50" r="9" fill="#fff"/><path d="M50 50 L88 12 M76 12 H88 V24" stroke-width="5"/></g></g>
+<text x="1020" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Policy benchmark</text>
+<text x="1020" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">unified_policy_benchmark.py</text>
+<rect x="1250.0" y="86.0" width="120" height="120" fill="#db6a2a"/>
+<g transform="translate(1269.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M40 34 V14 M60 34 V14 M50 76 V94" stroke-width="7"/><path d="M28 34 H72 V54 C72 68 62 76 50 76 C38 76 28 68 28 54 Z" fill="#fff"/></g></g>
+<text x="1310" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">RoboDojo adapter</text>
+<text x="1310" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">WebSocket policy server</text>
+<text x="1310" y="296.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#1f5fa8" text-anchor="middle">2607.04434</text>
+<rect x="1250.0" y="400.0" width="120" height="120" fill="#db6a2a"/>
+<g transform="translate(1269.2 419.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"><path d="M14 10 V86 H92" stroke-width="5"/><path d="M22 22 C30 56 40 64 52 68 S76 74 88 75" stroke-width="5"/><path d="M22 78 C34 74 42 60 52 46 S72 26 88 24" stroke-width="4" stroke-dasharray="7 6"/></g></g>
+<text x="1310" y="560.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">RoboLab metrics</text>
+<text x="1310" y="586.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">ISJ, SPARC</text>
+<text x="1310" y="610.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#1f5fa8" text-anchor="middle">2604.09860</text>
+</svg>

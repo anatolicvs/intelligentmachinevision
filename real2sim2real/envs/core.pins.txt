@@ -1,0 +1,37 @@
+absl-py==2.5.1
+attrs==26.1.0
+av==19.1.0
+coacd==1.0.14
+dm-tree==0.1.10
+etils==1.15.0
+flatbuffers==26.12.11
+fsspec==2026.9.0
+glfw==2.11.1
+iniconfig==2.3.1
+mapbox-earcut==2.1.0
+msgpack==1.2.4
+mujoco==4.0.1
+mujoco-core==4.0.1
+mujoco-studio==4.0.1
+mujoco-studio-wasm==4.0.1
+numpy==2.3.5
+onnxruntime==1.32.0
+openpi-client @ ./third_party/openpi/packages/openpi-client
+packaging==26.4
+pillow==13.0.0
+pluggy==1.7.0
+plyfile==1.1.5
+protobuf==7.37.0
+pygments==2.21.0
+pyopengl==4.0.0
+pytest==9.2.0
+pyyaml==6.0.5
+scipy==1.18.1
+shapely==2.2.0
+spz @ ./third_party/spz
+trimesh==5.2.5
+typing-extensions==4.16.0
+usd-core==26.11
+websockets==17.4
+wrapt==2.5.2
+zipp==4.1.2

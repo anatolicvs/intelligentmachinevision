@@ -1,0 +1,688 @@
+{
+ "source": "third_party/xsoma/results, commit of the submodule",
+ "target": {
+  "rew_tracking_lin_vel": 0.95,
+  "rew_tracking_ang_vel": 0.8
+ },
+ "held": 3,
+ "table": {
+  "xsoma_4gpu": {
+   "runs": 8,
+   "passed": 8,
+   "times_min": [
+    0.7726457556088765,
+    0.7675157904624939,
+    0.7657284498214721,
+    0.7670066674550374,
+    0.7664931217829386,
+    0.7671665708223979,
+    0.766978096961975,
+    0.7662968277931214
+   ],
+   "prev_min": [
+    0.5216463804244995,
+    0.5166238903999328,
+    0.5153192043304443,
+    0.5162216583887737,
+    0.5155713756879171,
+    0.5163187980651855,
+    0.5161853154500325,
+    0.5159696261088054
+   ],
+   "pass_index": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "steps_to_target": [
+    4636672.0,
+    4636672.0,
+    4636672.0,
+    4636672.0,
+    4636672.0,
+    4636672.0,
+    4636672.0,
+    4636672.0
+   ],
+   "checkpoint_interval_min": 0.2500406773666204,
+   "end_min": 15.018472383419674,
+   "mean_min": 0.7674789100885391,
+   "min_min": 0.7657284498214721,
+   "max_min": 0.7726457556088765,
+   "err_v_at_15min": 0.3107311390340328,
+   "success_at_15min": 0.99615478515625,
+   "rew_tracking_lin_vel_at_15min": 1.4061372578144073,
+   "speedup": 12.301019612266451
+  },
+  "xsoma_3gpu": {
+   "runs": 4,
+   "passed": 4,
+   "times_min": [
+    1.0168105244636536,
+    1.117369536558787,
+    1.1172194043795267,
+    0.8352531433105469
+   ],
+   "prev_min": [
+    0.76585347255071,
+    0.8326547702153524,
+    0.8320902546246847,
+    0.5496204813321431
+   ],
+   "pass_index": [
+    3,
+    3,
+    3,
+    2
+   ],
+   "steps_to_target": [
+    6070272.0,
+    6684672.0,
+    6684672.0,
+    5046272.0
+   ],
+   "checkpoint_interval_min": 0.26155261031429633,
+   "end_min": 15.0189849148194,
+   "mean_min": 1.0216631521781285,
+   "min_min": 0.8352531433105469,
+   "max_min": 1.117369536558787,
+   "err_v_at_15min": 0.306628942489624,
+   "success_at_15min": 0.9971923828125,
+   "rew_tracking_lin_vel_at_15min": 1.4152601659297943,
+   "speedup": 9.240592757870147
+  },
+  "xsoma_2gpu": {
+   "runs": 4,
+   "passed": 4,
+   "times_min": [
+    1.38147847255071,
+    1.3852243502934773,
+    1.381643331050873,
+    1.3853256583213807
+   ],
+   "prev_min": [
+    1.1135074774424234,
+    1.116366974512736,
+    1.113666792710622,
+    1.1166581749916076
+   ],
+   "pass_index": [
+    4,
+    4,
+    4,
+    4
+   ],
+   "steps_to_target": [
+    4841472.0,
+    4841472.0,
+    4841472.0,
+    4841472.0
+   ],
+   "checkpoint_interval_min": 0.26781896201047034,
+   "end_min": 15.040080210566522,
+   "mean_min": 1.3834179530541102,
+   "min_min": 1.38147847255071,
+   "max_min": 1.3853256583213807,
+   "err_v_at_15min": 0.3100852072238922,
+   "success_at_15min": 0.9964599609375,
+   "rew_tracking_lin_vel_at_15min": 1.4050742983818054,
+   "speedup": 6.824237826434177
+  },
+  "xsoma": {
+   "runs": 5,
+   "passed": 5,
+   "times_min": [
+    2.2956894556681315,
+    2.5385472416877746,
+    2.6448941866556805,
+    2.642895265420278,
+    2.390677050749461
+   ],
+   "prev_min": [
+    2.042598815759023,
+    2.2870917042096455,
+    2.394593286514282,
+    2.393702260653178,
+    2.1424082001050313
+   ],
+   "pass_index": [
+    8,
+    9,
+    10,
+    10,
+    9
+   ],
+   "steps_to_target": [
+    4431872.0,
+    4841472.0,
+    5046272.0,
+    5046272.0,
+    4636672.0
+   ],
+   "checkpoint_interval_min": 0.23928420919694798,
+   "end_min": 15.047479057312012,
+   "mean_min": 2.5025406400362646,
+   "min_min": 2.2956894556681315,
+   "max_min": 2.6448941866556805,
+   "err_v_at_15min": 0.33085653781890867,
+   "success_at_15min": 0.995703125,
+   "rew_tracking_lin_vel_at_15min": 1.3512453079223632,
+   "speedup": 3.7724754491352406
+  },
+  "fast_sac": {
+   "runs": 8,
+   "passed": 8,
+   "times_min": [
+    9.042136666666668,
+    9.512043333333333,
+    9.419618333333336,
+    9.065133333333332,
+    9.953203333333333,
+    8.945453333333335,
+    8.769370833333333,
+    10.819225833333332
+   ],
+   "prev_min": [
+    8.788303333333335,
+    9.268126666666666,
+    9.177785,
+    8.809966666666666,
+    9.710286666666667,
+    8.699953333333333,
+    8.524954166666666,
+    10.563892500000001
+   ],
+   "pass_index": [
+    36,
+    38,
+    38,
+    36,
+    40,
+    36,
+    35,
+    43
+   ],
+   "steps_to_target": [
+    37888000,
+    39936000,
+    39936000,
+    37888000,
+    41984000,
+    37888000,
+    36864000,
+    45056000
+   ],
+   "checkpoint_interval_min": 0.24431443162973016,
+   "end_min": 16.517314791666664,
+   "mean_min": 9.440773125,
+   "min_min": 8.769370833333333,
+   "max_min": 10.819225833333332,
+   "err_v_at_15min": 0.4871924892067909,
+   "success_at_15min": 0.9964599609375,
+   "rew_tracking_lin_vel_at_15min": 0.9996110945940018,
+   "speedup": 1.0
+  },
+  "ppo": {
+   "runs": 4,
+   "passed": 0,
+   "times_min": [],
+   "prev_min": [],
+   "pass_index": [],
+   "steps_to_target": [],
+   "checkpoint_interval_min": 0.24306836084727876,
+   "end_min": 16.240708333333334,
+   "err_v_at_15min": 0.6595513969659805,
+   "success_at_15min": 0.7445068359375,
+   "rew_tracking_lin_vel_at_15min": 0.6234465315937996
+  }
+ },
+ "layouts": {
+  "xsoma": {
+   "it_per_s": 6.789566286215285,
+   "steps_per_s": 27955.240453583985
+  },
+  "xsoma_2gpu": {
+   "it_per_s": 12.549795522298997,
+   "steps_per_s": 51549.21010126987
+  },
+  "xsoma_3gpu": {
+   "it_per_s": 23.345490931101494,
+   "steps_per_s": 95768.58246177295
+  },
+  "xsoma_4gpu": {
+   "it_per_s": 23.26996818820219,
+   "steps_per_s": 95459.24625056577
+  }
+ },
+ "claims": [
+  {
+   "claim": "4 GPUs: time to target 0.77 min, every run",
+   "source": "README line 45",
+   "stated": 0.77,
+   "stated_text": "0.77",
+   "recomputed": 0.7674789100885391,
+   "decimals": 2,
+   "agrees": true
+  },
+  {
+   "claim": "4 GPUs: speedup 12.3 over FastSAC",
+   "source": "README line 45",
+   "stated": 12.3,
+   "stated_text": "12.3",
+   "recomputed": 12.301019612266451,
+   "decimals": 1,
+   "agrees": true
+  },
+  {
+   "claim": "1 GPU: time to target 2.50 min",
+   "source": "README line 48",
+   "stated": 2.5,
+   "stated_text": "2.50",
+   "recomputed": 2.5025406400362646,
+   "decimals": 2,
+   "agrees": true
+  },
+  {
+   "claim": "1 GPU: speedup 3.8 over FastSAC",
+   "source": "README line 48",
+   "stated": 3.8,
+   "stated_text": "3.8",
+   "recomputed": 3.7724754491352406,
+   "decimals": 1,
+   "agrees": true
+  },
+  {
+   "claim": "FastSAC: time to target 9.44 min",
+   "source": "README line 49",
+   "stated": 9.44,
+   "stated_text": "9.44",
+   "recomputed": 9.440773125,
+   "decimals": 2,
+   "agrees": true
+  },
+  {
+   "claim": "4 GPUs: 3.4 times as many iterations per second as 1 GPU",
+   "source": "README line 57",
+   "stated": 3.4,
+   "stated_text": "3.4",
+   "recomputed": 3.427312910317515,
+   "decimals": 1,
+   "agrees": true
+  },
+  {
+   "claim": "1 GPU: velocity error after 15 min, m/s",
+   "source": "README line 48",
+   "stated": 0.33,
+   "stated_text": "0.33",
+   "recomputed": 0.33085653781890867,
+   "decimals": 2,
+   "agrees": true
+  },
+  {
+   "claim": "FastSAC: velocity error after 15 min, m/s",
+   "source": "README line 49",
+   "stated": 0.49,
+   "stated_text": "0.49",
+   "recomputed": 0.4871924892067909,
+   "decimals": 2,
+   "agrees": true
+  },
+  {
+   "claim": "1 GPU error is a third lower than FastSAC: 1 - ratio",
+   "source": "README line 59",
+   "stated": 0.3333333333333333,
+   "stated_text": "1/3",
+   "recomputed": 0.3208915466706318,
+   "decimals": 1,
+   "agrees": true
+  },
+  {
+   "claim": "FastSAC after its 50 min schedule: velocity error, m/s",
+   "source": "README line 60",
+   "stated": 0.47,
+   "stated_text": "0.47",
+   "recomputed": 0.47018173336982727,
+   "decimals": 2,
+   "agrees": true
+  },
+  {
+   "claim": "XSoma 1 GPU: million env steps to target",
+   "source": "README lines 48 and 62",
+   "stated": 5.0,
+   "stated_text": "5",
+   "recomputed": 4.800512,
+   "decimals": 0,
+   "agrees": true
+  },
+  {
+   "claim": "FastSAC: million env steps to target",
+   "source": "README lines 49 and 62",
+   "stated": 40.0,
+   "stated_text": "40",
+   "recomputed": 39.68,
+   "decimals": 0,
+   "agrees": true
+  },
+  {
+   "claim": "PPO: runs that pass within 60 min",
+   "source": "README line 50",
+   "stated": 0.0,
+   "stated_text": "0",
+   "recomputed": 0.0,
+   "decimals": 0,
+   "agrees": true
+  },
+  {
+   "claim": "PPO: falls after 15 min, percent",
+   "source": "README line 50",
+   "stated": 25.5,
+   "stated_text": "25.5",
+   "recomputed": 25.54931640625,
+   "decimals": 1,
+   "agrees": true
+  },
+  {
+   "claim": "FastSAC long runs that pass",
+   "source": "results/fast_sac_full",
+   "stated": 4.0,
+   "stated_text": "4",
+   "recomputed": 4.0,
+   "decimals": 0,
+   "agrees": true
+  },
+  {
+   "claim": "FastSAC: falls after 15 min, percent",
+   "source": "README lines 49 and 253",
+   "stated": 0.4,
+   "stated_text": "0.4",
+   "recomputed": 0.35400390625,
+   "decimals": 1,
+   "agrees": true
+  },
+  {
+   "claim": "XSoma 1 GPU: falls after 15 min, percent, in the table",
+   "source": "README line 48",
+   "stated": 0.4,
+   "stated_text": "0.4",
+   "recomputed": 0.4296874999999978,
+   "decimals": 1,
+   "agrees": true
+  },
+  {
+   "claim": "XSoma: falls after 15 min, percent, in the caveat sentence",
+   "source": "README line 253",
+   "stated": 0.5,
+   "stated_text": "0.5",
+   "recomputed": 0.4296874999999978,
+   "decimals": 1,
+   "agrees": false
+  }
+ ],
+ "firmness": {
+  "xsoma_4gpu": {
+   "speedup": 12.301019612266451,
+   "checkpoint_interval": {
+    "low": 11.978060140579162,
+    "high": 18.270152722632414
+   },
+   "bootstrap": {
+    "low": 11.799066258785878,
+    "high": 12.911655701711638,
+    "draws": 20000,
+    "level": 0.95
+   }
+  },
+  "xsoma_3gpu": {
+   "speedup": 9.240592757870147,
+   "checkpoint_interval": {
+    "low": 8.997983848265353,
+    "high": 12.6712475726138
+   },
+   "bootstrap": {
+    "low": 8.333167035713217,
+    "high": 10.597959918402665,
+    "draws": 20000,
+    "level": 0.95
+   }
+  },
+  "xsoma_2gpu": {
+   "speedup": 6.824237826434177,
+   "checkpoint_interval": {
+    "low": 6.645069569447102,
+    "high": 8.466682528491244
+   },
+   "bootstrap": {
+    "low": 6.545233993494367,
+    "high": 7.1631823271262975,
+    "draws": 20000,
+    "level": 0.95
+   }
+  },
+  "xsoma": {
+   "speedup": 3.7724754491352406,
+   "checkpoint_interval": {
+    "low": 3.6734302710598348,
+    "high": 4.192026007679493
+   },
+   "bootstrap": {
+    "low": 3.541857221044122,
+    "high": 4.042082798031288,
+    "draws": 20000,
+    "level": 0.95
+   }
+  }
+ },
+ "sensitivity": [
+  {
+   "held": 1,
+   "threshold_scale": 0.9,
+   "baseline_min": 4.188043958333333,
+   "baseline_passed": 8,
+   "xsoma_4gpu": {
+    "mean_min": 0.7674789100885391,
+    "passed": 8,
+    "speedup": 5.456884747295773
+   },
+   "xsoma": {
+    "mean_min": 2.3523507515589395,
+    "passed": 5,
+    "speedup": 1.7803654304350025
+   }
+  },
+  {
+   "held": 2,
+   "threshold_scale": 0.9,
+   "baseline_min": 4.308710625,
+   "baseline_passed": 8,
+   "xsoma_4gpu": {
+    "mean_min": 0.7674789100885391,
+    "passed": 8,
+    "speedup": 5.614109480223934
+   },
+   "xsoma": {
+    "mean_min": 2.3523507515589395,
+    "passed": 5,
+    "speedup": 1.8316616355552207
+   }
+  },
+  {
+   "held": 3,
+   "threshold_scale": 0.9,
+   "baseline_min": 4.6126168750000005,
+   "baseline_passed": 8,
+   "xsoma_4gpu": {
+    "mean_min": 0.7674789100885391,
+    "passed": 8,
+    "speedup": 6.010089416617158
+   },
+   "xsoma": {
+    "mean_min": 2.3523507515589395,
+    "passed": 5,
+    "speedup": 1.9608542101738644
+   }
+  },
+  {
+   "held": 5,
+   "threshold_scale": 0.9,
+   "baseline_min": 4.6126168750000005,
+   "baseline_passed": 8,
+   "xsoma_4gpu": {
+    "mean_min": 0.7674789100885391,
+    "passed": 8,
+    "speedup": 6.010089416617158
+   },
+   "xsoma": {
+    "mean_min": 2.3523507515589395,
+    "passed": 5,
+    "speedup": 1.9608542101738644
+   }
+  },
+  {
+   "held": 1,
+   "threshold_scale": 1.0,
+   "baseline_min": 8.856033541666665,
+   "baseline_passed": 8,
+   "xsoma_4gpu": {
+    "mean_min": 0.7674789100885391,
+    "passed": 8,
+    "speedup": 11.539122997718598
+   },
+   "xsoma": {
+    "mean_min": 2.5025406400362646,
+    "passed": 5,
+    "speedup": 3.538817072532469
+   }
+  },
+  {
+   "held": 2,
+   "threshold_scale": 1.0,
+   "baseline_min": 9.195585625,
+   "baseline_passed": 8,
+   "xsoma_4gpu": {
+    "mean_min": 0.7674789100885391,
+    "passed": 8,
+    "speedup": 11.98154829288946
+   },
+   "xsoma": {
+    "mean_min": 2.5025406400362646,
+    "passed": 5,
+    "speedup": 3.6745000172571602
+   }
+  },
+  {
+   "held": 3,
+   "threshold_scale": 1.0,
+   "baseline_min": 9.440773125,
+   "baseline_passed": 8,
+   "xsoma_4gpu": {
+    "mean_min": 0.7674789100885391,
+    "passed": 8,
+    "speedup": 12.301019612266451
+   },
+   "xsoma": {
+    "mean_min": 2.5025406400362646,
+    "passed": 5,
+    "speedup": 3.7724754491352406
+   }
+  },
+  {
+   "held": 5,
+   "threshold_scale": 1.0,
+   "baseline_min": 9.593481458333333,
+   "baseline_passed": 8,
+   "xsoma_4gpu": {
+    "mean_min": 0.7674789100885391,
+    "passed": 8,
+    "speedup": 12.499993592301571
+   },
+   "xsoma": {
+    "mean_min": 2.5025406400362646,
+    "passed": 5,
+    "speedup": 3.83349676918506
+   }
+  },
+  {
+   "held": 1,
+   "threshold_scale": 1.1,
+   "baseline_min": null,
+   "baseline_passed": 0,
+   "xsoma_4gpu": {
+    "mean_min": 0.8929120495915412,
+    "passed": 8,
+    "speedup": null
+   },
+   "xsoma": {
+    "mean_min": 2.7523425094286598,
+    "passed": 5,
+    "speedup": null
+   }
+  },
+  {
+   "held": 2,
+   "threshold_scale": 1.1,
+   "baseline_min": null,
+   "baseline_passed": 0,
+   "xsoma_4gpu": {
+    "mean_min": 0.8929120495915412,
+    "passed": 8,
+    "speedup": null
+   },
+   "xsoma": {
+    "mean_min": 2.7523425094286598,
+    "passed": 5,
+    "speedup": null
+   }
+  },
+  {
+   "held": 3,
+   "threshold_scale": 1.1,
+   "baseline_min": null,
+   "baseline_passed": 0,
+   "xsoma_4gpu": {
+    "mean_min": 0.8929120495915412,
+    "passed": 8,
+    "speedup": null
+   },
+   "xsoma": {
+    "mean_min": 2.7523425094286598,
+    "passed": 5,
+    "speedup": null
+   }
+  },
+  {
+   "held": 5,
+   "threshold_scale": 1.1,
+   "baseline_min": null,
+   "baseline_passed": 0,
+   "xsoma_4gpu": {
+    "mean_min": 0.8929120495915412,
+    "passed": 8,
+    "speedup": null
+   },
+   "xsoma": {
+    "mean_min": 2.7523425094286598,
+    "passed": 5,
+    "speedup": null
+   }
+  }
+ ],
+ "checkpoint_options": {
+  "xsoma": [
+   0.217
+  ],
+  "xsoma_2gpu": [
+   0.25
+  ],
+  "xsoma_3gpu": [
+   0.25
+  ],
+  "xsoma_4gpu": [
+   0.25
+  ]
+ }
+}

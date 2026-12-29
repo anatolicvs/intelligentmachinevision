@@ -1,0 +1,28 @@
+# Join the shards of the Job `bench` and compare each episode with the result file in git.
+# demo.sh creates the ConfigMap `reference` from real2sim2real/results/openarm_benchmark_openarm_truth.json.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: bench-merge
+spec:
+  backoffLimit: 2
+  template:
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      dnsPolicy: Default
+      containers:
+        - name: merge
+          image: localhost/r2s-bench:1
+          imagePullPolicy: Never
+          args: ["merge", "--shards=50", "--episodes=50", "--out=/results/bench", "--reference=/reference/reference.json"]
+          resources:
+            requests: {cpu: "1", memory: 200Mi}
+          volumeMounts:
+            - {name: results, mountPath: /results}
+            - {name: reference, mountPath: /reference, readOnly: true}
+      volumes:
+        - name: results
+          hostPath: {path: /var/lib/r2s/results, type: Directory}
+        - name: reference
+          configMap: {name: reference}

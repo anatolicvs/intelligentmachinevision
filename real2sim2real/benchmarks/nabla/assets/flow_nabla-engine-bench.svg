@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1510 1014" width="1510" height="1014" role="img" aria-labelledby="nabla-engine-bench-title nabla-engine-bench-desc">
+<title id="nabla-engine-bench-title">MuJoCo and NablaEngine on scanned scenes</title>
+<desc id="nabla-engine-bench-desc">An exported scene of the testbed goes through the converter, which names each contact pair and checks that NablaEngine covers the model. MuJoCo makes 1024 start states. Three engines take the same model and the same states: MuJoCo C on the CPU, MuJoCo Warp and NablaEngine on the GPU. The comparison measures speed, the error of the step and the error of the gradient against a converged MuJoCo C solution, and writes one results file.</desc>
+<defs><marker id="nabla-engine-bench-head" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#1b1b1b"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<path d="M190.0 460.0 L316.0 460.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#nabla-engine-bench-head)"/>
+<path d="M440.0 460.0 L576.0 460.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#nabla-engine-bench-head)"/>
+<path d="M680.0 460.0 L745.0 460.0 Q755.0 460.0 755.0 450.0 L755.0 156.0 Q755.0 146.0 765.0 146.0 L816.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#nabla-engine-bench-head)"/>
+<path d="M680.0 460.0 L816.0 460.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#nabla-engine-bench-head)"/>
+<path d="M680.0 460.0 L745.0 460.0 Q755.0 460.0 755.0 470.0 L755.0 764.0 Q755.0 774.0 765.0 774.0 L816.0 774.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#nabla-engine-bench-head)"/>
+<path d="M940.0 146.0 L995.0 146.0 Q1005.0 146.0 1005.0 156.0 L1005.0 450.0 Q1005.0 460.0 1015.0 460.0 L1066.0 460.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#nabla-engine-bench-head)"/>
+<path d="M940.0 460.0 L1066.0 460.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#nabla-engine-bench-head)"/>
+<path d="M940.0 774.0 L995.0 774.0 Q1005.0 774.0 1005.0 764.0 L1005.0 470.0 Q1005.0 460.0 1015.0 460.0 L1066.0 460.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#nabla-engine-bench-head)"/>
+<path d="M1190.0 460.0 L1326.0 460.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#nabla-engine-bench-head)"/>
+<rect x="70.0" y="400.0" width="120" height="120" fill="#db6a2a"/>
+<g transform="translate(89.2 419.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M44 10 L78 28 L44 46 L10 28 Z"/><path d="M10 28 V66 L44 86 V46"/><path d="M78 28 V44"/><circle cx="72" cy="70" r="20" fill="#db6a2a"/><path d="M62 70 L70 78 L83 62" stroke-width="6"/></g></g>
+<text x="130" y="560.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Scene</text>
+<text x="130" y="586.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">export of the testbed</text>
+<text x="130" y="610.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#1f5fa8" text-anchor="middle">scene.xml</text>
+<rect x="320.0" y="400.0" width="120" height="120" fill="#3f3f3f"/>
+<g transform="translate(339.2 419.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M50 8 L86 20 V48 C86 70 70 86 50 94 C30 86 14 70 14 48 V20 Z" fill="#fff"/><path d="M34 50 L46 62 L68 38" stroke="#3f3f3f" stroke-width="8"/></g></g>
+<text x="380" y="560.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Convert</text>
+<text x="380" y="586.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">same physics, checked</text>
+<text x="380" y="610.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#1f5fa8" text-anchor="middle">named contact pairs</text>
+<rect x="580.0" y="410.0" width="100" height="100" fill="#5ba829"/>
+<g transform="translate(596.0 426.0) scale(0.6800)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="14" width="72" height="72" rx="12"/><circle cx="32" cy="32" r="6" fill="#fff" stroke="none"/><circle cx="68" cy="32" r="6" fill="#fff" stroke="none"/><circle cx="50" cy="50" r="6" fill="#fff" stroke="none"/><circle cx="32" cy="68" r="6" fill="#fff" stroke="none"/><circle cx="68" cy="68" r="6" fill="#fff" stroke="none"/></g></g>
+<text x="630" y="560.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">States</text>
+<text x="630" y="586.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">pushed objects</text>
+<text x="630" y="610.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#1f5fa8" text-anchor="middle">1024 start states</text>
+<rect x="820.0" y="86.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(839.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M36 8 V20 M36 80 V92 M8 36 H20 M80 36 H92" stroke-width="4"/><path d="M50 8 V20 M50 80 V92 M8 50 H20 M80 50 H92" stroke-width="4"/><path d="M64 8 V20 M64 80 V92 M8 64 H20 M80 64 H92" stroke-width="4"/><rect x="24" y="24" width="52" height="52" rx="5" fill="#fff"/><rect x="38" y="38" width="24" height="24" rx="2" fill="#f2b200" stroke="none"/></g></g>
+<text x="880" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">MuJoCo C</text>
+<text x="880" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">all CPU cores</text>
+<text x="880" y="296.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#1f5fa8" text-anchor="middle">float64</text>
+<rect x="820.0" y="400.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(839.2 419.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M58 6 L22 56 H48 L40 94 L78 42 H52 Z" fill="#fff"/></g></g>
+<g transform="translate(916.0 480.0) scale(1.0909)"><rect x="0" y="0" width="44" height="44" rx="7" fill="#2b2b2b" stroke="#fff" stroke-width="2"/><rect x="10" y="10" width="24" height="24" rx="3" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M14 4 V10 M14 34 V40 M4 14 H10 M34 14 H40 M22 4 V10 M22 34 V40 M4 22 H10 M34 22 H40 M30 4 V10 M30 34 V40 M4 30 H10 M34 30 H40" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><text x="22" y="25.5" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="8.5" font-weight="700" fill="#fff" text-anchor="middle">GPU</text></g>
+<text x="880" y="560.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">MuJoCo Warp</text>
+<text x="880" y="586.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">one GPU</text>
+<text x="880" y="610.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#1f5fa8" text-anchor="middle">float32</text>
+<rect x="820.0" y="714.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(839.2 733.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M80 18 H22 L54 50 L22 82 H80" stroke-width="7"/></g></g>
+<g transform="translate(916.0 794.0) scale(1.0909)"><rect x="0" y="0" width="44" height="44" rx="7" fill="#2b2b2b" stroke="#fff" stroke-width="2"/><rect x="10" y="10" width="24" height="24" rx="3" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M14 4 V10 M14 34 V40 M4 14 H10 M34 14 H40 M22 4 V10 M22 34 V40 M4 22 H10 M34 22 H40 M30 4 V10 M30 34 V40 M4 30 H10 M34 30 H40" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><text x="22" y="25.5" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="8.5" font-weight="700" fill="#fff" text-anchor="middle">GPU</text></g>
+<text x="880" y="874.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">NablaEngine</text>
+<text x="880" y="900.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">one GPU, with gradient</text>
+<text x="880" y="924.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#1f5fa8" text-anchor="middle">float32</text>
+<rect x="1070.0" y="400.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(1089.2 419.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="34" width="88" height="32" rx="4"/><path d="M18 34 V54" stroke-width="3.5"/><path d="M30 34 V48" stroke-width="3.5"/><path d="M42 34 V54" stroke-width="3.5"/><path d="M54 34 V48" stroke-width="3.5"/><path d="M66 34 V54" stroke-width="3.5"/><path d="M78 34 V48" stroke-width="3.5"/></g></g>
+<text x="1130" y="560.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Compare</text>
+<text x="1130" y="586.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">speed and errors</text>
+<text x="1130" y="610.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#1f5fa8" text-anchor="middle">converged reference</text>
+<rect x="1330.0" y="410.0" width="100" height="100" fill="#5ba829"/>
+<g transform="translate(1346.0 426.0) scale(0.6800)"><g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"><path d="M14 10 V86 H92" stroke-width="5"/><path d="M22 22 C30 56 40 64 52 68 S76 74 88 75" stroke-width="5"/><path d="M22 78 C34 74 42 60 52 46 S72 26 88 24" stroke-width="4" stroke-dasharray="7 6"/></g></g>
+<text x="1380" y="560.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Results</text>
+<text x="1380" y="586.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">all numbers</text>
+<text x="1380" y="610.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#1f5fa8" text-anchor="middle">nabla_benchmark.json</text>
+<g transform="translate(70 964.0) scale(0.8636)"><rect x="0" y="0" width="44" height="44" rx="7" fill="#2b2b2b" stroke="#fff" stroke-width="2"/><rect x="10" y="10" width="24" height="24" rx="3" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M14 4 V10 M14 34 V40 M4 14 H10 M34 14 H40 M22 4 V10 M22 34 V40 M4 22 H10 M34 22 H40 M30 4 V10 M30 34 V40 M4 30 H10 M34 30 H40" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><text x="22" y="25.5" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="8.5" font-weight="700" fill="#fff" text-anchor="middle">GPU</text></g>
+<text x="118" y="990.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="18" fill="#1b1b1b">runs on a GPU</text>
+</svg>

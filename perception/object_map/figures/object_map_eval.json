@@ -1,0 +1,587 @@
+{
+  "summary": {
+    "recordings": 5,
+    "precision_all_frames": {
+      "mean": 0.9528,
+      "std": 0.0281,
+      "n": 5
+    },
+    "recall_all_frames": {
+      "mean": 0.9544,
+      "std": 0.0017,
+      "n": 5
+    },
+    "precision_last_frame": {
+      "mean": 0.975,
+      "std": 0.05,
+      "n": 5
+    },
+    "recall_last_frame": {
+      "mean": 1.0,
+      "std": 0.0,
+      "n": 5
+    },
+    "position_error_mm": {
+      "mean": 7.576,
+      "std": 0.6705,
+      "n": 5
+    },
+    "position_error_mm_by_class": {
+      "box": {
+        "mean": 5.11,
+        "std": 0.8279,
+        "n": 5
+      },
+      "ball": {
+        "mean": 11.494,
+        "std": 1.3137,
+        "n": 5
+      },
+      "can": {
+        "mean": 3.928,
+        "std": 0.2477,
+        "n": 5
+      }
+    },
+    "class_accuracy": {
+      "mean": 0.999,
+      "std": 0.0014,
+      "n": 5
+    },
+    "frames_to_confirm": {
+      "mean": 4.574,
+      "std": 0.0995,
+      "n": 5
+    },
+    "ghost_tracks": {
+      "mean": 8.4,
+      "std": 2.4166,
+      "n": 5
+    },
+    "ghost_tracks_confirmed": {
+      "mean": 4.4,
+      "std": 2.3324,
+      "n": 5
+    },
+    "ghost_life_frames": {
+      "mean": 13.788,
+      "std": 3.5804,
+      "n": 5
+    },
+    "megabytes": {
+      "mean": 4.774,
+      "std": 0.0578,
+      "n": 5
+    }
+  },
+  "bytes_by_layer_first_recording": {
+    "/seen/camera/depth": 10375590,
+    "/seen/camera/segmentation": 5191590,
+    "/map/mesh": 4033936,
+    "/belief/objects": 353987,
+    "/metrics": 47836,
+    "/seen/detections": 32033,
+    "/seen/camera/boxes": 27266,
+    "/belief/associations": 21849,
+    "/seen/camera": 8236,
+    "/eval": 7707,
+    "/log": 3055,
+    "/truth": 1484,
+    "/": 254,
+    "/__properties": 157
+  },
+  "recordings": [
+    {
+      "recording": "object_map_seed0.rrd",
+      "run": {
+        "confirm_hits": 3,
+        "confirm_window": 5,
+        "dt": 0.1,
+        "frames": 120,
+        "gate": 11.344866730144373,
+        "seed": 0
+      },
+      "frames": 120,
+      "seconds": 12.0,
+      "megabytes": 4.7,
+      "truth_objects": {
+        "total": 8,
+        "at_end": 7
+      },
+      "detections": {
+        "total": 708,
+        "per_frame": 5.9,
+        "by_reported_class": {
+          "box": {
+            "count": 268,
+            "mean_confidence": 0.738
+          },
+          "ball": {
+            "count": 266,
+            "mean_confidence": 0.768
+          },
+          "can": {
+            "count": 174,
+            "mean_confidence": 0.765
+          }
+        }
+      },
+      "tracks": {
+        "total": 13,
+        "of_true_objects": 8,
+        "ghosts": 5,
+        "ghosts_confirmed": 4
+      },
+      "all_frames": {
+        "precision": 0.9761,
+        "recall": 0.9544,
+        "position_error_mm": 7.26,
+        "position_error_mm_by_class": {
+          "box": 6.24,
+          "ball": 9.95,
+          "can": 3.81
+        },
+        "class_accuracy": 1.0
+      },
+      "last_frame": {
+        "confirmed": 7,
+        "true_positives": 7,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "position_error_mm": 7.82
+      },
+      "frames_to_confirm": {
+        "mean": 4.62,
+        "max": 21
+      },
+      "ghost_life_frames": {
+        "mean": 13.8,
+        "max": 30
+      },
+      "ghost_confirmed_frames": {
+        "mean": 4.5,
+        "max": 7
+      },
+      "frames_until_added_object_is_confirmed": {
+        "can_b": 2
+      },
+      "frames_until_removed_object_is_dropped": {
+        "box_c": 2
+      }
+    },
+    {
+      "recording": "object_map_seed1.rrd",
+      "run": {
+        "confirm_hits": 3,
+        "confirm_window": 5,
+        "dt": 0.1,
+        "frames": 120,
+        "gate": 11.344866730144373,
+        "seed": 1
+      },
+      "frames": 120,
+      "seconds": 12.0,
+      "megabytes": 4.74,
+      "truth_objects": {
+        "total": 8,
+        "at_end": 7
+      },
+      "detections": {
+        "total": 706,
+        "per_frame": 5.88,
+        "by_reported_class": {
+          "box": {
+            "count": 244,
+            "mean_confidence": 0.759
+          },
+          "ball": {
+            "count": 271,
+            "mean_confidence": 0.772
+          },
+          "can": {
+            "count": 191,
+            "mean_confidence": 0.774
+          }
+        }
+      },
+      "tracks": {
+        "total": 15,
+        "of_true_objects": 8,
+        "ghosts": 7,
+        "ghosts_confirmed": 3
+      },
+      "all_frames": {
+        "precision": 0.9487,
+        "recall": 0.952,
+        "position_error_mm": 6.54,
+        "position_error_mm_by_class": {
+          "box": 3.7,
+          "ball": 10.18,
+          "can": 3.95
+        },
+        "class_accuracy": 1.0
+      },
+      "last_frame": {
+        "confirmed": 8,
+        "true_positives": 7,
+        "false_positives": 1,
+        "false_negatives": 0,
+        "precision": 0.875,
+        "recall": 1.0,
+        "position_error_mm": 6.49
+      },
+      "frames_to_confirm": {
+        "mean": 4.75,
+        "max": 21
+      },
+      "ghost_life_frames": {
+        "mean": 14.14,
+        "max": 44
+      },
+      "ghost_confirmed_frames": {
+        "mean": 14.67,
+        "max": 37
+      },
+      "frames_until_added_object_is_confirmed": {
+        "can_b": 2
+      },
+      "frames_until_removed_object_is_dropped": {
+        "box_c": 0
+      }
+    },
+    {
+      "recording": "object_map_seed2.rrd",
+      "run": {
+        "confirm_hits": 3,
+        "confirm_window": 5,
+        "dt": 0.1,
+        "frames": 120,
+        "gate": 11.344866730144373,
+        "seed": 2
+      },
+      "frames": 120,
+      "seconds": 12.0,
+      "megabytes": 4.87,
+      "truth_objects": {
+        "total": 8,
+        "at_end": 7
+      },
+      "detections": {
+        "total": 717,
+        "per_frame": 5.97,
+        "by_reported_class": {
+          "box": {
+            "count": 252,
+            "mean_confidence": 0.753
+          },
+          "ball": {
+            "count": 263,
+            "mean_confidence": 0.764
+          },
+          "can": {
+            "count": 202,
+            "mean_confidence": 0.759
+          }
+        }
+      },
+      "tracks": {
+        "total": 20,
+        "of_true_objects": 8,
+        "ghosts": 12,
+        "ghosts_confirmed": 9
+      },
+      "all_frames": {
+        "precision": 0.9006,
+        "recall": 0.9532,
+        "position_error_mm": 7.93,
+        "position_error_mm_by_class": {
+          "box": 4.91,
+          "ball": 12.27,
+          "can": 4.33
+        },
+        "class_accuracy": 0.9963
+      },
+      "last_frame": {
+        "confirmed": 7,
+        "true_positives": 7,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "position_error_mm": 7.62
+      },
+      "frames_to_confirm": {
+        "mean": 4.5,
+        "max": 21
+      },
+      "ghost_life_frames": {
+        "mean": 19.08,
+        "max": 58
+      },
+      "ghost_confirmed_frames": {
+        "mean": 10.11,
+        "max": 23
+      },
+      "frames_until_added_object_is_confirmed": {
+        "can_b": 2
+      },
+      "frames_until_removed_object_is_dropped": {
+        "box_c": 2
+      }
+    },
+    {
+      "recording": "object_map_seed3.rrd",
+      "run": {
+        "confirm_hits": 3,
+        "confirm_window": 5,
+        "dt": 0.1,
+        "frames": 120,
+        "gate": 11.344866730144373,
+        "seed": 3
+      },
+      "frames": 120,
+      "seconds": 12.0,
+      "megabytes": 4.8,
+      "truth_objects": {
+        "total": 8,
+        "at_end": 7
+      },
+      "detections": {
+        "total": 712,
+        "per_frame": 5.93,
+        "by_reported_class": {
+          "box": {
+            "count": 243,
+            "mean_confidence": 0.757
+          },
+          "ball": {
+            "count": 279,
+            "mean_confidence": 0.755
+          },
+          "can": {
+            "count": 190,
+            "mean_confidence": 0.748
+          }
+        }
+      },
+      "tracks": {
+        "total": 18,
+        "of_true_objects": 8,
+        "ghosts": 10,
+        "ghosts_confirmed": 3
+      },
+      "all_frames": {
+        "precision": 0.9773,
+        "recall": 0.9567,
+        "position_error_mm": 8.55,
+        "position_error_mm_by_class": {
+          "box": 5.41,
+          "ball": 13.47,
+          "can": 3.98
+        },
+        "class_accuracy": 1.0
+      },
+      "last_frame": {
+        "confirmed": 7,
+        "true_positives": 7,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "position_error_mm": 7.27
+      },
+      "frames_to_confirm": {
+        "mean": 4.5,
+        "max": 21
+      },
+      "ghost_life_frames": {
+        "mean": 7.8,
+        "max": 17
+      },
+      "ghost_confirmed_frames": {
+        "mean": 6.0,
+        "max": 10
+      },
+      "frames_until_added_object_is_confirmed": {
+        "can_b": 2
+      },
+      "frames_until_removed_object_is_dropped": {
+        "box_c": 1
+      }
+    },
+    {
+      "recording": "object_map_seed4.rrd",
+      "run": {
+        "confirm_hits": 3,
+        "confirm_window": 5,
+        "dt": 0.1,
+        "frames": 120,
+        "gate": 11.344866730144373,
+        "seed": 4
+      },
+      "frames": 120,
+      "seconds": 12.0,
+      "megabytes": 4.76,
+      "truth_objects": {
+        "total": 8,
+        "at_end": 7
+      },
+      "detections": {
+        "total": 708,
+        "per_frame": 5.9,
+        "by_reported_class": {
+          "box": {
+            "count": 246,
+            "mean_confidence": 0.758
+          },
+          "ball": {
+            "count": 274,
+            "mean_confidence": 0.76
+          },
+          "can": {
+            "count": 188,
+            "mean_confidence": 0.774
+          }
+        }
+      },
+      "tracks": {
+        "total": 16,
+        "of_true_objects": 8,
+        "ghosts": 8,
+        "ghosts_confirmed": 3
+      },
+      "all_frames": {
+        "precision": 0.9612,
+        "recall": 0.9556,
+        "position_error_mm": 7.6,
+        "position_error_mm_by_class": {
+          "box": 5.29,
+          "ball": 11.6,
+          "can": 3.57
+        },
+        "class_accuracy": 0.9988
+      },
+      "last_frame": {
+        "confirmed": 7,
+        "true_positives": 7,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "position_error_mm": 6.65
+      },
+      "frames_to_confirm": {
+        "mean": 4.5,
+        "max": 21
+      },
+      "ghost_life_frames": {
+        "mean": 14.12,
+        "max": 29
+      },
+      "ghost_confirmed_frames": {
+        "mean": 10.33,
+        "max": 23
+      },
+      "frames_until_added_object_is_confirmed": {
+        "can_b": 3
+      },
+      "frames_until_removed_object_is_dropped": {
+        "box_c": 2
+      }
+    }
+  ],
+  "sweep": {
+    "m1": {
+      "run": {
+        "confirm_hits": 1,
+        "confirm_window": 3,
+        "dt": 0.1,
+        "frames": 120,
+        "gate": 11.344866730144373,
+        "seed": 0
+      },
+      "precision_all_frames": {
+        "mean": 0.9043,
+        "std": 0.0375,
+        "n": 5
+      },
+      "recall_all_frames": {
+        "mean": 0.9972,
+        "std": 0.0012,
+        "n": 5
+      },
+      "frames_to_confirm": {
+        "mean": 0.0,
+        "std": 0.0,
+        "n": 5
+      },
+      "ghost_tracks_confirmed": {
+        "mean": 8.2,
+        "std": 2.1354,
+        "n": 5
+      }
+    },
+    "m3": {
+      "run": {
+        "confirm_hits": 3,
+        "confirm_window": 5,
+        "dt": 0.1,
+        "frames": 120,
+        "gate": 11.344866730144373,
+        "seed": 0
+      },
+      "precision_all_frames": {
+        "mean": 0.9528,
+        "std": 0.0281,
+        "n": 5
+      },
+      "recall_all_frames": {
+        "mean": 0.9544,
+        "std": 0.0017,
+        "n": 5
+      },
+      "frames_to_confirm": {
+        "mean": 4.574,
+        "std": 0.0995,
+        "n": 5
+      },
+      "ghost_tracks_confirmed": {
+        "mean": 4.4,
+        "std": 2.3324,
+        "n": 5
+      }
+    },
+    "m5": {
+      "run": {
+        "confirm_hits": 5,
+        "confirm_window": 7,
+        "dt": 0.1,
+        "frames": 120,
+        "gate": 11.344866730144373,
+        "seed": 0
+      },
+      "precision_all_frames": {
+        "mean": 0.9954,
+        "std": 0.0045,
+        "n": 5
+      },
+      "recall_all_frames": {
+        "mean": 0.9102,
+        "std": 0.008,
+        "n": 5
+      },
+      "frames_to_confirm": {
+        "mean": 9.272,
+        "std": 0.7481,
+        "n": 5
+      },
+      "ghost_tracks_confirmed": {
+        "mean": 0.6,
+        "std": 0.8,
+        "n": 5
+      }
+    }
+  }
+}

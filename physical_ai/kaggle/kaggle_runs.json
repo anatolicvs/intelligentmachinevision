@@ -1,0 +1,267 @@
+{
+ "read": "2026-12-08",
+ "source": "kaggle kernels status and kaggle kernels logs, version 2 of each notebook",
+ "note": "Version 1 of physical-ai-newton-drop-urdf-drives stopped in lesson 05: the name guard of course.py took the account name root for a private name. Version 2 holds the corrected course.py.",
+ "notebooks": {
+  "physical-ai-openusd-stages-frames": {
+   "version": 2,
+   "status": "COMPLETE",
+   "accelerator": "none",
+   "runs_and_tests_passed": true,
+   "total_seconds": 125,
+   "last_log_time_seconds": 149.6,
+   "lessons": {
+    "lesson01_usd_stage": {
+     "run_exit": 0,
+     "run_seconds": 30.9,
+     "tests_passed": 16,
+     "tests_failed": 0,
+     "tests_skipped": 0,
+     "values": 416,
+     "exact": 416,
+     "close": 0,
+     "machine": 0,
+     "known": 0,
+     "different": 0,
+     "missing": 0,
+     "extra": 0
+    },
+    "lesson02_usd_assets": {
+     "run_exit": 0,
+     "run_seconds": 15.0,
+     "tests_passed": 22,
+     "tests_failed": 0,
+     "tests_skipped": 0,
+     "values": 132,
+     "exact": 132,
+     "close": 0,
+     "machine": 0,
+     "known": 0,
+     "different": 0,
+     "missing": 0,
+     "extra": 0
+    },
+    "lesson03_frames": {
+     "run_exit": 0,
+     "run_seconds": 18.8,
+     "tests_passed": 19,
+     "tests_failed": 0,
+     "tests_skipped": 3,
+     "values": 147,
+     "exact": 141,
+     "close": 0,
+     "machine": 0,
+     "known": 0,
+     "different": 0,
+     "missing": 6,
+     "extra": 0
+    }
+   }
+  },
+  "physical-ai-newton-drop-urdf-drives": {
+   "version": 2,
+   "status": "COMPLETE",
+   "accelerator": "none",
+   "runs_and_tests_passed": true,
+   "total_seconds": 366,
+   "last_log_time_seconds": 390.1,
+   "lessons": {
+    "lesson04_drop_test": {
+     "run_exit": 0,
+     "run_seconds": 97.9,
+     "tests_passed": 23,
+     "tests_failed": 0,
+     "tests_skipped": 0,
+     "values": 132,
+     "exact": 131,
+     "close": 0,
+     "machine": 1,
+     "known": 0,
+     "different": 0,
+     "missing": 0,
+     "extra": 0
+    },
+    "lesson05_urdf_to_usd": {
+     "run_exit": 0,
+     "run_seconds": 39.8,
+     "tests_passed": 18,
+     "tests_failed": 0,
+     "tests_skipped": 0,
+     "values": 308,
+     "exact": 297,
+     "close": 0,
+     "machine": 11,
+     "known": 0,
+     "different": 0,
+     "missing": 0,
+     "extra": 0
+    },
+    "lesson06_joint_drives": {
+     "run_exit": 0,
+     "run_seconds": 112.7,
+     "tests_passed": 20,
+     "tests_failed": 0,
+     "tests_skipped": 0,
+     "values": 142,
+     "exact": 141,
+     "close": 0,
+     "machine": 1,
+     "known": 0,
+     "different": 0,
+     "missing": 0,
+     "extra": 0
+    }
+   }
+  },
+  "physical-ai-sensors-synthetic-data-twin": {
+   "version": 2,
+   "status": "COMPLETE",
+   "accelerator": "none",
+   "runs_and_tests_passed": true,
+   "total_seconds": 245,
+   "last_log_time_seconds": 266.9,
+   "lessons": {
+    "lesson07_sensors": {
+     "run_exit": 0,
+     "run_seconds": 24.9,
+     "tests_passed": 17,
+     "tests_failed": 0,
+     "tests_skipped": 0,
+     "values": 189,
+     "exact": 187,
+     "close": 0,
+     "machine": 2,
+     "known": 0,
+     "different": 0,
+     "missing": 0,
+     "extra": 0
+    },
+    "lesson08_synthetic_data": {
+     "run_exit": 0,
+     "run_seconds": 43.8,
+     "tests_passed": 18,
+     "tests_failed": 0,
+     "tests_skipped": 0,
+     "values": 89,
+     "exact": 85,
+     "close": 3,
+     "machine": 1,
+     "known": 0,
+     "different": 0,
+     "missing": 0,
+     "extra": 0
+    },
+    "lesson15_catheter_twin": {
+     "run_exit": 0,
+     "run_seconds": 93.8,
+     "tests_passed": 18,
+     "tests_failed": 0,
+     "tests_skipped": 0,
+     "values": 194,
+     "exact": 186,
+     "close": 0,
+     "machine": 8,
+     "known": 0,
+     "different": 0,
+     "missing": 0,
+     "extra": 0
+    }
+   }
+  },
+  "physical-ai-so101-grasps-rl-task": {
+   "version": 2,
+   "status": "COMPLETE",
+   "accelerator": "none",
+   "runs_and_tests_passed": true,
+   "total_seconds": 460,
+   "last_log_time_seconds": 483.1,
+   "lessons": {
+    "lesson09_grasps": {
+     "run_exit": 0,
+     "run_seconds": 122.4,
+     "tests_passed": 16,
+     "tests_failed": 0,
+     "tests_skipped": 1,
+     "values": 351,
+     "exact": 350,
+     "close": 0,
+     "machine": 0,
+     "known": 0,
+     "different": 0,
+     "missing": 1,
+     "extra": 0
+    },
+    "lesson10_rl_environment": {
+     "run_exit": 0,
+     "run_seconds": 133.1,
+     "tests_passed": 19,
+     "tests_failed": 0,
+     "tests_skipped": 3,
+     "values": 477,
+     "exact": 457,
+     "close": 0,
+     "machine": 0,
+     "known": 5,
+     "different": 0,
+     "missing": 15,
+     "extra": 0
+    },
+    "lesson11_so101_task": {
+     "run_exit": 0,
+     "run_seconds": 6.2,
+     "tests_passed": 16,
+     "tests_failed": 0,
+     "tests_skipped": 0,
+     "values": 148,
+     "exact": 148,
+     "close": 0,
+     "machine": 0,
+     "known": 0,
+     "different": 0,
+     "missing": 0,
+     "extra": 0
+    }
+   }
+  },
+  "physical-ai-so101-data-actuation-gap": {
+   "version": 2,
+   "status": "COMPLETE",
+   "accelerator": "none",
+   "runs_and_tests_passed": true,
+   "total_seconds": 199,
+   "last_log_time_seconds": 219.9,
+   "lessons": {
+    "lesson13_lerobot_data": {
+     "run_exit": 0,
+     "run_seconds": 4.9,
+     "tests_passed": 20,
+     "tests_failed": 0,
+     "tests_skipped": 4,
+     "values": 213,
+     "exact": 138,
+     "close": 0,
+     "machine": 0,
+     "known": 1,
+     "different": 0,
+     "missing": 74,
+     "extra": 2
+    },
+    "lesson14_actuation_gap": {
+     "run_exit": 0,
+     "run_seconds": 47.8,
+     "tests_passed": 19,
+     "tests_failed": 0,
+     "tests_skipped": 0,
+     "values": 228,
+     "exact": 227,
+     "close": 0,
+     "machine": 1,
+     "known": 0,
+     "different": 0,
+     "missing": 0,
+     "extra": 0
+    }
+   }
+  }
+ }
+}

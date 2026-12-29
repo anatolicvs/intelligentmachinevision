@@ -1,0 +1,47 @@
+{
+ "real_seconds_per_case": 3.0,
+ "cases": [
+  {
+   "case": "steppable, 3 ms per step",
+   "speed_x_real_time": 0.9996423659299783,
+   "request_ms": 0.12356200022622943,
+   "request_simulated_ms": 0.1235178102451885
+  },
+  {
+   "case": "steppable, 0.3 ms per step",
+   "speed_x_real_time": 9.986722553983162,
+   "request_ms": 0.1273934612981975,
+   "request_simulated_ms": 1.27224315317669
+  },
+  {
+   "case": "engine-driven, 1 drone",
+   "speed_x_real_time": 191.84384853695408,
+   "request_ms": 0.1489789574407041,
+   "request_simulated_ms": 28.58069654644777
+  },
+  {
+   "case": "engine-driven, 2 drones",
+   "speed_x_real_time": 97.8221769532053,
+   "request_ms": 0.15197950415313244,
+   "request_simulated_ms": 14.86696594852812
+  },
+  {
+   "case": "engine-driven, 4 drones",
+   "speed_x_real_time": 49.64704738914378,
+   "request_ms": 0.19668799359351397,
+   "request_simulated_ms": 9.764978138812795
+  },
+  {
+   "case": "engine-driven, 8 drones",
+   "speed_x_real_time": 29.80292208089393,
+   "request_ms": 0.2837359788827598,
+   "request_simulated_ms": 8.456161270189055
+  },
+  {
+   "case": "engine-driven, 16 drones",
+   "speed_x_real_time": 14.387071999157234,
+   "request_ms": 0.32444001408293843,
+   "request_simulated_ms": 4.667741842018822
+  }
+ ]
+}

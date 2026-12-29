@@ -1,0 +1,25 @@
+{
+ "job": "26188836",
+ "gpu_util": {
+  "0": {
+   "mean_util_pct": 76.06410256410257,
+   "peak_mem_mib": 45337.0,
+   "samples": 78
+  },
+  "1": {
+   "mean_util_pct": 41.48717948717949,
+   "peak_mem_mib": 27185.0,
+   "samples": 78
+  },
+  "2": {
+   "mean_util_pct": 44.82051282051282,
+   "peak_mem_mib": 34160.0,
+   "samples": 78
+  },
+  "3": {
+   "mean_util_pct": 38.64102564102564,
+   "peak_mem_mib": 6811.0,
+   "samples": 78
+  }
+ }
+}

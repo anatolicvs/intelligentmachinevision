@@ -1,0 +1,50 @@
+# Python environments of the testbed. "current" runs in the calling process (the core environment).
+# The install script builds each other environment. Most are uv virtual environments; artifixer is a container behind a wrapper.
+core:
+  python: current
+  install: real2sim2real/envs/core.sh
+  note: CPython 3.12, MuJoCo 4.0.1, no torch
+mmp:
+  python: ${IMV_DATA}/real2sim2real/envs/mmp/bin/python
+  install: real2sim2real/envs/mmp.sh
+  note: CPython 3.12, MuJoCo 4.0.1, Metamorphysics 0.1.27 (CPU engine); its CUDA rigid-body kernels need a GPU with SM 120
+gsplat:
+  python: ${IMV_DATA}/real2sim2real/envs/gsplat/bin/python
+  install: real2sim2real/envs/gsplat.sh
+  note: CPython 3.10, torch 2.4.1+cu124, gsplat 1.5.3; needs a GPU
+lingbot:
+  python: ${IMV_DATA}/real2sim2real/envs/lingbot/bin/python
+  install: real2sim2real/envs/lingbot.sh
+  note: CPython 3.12, torch 2.6.0+cu124, LingBot-Map 1.0 (Apache-2.0), pycolmap 3.12; needs a GPU
+vggt:
+  python: ${IMV_DATA}/real2sim2real/envs/vggt/bin/python
+  install: real2sim2real/envs/vggt.sh
+  note: CPython 3.12, torch 2.6.0+cu124, VGGT from third_party/vggt (weights CC BY-NC 4.0), pycolmap 3.12; needs a GPU
+nabla:
+  python: ${IMV_DATA}/real2sim2real/envs/nabla/bin/python
+  install: real2sim2real/envs/nabla.sh
+  note: CPython 3.12, torch 2.6.0+cu124, NablaEngine 1.0.5 (Apache-2.0), MuJoCo 3.17.0; needs a GPU and nvcc of CUDA 12 (NVCC)
+seg:
+  python: ${IMV_DATA}/real2sim2real/envs/seg/bin/python
+  install: real2sim2real/envs/seg.sh
+  note: CPython 3.12, torch 2.6.0+cu124, transformers 5.25.1 (Florence-2, SAM 2.1); needs a GPU
+g1loco:
+  python: ${IMV_DATA}/real2sim2real/envs/g1loco/bin/python
+  install: real2sim2real/envs/g1loco.sh
+  note: CPython 3.12, JAX 0.12.0.1 (CUDA 12), Brax 0.14.2, MuJoCo MJX and Warp 4.0.1 (Warp 1.20 needs sm_75+); G1 walking policy training
+artifixer:
+  python: ${IMV_DATA}/real2sim2real/envs/artifixer/bin/python
+  install: real2sim2real/envs/artifixer.sh
+  note: published ArtiFixer container (CUDA 12, torch 2.11, diffusers 0.39, 3DGRUT) run with Singularity; the wrapper binds the repository and IMV_DATA; needs a GPU (A100 or newer)
+tokengs:
+  python: ${IMV_DATA}/real2sim2real/envs/tokengs/venv/bin/python
+  install: real2sim2real/envs/tokengs.sh
+  note: CPython 3.11, torch 2.7.0+cu126, gsplat 1.5.3, the packages of third_party/TokenGS and its weights (research use only); needs a GPU (A100, A6000 or newer)
+recova:
+  python: ${IMV_DATA}/real2sim2real/envs/recova/bin/python
+  install: real2sim2real/envs/recova.sh
+  note: CPython 3.12, MuJoCo 3.13.0, NumPy 2.2.6 for the suites of third_party/Recova (recovery/upstream.py); no GPU
+dexrl:
+  python: ${IMV_DATA}/real2sim2real/envs/dexrl/bin/python
+  install: real2sim2real/envs/dexrl.sh
+  note: CPython 3.12, torch 2.6.0+cu124, MuJoCo Warp 4.0.1, DexRL 1.0.0 from its submodule (NVIDIA License, research or evaluation only); policy training in rl/; needs a GPU

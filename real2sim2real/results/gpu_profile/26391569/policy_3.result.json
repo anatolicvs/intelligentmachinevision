@@ -1,0 +1,14 @@
+{
+ "gpu": "NVIDIA L40S",
+ "cpu": "Intel(R) Xeon(R) Gold 6442Y",
+ "jax": "0.5.3",
+ "answers": 30,
+ "actions_per_answer": [
+  10,
+  11
+ ],
+ "p50_ms": 103.7,
+ "p95_ms": 107.6,
+ "answers_per_second": 9.7,
+ "start_to_first_answer_s": 26.3
+}

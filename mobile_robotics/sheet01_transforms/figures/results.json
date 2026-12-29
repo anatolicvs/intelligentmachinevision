@@ -1,0 +1,169 @@
+{
+ "target": "solution",
+ "ex1_example": {
+  "x1": [
+   2.0,
+   1.0,
+   1.5707963268
+  ],
+  "x2": [
+   4.0,
+   2.0,
+   3.1415926536
+  ],
+  "l_in_x1": [
+   1.0,
+   0.0
+  ],
+  "a_l_global": [
+   2.0,
+   2.0
+  ],
+  "b_l_back_in_x1": [
+   1.0,
+   0.0
+  ],
+  "c_T12_pose": [
+   1.0,
+   -2.0,
+   1.5707963268
+  ],
+  "d_l_in_x2": [
+   2.0,
+   0.0
+  ]
+ },
+ "ex2b_synthetic": {
+  "opaque_room_flags": 0,
+  "fence_beams_passed": 53,
+  "fence_flags": 50,
+  "fence_true_flags": 50,
+  "fence_false_flags": 0,
+  "fence_cutoff_deg": 26.565051177077994,
+  "fence_pass_fraction_by_bin": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.2413793103448276,
+   0.36666666666666664,
+   0.5483870967741935,
+   0.5862068965517241
+  ]
+ },
+ "ex2_real_scan": {
+  "n_beams": 361,
+  "angle_step_deg": 0.5,
+  "range_min": 0.51,
+  "range_max": 10.71,
+  "see_through_beams": 75,
+  "see_through_angles_deg": [
+   22.5,
+   88.5
+  ],
+  "see_through_by_max_gap": {
+   "0.1": 60,
+   "0.2": 71,
+   "0.3": 75,
+   "0.5": 75,
+   "1.0": 79
+  },
+  "jumps_over_1m_between_neighbours": 76,
+  "line_y0.5": {
+   "angles_deg": [
+    3.0,
+    90.0
+   ],
+   "hits_3_to_22deg": [
+    39,
+    39
+   ],
+   "hits_22.5_to_90deg": [
+    43,
+    136
+   ]
+  },
+  "line_y7.0": {
+   "angles_deg": [
+    40.5,
+    88.5
+   ],
+   "hits_40.5_to_60.5deg": [
+    27,
+    41
+   ],
+   "hits_61_to_88deg": [
+    22,
+    55
+   ]
+  },
+  "line_y8.7": {
+   "angles_deg": [
+    61.0,
+    87.5
+   ],
+   "hits_61_to_88deg": [
+    22,
+    55
+   ]
+  },
+  "laser_pose_world": [
+   1.1414213562373094,
+   0.6414213562373094,
+   -2.3561944901923453
+  ],
+  "world_bbox": {
+   "x": [
+    -7.56,
+    7.04
+   ],
+   "y": [
+    -10.04,
+    1.46
+   ]
+  },
+  "see_through_fraction_by_bin": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.22580645161290322,
+   0.5172413793103449,
+   0.36666666666666664,
+   0.8387096774193549,
+   0.5517241379310345
+  ]
+ },
+ "bins_deg": [
+  -90.0,
+  -75.0,
+  -60.0,
+  -45.0,
+  -30.0,
+  -15.0,
+  0.0,
+  15.0,
+  30.0,
+  45.0,
+  60.0,
+  75.0,
+  90.0
+ ],
+ "deck04_sonar": {
+  "sensors": 24,
+  "time_per_reading_s": 0.06060606060606061,
+  "time_per_scan_s": 1.4545454545454546,
+  "scan_time_with_rounded_reading_s": 1.44,
+  "robot_travel_during_one_scan_at_0.5mps_m": 0.7272727272727273
+ },
+ "pitfall_linspace_endpoint_string": {
+  "endpoint='false' still ends at +pi/2": true
+ }
+}

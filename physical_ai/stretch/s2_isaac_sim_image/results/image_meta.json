@@ -1,0 +1,137 @@
+{
+ "read_on": "2026-11-30",
+ "repository": "nvcr.io/nvidia/isaac-sim",
+ "catalog": {
+  "latest_tag": "6.2.0.1",
+  "tags": [
+   "6.2.0.1",
+   "6.2.0",
+   "6.1.0",
+   "6.0.1",
+   "6.0.0",
+   "6.0.0-dev3",
+   "6.0.0-dev2",
+   "5.1.0",
+   "5.0.0",
+   "4.5.0",
+   "4.2.0",
+   "4.1.0",
+   "4.0.0",
+   "2022.2.1",
+   "2022.2.0",
+   "2022.1.1",
+   "2022.1.0",
+   "2021.2.1",
+   "2021.2.0",
+   "2021.1.1",
+   "2021.1.0",
+   "2020.2.2_ea",
+   "2020.2_ea",
+   "2020.1_ea",
+   "2020.1_preview"
+  ],
+  "can_guest_pull": true,
+  "updated": "2026-10-15T15:45:57.983Z",
+  "license_url": "https://www.nvidia.com/en-us/agreements/enterprise-software/isaac-sim-additional-software-and-materials-license/",
+  "license_section_names_pulling": true,
+  "license_section_names_using": true,
+  "run_flag_accept_eula_documented": true,
+  "run_flag_privacy_consent_documented": true
+ },
+ "tags": {
+  "6.2.0": {
+   "index_digest": "sha256:a025b65a7442d56806a1cc3f5eed081caf736c24b72d62dccf68ef66945d8690",
+   "platforms": [
+    "amd64",
+    "arm64"
+   ],
+   "amd64_manifest_digest": "sha256:bcb96e0b87c28ad446a2a6a2f0fdb7d82b9867f18b96a94c796912c61f07337f",
+   "config_digest": "sha256:b5193ef5220da632f617532ffad9217b4895090e12634a75678cd688147b488b",
+   "created": "2026-10-08T03:09:11.211210323Z",
+   "layers": 19,
+   "compressed_bytes": 10651004357,
+   "largest_layer_bytes": 10529928480,
+   "base_layer_digest": "sha256:20043066d3d5c78b45520c5707319835ac7d1f3d7f0dded0138ea0897d6a3188",
+   "base_layer_bytes": 29724688,
+   "base_add_file": "ddf1aa62235de6657123492b19d27d937c25668011b5ebf923a3f019200f8540",
+   "entrypoint": [
+    "/isaac-sim/runheadless.sh"
+   ],
+   "cmd": null,
+   "user": "isaac-sim",
+   "workdir": "/isaac-sim",
+   "labels": {
+    "org.opencontainers.image.ref.name": "ubuntu",
+    "org.opencontainers.image.version": "24.04"
+   },
+   "env": {
+    "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+    "NVIDIA_VISIBLE_DEVICES": "all",
+    "NVIDIA_DRIVER_CAPABILITIES": "all",
+    "MUJOCO_GL": "egl",
+    "VK_DRIVER_FILES": "/etc/vulkan/icd.d/nvidia_icd.json",
+    "MIN_DRIVER_VERSION": "570.169",
+    "HUB__CACHE__PATH": "/var/cache/hub",
+    "HUB__ARGS__DETECT_ONLY": "true",
+    "OMNICLIENT_HUB_EXE": "/usr/local/bin/hub"
+   },
+   "env_names_with_eula": [],
+   "healthcheck_start_period_s": 180.0
+  },
+  "6.2.0.1": {
+   "index_digest": "sha256:72d85e83fe76ac0dbe3cf6e77523c9ee9664db02c2e0fc92be35ee3c16cf3402",
+   "platforms": [
+    "amd64",
+    "arm64"
+   ],
+   "amd64_manifest_digest": "sha256:6f397b39f768196b174e9f046c3c573c9ace6f1ea4b5125d5a35c3012b7b9243",
+   "config_digest": "sha256:78b796cc36a9ca0d3aef28e713312db587d56c31613f0abfb63b47552b9d3da3",
+   "created": "2026-10-14T21:32:35.393421781Z",
+   "layers": 19,
+   "compressed_bytes": 10651423537,
+   "largest_layer_bytes": 10530348106,
+   "base_layer_digest": "sha256:20043066d3d5c78b45520c5707319835ac7d1f3d7f0dded0138ea0897d6a3188",
+   "base_layer_bytes": 29724688,
+   "base_add_file": "ddf1aa62235de6657123492b19d27d937c25668011b5ebf923a3f019200f8540",
+   "entrypoint": [
+    "/isaac-sim/runheadless.sh"
+   ],
+   "cmd": null,
+   "user": "isaac-sim",
+   "workdir": "/isaac-sim",
+   "labels": {
+    "org.opencontainers.image.ref.name": "ubuntu",
+    "org.opencontainers.image.version": "24.04"
+   },
+   "env": {
+    "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+    "NVIDIA_VISIBLE_DEVICES": "all",
+    "NVIDIA_DRIVER_CAPABILITIES": "all",
+    "MUJOCO_GL": "egl",
+    "VK_DRIVER_FILES": "/etc/vulkan/icd.d/nvidia_icd.json",
+    "MIN_DRIVER_VERSION": "570.169",
+    "HUB__CACHE__PATH": "/var/cache/hub",
+    "HUB__ARGS__DETECT_ONLY": "true",
+    "OMNICLIENT_HUB_EXE": "/usr/local/bin/hub"
+   },
+   "env_names_with_eula": [],
+   "healthcheck_start_period_s": 180.0
+  }
+ },
+ "base": {
+  "docker_hub_tag": "ubuntu:noble-20251013",
+  "amd64_digest": "sha256:4fdf0125919d24aec972544669dcd7d6a26a8ad7e6561c73d5549bd6db258ac2",
+  "layer_digest": "sha256:20043066d3d5c78b45520c5707319835ac7d1f3d7f0dded0138ea0897d6a3188",
+  "layer_bytes": 29724688,
+  "same_layer_digest": true,
+  "same_add_file": true,
+  "same_in_all_tags": true,
+  "inside": {
+   "sif": "ubuntu_noble-20251013.sif",
+   "os": "Ubuntu 24.04.3 LTS",
+   "ldd": "ldd (Ubuntu GLIBC 2.39-0ubuntu8.6) 2.39",
+   "glibc": "2.39"
+  }
+ },
+ "host_glibc": "2.34"
+}

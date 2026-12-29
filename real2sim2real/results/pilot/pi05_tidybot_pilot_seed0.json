@@ -1,0 +1,125 @@
+{
+ "label": "pi05_r2s_tidybot_lora_pilot_seed0",
+ "mode": "r2s",
+ "robot_dir": "robot.tidybot",
+ "episodes": 8,
+ "successes": 0,
+ "success_rate": 0.0,
+ "wilson95": [
+  0.0,
+  0.3244156195108769
+ ],
+ "replan": 5,
+ "max_ticks": 300,
+ "seconds": 47.16640615463257,
+ "episodes_detail": [
+  {
+   "success": false,
+   "in_goal": false,
+   "resting": true,
+   "released": true,
+   "knocked_off": [],
+   "others_moved_max_m": 0.06865552731619748,
+   "goal_distance_m": 0.46771279280407246,
+   "tilt_deg": 0.0004722911905917147,
+   "seed": 1000,
+   "ticks": 300,
+   "infer_seconds": 36.77484221337363
+  },
+  {
+   "success": false,
+   "in_goal": false,
+   "resting": true,
+   "released": true,
+   "knocked_off": [],
+   "others_moved_max_m": 3.6057132446229744e-07,
+   "goal_distance_m": 0.562373165333553,
+   "tilt_deg": 8.537736462515939e-07,
+   "seed": 1001,
+   "ticks": 300,
+   "infer_seconds": 36.46364749735221
+  },
+  {
+   "success": false,
+   "in_goal": false,
+   "resting": false,
+   "released": true,
+   "knocked_off": [],
+   "others_moved_max_m": 0.14952732074948927,
+   "goal_distance_m": 0.21914246864259204,
+   "tilt_deg": 89.99999999994711,
+   "seed": 1002,
+   "ticks": 300,
+   "infer_seconds": 36.566699229646474
+  },
+  {
+   "success": false,
+   "in_goal": false,
+   "resting": true,
+   "released": true,
+   "knocked_off": [],
+   "others_moved_max_m": 0.20827307078871712,
+   "goal_distance_m": 0.0984074642245571,
+   "tilt_deg": 3.1945284701301985e-06,
+   "seed": 1003,
+   "ticks": 300,
+   "infer_seconds": 36.624848562292755
+  },
+  {
+   "success": false,
+   "in_goal": false,
+   "resting": true,
+   "released": true,
+   "knocked_off": [
+    "mug"
+   ],
+   "others_moved_max_m": 0.9373517381626407,
+   "goal_distance_m": 0.2729120450666994,
+   "tilt_deg": 0.0,
+   "seed": 1004,
+   "ticks": 300,
+   "infer_seconds": 36.19173536123708
+  },
+  {
+   "success": false,
+   "in_goal": false,
+   "resting": false,
+   "released": false,
+   "knocked_off": [],
+   "others_moved_max_m": 7.324112350518546e-12,
+   "goal_distance_m": 0.4767503534979523,
+   "tilt_deg": 89.99572345619882,
+   "seed": 1005,
+   "ticks": 300,
+   "infer_seconds": 36.60527592431754
+  },
+  {
+   "success": false,
+   "in_goal": false,
+   "resting": true,
+   "released": true,
+   "knocked_off": [
+    "block"
+   ],
+   "others_moved_max_m": 0.6905247968463016,
+   "goal_distance_m": 0.4298793503821484,
+   "tilt_deg": 0.00047229041889614937,
+   "seed": 1006,
+   "ticks": 300,
+   "infer_seconds": 36.68763793632388
+  },
+  {
+   "success": false,
+   "in_goal": false,
+   "resting": true,
+   "released": true,
+   "knocked_off": [],
+   "others_moved_max_m": 3.6057036560191454e-07,
+   "goal_distance_m": 0.19861595280760794,
+   "tilt_deg": 0.0,
+   "seed": 1007,
+   "ticks": 300,
+   "infer_seconds": 36.77842852473259
+  }
+ ]
+}

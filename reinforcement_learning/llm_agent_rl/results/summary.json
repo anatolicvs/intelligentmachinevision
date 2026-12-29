@@ -1,0 +1,442 @@
+{
+ "source": "report.py over one run folder",
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+ "config": {
+  "size": 5,
+  "slack": 2,
+  "updates": 100,
+  "starts": 32,
+  "group": 8,
+  "epochs": 1,
+  "minibatch": 64,
+  "lr": 2e-06,
+  "critic_lr": 1e-05,
+  "head_lr": 0.0001,
+  "clip": 0.2,
+  "kl_coef": 0.01,
+  "gamma": 1.0,
+  "lam": 0.95,
+  "max_new_tokens": 8,
+  "eval_episodes": 200
+ },
+ "episodes_per_update": 256,
+ "methods": {
+  "grpo": {
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "final": {
+    "update": 100,
+    "episodes": 25600,
+    "mean": 0.9917,
+    "ci95": [
+     0.9804,
+     0.9996
+    ]
+   },
+   "start": {
+    "update": 0,
+    "episodes": 0,
+    "mean": 0.065,
+    "ci95": [
+     0.065,
+     0.065
+    ]
+   },
+   "final_per_seed": {
+    "0": 0.945,
+    "1": 1.0,
+    "2": 1.0,
+    "3": 0.965,
+    "4": 1.0,
+    "5": 0.995,
+    "6": 1.0,
+    "7": 1.0,
+    "8": 1.0,
+    "9": 0.995,
+    "10": 1.0,
+    "11": 1.0
+   },
+   "final_invalid_rate": 0.0,
+   "final_turns": 4.489,
+   "auc_mean_success": {
+    "mean": 0.788,
+    "per_seed": [
+     0.8418,
+     0.8468,
+     0.7364,
+     0.7882,
+     0.8373,
+     0.71,
+     0.805,
+     0.7795,
+     0.8109,
+     0.7995,
+     0.8027,
+     0.6977
+    ]
+   },
+   "curve": [
+    {
+     "update": 0,
+     "episodes": 0,
+     "mean": 0.065,
+     "ci95": [
+      0.065,
+      0.065
+     ]
+    },
+    {
+     "update": 10,
+     "episodes": 2560,
+     "mean": 0.3133,
+     "ci95": [
+      0.2712,
+      0.3538
+     ]
+    },
+    {
+     "update": 20,
+     "episodes": 5120,
+     "mean": 0.5825,
+     "ci95": [
+      0.46,
+      0.7117
+     ]
+    },
+    {
+     "update": 30,
+     "episodes": 7680,
+     "mean": 0.8792,
+     "ci95": [
+      0.7712,
+      0.9775
+     ]
+    },
+    {
+     "update": 40,
+     "episodes": 10240,
+     "mean": 0.9521,
+     "ci95": [
+      0.8988,
+      0.9883
+     ]
+    },
+    {
+     "update": 50,
+     "episodes": 12800,
+     "mean": 0.9533,
+     "ci95": [
+      0.8821,
+      0.9942
+     ]
+    },
+    {
+     "update": 60,
+     "episodes": 15360,
+     "mean": 0.9796,
+     "ci95": [
+      0.9571,
+      0.9975
+     ]
+    },
+    {
+     "update": 70,
+     "episodes": 17920,
+     "mean": 0.9604,
+     "ci95": [
+      0.91,
+      0.9942
+     ]
+    },
+    {
+     "update": 80,
+     "episodes": 20480,
+     "mean": 0.9979,
+     "ci95": [
+      0.9954,
+      1.0
+     ]
+    },
+    {
+     "update": 90,
+     "episodes": 23040,
+     "mean": 0.9929,
+     "ci95": [
+      0.9867,
+      0.9983
+     ]
+    },
+    {
+     "update": 100,
+     "episodes": 25600,
+     "mean": 0.9917,
+     "ci95": [
+      0.9804,
+      0.9996
+     ]
+    }
+   ],
+   "last_update_stats": {
+    "kl": 0.5214,
+    "clipfrac": 0.0179,
+    "zero_adv_groups": 0.9479,
+    "train_success": 0.9779
+   },
+   "throughput": {
+    "update_seconds_mean": 11.07,
+    "rollout_seconds_mean": 3.47,
+    "episodes_per_second_per_run": 23.49,
+    "action_tokens_per_update": 2323.6,
+    "max_torch_mem_gib_per_run": 31.42
+   }
+  },
+  "ppo": {
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "final": {
+    "update": 100,
+    "episodes": 25600,
+    "mean": 0.9642,
+    "ci95": [
+     0.895,
+     1.0
+    ]
+   },
+   "start": {
+    "update": 0,
+    "episodes": 0,
+    "mean": 0.065,
+    "ci95": [
+     0.065,
+     0.065
+    ]
+   },
+   "final_per_seed": {
+    "0": 0.985,
+    "1": 1.0,
+    "2": 1.0,
+    "3": 1.0,
+    "4": 0.585,
+    "5": 1.0,
+    "6": 1.0,
+    "7": 1.0,
+    "8": 1.0,
+    "9": 1.0,
+    "10": 1.0,
+    "11": 1.0
+   },
+   "final_invalid_rate": 0.0,
+   "final_turns": 4.052,
+   "auc_mean_success": {
+    "mean": 0.7698,
+    "per_seed": [
+     0.7732,
+     0.7955,
+     0.8441,
+     0.7391,
+     0.8586,
+     0.7773,
+     0.6718,
+     0.6673,
+     0.7864,
+     0.8259,
+     0.7741,
+     0.7245
+    ]
+   },
+   "curve": [
+    {
+     "update": 0,
+     "episodes": 0,
+     "mean": 0.065,
+     "ci95": [
+      0.065,
+      0.065
+     ]
+    },
+    {
+     "update": 10,
+     "episodes": 2560,
+     "mean": 0.3108,
+     "ci95": [
+      0.2767,
+      0.3471
+     ]
+    },
+    {
+     "update": 20,
+     "episodes": 5120,
+     "mean": 0.665,
+     "ci95": [
+      0.5467,
+      0.7858
+     ]
+    },
+    {
+     "update": 30,
+     "episodes": 7680,
+     "mean": 0.8496,
+     "ci95": [
+      0.7458,
+      0.9408
+     ]
+    },
+    {
+     "update": 40,
+     "episodes": 10240,
+     "mean": 0.9379,
+     "ci95": [
+      0.8562,
+      0.9871
+     ]
+    },
+    {
+     "update": 50,
+     "episodes": 12800,
+     "mean": 0.9487,
+     "ci95": [
+      0.8742,
+      0.9904
+     ]
+    },
+    {
+     "update": 60,
+     "episodes": 15360,
+     "mean": 0.9279,
+     "ci95": [
+      0.8433,
+      0.9829
+     ]
+    },
+    {
+     "update": 70,
+     "episodes": 17920,
+     "mean": 0.9375,
+     "ci95": [
+      0.8479,
+      0.9912
+     ]
+    },
+    {
+     "update": 80,
+     "episodes": 20480,
+     "mean": 0.9587,
+     "ci95": [
+      0.8788,
+      1.0
+     ]
+    },
+    {
+     "update": 90,
+     "episodes": 23040,
+     "mean": 0.9025,
+     "ci95": [
+      0.7858,
+      0.9983
+     ]
+    },
+    {
+     "update": 100,
+     "episodes": 25600,
+     "mean": 0.9642,
+     "ci95": [
+      0.895,
+      1.0
+     ]
+    }
+   ],
+   "last_update_stats": {
+    "kl": 0.6718,
+    "clipfrac": 0.019,
+    "explained_var": -9.3914,
+    "train_success": 0.9372
+   },
+   "throughput": {
+    "update_seconds_mean": 13.93,
+    "rollout_seconds_mean": 2.85,
+    "episodes_per_second_per_run": 22.17,
+    "action_tokens_per_update": 2262.5,
+    "max_torch_mem_gib_per_run": 38.71
+   }
+  }
+ },
+ "ppo_minus_grpo": {
+  "final_success": {
+   "mean": -0.0275,
+   "ci95": [
+    -0.1008,
+    0.0154
+   ]
+  },
+  "auc_mean_success": {
+   "mean": -0.0182,
+   "ci95": [
+    -0.0595,
+    0.0236
+   ]
+  }
+ },
+ "resources": {
+  "node": "node-2982",
+  "gpu": "NVIDIA H200 NVL",
+  "num_gpus": 4,
+  "runs_per_gpu": 3,
+  "per_gpu": {
+   "0": {
+    "util_mean_percent": 99.9,
+    "mem_mean_gib": 113.2,
+    "mem_max_gib": 124.8,
+    "mem_total_gib": 140.4,
+    "samples": 99
+   },
+   "1": {
+    "util_mean_percent": 99.1,
+    "mem_mean_gib": 106.1,
+    "mem_max_gib": 118.4,
+    "mem_total_gib": 140.4,
+    "samples": 87
+   },
+   "2": {
+    "util_mean_percent": 99.8,
+    "mem_mean_gib": 112.4,
+    "mem_max_gib": 125.6,
+    "mem_total_gib": 140.4,
+    "samples": 100
+   },
+   "3": {
+    "util_mean_percent": 99.4,
+    "mem_mean_gib": 101.1,
+    "mem_max_gib": 112.2,
+    "mem_total_gib": 140.4,
+    "samples": 84
+   }
+  },
+  "cpu_busy_mean_percent": 4.8,
+  "train_stage_hours": 0.85
+ }
+}

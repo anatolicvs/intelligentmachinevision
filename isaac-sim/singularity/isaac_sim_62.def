@@ -1,0 +1,68 @@
+Bootstrap: docker
+From: ubuntu:24.04
+
+%labels
+    Author intelligentmachinevision
+    Description Isaac Sim 6.2 (Python 3.12, pip) on Ubuntu 24.04
+
+%help
+    Isaac Sim 6.2 for the TurtleBot3 Lime lab. The wheels need glibc 2.35 or newer (tag manylinux_2_35).
+    An EL9 host has glibc 2.34, this image has 2.39.
+
+    The image sets OMNI_KIT_ACCEPT_EULA=YES. This accepts the NVIDIA license of Isaac Sim: read it first.
+
+    Build on a node with internet access:
+        bash isaac-sim/singularity/build_containers.sh isaac
+    Run on an RTX GPU node (L40S / RTX6000 / A6000):
+        isaac-sim/singularity/run_isaac.sh isaac-sim/tutorials/01_lime_physics_and_control.py --backend isaac --headless --test
+
+%post
+    set -eux
+    export DEBIAN_FRONTEND=noninteractive
+    apt-get update && apt-get install -y --no-install-recommends \
+        ca-certificates curl git wget unzip \
+        python3.12 python3.12-venv python3.12-dev python3-pip \
+        libgl1 libglu1-mesa libglib2.0-0 libsm6 libxext6 libxrender1 libx11-6 \
+        libvulkan1 vulkan-tools libegl1 libxi6 libxrandr2 libxinerama1 libxcursor1 \
+        libgomp1 libatomic1 ffmpeg \
+        && rm -rf /var/lib/apt/lists/*
+
+    python3.12 -m venv /opt/isaac_venv
+    /opt/isaac_venv/bin/python -m pip install --upgrade pip setuptools wheel
+
+    # Plain pip: uv does not resolve the isaacsim packages (docs/reference/troubleshooting.md of the submodule)
+    /opt/isaac_venv/bin/python -m pip install --no-cache-dir \
+        "isaacsim[all,extscache]==6.2.0.0" \
+        --extra-index-url https://pypi.nvidia.com
+
+    # Packages for the scripts of isaac-sim/
+    /opt/isaac_venv/bin/python -m pip install --no-cache-dir \
+        imageio imageio-ffmpeg rerun-sdk gymnasium matplotlib scipy pytest tensorboard pyyaml
+
+    # Load charset_normalizer once at start, else Kit mixes two copies of it (same troubleshooting page)
+    SITE_PKG=$(/opt/isaac_venv/bin/python -c 'import site; print(site.getsitepackages()[0])')
+    echo "import charset_normalizer, charset_normalizer.md, charset_normalizer.cd" \
+        > "${SITE_PKG}/zz_preload_charset_normalizer.pth"
+
+    # Pre-create the mount points of run_isaac.sh (it binds $HOME at the same path; Singularity creates that one)
+    mkdir -p /lime /workspace /tmp/isaac_cache
+
+%environment
+    export OMNI_KIT_ACCEPT_EULA=YES
+    export VIRTUAL_ENV=/opt/isaac_venv
+    export PATH="/opt/isaac_venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+    export ROS_DISTRO=jazzy
+    export RMW_IMPLEMENTATION=rmw_fastrtps_cpp
+    # The ROS 2 libraries of Isaac Sim must be on LD_LIBRARY_PATH when the process starts
+    ISAAC_ROS_LIB="/opt/isaac_venv/lib/python3.12/site-packages/isaacsim/exts/isaacsim.ros2.core/jazzy/lib"
+    if [ -d "${ISAAC_ROS_LIB}" ]; then
+        export LD_LIBRARY_PATH="${LD_LIBRARY_PATH:+${LD_LIBRARY_PATH}:}${ISAAC_ROS_LIB}"
+    fi
+    # The image is read-only: the caches go to ISAAC_CACHE_ROOT
+    export XDG_CACHE_HOME="${ISAAC_CACHE_ROOT:-/tmp/isaac_cache}/xdg_cache"
+    export XDG_DATA_HOME="${ISAAC_CACHE_ROOT:-/tmp/isaac_cache}/xdg_data"
+    export OMNI_CACHE_DIR="${ISAAC_CACHE_ROOT:-/tmp/isaac_cache}/omni_cache"
+    export OMNI_USER_DATA_DIR="${ISAAC_CACHE_ROOT:-/tmp/isaac_cache}/omni_data"
+
+%runscript
+    exec /opt/isaac_venv/bin/python "$@"

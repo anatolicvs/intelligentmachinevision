@@ -1,0 +1,106 @@
+{
+ "source": "flow_euler.check_real_head",
+ "env": {
+  "python": "3.10.22",
+  "torch": "2.5.1+cu124",
+  "slurm_job": "26235944",
+  "gpu": "NVIDIA H200 NVL",
+  "gpu_memory_gib": 139.8
+ },
+ "backbone_tokens": 99,
+ "backbone_dim": 1536,
+ "dtype": "torch.bfloat16",
+ "rows": [
+  {
+   "steps": 1,
+   "seed": 0,
+   "max_abs_diff": 0.0,
+   "max_abs_action": 3.265625
+  },
+  {
+   "steps": 1,
+   "seed": 1,
+   "max_abs_diff": 0.0,
+   "max_abs_action": 3.5625
+  },
+  {
+   "steps": 1,
+   "seed": 2,
+   "max_abs_diff": 0.0,
+   "max_abs_action": 2.421875
+  },
+  {
+   "steps": 2,
+   "seed": 0,
+   "max_abs_diff": 0.0,
+   "max_abs_action": 3.25
+  },
+  {
+   "steps": 2,
+   "seed": 1,
+   "max_abs_diff": 0.0,
+   "max_abs_action": 3.5
+  },
+  {
+   "steps": 2,
+   "seed": 2,
+   "max_abs_diff": 0.0,
+   "max_abs_action": 2.484375
+  },
+  {
+   "steps": 4,
+   "seed": 0,
+   "max_abs_diff": 0.0,
+   "max_abs_action": 3.21875
+  },
+  {
+   "steps": 4,
+   "seed": 1,
+   "max_abs_diff": 0.0,
+   "max_abs_action": 3.484375
+  },
+  {
+   "steps": 4,
+   "seed": 2,
+   "max_abs_diff": 0.0,
+   "max_abs_action": 2.53125
+  },
+  {
+   "steps": 8,
+   "seed": 0,
+   "max_abs_diff": 0.0,
+   "max_abs_action": 3.21875
+  },
+  {
+   "steps": 8,
+   "seed": 1,
+   "max_abs_diff": 0.0,
+   "max_abs_action": 3.46875
+  },
+  {
+   "steps": 8,
+   "seed": 2,
+   "max_abs_diff": 0.0,
+   "max_abs_action": 2.5625
+  },
+  {
+   "steps": 16,
+   "seed": 0,
+   "max_abs_diff": 0.0,
+   "max_abs_action": 3.25
+  },
+  {
+   "steps": 16,
+   "seed": 1,
+   "max_abs_diff": 0.0,
+   "max_abs_action": 3.484375
+  },
+  {
+   "steps": 16,
+   "seed": 2,
+   "max_abs_diff": 0.0,
+   "max_abs_action": 2.5625
+  }
+ ],
+ "max_abs_diff_all": 0.0
+}

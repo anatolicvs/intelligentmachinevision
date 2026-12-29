@@ -1,0 +1,11 @@
+# Lesson metadata, read by physical_ai/course.py (lesson_meta) and physical_ai/check.py.
+id = "lesson12_sim_time_ros2"
+title = "Sim time over ROS 2: in software in the loop, the simulator owns the clock"
+env = "ros"                       # ROS 2 Jazzy from RoboStack: rclpy, tf2_ros, rosbag2 with MCAP; no SciPy
+tier = 2
+markers = ["oracle"]              # one test runs diffdrive() of mobile_robotics sheet 02 in the environment pora
+budget_tests_s = 180
+
+[forbid]                          # the oracles of the tests; a task that calls them proves nothing
+step_pose = ["mobile_robotics"]
+topic_name = ["rclpy"]

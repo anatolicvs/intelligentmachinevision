@@ -1,0 +1,196 @@
+{
+ "meta": {
+  "kind": "datasheets",
+  "job": "manual",
+  "node": "node-unknown",
+  "python": "3.12.16",
+  "date_utc": "2026-12-19T01:03:20Z",
+  "submodule_commit": "5d08bfc05fd8be79cfcd8481ade6a800cdb9242b",
+  "numpy": "2.5.5"
+ },
+ "mlsysim": "0.3.3",
+ "devices": {
+  "A100": {
+   "name": "NVIDIA A100",
+   "peak_tflops": 312.0,
+   "precision": {
+    "fp32": 19.5,
+    "tf32": 156.0,
+    "int8": 624.0,
+    "fp16_dense": 312.0,
+    "fp16_sparse": 624.0
+   },
+   "memory_bandwidth_gb_s": 2039.0,
+   "memory_capacity_gib": 80.0,
+   "sram_kib": null,
+   "flash_kib": null,
+   "nvlink_gb_s_bidirectional": 600.0,
+   "tdp_w": 400.0,
+   "tdp_min_w": null,
+   "tdp_max_w": null,
+   "dispatch_tax_ms": 0.015,
+   "source": "NVIDIA A100 datasheet; Choquette et al. (2021), IEEE Micro",
+   "url": "https://www.nvidia.com/content/dam/en-zz/Solutions/Data-Center/a100/pdf/nvidia-a100-datasheet-us-nvidia-1758950-r4-web.pdf"
+  },
+  "A100_40GB": {
+   "name": "NVIDIA A100 40GB",
+   "peak_tflops": 312.0,
+   "precision": {
+    "fp32": 19.5,
+    "tf32": 156.0,
+    "int8": 624.0,
+    "fp16_sparse": 624.0
+   },
+   "memory_bandwidth_gb_s": 1555.0,
+   "memory_capacity_gib": 40.0,
+   "sram_kib": null,
+   "flash_kib": null,
+   "nvlink_gb_s_bidirectional": 600.0,
+   "tdp_w": 400.0,
+   "tdp_min_w": null,
+   "tdp_max_w": null,
+   "dispatch_tax_ms": 0.015,
+   "source": "NVIDIA A100 datasheet (40GB SXM column); NVIDIA MIG User Guide",
+   "url": "https://www.nvidia.com/content/dam/en-zz/Solutions/Data-Center/a100/pdf/nvidia-a100-datasheet-us-nvidia-1758950-r4-web.pdf"
+  },
+  "H100": {
+   "name": "NVIDIA H100",
+   "peak_tflops": 989.0,
+   "precision": {
+    "tf32": 494.5,
+    "fp16_dense": 989.0,
+    "fp16_sparse": 1979.0,
+    "fp8": 1979.0,
+    "int8": 1979.0,
+    "tf32_sparse": 989.0,
+    "int8_sparse": 3958.0,
+    "fp32": 67.0
+   },
+   "memory_bandwidth_gb_s": 3350.0000000000005,
+   "memory_capacity_gib": 80.0,
+   "sram_kib": null,
+   "flash_kib": null,
+   "nvlink_gb_s_bidirectional": 900.0,
+   "tdp_w": 700.0,
+   "tdp_min_w": null,
+   "tdp_max_w": null,
+   "dispatch_tax_ms": 0.01,
+   "source": "NVIDIA H100 datasheet; NVIDIA Hopper Architecture In-Depth; Choquette (2023), IEEE Micro; NVIDIA HGX H100 product carbon footprint",
+   "url": "https://developer.nvidia.com/blog/nvidia-hopper-architecture-in-depth/"
+  },
+  "H200": {
+   "name": "NVIDIA H200",
+   "peak_tflops": 989.0,
+   "precision": {
+    "tf32": 494.0,
+    "fp16_sparse": 1979.0,
+    "fp8": 1979.0,
+    "int8": 1979.0,
+    "fp32": 67.0
+   },
+   "memory_bandwidth_gb_s": 4800.0,
+   "memory_capacity_gib": 141.0,
+   "sram_kib": null,
+   "flash_kib": null,
+   "nvlink_gb_s_bidirectional": 900.0,
+   "tdp_w": 700.0,
+   "tdp_min_w": null,
+   "tdp_max_w": null,
+   "dispatch_tax_ms": 0.01,
+   "source": "NVIDIA H200 Tensor Core GPU product documentation",
+   "url": "https://www.nvidia.com/en-us/data-center/h200/"
+  },
+  "JetsonAGXOrin": {
+   "name": "NVIDIA Jetson AGX Orin",
+   "peak_tflops": 43.0,
+   "precision": {
+    "fp16": 43.0,
+    "int8": 137.5,
+    "int8_sparse": 275.0
+   },
+   "memory_bandwidth_gb_s": 204.0,
+   "memory_capacity_gib": 64.0,
+   "sram_kib": null,
+   "flash_kib": null,
+   "nvlink_gb_s_bidirectional": null,
+   "tdp_w": 60.0,
+   "tdp_min_w": 15.0,
+   "tdp_max_w": 60.0,
+   "dispatch_tax_ms": 0.2,
+   "source": "NVIDIA Jetson Orin Compute Comparison, AGX Orin 64GB",
+   "url": "https://www.nvidia.com/en-gb/autonomous-machines/embedded-systems/jetson-orin/"
+  },
+  "JetsonOrinNX": {
+   "name": "NVIDIA Jetson Orin NX",
+   "peak_tflops": 25.0,
+   "precision": {
+    "int8": 50.0,
+    "int8_sparse": 100.0
+   },
+   "memory_bandwidth_gb_s": 102.0,
+   "memory_capacity_gib": 16.0,
+   "sram_kib": null,
+   "flash_kib": null,
+   "nvlink_gb_s_bidirectional": null,
+   "tdp_w": 25.0,
+   "tdp_min_w": 10.0,
+   "tdp_max_w": 25.0,
+   "dispatch_tax_ms": 0.2,
+   "source": "NVIDIA JetPack 6.2, Table 2, Jetson Orin NX 16 GB (original mode)",
+   "url": "https://developer.nvidia.com/blog/nvidia-jetpack-6-2-brings-super-mode-to-nvidia-jetson-orin-nano-and-jetson-orin-nx-modules/"
+  },
+  "JetsonOrinNano": {
+   "name": "NVIDIA Jetson Orin Nano",
+   "peak_tflops": 10.0,
+   "precision": {
+    "int8": 20.0,
+    "int8_sparse": 40.0
+   },
+   "memory_bandwidth_gb_s": 68.0,
+   "memory_capacity_gib": 8.0,
+   "sram_kib": null,
+   "flash_kib": null,
+   "nvlink_gb_s_bidirectional": null,
+   "tdp_w": 15.0,
+   "tdp_min_w": 7.0,
+   "tdp_max_w": 15.0,
+   "dispatch_tax_ms": 0.2,
+   "source": "NVIDIA JetPack 6.2, Table 2, Jetson Orin Nano 8 GB (original mode)",
+   "url": "https://developer.nvidia.com/blog/nvidia-jetpack-6-2-brings-super-mode-to-nvidia-jetson-orin-nano-and-jetson-orin-nx-modules/"
+  },
+  "STM32F4": {
+   "name": "STM32F407 (Cortex-M4F)",
+   "peak_tflops": 0.000168,
+   "precision": {},
+   "memory_bandwidth_gb_s": 0.672,
+   "memory_capacity_gib": 0.00018310546875,
+   "sram_kib": 192.0,
+   "flash_kib": 1024.0,
+   "nvlink_gb_s_bidirectional": null,
+   "tdp_w": null,
+   "tdp_min_w": null,
+   "tdp_max_w": null,
+   "dispatch_tax_ms": 0.01,
+   "source": "STMicroelectronics STM32F405xx/STM32F407xx datasheet (DS8626)",
+   "url": "https://www.st.com/resource/en/datasheet/stm32f407vg.pdf"
+  },
+  "ESP32_S3": {
+   "name": "ESP32-S3 (AI)",
+   "peak_tflops": 0.0005,
+   "precision": {
+    "int8": 0.0024
+   },
+   "memory_bandwidth_gb_s": 0.08,
+   "memory_capacity_gib": 0.00390625,
+   "sram_kib": 512.0,
+   "flash_kib": 4096.0,
+   "nvlink_gb_s_bidirectional": null,
+   "tdp_w": 0.4,
+   "tdp_min_w": 0.05,
+   "tdp_max_w": 1.2,
+   "dispatch_tax_ms": 1.0,
+   "source": "Espressif ESP32-S3 technical reference manual",
+   "url": "https://www.espressif.com/en/products/socs/esp32-s3"
+  }
+ }
+}

@@ -1,0 +1,54 @@
+{
+ "rows": [
+  {
+   "batch": 128,
+   "ok": true,
+   "out_of_memory": false,
+   "max_memory_allocated_gib": 76.41,
+   "max_memory_reserved_gib": 80.81,
+   "gpu_memory_gib": 139.8,
+   "steps": 60,
+   "s_per_step": 0.988,
+   "samples_per_s": 129.521,
+   "reserved_pct": 57.8
+  },
+  {
+   "batch": 160,
+   "ok": true,
+   "out_of_memory": false,
+   "max_memory_allocated_gib": 90.14,
+   "max_memory_reserved_gib": 95.52,
+   "gpu_memory_gib": 139.8,
+   "steps": 60,
+   "s_per_step": 1.153,
+   "samples_per_s": 138.752,
+   "reserved_pct": 68.3
+  },
+  {
+   "batch": 192,
+   "ok": true,
+   "out_of_memory": false,
+   "max_memory_allocated_gib": 103.95,
+   "max_memory_reserved_gib": 111.01,
+   "gpu_memory_gib": 139.8,
+   "steps": 60,
+   "s_per_step": 1.287,
+   "samples_per_s": 149.135,
+   "reserved_pct": 79.4
+  },
+  {
+   "batch": 224,
+   "ok": true,
+   "out_of_memory": false,
+   "max_memory_allocated_gib": 117.76,
+   "max_memory_reserved_gib": 126.05,
+   "gpu_memory_gib": 139.8,
+   "steps": 60,
+   "s_per_step": 1.447,
+   "samples_per_s": 154.801,
+   "reserved_pct": 90.2
+  }
+ ],
+ "rule": "largest batch with peak reserved memory <= 80 % of the GPU",
+ "choice": 192
+}

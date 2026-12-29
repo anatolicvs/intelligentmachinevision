@@ -1,0 +1,267 @@
+{
+ "meta": {
+  "lesson": "lesson06_joint_drives",
+  "target": "solution",
+  "date": "2026-11-30",
+  "git": "68f6cbf+dirty",
+  "slurm_job": "26042548",
+  "env": "newton",
+  "python": "3.12.16",
+  "device": "cpu",
+  "cpu": "AMD EPYC 7402 24-Core Processor",
+  "quick": false,
+  "versions": {
+   "newton": "1.8.0",
+   "warp-lang": "1.19.0+cu12",
+   "usd-core": "26.8",
+   "mujoco": "3.17.0",
+   "numpy": "2.5.5"
+  }
+ },
+ "sources": {
+  "wheel_inertia_kg_m2": "m r^2 / 2 of the SimpleRobot wheel of lesson 05 (density 1000 kg/m^3, r 0.375 m, width 0.25 m)",
+  "units": "drive_si on USD drives with the values of SIM building/01 and GFR twin/02 and twin/03; Newton's USD importer; tests test_ex1_*",
+  "steps": "a step of 30 degrees on the front left wheel, wn 10 rad/s; Featherstone dt 2.5e-4 s, MuJoCo C and XPBD dt 1e-3 s; step_metrics; tests test_ex2_*",
+  "velocity": "a velocity step of 2 rad/s on the rear left wheel, dt 1e-4 s; the course damping at dt 1/480 s; tests test_ex3_*",
+  "stability": "explicit_pd_radius over wn h; the front left wheel with wn 300 rad/s at dt 1/60 s in three solvers; tests test_ext_*",
+  "run_seconds": "wall time of this run.py"
+ },
+ "wheel_inertia_kg_m2": 7.765778,
+ "units": {
+  "SIM building/01, rear wheel": {
+   "usd": {
+    "damping": 10000.0,
+    "target_vel": 50.0
+   },
+   "drive_si": {
+    "stiffness": 0.0,
+    "damping": 572957.7951308233,
+    "target_pos": 0.0,
+    "target_vel": 0.8726646259971648,
+    "max_force": null
+   },
+   "newton": {
+    "stiffness": 0.0,
+    "damping": 572957.8125,
+    "target_pos": 0.0,
+    "target_vel": 0.8726646304130554,
+    "max_force": null
+   }
+  },
+  "GFR twin/02, elbow (USD table)": {
+   "usd": {
+    "stiffness": 0.698132,
+    "damping": 0.174533,
+    "target_pos": 29.79,
+    "max_force": 300.0
+   },
+   "drive_si": {
+    "stiffness": 40.000015911844606,
+    "damping": 10.000003977961152,
+    "target_pos": 0.5199336001480773,
+    "target_vel": 0.0,
+    "max_force": 300.0
+   },
+   "newton": {
+    "stiffness": 40.00001525878906,
+    "damping": 10.000003814697266,
+    "target_pos": 0.5199335813522339,
+    "target_vel": 0.0,
+    "max_force": 300.0
+   }
+  },
+  "GFR twin/03, hip as printed": {
+   "usd": {
+    "stiffness": 2.61,
+    "damping": 0.087
+   },
+   "drive_si": {
+    "stiffness": 149.5419785185784,
+    "damping": 4.9847326742041895,
+    "target_pos": 0.0,
+    "target_vel": 0.0,
+    "max_force": null
+   },
+   "newton": {
+    "stiffness": 149.54197692871094,
+    "damping": 4.984732627868652,
+    "target_pos": 0.0,
+    "target_vel": 0.0,
+    "max_force": null
+   }
+  },
+  "isaac_lab_h1_hip_to_usd": {
+   "stiffness": 2.6179938779914944,
+   "damping": 0.08726646259971647,
+   "target_pos": 0.0,
+   "target_vel": 0.0
+  },
+  "isaac_lab_elbow_to_usd": {
+   "stiffness": 0.6981317007977318,
+   "damping": 0.17453292519943295,
+   "target_pos": 29.79380534680281,
+   "target_vel": 5729.5779513082325
+  }
+ },
+ "steps": {
+  "zeta_0p1": {
+   "kp": 776.5778,
+   "kd": 15.531556,
+   "featherstone": {
+    "overshoot": 0.7292198242490968,
+    "period": 0.6314057358665675,
+    "zeta": 0.10001194880684272,
+    "wn": 10.00124974711364
+   },
+   "closed": {
+    "overshoot": 0.7292476142876709,
+    "period": 0.6314838833996552
+   },
+   "featherstone_max_gap_deg": 0.03693501401913083
+  },
+  "zeta_0p2": {
+   "kp": 776.5778,
+   "kd": 31.063112,
+   "featherstone": {
+    "overshoot": 0.5265339606289684,
+    "period": 0.6411225401403023,
+    "zeta": 0.20004926064666645,
+    "wn": 10.002479354767711
+   },
+   "closed": {
+    "overshoot": 0.526620599330303,
+    "period": 0.641274915080932
+   },
+   "featherstone_max_gap_deg": 0.03564754567385385,
+   "mujoco": {
+    "overshoot": 0.5269746216669204,
+    "period": 0.6418859759030482,
+    "zeta": 0.1997987799929922,
+    "wn": 9.99006165559228
+   },
+   "xpbd": {
+    "overshoot": 0.24432727808750807,
+    "period": 0.3448858328012925,
+    "zeta": 0.40928478340378727,
+    "wn": 19.96714873787076
+   }
+  },
+  "zeta_0p5": {
+   "kp": 776.5778,
+   "kd": 77.65778,
+   "featherstone": {
+    "overshoot": 0.16278745524752034,
+    "period": 0.7251297241493005,
+    "zeta": 0.5003122000491768,
+    "wn": 10.007462399161023
+   },
+   "closed": {
+    "overshoot": 0.16303353482158048,
+    "period": 0.7255197456936872
+   },
+   "featherstone_max_gap_deg": 0.03058984224930917
+  }
+ },
+ "velocity": {
+  "kd": 310.63112,
+  "w_target": 2.0,
+  "max_force": 77.65778,
+  "inertia": 7.765778,
+  "mujoco": {
+   "max_gap_rad_s": 0.007001024857910654,
+   "rate_at_0_1s": 0.9960057139396667,
+   "closed_at_0_1s": 1.0
+  },
+  "featherstone": {
+   "max_gap_rad_s": 0.0014735769893885475,
+   "rate_at_0_1s": 1.9636611938476562,
+   "closed_at_0_1s": 1.9633687222225316
+  },
+  "knee_s": 0.17500000000000002,
+  "course_damping": {
+   "w_target": 0.8726646259971648,
+   "factor": -152.70798304937574,
+   "featherstone": {
+    "qd": [
+     134.1354217529297,
+     -20349.408203125,
+     3107652.5,
+     -474563264.0,
+     72469291008.0,
+     -11066636500992.0
+    ]
+   },
+   "mujoco_euler": {
+    "qd": [
+     134.1354522705078,
+     -20349.408203125,
+     3107649.75,
+     0.0,
+     134.1354522705078,
+     -20349.408203125
+    ]
+   },
+   "mujoco": {
+    "qd": [
+     0.8670238852500916,
+     0.8726281523704529,
+     0.8726643919944763,
+     0.8726646304130554,
+     0.8726646304130554,
+     0.8726646304130554
+    ]
+   },
+   "xpbd": {
+    "qd": [
+     0.8648514151573181,
+     0.8724258542060852,
+     0.8727330565452576,
+     0.8726670742034912,
+     0.8726648092269897,
+     0.8726648092269897
+    ]
+   }
+  },
+  "robot": {
+   "wheel_rate_rad_s": 0.8726646304130554,
+   "speed_m_s": 0.32718658447265625,
+   "omega_r_m_s": 0.3272492347489368,
+   "distance_3s_m": 0.9713107943534851
+  }
+ },
+ "stability": {
+  "wn_h": 5.0,
+  "explicit_radius": {
+   "zeta_0p005": 23.008711290345122,
+   "zeta_0p2": 25.039936203984453,
+   "zeta_0p7": 30.198684153570664,
+   "zeta_1p0": 33.27050983124842
+  },
+  "featherstone_zeta_0p7": {
+   "q_end_rad": -57284001792.0,
+   "max_abs_rad": 853383512064.0
+  },
+  "mujoco_zeta_0p7": {
+   "q_end_rad": -27907.76171875,
+   "max_abs_rad": 104538.140625
+  },
+  "xpbd_zeta_0p7": {
+   "q_end_rad": 0.1745329052209854,
+   "max_abs_rad": 0.1745329052209854
+  },
+  "featherstone_zeta_2p0": {
+   "q_end_rad": 25080167923712.0,
+   "max_abs_rad": 25080167923712.0
+  },
+  "mujoco_zeta_2p0": {
+   "q_end_rad": 0.1745329201221466,
+   "max_abs_rad": 0.20777727663516998
+  },
+  "xpbd_zeta_2p0": {
+   "q_end_rad": 0.17453289031982422,
+   "max_abs_rad": 0.17453289031982422
+  },
+  "target_rad": 0.17453292519943295
+ },
+ "run_seconds": 21.9
+}

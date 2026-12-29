@@ -1,0 +1,5 @@
+# Packages of integrations/policy_api/cv (ours) on top of the policy API venv (../install_env.sh).
+# That venv already holds numpy, opencv-python-headless, torch, matplotlib, av and pytest, so the
+# lock holds only kornia and its Rust core, solved without dependencies.
+kornia==0.9.2
+kornia-rs==0.2.0

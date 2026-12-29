@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 644" width="1100" height="644" role="img" aria-labelledby="mr-s05-likelihood-title mr-s05-likelihood-desc">
+<title id="mr-s05-likelihood-title">From a place to a likelihood</title>
+<desc id="mr-s05-likelihood-desc">A place m or a pose x gives the expected reading: distance and bearing. With the reading z it gives the likelihood p(z given m), a product of normal densities. The likelihood goes into Bayes rule with a prior, p(m given z), and into two checks: the integral over z is 1, and samples follow the density.</desc>
+<defs><marker id="mr-s05-likelihood-head" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#1b1b1b"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<path d="M190.0 146.0 L346.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#mr-s05-likelihood-head)"/>
+<path d="M470.0 146.0 L626.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#mr-s05-likelihood-head)"/>
+<path d="M470.0 460.0 L540.0 460.0 Q550.0 460.0 550.0 450.0 L550.0 156.0 Q550.0 146.0 560.0 146.0 L626.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#mr-s05-likelihood-head)"/>
+<path d="M750.0 146.0 L906.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#mr-s05-likelihood-head)"/>
+<path d="M750.0 146.0 L820.0 146.0 Q830.0 146.0 830.0 156.0 L830.0 450.0 Q830.0 460.0 840.0 460.0 L906.0 460.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#mr-s05-likelihood-head)"/>
+<rect x="70.0" y="86.0" width="120" height="120" fill="#db6a2a"/>
+<g transform="translate(89.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M50 92 C30 64 20 50 20 36 C20 18 34 8 50 8 C66 8 80 18 80 36 C80 50 70 64 50 92 Z" fill="#fff"/><circle cx="50" cy="36" r="11" fill="#db6a2a" stroke="none"/></g></g>
+<text x="130" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Place or pose</text>
+<text x="130" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">m or x</text>
+<rect x="350.0" y="86.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(369.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="34" width="88" height="32" rx="4"/><path d="M18 34 V54" stroke-width="3.5"/><path d="M30 34 V48" stroke-width="3.5"/><path d="M42 34 V54" stroke-width="3.5"/><path d="M54 34 V48" stroke-width="3.5"/><path d="M66 34 V54" stroke-width="3.5"/><path d="M78 34 V48" stroke-width="3.5"/></g></g>
+<text x="410" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Expected reading</text>
+<text x="410" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">distance, bearing</text>
+<rect x="350.0" y="400.0" width="120" height="120" fill="#db6a2a"/>
+<g transform="translate(369.2 419.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M50 50 L12 20 M50 50 L50 8 M50 50 L88 20" stroke-width="3.5" stroke-dasharray="6 6"/><path d="M22 30 C34 16 66 16 78 30" stroke-width="4"/><rect x="36" y="58" width="28" height="30" rx="4" fill="#fff"/><circle cx="50" cy="50" r="12" fill="#db6a2a"/></g></g>
+<text x="410" y="560.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Reading z</text>
+<rect x="630.0" y="86.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(649.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M80 18 H22 L54 50 L22 82 H80" stroke-width="7"/></g></g>
+<text x="690" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Likelihood</text>
+<text x="690" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">p(z given m)</text>
+<text x="690" y="296.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#1f5fa8" text-anchor="middle">product of normal densities</text>
+<rect x="910.0" y="86.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(929.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M50 12 V86 M30 90 H70 M14 26 H86"/><path d="M14 26 L4 54 H24 Z M86 26 L76 54 H96 Z" stroke-width="4"/><circle cx="50" cy="12" r="5" fill="#fff"/></g></g>
+<text x="970" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Bayes rule</text>
+<text x="970" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">with a prior: p(m given z)</text>
+<rect x="910.0" y="400.0" width="120" height="120" fill="#3f3f3f"/>
+<g transform="translate(929.2 419.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M50 8 L86 20 V48 C86 70 70 86 50 94 C30 86 14 70 14 48 V20 Z" fill="#fff"/><path d="M34 50 L46 62 L68 38" stroke="#3f3f3f" stroke-width="8"/></g></g>
+<text x="970" y="560.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Checks</text>
+<text x="970" y="586.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">integral over z = 1</text>
+<text x="970" y="610.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#1f5fa8" text-anchor="middle">samples follow the density</text>
+</svg>

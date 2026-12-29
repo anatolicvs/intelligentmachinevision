@@ -1,0 +1,249 @@
+{
+ "date": "2026-12-22",
+ "kubernetes": "v1.37.4",
+ "machine": {
+  "cpu_model": "AMD EPYC 75F3 32-Core Processor",
+  "hardware_threads": 128,
+  "physical_cores": 64,
+  "kernel": "5.14.0-741.37.2.el9_9.x86_64",
+  "slurm_job": "26341574"
+ },
+ "nodes": 4,
+ "cpus_per_node": 16,
+ "runs": [
+  {
+   "parallelism": 16,
+   "end": "Complete",
+   "shards_done_s": 86.75457715988159,
+   "wall_s": 111.52385687828064,
+   "succeeded": 50,
+   "pods_created": 46,
+   "nodes_used": [
+    "worker-1",
+    "worker-3",
+    "worker-4"
+   ],
+   "failed_pods": [],
+   "event": {
+    "what": "one node lost with all its containers",
+    "t": 1797912489.0520527,
+    "node": "worker-2",
+    "indexes": [
+     16,
+     19,
+     21,
+     28
+    ],
+    "uids": [
+     "39a35b52-dc4b-4bfe-b49e-c4e45ee4f473",
+     "ac35be93-97c4-44b6-a57c-f8d89bd41bf1",
+     "bdc48c2c-bba0-47d2-903c-8f98e27477da",
+     "b3e97b67-2b7f-490f-9bb6-bd3761a3ce98"
+    ],
+    "open_20_s_after_last_shard": true,
+    "terminating": 4,
+    "complete_after_taint_s": 4.766050577163696
+   },
+   "retried_indexes": [
+    16,
+    19,
+    21,
+    28
+   ],
+   "first_new_pod_after_s": 61.94794726371765,
+   "end_after_event_s": 98.58367896080017,
+   "merge_end": "Complete",
+   "merge_wall_s": 2.985751152038574,
+   "table": [
+    {
+     "finger_friction": null,
+     "episodes": 50,
+     "successes": 46
+    },
+    {
+     "finger_friction": 0.2,
+     "episodes": 50,
+     "successes": 46
+    },
+    {
+     "finger_friction": 0.05,
+     "episodes": 50,
+     "successes": 46
+    },
+    {
+     "finger_friction": 0.02,
+     "episodes": 50,
+     "successes": 0
+    },
+    {
+     "finger_friction": 0.01,
+     "episodes": 50,
+     "successes": 0
+    }
+   ],
+   "work_seconds": 359.11312556266785,
+   "against_reference": {
+    "episodes": 250,
+    "identical_rows": 10,
+    "same_outcome": 250,
+    "lift_difference_max_m": 1.53417248142107e-05
+   }
+  },
+  {
+   "parallelism": 16,
+   "end": "Complete",
+   "shards_done_s": 81.26399540901184,
+   "wall_s": 111.47798895835876,
+   "succeeded": 50,
+   "pods_created": 46,
+   "nodes_used": [
+    "worker-2",
+    "worker-3",
+    "worker-4"
+   ],
+   "failed_pods": [],
+   "event": {
+    "what": "one node lost with all its containers",
+    "t": 1797912623.070423,
+    "node": "worker-1",
+    "indexes": [
+     16,
+     17,
+     18,
+     20
+    ],
+    "uids": [
+     "1f44db2b-0fa0-4ff5-b595-e9aa1eafbb24",
+     "90f421f2-63a8-4d4a-b45d-ab7a89c3fc41",
+     "bcb5e3d8-b643-43ed-b363-05a0a5a41381",
+     "c13f6cd1-9c13-478f-ad8d-ad477cc47fa7"
+    ],
+    "open_20_s_after_last_shard": true,
+    "terminating": 4,
+    "complete_after_taint_s": 10.21036672592163
+   },
+   "retried_indexes": [
+    16,
+    17,
+    18,
+    20
+   ],
+   "first_new_pod_after_s": 56.929577112197876,
+   "end_after_event_s": 98.82999420166016,
+   "merge_end": "Complete",
+   "merge_wall_s": 3.0419797897338867,
+   "table": [
+    {
+     "finger_friction": null,
+     "episodes": 50,
+     "successes": 46
+    },
+    {
+     "finger_friction": 0.2,
+     "episodes": 50,
+     "successes": 46
+    },
+    {
+     "finger_friction": 0.05,
+     "episodes": 50,
+     "successes": 46
+    },
+    {
+     "finger_friction": 0.02,
+     "episodes": 50,
+     "successes": 0
+    },
+    {
+     "finger_friction": 0.01,
+     "episodes": 50,
+     "successes": 0
+    }
+   ],
+   "work_seconds": 354.41226840019226,
+   "against_reference": {
+    "episodes": 250,
+    "identical_rows": 10,
+    "same_outcome": 250,
+    "lift_difference_max_m": 1.53417248142107e-05
+   }
+  },
+  {
+   "parallelism": 16,
+   "end": "Complete",
+   "shards_done_s": 80.73389172554016,
+   "wall_s": 111.56938362121582,
+   "succeeded": 50,
+   "pods_created": 46,
+   "nodes_used": [
+    "worker-2",
+    "worker-3",
+    "worker-4"
+   ],
+   "failed_pods": [],
+   "event": {
+    "what": "one node lost with all its containers",
+    "t": 1797912757.04584,
+    "node": "worker-1",
+    "indexes": [
+     16,
+     17,
+     21,
+     22
+    ],
+    "uids": [
+     "0b684290-5f74-492e-a771-ed00db850a2c",
+     "e4e1ad3e-6f0f-4aab-82b1-ca6d633b367d",
+     "db065103-15e6-4127-a975-a8eb0d119e57",
+     "da7e9cec-a42b-4811-a158-d6c9c2499a47"
+    ],
+    "open_20_s_after_last_shard": true,
+    "terminating": 4,
+    "complete_after_taint_s": 10.831755876541138
+   },
+   "retried_indexes": [
+    16,
+    17,
+    21,
+    22
+   ],
+   "first_new_pod_after_s": 56.95415997505188,
+   "end_after_event_s": 98.76041078567505,
+   "merge_end": "Complete",
+   "merge_wall_s": 3.0355563163757324,
+   "table": [
+    {
+     "finger_friction": null,
+     "episodes": 50,
+     "successes": 46
+    },
+    {
+     "finger_friction": 0.2,
+     "episodes": 50,
+     "successes": 46
+    },
+    {
+     "finger_friction": 0.05,
+     "episodes": 50,
+     "successes": 46
+    },
+    {
+     "finger_friction": 0.02,
+     "episodes": 50,
+     "successes": 0
+    },
+    {
+     "finger_friction": 0.01,
+     "episodes": 50,
+     "successes": 0
+    }
+   ],
+   "work_seconds": 354.74606442451477,
+   "against_reference": {
+    "episodes": 250,
+    "identical_rows": 10,
+    "same_outcome": 250,
+    "lift_difference_max_m": 1.53417248142107e-05
+   }
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+# Lesson metadata, read by physical_ai/course.py (lesson_meta) and physical_ai/check.py.
+id = "lesson05_urdf_to_usd"
+title = "URDF to USD: a joint is one frame written twice"
+env = "newton"                    # pxr, Newton 1.8 (add_urdf, add_usd, eval_fk), SciPy and trimesh in one interpreter
+tier = 1
+markers = ["slow"]                # the Lime robot: 30 links and mesh colliders
+budget_tests_s = 240
+
+[forbid]                          # the tests use Newton's importers as the oracles of Ex 1 and Ex 2
+local_frames = ["newton", "pxr.UsdPhysics"]
+frame_gap = ["newton", "pxr.UsdPhysics"]
+usd_joint = ["newton"]
+mass_spec = ["newton"]

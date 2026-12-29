@@ -1,0 +1,93 @@
+{
+  "run": "batchpilot",
+  "job": "26236378",
+  "slurm_cpus_on_node": "128",
+  "prompts": [],
+  "batch_pilot": [
+    {
+      "batch_size": 1,
+      "clips_timed": 23,
+      "seconds_timed": 398.49064078368247,
+      "seconds_per_clip": 17.32568003407315,
+      "clips_per_hour_gpu": 207.78405193447776,
+      "clips_per_hour_node": 831.136207737911,
+      "peak_allocated_mib": 48806.2109375
+    },
+    {
+      "batch_size": 4,
+      "clips_timed": 20,
+      "seconds_timed": 352.0134470318444,
+      "seconds_per_clip": 17.60067235159222,
+      "clips_per_hour_gpu": 204.5376408404268,
+      "clips_per_hour_node": 818.1505633617072,
+      "peak_allocated_mib": 79629.6904296875
+    },
+    {
+      "batch_size": 8,
+      "clips_timed": 16,
+      "seconds_timed": 284.10614988207817,
+      "seconds_per_clip": 17.756634367629886,
+      "clips_per_hour_gpu": 202.74112342836509,
+      "clips_per_hour_node": 810.9644937134603,
+      "peak_allocated_mib": 120727.6640625
+    },
+    {
+      "batch_size": 12,
+      "out_of_memory": {
+        "batch_size": 12,
+        "batch_index": 0,
+        "peak_allocated_mib": 115564.93359375
+      }
+    }
+  ],
+  "batch_pilot_nvidia_smi": {
+    "0": {
+      "samples": 97,
+      "util_mean_pct": 85.55670103092784,
+      "util_mean_loaded_pct": 95.39080459770115,
+      "util_max_pct": 100.0,
+      "mem_used_max_mib": 51427.0,
+      "mem_used_mean_mib": 46125.75257731959,
+      "mem_total_mib": 143771.0,
+      "mem_used_max_pct": 35.770078805878796
+    },
+    "1": {
+      "samples": 97,
+      "util_mean_pct": 87.68041237113403,
+      "util_mean_loaded_pct": 96.54022988505747,
+      "util_max_pct": 100.0,
+      "mem_used_max_mib": 88007.0,
+      "mem_used_mean_mib": 79363.78350515464,
+      "mem_total_mib": 143771.0,
+      "mem_used_max_pct": 61.213318402181244
+    },
+    "2": {
+      "samples": 97,
+      "util_mean_pct": 88.25773195876289,
+      "util_mean_loaded_pct": 96.57954545454545,
+      "util_max_pct": 100.0,
+      "mem_used_max_mib": 136787.0,
+      "mem_used_mean_mib": 124729.21649484536,
+      "mem_total_mib": 143771.0,
+      "mem_used_max_pct": 95.1422748676715
+    },
+    "3": {
+      "samples": 97,
+      "util_mean_pct": 1.0309278350515463,
+      "util_mean_loaded_pct": 100.0,
+      "util_max_pct": 100.0,
+      "mem_used_max_mib": 47167.0,
+      "mem_used_mean_mib": 486.5773195876289,
+      "mem_total_mib": 143771.0,
+      "mem_used_max_pct": 32.807033407293545
+    }
+  },
+  "batch_pilot_host": {
+    "samples": 97,
+    "load1_mean": 12.672268041237114,
+    "load1_max": 60.75,
+    "nproc": 128,
+    "ram_used_max_gib": 213.6,
+    "ram_total_gib": 1510.4
+  }
+}

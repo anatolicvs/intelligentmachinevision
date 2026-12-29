@@ -1,0 +1,8 @@
+{
+ "avg_sum_reward": 117.05539474704649,
+ "avg_max_reward": 0.7946684576343873,
+ "pc_success": 30.0,
+ "eval_s": 103.36418008804321,
+ "eval_ep_s": 10.336418056488037,
+ "gpu": "Tesla V100-PCIE-32GB"
+}

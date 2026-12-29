@@ -1,0 +1,129 @@
+{
+ "what": "mujoco.Renderer, X2 course, front camera, one world, render only",
+ "mujoco": "3.9.0",
+ "egl_device": 2,
+ "gpu": "NVIDIA H200 NVL",
+ "job": "26188066",
+ "rows": [
+  {
+   "variant": "course",
+   "res": 128,
+   "fps": 200.83479331247366,
+   "ms_per_frame": 4.979216915089637,
+   "shadowsize": 4096,
+   "offsamples": 4,
+   "castshadow": [
+    1,
+    1
+   ]
+  },
+  {
+   "variant": "course",
+   "res": 256,
+   "fps": 197.42389240309132,
+   "ms_per_frame": 5.065243055578321,
+   "shadowsize": 4096,
+   "offsamples": 4,
+   "castshadow": [
+    1,
+    1
+   ]
+  },
+  {
+   "variant": "shadowsize_1024",
+   "res": 128,
+   "fps": 1282.8082219690762,
+   "ms_per_frame": 0.7795397494919598,
+   "shadowsize": 1024,
+   "offsamples": 4,
+   "castshadow": [
+    1,
+    1
+   ]
+  },
+  {
+   "variant": "shadowsize_1024",
+   "res": 256,
+   "fps": 1168.0054688417674,
+   "ms_per_frame": 0.8561603748239577,
+   "shadowsize": 1024,
+   "offsamples": 4,
+   "castshadow": [
+    1,
+    1
+   ]
+  },
+  {
+   "variant": "no_shadows",
+   "res": 128,
+   "fps": 4045.7012067434243,
+   "ms_per_frame": 0.24717594031244516,
+   "shadowsize": 4096,
+   "offsamples": 4,
+   "castshadow": [
+    0,
+    0
+   ]
+  },
+  {
+   "variant": "no_shadows",
+   "res": 256,
+   "fps": 3142.9294346525003,
+   "ms_per_frame": 0.31817449955269694,
+   "shadowsize": 4096,
+   "offsamples": 4,
+   "castshadow": [
+    0,
+    0
+   ]
+  },
+  {
+   "variant": "no_msaa",
+   "res": 128,
+   "fps": 202.74603932336723,
+   "ms_per_frame": 4.9322788417339325,
+   "shadowsize": 4096,
+   "offsamples": 0,
+   "castshadow": [
+    1,
+    1
+   ]
+  },
+  {
+   "variant": "no_msaa",
+   "res": 256,
+   "fps": 201.46431476838842,
+   "ms_per_frame": 4.963658209890127,
+   "shadowsize": 4096,
+   "offsamples": 0,
+   "castshadow": [
+    1,
+    1
+   ]
+  },
+  {
+   "variant": "no_shadows_no_msaa",
+   "res": 128,
+   "fps": 4982.663096044155,
+   "ms_per_frame": 0.20069588907063007,
+   "shadowsize": 4096,
+   "offsamples": 0,
+   "castshadow": [
+    0,
+    0
+   ]
+  },
+  {
+   "variant": "no_shadows_no_msaa",
+   "res": 256,
+   "fps": 4434.257294705617,
+   "ms_per_frame": 0.22551690926775336,
+   "shadowsize": 4096,
+   "offsamples": 0,
+   "castshadow": [
+    0,
+    0
+   ]
+  }
+ ]
+}

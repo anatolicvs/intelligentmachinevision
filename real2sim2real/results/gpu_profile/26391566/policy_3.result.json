@@ -1,0 +1,14 @@
+{
+ "gpu": "NVIDIA H200 NVL",
+ "cpu": "AMD EPYC 9555 64-Core Processor",
+ "jax": "0.5.3",
+ "answers": 30,
+ "actions_per_answer": [
+  10,
+  11
+ ],
+ "p50_ms": 69.0,
+ "p95_ms": 72.8,
+ "answers_per_second": 14.4,
+ "start_to_first_answer_s": 14.6
+}

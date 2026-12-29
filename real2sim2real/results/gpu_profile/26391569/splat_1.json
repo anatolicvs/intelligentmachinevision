@@ -1,0 +1,37 @@
+{
+ "seconds": 86.4236,
+ "ranges": null,
+ "busy": 0.551,
+ "waiting": 0.449,
+ "copies": {
+  "seconds": 0.0564,
+  "megabytes": 236.0
+ },
+ "kernels": [
+  {
+   "name": "rasterize_to_pixels_3dgs_bwd_kernel",
+   "seconds": 13.2381,
+   "share_of_busy": 0.278
+  },
+  {
+   "name": "multi_tensor_apply_kernel",
+   "seconds": 12.7523,
+   "share_of_busy": 0.268
+  },
+  {
+   "name": "rasterize_to_pixels_3dgs_fwd_kernel",
+   "seconds": 4.2749,
+   "share_of_busy": 0.09
+  },
+  {
+   "name": "vectorized_elementwise_kernel",
+   "seconds": 3.8406,
+   "share_of_busy": 0.081
+  },
+  {
+   "name": "CatArrayBatchedCopy_aligned16_contig",
+   "seconds": 2.7177,
+   "share_of_busy": 0.057
+  }
+ ]
+}

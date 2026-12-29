@@ -1,0 +1,312 @@
+{
+ "meta": {
+  "lesson": "lesson03_frames",
+  "target": "solution",
+  "date": "2026-11-30",
+  "git": "68f6cbf+dirty",
+  "slurm_job": "26042147",
+  "env": "newton",
+  "python": "3.12.16",
+  "device": "cpu",
+  "cpu": "AMD EPYC 9534 64-Core Processor",
+  "quick": false,
+  "versions": {
+   "numpy": "2.5.5",
+   "scipy": "1.18.1",
+   "usd-core": "26.8",
+   "mujoco": "3.17.0",
+   "newton": "1.8.0",
+   "matplotlib": "3.11.2"
+  }
+ },
+ "sources": {
+  "quaternions.yaw_tuple": "LAB train-a-robot-arm/02-so101-robot, SO-101 Robot Configuration; test test_ex1_the_yaw_tuple_read_two_ways",
+  "quaternions.place": "ROS lab/04-pick-and-place-simulation, Launch the Core Stack; closed forms; test test_ex1_the_place_quaternion_and_two_misreads",
+  "quaternions.page_orders": "the comments and field names of LAB arm/02, GFR multi/07 and ROS lab/04",
+  "quaternions.library_agreement": "MuJoCo mju_mulQuat, OpenUSD Gf.Quatd, SciPy Rotation; test test_ex1_three_libraries_agree_after_the_right_permutation",
+  "euler.cameras": "SIM building/03 and ingesting/03, camera rotations; closed forms; test test_ex2_the_course_camera_rotations",
+  "euler.usd_rotate_ops": "UsdGeom rotate ops of 6 orders; test test_ex2_euler_equals_the_rotate_ops_of_openusd",
+  "euler.case_convention": "SciPy from_euler and MuJoCo mju_euler2Quat; test test_ex2_same_letters_opposite_case",
+  "euler.kit_camera": "newton/tests/assets/cube_cylinder.usda (Newton 1.8.0, Apache-2.0); test test_ex2_kit_writes_cameras_with_rotate_yxz",
+  "frames.tool_point": "closed form 2 sin(theta/2) |p_perp|; test test_ex3_a_tool_frame_turn_keeps_the_tool_point",
+  "frames.named_poses": "BOOT lab-1/establish-the-cube-link, named poses; test test_ex3_named_poses_repeat_and_jogs_add_up",
+  "frames.camera_delta": "S2R 09, randomize_camera_pose (rotation ranges 0.05 rad); test test_ex3_a_delta_turn_on_either_side",
+  "frames.gif": "helpers.gif_local_world on compose_local and compose_world",
+  "isaaclab_oracle": "isaaclab.utils.math in the Isaac Lab venv ($IMV_DATA, course.ORACLES); tests test_oracle_isaaclab_*"
+ },
+ "quaternions": {
+  "yaw_tuple": {
+   "numbers": [
+    0.0,
+    0.0,
+    0.7071068,
+    0.7071068
+   ],
+   "as_xyzw": {
+    "angle_deg": 90.0,
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "as_wxyz": {
+    "angle_deg": 180.0,
+    "axis": [
+     0.0,
+     0.707107,
+     0.707107
+    ]
+   }
+  },
+  "place": {
+   "fields": {
+    "w": 0.034,
+    "x": 0.996,
+    "y": 0.066,
+    "z": 0.042
+   },
+   "norm": 0.999646,
+   "named": {
+    "angle_deg": 176.1018,
+    "axis": [
+     0.99693,
+     0.066062,
+     0.042039
+    ],
+    "tool_z": [
+     0.088214,
+     -0.062228,
+     -0.994156
+    ],
+    "error_deg": 0.0
+   },
+   "positional_xyzw": {
+    "angle_deg": 175.184,
+    "axis": [
+     0.034042,
+     0.997233,
+     0.066082
+    ],
+    "tool_z": [
+     0.088214,
+     0.128707,
+     -0.987751
+    ],
+    "error_deg": 168.0755
+   },
+   "w_x_swapped": {
+    "angle_deg": 9.79,
+    "axis": [
+     0.398596,
+     0.773745,
+     0.492383
+    ],
+    "tool_z": [
+     0.134423,
+     -0.062228,
+     0.988968
+    ],
+    "error_deg": 171.5239
+   }
+  },
+  "page_orders": {
+   "LAB arm/02": "x, y, z, w (a comment names XYZW)",
+   "GFR multi/07": "w, x, y, z (a comment names the order)",
+   "ROS lab/04": "fields by name, printed w, x, y, z"
+  },
+  "library_agreement": {
+   "cases": 1000,
+   "max_abs_diff": {
+    "mujoco": 2.220446049250313e-16,
+    "openusd_gf": 0.0,
+    "scipy": 1.7763568394002505e-15
+   }
+  }
+ },
+ "euler": {
+  "cameras": {
+   "building/03: Y -90": {
+    "XYZ": {
+     "look": [
+      1.0,
+      0.0,
+      -0.0
+     ],
+     "up": [
+      0.0,
+      1.0,
+      0.0
+     ]
+    },
+    "YXZ": {
+     "look": [
+      1.0,
+      0.0,
+      -0.0
+     ],
+     "up": [
+      0.0,
+      1.0,
+      0.0
+     ]
+    },
+    "ZYX": {
+     "look": [
+      1.0,
+      0.0,
+      -0.0
+     ],
+     "up": [
+      0.0,
+      1.0,
+      0.0
+     ]
+    }
+   },
+   "ingesting/03: (90, -90, 0)": {
+    "XYZ": {
+     "look": [
+      0.0,
+      1.0,
+      -0.0
+     ],
+     "up": [
+      -1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "YXZ": {
+     "look": [
+      1.0,
+      0.0,
+      -0.0
+     ],
+     "up": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "ZYX": {
+     "look": [
+      1.0,
+      0.0,
+      -0.0
+     ],
+     "up": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   }
+  },
+  "usd_rotate_ops": {
+   "orders": 6,
+   "cases": 100,
+   "max_abs_diff": 1.1102230246251565e-15
+  },
+  "case_convention": {
+   "scipy_lower_xyz_max_diff": 4.440892098500626e-16,
+   "mujoco_upper_XYZ_max_diff": 4.440892098500626e-16,
+   "scipy_upper_XYZ_min_diff": 0.19524056370876508
+  },
+  "kit_camera": {
+   "file": "newton/tests/assets/cube_cylinder.usda",
+   "op": "xformOp:rotateYXZ",
+   "op_order": [
+    "xformOp:translate",
+    "xformOp:rotateYXZ",
+    "xformOp:scale"
+   ],
+   "value_deg": [
+    58.71991,
+    0.0,
+    50.92429
+   ],
+   "look": [
+    -0.663468,
+    0.538719,
+    -0.519222
+   ],
+   "up": [
+    -0.403079,
+    0.32729,
+    0.854639
+   ],
+   "right": [
+    0.630347,
+    0.776314,
+    -0.0
+   ],
+   "max_abs_diff_to_openusd": 1.1102230246251565e-16
+  }
+ },
+ "frames": {
+  "tool_point": {
+   "theta_deg": 30.0,
+   "tcp_m": [
+    0.6,
+    0.3,
+    0.5
+   ],
+   "local_shift_m": 0.0,
+   "world_shift_m": 0.301832,
+   "chord_closed_form_m": 0.301832
+  },
+  "named_poses": {
+   "home_yaw_deg": 35.0,
+   "home_position": [
+    40.0,
+    10.0,
+    75.0
+   ],
+   "left_position": [
+    25.0,
+    10.0,
+    75.0
+   ],
+   "left_again_identical": true,
+   "jog_twice_position": [
+    10.0,
+    10.0,
+    75.0
+   ],
+   "own_frame_position": [
+    27.712719,
+    1.396353,
+    75.0
+   ]
+  },
+  "camera_delta": {
+   "base_euler_xyz_deg": [
+    60,
+    0,
+    90
+   ],
+   "range_rad": 0.05,
+   "samples": 1000,
+   "max_delta_deg": 4.9612,
+   "max_gap_local_world_deg": 7.2049,
+   "mean_gap_local_world_deg": 3.3466
+  },
+  "gif": {
+   "frames": 30,
+   "step_deg": 12.0,
+   "tcp_step_local_m": 0.0,
+   "tcp_step_world_m": 0.1362884418293247
+  }
+ },
+ "isaaclab_oracle": {
+  "isaaclab": "28.0.0",
+  "cases": 100,
+  "max_abs_diff": {
+   "quat_mul": 3.3306690738754696e-16,
+   "quat_apply": 2.6645352591003757e-15,
+   "quat_from_euler_xyz": 6.661338147750939e-16,
+   "combine_frame_transforms": 8.881784197001252e-16
+  }
+ }
+}

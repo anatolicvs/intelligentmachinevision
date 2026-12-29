@@ -1,0 +1,210 @@
+{
+ "run": "act_pusht_26227497",
+ "job": "26227497",
+ "versions": {
+  "torch": "2.15.0+cu132",
+  "gpu": "NVIDIA H200 NVL",
+  "lerobot": "0.7.0",
+  "physicalai": "0.4.1.dev57+g9a1420d",
+  "physicalai_train": "0.3.0"
+ },
+ "recipe": "configs/physicalai/act/pusht/default.yaml (ACT, batch 32, lr 1e-5, 70,000 steps)",
+ "benchmark": "configs/benchmark/pusht.yaml (50 episodes per seed, 300 steps, seeds 100000 to 100049)",
+ "seeds": 16,
+ "per_seed": {
+  "0": {
+   "episodes": 50,
+   "successes": 2,
+   "episode_seeds": [
+    100000,
+    100049
+   ],
+   "mean_max_reward": 0.43184522960335014,
+   "max_steps": 300
+  },
+  "1": {
+   "episodes": 50,
+   "successes": 0,
+   "episode_seeds": [
+    100000,
+    100049
+   ],
+   "mean_max_reward": 0.46122688695788383,
+   "max_steps": 300
+  },
+  "2": {
+   "episodes": 50,
+   "successes": 0,
+   "episode_seeds": [
+    100000,
+    100049
+   ],
+   "mean_max_reward": 0.45758813492953776,
+   "max_steps": 300
+  },
+  "3": {
+   "episodes": 50,
+   "successes": 1,
+   "episode_seeds": [
+    100000,
+    100049
+   ],
+   "mean_max_reward": 0.47286248236894607,
+   "max_steps": 300
+  },
+  "4": {
+   "episodes": 50,
+   "successes": 1,
+   "episode_seeds": [
+    100000,
+    100049
+   ],
+   "mean_max_reward": 0.4802970193512738,
+   "max_steps": 300
+  },
+  "5": {
+   "episodes": 50,
+   "successes": 1,
+   "episode_seeds": [
+    100000,
+    100049
+   ],
+   "mean_max_reward": 0.49514129489660264,
+   "max_steps": 300
+  },
+  "6": {
+   "episodes": 50,
+   "successes": 0,
+   "episode_seeds": [
+    100000,
+    100049
+   ],
+   "mean_max_reward": 0.3883205634671322,
+   "max_steps": 300
+  },
+  "7": {
+   "episodes": 50,
+   "successes": 0,
+   "episode_seeds": [
+    100000,
+    100049
+   ],
+   "mean_max_reward": 0.47017898861318824,
+   "max_steps": 300
+  },
+  "8": {
+   "episodes": 50,
+   "successes": 1,
+   "episode_seeds": [
+    100000,
+    100049
+   ],
+   "mean_max_reward": 0.5143147748336196,
+   "max_steps": 300
+  },
+  "9": {
+   "episodes": 50,
+   "successes": 1,
+   "episode_seeds": [
+    100000,
+    100049
+   ],
+   "mean_max_reward": 0.47265515111386774,
+   "max_steps": 300
+  },
+  "10": {
+   "episodes": 50,
+   "successes": 0,
+   "episode_seeds": [
+    100000,
+    100049
+   ],
+   "mean_max_reward": 0.4640041607618332,
+   "max_steps": 300
+  },
+  "11": {
+   "episodes": 50,
+   "successes": 0,
+   "episode_seeds": [
+    100000,
+    100049
+   ],
+   "mean_max_reward": 0.4501113175228238,
+   "max_steps": 300
+  },
+  "12": {
+   "episodes": 50,
+   "successes": 0,
+   "episode_seeds": [
+    100000,
+    100049
+   ],
+   "mean_max_reward": 0.40188787013292315,
+   "max_steps": 300
+  },
+  "13": {
+   "episodes": 50,
+   "successes": 1,
+   "episode_seeds": [
+    100000,
+    100049
+   ],
+   "mean_max_reward": 0.47398327614850133,
+   "max_steps": 300
+  },
+  "14": {
+   "episodes": 50,
+   "successes": 1,
+   "episode_seeds": [
+    100000,
+    100049
+   ],
+   "mean_max_reward": 0.4645960518438369,
+   "max_steps": 300
+  },
+  "15": {
+   "episodes": 50,
+   "successes": 1,
+   "episode_seeds": [
+    100000,
+    100049
+   ],
+   "mean_max_reward": 0.45270975658204404,
+   "max_steps": 300
+  }
+ },
+ "pooled": {
+  "successes": 10,
+  "episodes": 800,
+  "pc_success": 1.25,
+  "wilson95": [
+   0.6803696588795504,
+   2.2855707711738638
+  ],
+  "note": "all seeds use the same 50 start states, so the pooled interval treats episodes as independent"
+ },
+ "across_seeds_pc_success": {
+  "mean": 1.25,
+  "sd": 1.2382783747337807,
+  "low": 0.6432547456717492,
+  "high": 1.8567452543282508,
+  "n": 16
+ },
+ "mean_max_reward": 0.4594826849454603,
+ "gpu": {
+  "gpus": 4,
+  "memory_total_mib": 143771.0,
+  "peak_memory_mib": {
+   "0": 24709.0,
+   "1": 24693.0,
+   "2": 24693.0,
+   "3": 24677.0
+  },
+  "mean_utilization_percent": {
+   "0": 34.6,
+   "1": 35.0,
+   "2": 31.8,
+   "3": 32.9
+  }
+ }
+}

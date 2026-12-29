@@ -1,0 +1,226 @@
+{
+ "check@26235944": {
+  "minutes": 0.2,
+  "gpu_samples": 4,
+  "gpus": {
+   "0": {
+    "util_mean_pct": 0.0,
+    "mem_peak_gib": 0.0,
+    "mem_peak_pct": 0.0
+   },
+   "1": {
+    "util_mean_pct": 0.0,
+    "mem_peak_gib": 0.0,
+    "mem_peak_pct": 0.0
+   },
+   "2": {
+    "util_mean_pct": 0.0,
+    "mem_peak_gib": 0.0,
+    "mem_peak_pct": 0.0
+   },
+   "3": {
+    "util_mean_pct": 0.0,
+    "mem_peak_gib": 0.0,
+    "mem_peak_pct": 0.0
+   }
+  },
+  "cpu_busy_mean_pct": null,
+  "load1_mean": null
+ },
+ "tests@26235944": {
+  "minutes": 0.6,
+  "gpu_samples": 12,
+  "gpus": {
+   "0": {
+    "util_mean_pct": 0.0,
+    "mem_peak_gib": 0.0,
+    "mem_peak_pct": 0.0
+   },
+   "1": {
+    "util_mean_pct": 0.3,
+    "mem_peak_gib": 2.6,
+    "mem_peak_pct": 1.8
+   },
+   "2": {
+    "util_mean_pct": 0.3,
+    "mem_peak_gib": 2.6,
+    "mem_peak_pct": 1.8
+   },
+   "3": {
+    "util_mean_pct": 0.0,
+    "mem_peak_gib": 0.0,
+    "mem_peak_pct": 0.0
+   }
+  },
+  "cpu_busy_mean_pct": 1.0,
+  "load1_mean": 7.0
+ },
+ "latency@26235944": {
+  "minutes": 2.6,
+  "gpu_samples": 40,
+  "gpus": {
+   "0": {
+    "util_mean_pct": 73.2,
+    "mem_peak_gib": 31.2,
+    "mem_peak_pct": 22.2
+   },
+   "1": {
+    "util_mean_pct": 0.0,
+    "mem_peak_gib": 0.0,
+    "mem_peak_pct": 0.0
+   },
+   "2": {
+    "util_mean_pct": 0.0,
+    "mem_peak_gib": 0.0,
+    "mem_peak_pct": 0.0
+   },
+   "3": {
+    "util_mean_pct": 0.0,
+    "mem_peak_gib": 0.0,
+    "mem_peak_pct": 0.0
+   }
+  },
+  "cpu_busy_mean_pct": 5.0,
+  "load1_mean": 12.0
+ },
+ "base@26235944": {
+  "minutes": 1.8,
+  "gpu_samples": 28,
+  "gpus": {
+   "0": {
+    "util_mean_pct": 56.7,
+    "mem_peak_gib": 56.6,
+    "mem_peak_pct": 40.3
+   },
+   "1": {
+    "util_mean_pct": 56.0,
+    "mem_peak_gib": 56.9,
+    "mem_peak_pct": 40.5
+   },
+   "2": {
+    "util_mean_pct": 54.0,
+    "mem_peak_gib": 40.9,
+    "mem_peak_pct": 29.2
+   },
+   "3": {
+    "util_mean_pct": 56.6,
+    "mem_peak_gib": 46.4,
+    "mem_peak_pct": 33.0
+   }
+  },
+  "cpu_busy_mean_pct": 9.4,
+  "load1_mean": 28.9
+ },
+ "probe@26235944": {
+  "minutes": 1.7,
+  "gpu_samples": 28,
+  "gpus": {
+   "0": {
+    "util_mean_pct": 29.4,
+    "mem_peak_gib": 81.6,
+    "mem_peak_pct": 58.1
+   },
+   "1": {
+    "util_mean_pct": 42.9,
+    "mem_peak_gib": 96.3,
+    "mem_peak_pct": 68.6
+   },
+   "2": {
+    "util_mean_pct": 38.4,
+    "mem_peak_gib": 111.8,
+    "mem_peak_pct": 79.6
+   },
+   "3": {
+    "util_mean_pct": 56.0,
+    "mem_peak_gib": 126.8,
+    "mem_peak_pct": 90.3
+   }
+  },
+  "cpu_busy_mean_pct": 29.2,
+  "load1_mean": 125.9
+ },
+ "finetune@26235944": {
+  "minutes": 46.4,
+  "gpu_samples": 740,
+  "gpus": {
+   "0": {
+    "util_mean_pct": 87.0,
+    "mem_peak_gib": 111.8,
+    "mem_peak_pct": 79.6
+   },
+   "1": {
+    "util_mean_pct": 88.7,
+    "mem_peak_gib": 111.8,
+    "mem_peak_pct": 79.6
+   },
+   "2": {
+    "util_mean_pct": 87.2,
+    "mem_peak_gib": 111.8,
+    "mem_peak_pct": 79.6
+   },
+   "3": {
+    "util_mean_pct": 85.9,
+    "mem_peak_gib": 111.8,
+    "mem_peak_pct": 79.6
+   }
+  },
+  "cpu_busy_mean_pct": 28.6,
+  "load1_mean": 125.8
+ },
+ "evalft@26235944": {
+  "minutes": 5.0,
+  "gpu_samples": 80,
+  "gpus": {
+   "0": {
+    "util_mean_pct": 44.9,
+    "mem_peak_gib": 61.7,
+    "mem_peak_pct": 43.9
+   },
+   "1": {
+    "util_mean_pct": 40.3,
+    "mem_peak_gib": 61.7,
+    "mem_peak_pct": 43.9
+   },
+   "2": {
+    "util_mean_pct": 44.2,
+    "mem_peak_gib": 61.7,
+    "mem_peak_pct": 43.9
+   },
+   "3": {
+    "util_mean_pct": 43.6,
+    "mem_peak_gib": 61.7,
+    "mem_peak_pct": 43.9
+   }
+  },
+  "cpu_busy_mean_pct": 9.4,
+  "load1_mean": 58.8
+ },
+ "report@26235944": {
+  "minutes": 0.1,
+  "gpu_samples": 4,
+  "gpus": {
+   "0": {
+    "util_mean_pct": 0.0,
+    "mem_peak_gib": 0.0,
+    "mem_peak_pct": 0.0
+   },
+   "1": {
+    "util_mean_pct": 0.0,
+    "mem_peak_gib": 0.0,
+    "mem_peak_pct": 0.0
+   },
+   "2": {
+    "util_mean_pct": 0.0,
+    "mem_peak_gib": 0.0,
+    "mem_peak_pct": 0.0
+   },
+   "3": {
+    "util_mean_pct": 0.0,
+    "mem_peak_gib": 0.0,
+    "mem_peak_pct": 0.0
+   }
+  },
+  "cpu_busy_mean_pct": null,
+  "load1_mean": null
+ }
+}

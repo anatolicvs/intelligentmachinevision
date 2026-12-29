@@ -1,0 +1,27 @@
+[
+ {
+  "kernel": "rasterize_to_pixels_3dgs_fwd_kernel",
+  "compute_percent_of_peak": 47.555026,
+  "memory_percent_of_peak": 0.49334
+ },
+ {
+  "kernel": "rasterize_to_pixels_3dgs_bwd_kernel",
+  "compute_percent_of_peak": 57.084137,
+  "memory_percent_of_peak": 0.346354
+ },
+ {
+  "kernel": "rasterize_to_pixels_3dgs_fwd_kernel",
+  "compute_percent_of_peak": 45.897659,
+  "memory_percent_of_peak": 0.487334
+ },
+ {
+  "kernel": "rasterize_to_pixels_3dgs_bwd_kernel",
+  "compute_percent_of_peak": 58.58299,
+  "memory_percent_of_peak": 0.359671
+ },
+ {
+  "kernel": "rasterize_to_pixels_3dgs_fwd_kernel",
+  "compute_percent_of_peak": 41.904756,
+  "memory_percent_of_peak": 0.421238
+ }
+]

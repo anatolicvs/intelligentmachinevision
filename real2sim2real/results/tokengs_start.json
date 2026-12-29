@@ -1,0 +1,310 @@
+{
+ "what": "phone table, 14 hidden photos at 480 x 640: recon.tokengs alone, then recon.gsplat from two kinds of start",
+ "network_alone": [
+  {
+   "tuning_steps": 0,
+   "psnr": 16.95,
+   "seconds": 26.1,
+   "gaussians": 1093977,
+   "peak_gb": 8.6
+  },
+  {
+   "tuning_steps": 5,
+   "psnr": 19.27,
+   "seconds": 34.5,
+   "gaussians": 1067870,
+   "peak_gb": 26.2
+  },
+  {
+   "tuning_steps": 15,
+   "psnr": 23.09,
+   "seconds": 48.4,
+   "gaussians": 709497,
+   "peak_gb": 26.2
+  },
+  {
+   "tuning_steps": 50,
+   "psnr": 22.7,
+   "seconds": 82.0,
+   "gaussians": 546670,
+   "peak_gb": 26.2
+  }
+ ],
+ "rows": [
+  {
+   "start": "depth",
+   "steps": 250,
+   "psnr": 17.7,
+   "ssim": 0.662,
+   "seconds_with_network": 5.3,
+   "depth_error_mean": 0.127,
+   "depth_error_median": 0.115,
+   "gaussians": 300000,
+   "gpu": "NVIDIA RTX A6000"
+  },
+  {
+   "start": "depth",
+   "steps": 500,
+   "psnr": 18.76,
+   "ssim": 0.703,
+   "seconds_with_network": 7.8,
+   "depth_error_mean": 0.11,
+   "depth_error_median": 0.097,
+   "gaussians": 300000,
+   "gpu": "NVIDIA RTX A6000"
+  },
+  {
+   "start": "depth",
+   "steps": 1000,
+   "psnr": 20.04,
+   "ssim": 0.747,
+   "seconds_with_network": 15.2,
+   "depth_error_mean": 0.097,
+   "depth_error_median": 0.083,
+   "gaussians": 300000,
+   "gpu": "NVIDIA RTX A6000"
+  },
+  {
+   "start": "depth",
+   "steps": 3000,
+   "psnr": 22.74,
+   "ssim": 0.845,
+   "seconds_with_network": 44.6,
+   "depth_error_mean": 0.085,
+   "depth_error_median": 0.072,
+   "gaussians": 339692,
+   "gpu": "NVIDIA RTX A6000"
+  },
+  {
+   "start": "depth",
+   "steps": 7000,
+   "psnr": 23.15,
+   "ssim": 0.86,
+   "seconds_with_network": 118.2,
+   "depth_error_mean": 0.083,
+   "depth_error_median": 0.069,
+   "gaussians": 592455,
+   "gpu": "NVIDIA RTX A6000"
+  },
+  {
+   "start": "tokengs0",
+   "steps": 250,
+   "psnr": 26.49,
+   "ssim": 0.909,
+   "seconds_with_network": 33.1,
+   "depth_error_mean": 0.277,
+   "depth_error_median": 0.119,
+   "gaussians": 763416,
+   "gpu": "NVIDIA RTX A6000"
+  },
+  {
+   "start": "tokengs0",
+   "steps": 500,
+   "psnr": 27.73,
+   "ssim": 0.919,
+   "seconds_with_network": 38.5,
+   "depth_error_mean": 0.24,
+   "depth_error_median": 0.11,
+   "gaussians": 763416,
+   "gpu": "NVIDIA RTX A6000"
+  },
+  {
+   "start": "tokengs0",
+   "steps": 1000,
+   "psnr": 28.64,
+   "ssim": 0.925,
+   "seconds_with_network": 50.6,
+   "depth_error_mean": 0.205,
+   "depth_error_median": 0.1,
+   "gaussians": 763416,
+   "gpu": "NVIDIA RTX A6000"
+  },
+  {
+   "start": "tokengs0",
+   "steps": 3000,
+   "psnr": 29.88,
+   "ssim": 0.93,
+   "seconds_with_network": 101.2,
+   "depth_error_mean": 0.13,
+   "depth_error_median": 0.07,
+   "gaussians": 853208,
+   "gpu": "NVIDIA RTX A6000"
+  },
+  {
+   "start": "tokengs0",
+   "steps": 7000,
+   "psnr": 29.59,
+   "ssim": 0.927,
+   "seconds_with_network": 207.3,
+   "depth_error_mean": 0.105,
+   "depth_error_median": 0.058,
+   "gaussians": 912168,
+   "gpu": "NVIDIA RTX A6000"
+  },
+  {
+   "start": "tokengs5",
+   "steps": 250,
+   "psnr": 26.98,
+   "ssim": 0.913,
+   "seconds_with_network": 40.0,
+   "depth_error_mean": 0.298,
+   "depth_error_median": 0.114,
+   "gaussians": 532412,
+   "gpu": "NVIDIA RTX A6000"
+  },
+  {
+   "start": "tokengs5",
+   "steps": 500,
+   "psnr": 27.85,
+   "ssim": 0.92,
+   "seconds_with_network": 43.9,
+   "depth_error_mean": 0.247,
+   "depth_error_median": 0.106,
+   "gaussians": 532412,
+   "gpu": "NVIDIA RTX A6000"
+  },
+  {
+   "start": "tokengs5",
+   "steps": 1000,
+   "psnr": 28.63,
+   "ssim": 0.925,
+   "seconds_with_network": 53.3,
+   "depth_error_mean": 0.205,
+   "depth_error_median": 0.098,
+   "gaussians": 532412,
+   "gpu": "NVIDIA RTX A6000"
+  },
+  {
+   "start": "tokengs5",
+   "steps": 3000,
+   "psnr": 29.77,
+   "ssim": 0.931,
+   "seconds_with_network": 94.0,
+   "depth_error_mean": 0.125,
+   "depth_error_median": 0.055,
+   "gaussians": 643899,
+   "gpu": "NVIDIA RTX A6000"
+  },
+  {
+   "start": "tokengs5",
+   "steps": 7000,
+   "psnr": 29.66,
+   "ssim": 0.927,
+   "seconds_with_network": 180.5,
+   "depth_error_mean": 0.098,
+   "depth_error_median": 0.047,
+   "gaussians": 735024,
+   "gpu": "NVIDIA RTX A6000"
+  },
+  {
+   "start": "tokengs15",
+   "steps": 250,
+   "psnr": 27.1,
+   "ssim": 0.912,
+   "seconds_with_network": 52.8,
+   "depth_error_mean": 0.385,
+   "depth_error_median": 0.127,
+   "gaussians": 302352,
+   "gpu": "NVIDIA RTX A6000"
+  },
+  {
+   "start": "tokengs15",
+   "steps": 500,
+   "psnr": 27.77,
+   "ssim": 0.918,
+   "seconds_with_network": 54.4,
+   "depth_error_mean": 0.31,
+   "depth_error_median": 0.115,
+   "gaussians": 302352,
+   "gpu": "NVIDIA RTX A6000"
+  },
+  {
+   "start": "tokengs15",
+   "steps": 1000,
+   "psnr": 28.6,
+   "ssim": 0.924,
+   "seconds_with_network": 60.4,
+   "depth_error_mean": 0.252,
+   "depth_error_median": 0.106,
+   "gaussians": 302352,
+   "gpu": "NVIDIA RTX A6000"
+  },
+  {
+   "start": "tokengs15",
+   "steps": 3000,
+   "psnr": 29.62,
+   "ssim": 0.931,
+   "seconds_with_network": 88.6,
+   "depth_error_mean": 0.144,
+   "depth_error_median": 0.059,
+   "gaussians": 440634,
+   "gpu": "NVIDIA RTX A6000"
+  },
+  {
+   "start": "tokengs15",
+   "steps": 7000,
+   "psnr": 29.2,
+   "ssim": 0.927,
+   "seconds_with_network": 153.9,
+   "depth_error_mean": 0.102,
+   "depth_error_median": 0.044,
+   "gaussians": 565760,
+   "gpu": "NVIDIA RTX A6000"
+  },
+  {
+   "start": "tokengs50",
+   "steps": 250,
+   "psnr": 27.31,
+   "ssim": 0.913,
+   "seconds_with_network": 85.6,
+   "depth_error_mean": 0.423,
+   "depth_error_median": 0.133,
+   "gaussians": 257576,
+   "gpu": "NVIDIA RTX A6000"
+  },
+  {
+   "start": "tokengs50",
+   "steps": 500,
+   "psnr": 27.82,
+   "ssim": 0.918,
+   "seconds_with_network": 87.6,
+   "depth_error_mean": 0.341,
+   "depth_error_median": 0.12,
+   "gaussians": 257576,
+   "gpu": "NVIDIA RTX A6000"
+  },
+  {
+   "start": "tokengs50",
+   "steps": 1000,
+   "psnr": 28.63,
+   "ssim": 0.923,
+   "seconds_with_network": 93.1,
+   "depth_error_mean": 0.278,
+   "depth_error_median": 0.114,
+   "gaussians": 257576,
+   "gpu": "NVIDIA RTX A6000"
+  },
+  {
+   "start": "tokengs50",
+   "steps": 3000,
+   "psnr": 29.77,
+   "ssim": 0.931,
+   "seconds_with_network": 119.6,
+   "depth_error_mean": 0.142,
+   "depth_error_median": 0.055,
+   "gaussians": 403177,
+   "gpu": "NVIDIA RTX A6000"
+  },
+  {
+   "start": "tokengs50",
+   "steps": 7000,
+   "psnr": 29.7,
+   "ssim": 0.928,
+   "seconds_with_network": 182.6,
+   "depth_error_mean": 0.109,
+   "depth_error_median": 0.055,
+   "gaussians": 542776,
+   "gpu": "NVIDIA RTX A6000"
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 446" width="900" height="446" role="img" aria-labelledby="int-plain-slam-loop-title int-plain-slam-loop-desc">
+<title id="int-plain-slam-loop-title">The learning loop of the plain_slam lesson</title>
+<desc id="int-plain-slam-loop-desc">Explain: read this file and its notes. Do: make a bag, start the nodes, change one parameter. Observe: ATE, RPE, the time for each scan, the figures and Rerun. The exercises teach back and start the loop again.</desc>
+<defs><marker id="int-plain-slam-loop-head" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#1b1b1b"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="190.0" y1="210.0" x2="386.0" y2="210.0" stroke="#1b1b1b" stroke-width="3" marker-end="url(#int-plain-slam-loop-head)"/>
+<line x1="510.0" y1="210.0" x2="706.0" y2="210.0" stroke="#1b1b1b" stroke-width="3" marker-end="url(#int-plain-slam-loop-head)"/>
+<path d="M770 348.0 V396.0 Q770 406.0 760 406.0 H140 Q130 406.0 130 396.0 V348.0" fill="none" stroke="#1b1b1b" stroke-width="3" stroke-dasharray="10 7" marker-end="url(#int-plain-slam-loop-head)"/>
+<rect x="328.9" y="390.0" width="242.2" height="32" fill="#ffffff"/>
+<text x="450.0" y="412.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="18" font-style="italic" fill="#1b1b1b" text-anchor="middle">teach back: exercises</text>
+<rect x="70.0" y="150.0" width="120" height="120" fill="#db6a2a"/>
+<g transform="translate(89.2 169.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M50 30 C40 22 24 22 12 26 V78 C24 74 40 74 50 82 Z"/><path d="M50 30 C60 22 76 22 88 26 V78 C76 74 60 74 50 82 Z"/><g stroke-width="3.5"><path d="M20 40 C28 37 36 37 43 40"/><path d="M57 40 C64 37 72 37 80 40"/><path d="M20 52 C28 49 36 49 43 52"/><path d="M57 52 C64 49 72 49 80 52"/><path d="M20 64 C28 61 36 61 43 64"/><path d="M57 64 C64 61 72 61 80 64"/></g></g></g>
+<text x="130" y="310.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Explain</text>
+<text x="130" y="336.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">this file</text>
+<rect x="390.0" y="150.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(409.2 169.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="14" width="84" height="72" rx="6"/><path d="M8 30 H92" stroke-width="4"/><path d="M22 46 L36 56 L22 66 M44 68 H66"/></g></g>
+<text x="450" y="310.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Do</text>
+<text x="450" y="336.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">bag, nodes, one parameter</text>
+<rect x="710.0" y="150.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(729.2 169.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"><path d="M14 10 V86 H92" stroke-width="5"/><path d="M22 22 C30 56 40 64 52 68 S76 74 88 75" stroke-width="5"/><path d="M22 78 C34 74 42 60 52 46 S72 26 88 24" stroke-width="4" stroke-dasharray="7 6"/></g></g>
+<text x="770" y="310.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Observe</text>
+<text x="770" y="336.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">ATE, RPE, time, Rerun</text>
+</svg>

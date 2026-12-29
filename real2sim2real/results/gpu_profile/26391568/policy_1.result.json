@@ -1,0 +1,14 @@
+{
+ "gpu": "NVIDIA A100-PCIE-40GB",
+ "cpu": "AMD EPYC 7543 32-Core Processor",
+ "jax": "0.5.3",
+ "answers": 30,
+ "actions_per_answer": [
+  10,
+  11
+ ],
+ "p50_ms": 116.8,
+ "p95_ms": 118.6,
+ "answers_per_second": 8.5,
+ "start_to_first_answer_s": 37.8
+}

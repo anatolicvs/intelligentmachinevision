@@ -1,0 +1,12 @@
+# Pinned downloads of install.sh. All are Apache-2.0 releases of their projects.
+# name                      sha256 of the download                                            member in the archive      url
+kube-apiserver              e577946745b75dde78963ea034a0bc5928226af7be96523cc6ce1e0bac134715  -                          https://dl.k8s.io/v1.37.4/bin/linux/amd64/kube-apiserver
+kube-controller-manager     eaffef3cd536741b6d55575d729dc5e58613a62079efdc727e92c165e3689099  -                          https://dl.k8s.io/v1.37.4/bin/linux/amd64/kube-controller-manager
+kube-scheduler              16d7e088a0ddf345e9552251d637a2d0b40006a5ad20b37991779adcbaff6fb6  -                          https://dl.k8s.io/v1.37.4/bin/linux/amd64/kube-scheduler
+kube-proxy                  a53368b143e9b5985de14c141f4a0191504111a764118b901aa3a8cc1ff54154  -                          https://dl.k8s.io/v1.37.4/bin/linux/amd64/kube-proxy
+kubectl                     dbb78632a3ce9f64c5dbe98bf4200d3063ef67f806745cdf95caf0e1497f4ca8  -                          https://dl.k8s.io/v1.37.4/bin/linux/amd64/kubectl
+etcd                        c94423a71b2fd7ce4f291968ae7d7bc76194ee16b99d2d8a83001f25f64712b4  etcd-v3.7.5-linux-amd64/etcd  https://github.com/etcd-io/etcd/releases/download/v3.7.5/etcd-v3.7.5-linux-amd64.tar.gz
+coredns                     4402578c8f7b95dac1d8258bfd13e7a9d30f70d7a53f396b02a6d6ca78d56152  coredns                    https://github.com/coredns/coredns/releases/download/v1.14.6/coredns_1.14.6_linux_amd64.tgz
+# The two custom resource definitions that validate_upstream.py loads (OpenKruise v1.9.2, commit 03e1577).
+crds/clonesets.yaml         f88f7603659946cc4182a8b44b1ab465832590130faf3333c65a7366aebd6892  -                          https://raw.githubusercontent.com/openkruise/kruise/03e157708c995c10ff9678e7a2c49ed63cd379d8/config/crd/bases/apps.kruise.io_clonesets.yaml
+crds/daemonsets.yaml        0e5ad6f5c74bd63ccd8388000bb03bc86f932629a1edbdb6e5917245a504eda4  -                          https://raw.githubusercontent.com/openkruise/kruise/03e157708c995c10ff9678e7a2c49ed63cd379d8/config/crd/bases/apps.kruise.io_daemonsets.yaml

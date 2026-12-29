@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 930" width="1500" height="930" role="img" aria-labelledby="int-dimos-architecture-title int-dimos-architecture-desc">
+<title id="int-dimos-architecture-title">Two paths from an agent to the simulated SO-101</title>
+<desc id="int-dimos-architecture-desc">Two agents send JSON-RPC requests: the ScriptedAgent of agent.py and the DimOS Agent, which replays fixtures/move_box.json. Path A is our model in one process: the ScriptedAgent calls the Endpoint of mechanism.py as a function, and the Endpoint calls TableSkills of skills.py. Path B is the real DimOS in three processes: both agents reach the McpServer over HTTP, on the port from the Session; the McpServer calls the So101Skills module of dimos_app.py by RPC over Zenoh, and So101Skills streams joint_state to the JointLogger module. Both paths drive the TableRobot of skills.py, which acts in the TableWorld: the MuJoCo SO-101 and a box.</desc>
+<defs><marker id="int-dimos-architecture-head" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#1b1b1b"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="16.0" y="22.0" width="268.0" height="606.0" rx="16" fill="none" stroke="#1b1b1b" stroke-width="2.5" stroke-dasharray="9 7"/>
+<text x="150.0" y="66.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="24" font-weight="700" fill="#1b1b1b" text-anchor="middle">Agents</text>
+<rect x="316.0" y="22.0" width="568.0" height="272.0" rx="16" fill="none" stroke="#1b1b1b" stroke-width="2.5" stroke-dasharray="9 7"/>
+<text x="600.0" y="66.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="24" font-weight="700" fill="#1b1b1b" text-anchor="middle">Path A: our model, one process</text>
+<rect x="316.0" y="312.0" width="568.0" height="606.0" rx="16" fill="none" stroke="#1b1b1b" stroke-width="2.5" stroke-dasharray="9 7"/>
+<text x="600.0" y="356.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="24" font-weight="700" fill="#1b1b1b" text-anchor="middle">Path B: real DimOS, 3 processes</text>
+<path d="M210.0 146.0 L386.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#int-dimos-architecture-head)"/>
+<path d="M510.0 146.0 L686.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#int-dimos-architecture-head)"/>
+<path d="M810.0 146.0 L986.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#int-dimos-architecture-head)"/>
+<path d="M210.0 146.0 L290.0 146.0 Q300.0 146.0 300.0 156.0 L300.0 426.0 Q300.0 436.0 310.0 436.0 L386.0 436.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#int-dimos-architecture-head)"/>
+<path d="M210.0 436.0 L386.0 436.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#int-dimos-architecture-head)"/>
+<path d="M510.0 436.0 L686.0 436.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#int-dimos-architecture-head)"/><rect x="529.0" y="406.0" width="138.0" height="22" fill="#ffffff"/><text x="598.0" y="422.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="15" font-style="italic" fill="#1b1b1b" text-anchor="middle">RPC over Zenoh</text>
+<path d="M810.0 436.0 L890.0 436.0 Q900.0 436.0 900.0 426.0 L900.0 156.0 Q900.0 146.0 910.0 146.0 L986.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#int-dimos-architecture-head)"/>
+<path d="M1110.0 146.0 L1286.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#int-dimos-architecture-head)"/>
+<path d="M750.0 576.0 L750.0 706.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#int-dimos-architecture-head)"/><rect x="756.0" y="632.0" width="111.0" height="22" fill="#ffffff"/><text x="762.0" y="648.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="15" font-style="italic" fill="#1b1b1b" text-anchor="start">joint_state</text>
+<rect x="90.0" y="86.0" width="120" height="120" fill="#db6a2a"/>
+<g transform="translate(109.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M34 22 L10 50 L34 78 M66 22 L90 50 L66 78 M56 14 L44 86" stroke-width="6"/></g></g>
+<text x="150" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">ScriptedAgent</text>
+<text x="150" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">agent.py, JSON-RPC</text>
+<rect x="90.0" y="376.0" width="120" height="120" fill="#db6a2a"/>
+<g transform="translate(109.2 395.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16 H88 V66 H44 L24 84 V66 H12 Z"/><path d="M26 34 H74 M26 48 H60" stroke-width="4"/></g></g>
+<text x="150" y="536.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">DimOS Agent</text>
+<text x="150" y="562.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">replays move_box.json</text>
+<rect x="390.0" y="86.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(409.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M40 34 V14 M60 34 V14 M50 76 V94" stroke-width="7"/><path d="M28 34 H72 V54 C72 68 62 76 50 76 C38 76 28 68 28 54 Z" fill="#fff"/></g></g>
+<text x="450" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Endpoint</text>
+<text x="450" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">mechanism.py, function call</text>
+<rect x="690.0" y="86.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(709.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="24" r="6" fill="#fff"/><path d="M32 24 H86"/><circle cx="18" cy="50" r="6" fill="#fff"/><path d="M32 50 H72"/><circle cx="18" cy="76" r="6" fill="#fff"/><path d="M32 76 H80"/></g></g>
+<text x="750" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">TableSkills</text>
+<text x="750" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">skills.py</text>
+<rect x="390.0" y="376.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(409.2 395.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="12" width="76" height="22" rx="4"/><rect x="12" y="39" width="76" height="22" rx="4"/><rect x="12" y="66" width="76" height="22" rx="4"/><circle cx="26" cy="23" r="4" fill="#fff" stroke="none"/><path d="M44 23 H74" stroke-width="4"/><circle cx="26" cy="50" r="4" fill="#fff" stroke="none"/><path d="M44 50 H74" stroke-width="4"/><circle cx="26" cy="77" r="4" fill="#fff" stroke="none"/><path d="M44 77 H74" stroke-width="4"/></g></g>
+<text x="450" y="536.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">McpServer</text>
+<text x="450" y="562.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">HTTP, port from Session</text>
+<rect x="690.0" y="376.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(709.2 395.2) scale(0.8160)"><g stroke="none"><rect x="44" y="6" width="12" height="18" rx="2" fill="#fff" transform="rotate(0 50 50)"/><rect x="44" y="6" width="12" height="18" rx="2" fill="#fff" transform="rotate(45 50 50)"/><rect x="44" y="6" width="12" height="18" rx="2" fill="#fff" transform="rotate(90 50 50)"/><rect x="44" y="6" width="12" height="18" rx="2" fill="#fff" transform="rotate(135 50 50)"/><rect x="44" y="6" width="12" height="18" rx="2" fill="#fff" transform="rotate(180 50 50)"/><rect x="44" y="6" width="12" height="18" rx="2" fill="#fff" transform="rotate(225 50 50)"/><rect x="44" y="6" width="12" height="18" rx="2" fill="#fff" transform="rotate(270 50 50)"/><rect x="44" y="6" width="12" height="18" rx="2" fill="#fff" transform="rotate(315 50 50)"/><circle cx="50" cy="50" r="28" fill="#fff"/><circle cx="50" cy="50" r="12" fill="#f2b200"/></g></g>
+<text x="750" y="536.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">So101Skills</text>
+<text x="750" y="562.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">module, dimos_app.py</text>
+<rect x="690.0" y="710.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(709.2 729.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"><path d="M14 10 V86 H92" stroke-width="5"/><path d="M22 22 C30 56 40 64 52 68 S76 74 88 75" stroke-width="5"/><path d="M22 78 C34 74 42 60 52 46 S72 26 88 24" stroke-width="4" stroke-dasharray="7 6"/></g></g>
+<text x="750" y="870.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">JointLogger</text>
+<text x="750" y="896.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">module, reads the stream</text>
+<rect x="990.0" y="86.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(1009.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 90 H62 M24 90 V80 H52 V90"/><path d="M38 80 V66 L26 38 L66 20"/><circle cx="38" cy="66" r="6" fill="#fff"/><circle cx="26" cy="38" r="6" fill="#fff"/><path d="M66 20 L76 16 M84 6 L74 10 L80 26 L90 22"/></g></g>
+<text x="1050" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">TableRobot</text>
+<text x="1050" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">skills.py</text>
+<rect x="1290.0" y="86.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(1309.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M44 10 L78 28 L44 46 L10 28 Z"/><path d="M10 28 V66 L44 86 V46"/><path d="M78 28 V44"/><circle cx="72" cy="70" r="20" fill="#f2b200"/><path d="M62 70 L70 78 L83 62" stroke-width="6"/></g></g>
+<text x="1350" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">TableWorld</text>
+<text x="1350" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">MuJoCo SO-101 and box</text>
+</svg>

@@ -1,0 +1,938 @@
+{
+ "how_to_read": {
+  "fit_seconds": {
+   "unit": "s",
+   "read": "Time of the 7,000 training steps of the 3D Gaussians."
+  },
+  "psnr_db": {
+   "unit": "dB",
+   "read": "Image quality on the hidden views. Equal values say that each GPU did the same work."
+  },
+  "answer_ms_p50": {
+   "unit": "ms",
+   "read": "Half of the 30 answers of the policy come within this time."
+  },
+  "answer_ms_p95": {
+   "unit": "ms",
+   "read": "95 of 100 answers come within this time."
+  },
+  "gpu_busy_percent": {
+   "unit": "%",
+   "read": "Share of the time in which at least one kernel ran on the GPU. The rest is waiting for the processor."
+  },
+  "copy_megabytes": {
+   "unit": "MB",
+   "read": "Data copied between the memory of the processor and the memory of the GPU."
+  },
+  "top_kernel_percent": {
+   "unit": "%",
+   "read": "Share of the busy time in the kernel that took the most time. The row names the kernel."
+  },
+  "compute_percent_of_peak": {
+   "unit": "%",
+   "read": "Nsight Compute: work of the compute units while this kernel runs, in percent of their peak rate."
+  },
+  "memory_percent_of_peak": {
+   "unit": "%",
+   "read": "Nsight Compute: traffic of the GPU memory while this kernel runs, in percent of its peak rate."
+  }
+ },
+ "rows": [
+  {
+   "workload": "splat",
+   "gpu": "NVIDIA H200 NVL",
+   "metric": "fit_seconds",
+   "unit": "s",
+   "mean": 45.688,
+   "min": 45.46,
+   "max": 46.101,
+   "repeats": 3,
+   "values": [
+    45.46,
+    46.101,
+    45.503
+   ],
+   "job": "26391566",
+   "raw": "results/gpu_profile/26391566/splat_*.json"
+  },
+  {
+   "workload": "splat",
+   "gpu": "NVIDIA H200 NVL",
+   "metric": "psnr_db",
+   "unit": "dB",
+   "mean": 34.998,
+   "min": 34.959,
+   "max": 35.033,
+   "repeats": 3,
+   "values": [
+    35.002,
+    35.033,
+    34.959
+   ],
+   "job": "26391566",
+   "raw": "results/gpu_profile/26391566/splat_*.json"
+  },
+  {
+   "workload": "splat",
+   "gpu": "NVIDIA H200 NVL",
+   "metric": "gpu_busy_percent",
+   "unit": "%",
+   "mean": 85.267,
+   "min": 84.9,
+   "max": 85.5,
+   "repeats": 3,
+   "values": [
+    85.4,
+    84.9,
+    85.5
+   ],
+   "job": "26391566",
+   "raw": "results/gpu_profile/26391566/splat_*.json"
+  },
+  {
+   "workload": "splat",
+   "gpu": "NVIDIA H200 NVL",
+   "metric": "copy_megabytes",
+   "unit": "MB",
+   "mean": 236.0,
+   "min": 236.0,
+   "max": 236.0,
+   "repeats": 3,
+   "values": [
+    236.0,
+    236.0,
+    236.0
+   ],
+   "job": "26391566",
+   "raw": "results/gpu_profile/26391566/splat_*.json"
+  },
+  {
+   "workload": "splat",
+   "gpu": "NVIDIA H200 NVL",
+   "metric": "top_kernel_percent",
+   "unit": "%",
+   "mean": 36.333,
+   "min": 36.2,
+   "max": 36.4,
+   "repeats": 3,
+   "values": [
+    36.4,
+    36.2,
+    36.4
+   ],
+   "job": "26391566",
+   "raw": "results/gpu_profile/26391566/splat_*.json",
+   "kernel": "rasterize_to_pixels_3dgs_bwd_kernel"
+  },
+  {
+   "workload": "policy",
+   "gpu": "NVIDIA H200 NVL",
+   "metric": "answer_ms_p50",
+   "unit": "ms",
+   "mean": 68.767,
+   "min": 68.3,
+   "max": 69.0,
+   "repeats": 3,
+   "values": [
+    68.3,
+    69.0,
+    69.0
+   ],
+   "job": "26391566",
+   "raw": "results/gpu_profile/26391566/policy_*.json"
+  },
+  {
+   "workload": "policy",
+   "gpu": "NVIDIA H200 NVL",
+   "metric": "answer_ms_p95",
+   "unit": "ms",
+   "mean": 72.1,
+   "min": 71.3,
+   "max": 72.8,
+   "repeats": 3,
+   "values": [
+    71.3,
+    72.2,
+    72.8
+   ],
+   "job": "26391566",
+   "raw": "results/gpu_profile/26391566/policy_*.json"
+  },
+  {
+   "workload": "policy",
+   "gpu": "NVIDIA H200 NVL",
+   "metric": "gpu_busy_percent",
+   "unit": "%",
+   "mean": 60.733,
+   "min": 60.4,
+   "max": 60.9,
+   "repeats": 3,
+   "values": [
+    60.9,
+    60.4,
+    60.9
+   ],
+   "job": "26391566",
+   "raw": "results/gpu_profile/26391566/policy_*.json"
+  },
+  {
+   "workload": "policy",
+   "gpu": "NVIDIA H200 NVL",
+   "metric": "copy_megabytes",
+   "unit": "MB",
+   "mean": 13.6,
+   "min": 13.6,
+   "max": 13.6,
+   "repeats": 3,
+   "values": [
+    13.6,
+    13.6,
+    13.6
+   ],
+   "job": "26391566",
+   "raw": "results/gpu_profile/26391566/policy_*.json"
+  },
+  {
+   "workload": "splat",
+   "gpu": "NVIDIA H200 NVL",
+   "metric": "compute_percent_of_peak",
+   "unit": "%",
+   "mean": 59.126,
+   "min": 58.916,
+   "max": 59.336,
+   "repeats": 2,
+   "values": [
+    59.336,
+    58.916
+   ],
+   "job": "26391566",
+   "raw": "results/gpu_profile/26391566/splat_kernel.json",
+   "kernel": "rasterize_to_pixels_3dgs_bwd_kernel"
+  },
+  {
+   "workload": "splat",
+   "gpu": "NVIDIA H200 NVL",
+   "metric": "memory_percent_of_peak",
+   "unit": "%",
+   "mean": 0.301,
+   "min": 0.301,
+   "max": 0.301,
+   "repeats": 2,
+   "values": [
+    0.301,
+    0.301
+   ],
+   "job": "26391566",
+   "raw": "results/gpu_profile/26391566/splat_kernel.json",
+   "kernel": "rasterize_to_pixels_3dgs_bwd_kernel"
+  },
+  {
+   "workload": "splat",
+   "gpu": "NVIDIA H200 NVL",
+   "metric": "compute_percent_of_peak",
+   "unit": "%",
+   "mean": 45.123,
+   "min": 41.747,
+   "max": 48.185,
+   "repeats": 3,
+   "values": [
+    48.185,
+    45.438,
+    41.747
+   ],
+   "job": "26391566",
+   "raw": "results/gpu_profile/26391566/splat_kernel.json",
+   "kernel": "rasterize_to_pixels_3dgs_fwd_kernel"
+  },
+  {
+   "workload": "splat",
+   "gpu": "NVIDIA H200 NVL",
+   "metric": "memory_percent_of_peak",
+   "unit": "%",
+   "mean": 0.398,
+   "min": 0.362,
+   "max": 0.418,
+   "repeats": 3,
+   "values": [
+    0.418,
+    0.414,
+    0.362
+   ],
+   "job": "26391566",
+   "raw": "results/gpu_profile/26391566/splat_kernel.json",
+   "kernel": "rasterize_to_pixels_3dgs_fwd_kernel"
+  },
+  {
+   "workload": "splat",
+   "gpu": "NVIDIA H100 NVL",
+   "metric": "fit_seconds",
+   "unit": "s",
+   "mean": 61.312,
+   "min": 58.257,
+   "max": 65.093,
+   "repeats": 3,
+   "values": [
+    60.586,
+    58.257,
+    65.093
+   ],
+   "job": "26391567",
+   "raw": "results/gpu_profile/26391567/splat_*.json"
+  },
+  {
+   "workload": "splat",
+   "gpu": "NVIDIA H100 NVL",
+   "metric": "psnr_db",
+   "unit": "dB",
+   "mean": 34.956,
+   "min": 34.921,
+   "max": 35.005,
+   "repeats": 3,
+   "values": [
+    35.005,
+    34.921,
+    34.941
+   ],
+   "job": "26391567",
+   "raw": "results/gpu_profile/26391567/splat_*.json"
+  },
+  {
+   "workload": "splat",
+   "gpu": "NVIDIA H100 NVL",
+   "metric": "gpu_busy_percent",
+   "unit": "%",
+   "mean": 64.667,
+   "min": 60.7,
+   "max": 67.9,
+   "repeats": 3,
+   "values": [
+    65.4,
+    67.9,
+    60.7
+   ],
+   "job": "26391567",
+   "raw": "results/gpu_profile/26391567/splat_*.json"
+  },
+  {
+   "workload": "splat",
+   "gpu": "NVIDIA H100 NVL",
+   "metric": "copy_megabytes",
+   "unit": "MB",
+   "mean": 236.0,
+   "min": 236.0,
+   "max": 236.0,
+   "repeats": 3,
+   "values": [
+    236.0,
+    236.0,
+    236.0
+   ],
+   "job": "26391567",
+   "raw": "results/gpu_profile/26391567/splat_*.json"
+  },
+  {
+   "workload": "splat",
+   "gpu": "NVIDIA H100 NVL",
+   "metric": "top_kernel_percent",
+   "unit": "%",
+   "mean": 35.733,
+   "min": 35.7,
+   "max": 35.8,
+   "repeats": 3,
+   "values": [
+    35.8,
+    35.7,
+    35.7
+   ],
+   "job": "26391567",
+   "raw": "results/gpu_profile/26391567/splat_*.json",
+   "kernel": "rasterize_to_pixels_3dgs_bwd_kernel"
+  },
+  {
+   "workload": "policy",
+   "gpu": "NVIDIA H100 NVL",
+   "metric": "answer_ms_p50",
+   "unit": "ms",
+   "mean": 78.367,
+   "min": 77.7,
+   "max": 79.6,
+   "repeats": 3,
+   "values": [
+    77.8,
+    79.6,
+    77.7
+   ],
+   "job": "26391567",
+   "raw": "results/gpu_profile/26391567/policy_*.json"
+  },
+  {
+   "workload": "policy",
+   "gpu": "NVIDIA H100 NVL",
+   "metric": "answer_ms_p95",
+   "unit": "ms",
+   "mean": 80.467,
+   "min": 79.9,
+   "max": 81.1,
+   "repeats": 3,
+   "values": [
+    79.9,
+    81.1,
+    80.4
+   ],
+   "job": "26391567",
+   "raw": "results/gpu_profile/26391567/policy_*.json"
+  },
+  {
+   "workload": "policy",
+   "gpu": "NVIDIA H100 NVL",
+   "metric": "gpu_busy_percent",
+   "unit": "%",
+   "mean": 55.867,
+   "min": 54.9,
+   "max": 56.5,
+   "repeats": 3,
+   "values": [
+    56.2,
+    54.9,
+    56.5
+   ],
+   "job": "26391567",
+   "raw": "results/gpu_profile/26391567/policy_*.json"
+  },
+  {
+   "workload": "policy",
+   "gpu": "NVIDIA H100 NVL",
+   "metric": "copy_megabytes",
+   "unit": "MB",
+   "mean": 13.6,
+   "min": 13.6,
+   "max": 13.6,
+   "repeats": 3,
+   "values": [
+    13.6,
+    13.6,
+    13.6
+   ],
+   "job": "26391567",
+   "raw": "results/gpu_profile/26391567/policy_*.json"
+  },
+  {
+   "workload": "splat",
+   "gpu": "NVIDIA H100 NVL",
+   "metric": "compute_percent_of_peak",
+   "unit": "%",
+   "mean": 57.834,
+   "min": 57.084,
+   "max": 58.583,
+   "repeats": 2,
+   "values": [
+    57.084,
+    58.583
+   ],
+   "job": "26391567",
+   "raw": "results/gpu_profile/26391567/splat_kernel.json",
+   "kernel": "rasterize_to_pixels_3dgs_bwd_kernel"
+  },
+  {
+   "workload": "splat",
+   "gpu": "NVIDIA H100 NVL",
+   "metric": "memory_percent_of_peak",
+   "unit": "%",
+   "mean": 0.353,
+   "min": 0.346,
+   "max": 0.36,
+   "repeats": 2,
+   "values": [
+    0.346,
+    0.36
+   ],
+   "job": "26391567",
+   "raw": "results/gpu_profile/26391567/splat_kernel.json",
+   "kernel": "rasterize_to_pixels_3dgs_bwd_kernel"
+  },
+  {
+   "workload": "splat",
+   "gpu": "NVIDIA H100 NVL",
+   "metric": "compute_percent_of_peak",
+   "unit": "%",
+   "mean": 45.119,
+   "min": 41.905,
+   "max": 47.555,
+   "repeats": 3,
+   "values": [
+    47.555,
+    45.898,
+    41.905
+   ],
+   "job": "26391567",
+   "raw": "results/gpu_profile/26391567/splat_kernel.json",
+   "kernel": "rasterize_to_pixels_3dgs_fwd_kernel"
+  },
+  {
+   "workload": "splat",
+   "gpu": "NVIDIA H100 NVL",
+   "metric": "memory_percent_of_peak",
+   "unit": "%",
+   "mean": 0.467,
+   "min": 0.421,
+   "max": 0.493,
+   "repeats": 3,
+   "values": [
+    0.493,
+    0.487,
+    0.421
+   ],
+   "job": "26391567",
+   "raw": "results/gpu_profile/26391567/splat_kernel.json",
+   "kernel": "rasterize_to_pixels_3dgs_fwd_kernel"
+  },
+  {
+   "workload": "splat",
+   "gpu": "NVIDIA A100-PCIE-40GB",
+   "metric": "fit_seconds",
+   "unit": "s",
+   "mean": 87.21,
+   "min": 87.073,
+   "max": 87.469,
+   "repeats": 3,
+   "values": [
+    87.088,
+    87.073,
+    87.469
+   ],
+   "job": "26391568",
+   "raw": "results/gpu_profile/26391568/splat_*.json"
+  },
+  {
+   "workload": "splat",
+   "gpu": "NVIDIA A100-PCIE-40GB",
+   "metric": "psnr_db",
+   "unit": "dB",
+   "mean": 34.998,
+   "min": 34.942,
+   "max": 35.069,
+   "repeats": 3,
+   "values": [
+    35.069,
+    34.983,
+    34.942
+   ],
+   "job": "26391568",
+   "raw": "results/gpu_profile/26391568/splat_*.json"
+  },
+  {
+   "workload": "splat",
+   "gpu": "NVIDIA A100-PCIE-40GB",
+   "metric": "gpu_busy_percent",
+   "unit": "%",
+   "mean": 87.767,
+   "min": 87.7,
+   "max": 87.8,
+   "repeats": 3,
+   "values": [
+    87.7,
+    87.8,
+    87.8
+   ],
+   "job": "26391568",
+   "raw": "results/gpu_profile/26391568/splat_*.json"
+  },
+  {
+   "workload": "splat",
+   "gpu": "NVIDIA A100-PCIE-40GB",
+   "metric": "copy_megabytes",
+   "unit": "MB",
+   "mean": 236.0,
+   "min": 236.0,
+   "max": 236.0,
+   "repeats": 3,
+   "values": [
+    236.0,
+    236.0,
+    236.0
+   ],
+   "job": "26391568",
+   "raw": "results/gpu_profile/26391568/splat_*.json"
+  },
+  {
+   "workload": "splat",
+   "gpu": "NVIDIA A100-PCIE-40GB",
+   "metric": "top_kernel_percent",
+   "unit": "%",
+   "mean": 26.967,
+   "min": 26.9,
+   "max": 27.0,
+   "repeats": 3,
+   "values": [
+    27.0,
+    27.0,
+    26.9
+   ],
+   "job": "26391568",
+   "raw": "results/gpu_profile/26391568/splat_*.json",
+   "kernel": "rasterize_to_pixels_3dgs_bwd_kernel"
+  },
+  {
+   "workload": "policy",
+   "gpu": "NVIDIA A100-PCIE-40GB",
+   "metric": "answer_ms_p50",
+   "unit": "ms",
+   "mean": 116.933,
+   "min": 115.7,
+   "max": 118.3,
+   "repeats": 3,
+   "values": [
+    116.8,
+    118.3,
+    115.7
+   ],
+   "job": "26391568",
+   "raw": "results/gpu_profile/26391568/policy_*.json"
+  },
+  {
+   "workload": "policy",
+   "gpu": "NVIDIA A100-PCIE-40GB",
+   "metric": "answer_ms_p95",
+   "unit": "ms",
+   "mean": 118.8,
+   "min": 118.6,
+   "max": 119.1,
+   "repeats": 3,
+   "values": [
+    118.6,
+    119.1,
+    118.7
+   ],
+   "job": "26391568",
+   "raw": "results/gpu_profile/26391568/policy_*.json"
+  },
+  {
+   "workload": "policy",
+   "gpu": "NVIDIA A100-PCIE-40GB",
+   "metric": "gpu_busy_percent",
+   "unit": "%",
+   "mean": 70.433,
+   "min": 70.3,
+   "max": 70.6,
+   "repeats": 3,
+   "values": [
+    70.3,
+    70.6,
+    70.4
+   ],
+   "job": "26391568",
+   "raw": "results/gpu_profile/26391568/policy_*.json"
+  },
+  {
+   "workload": "policy",
+   "gpu": "NVIDIA A100-PCIE-40GB",
+   "metric": "copy_megabytes",
+   "unit": "MB",
+   "mean": 13.6,
+   "min": 13.6,
+   "max": 13.6,
+   "repeats": 3,
+   "values": [
+    13.6,
+    13.6,
+    13.6
+   ],
+   "job": "26391568",
+   "raw": "results/gpu_profile/26391568/policy_*.json"
+  },
+  {
+   "workload": "splat",
+   "gpu": "NVIDIA A100-PCIE-40GB",
+   "metric": "compute_percent_of_peak",
+   "unit": "%",
+   "mean": 61.813,
+   "min": 60.225,
+   "max": 63.401,
+   "repeats": 2,
+   "values": [
+    60.225,
+    63.401
+   ],
+   "job": "26391568",
+   "raw": "results/gpu_profile/26391568/splat_kernel.json",
+   "kernel": "rasterize_to_pixels_3dgs_bwd_kernel"
+  },
+  {
+   "workload": "splat",
+   "gpu": "NVIDIA A100-PCIE-40GB",
+   "metric": "memory_percent_of_peak",
+   "unit": "%",
+   "mean": 0.369,
+   "min": 0.356,
+   "max": 0.382,
+   "repeats": 2,
+   "values": [
+    0.356,
+    0.382
+   ],
+   "job": "26391568",
+   "raw": "results/gpu_profile/26391568/splat_kernel.json",
+   "kernel": "rasterize_to_pixels_3dgs_bwd_kernel"
+  },
+  {
+   "workload": "splat",
+   "gpu": "NVIDIA A100-PCIE-40GB",
+   "metric": "compute_percent_of_peak",
+   "unit": "%",
+   "mean": 52.164,
+   "min": 48.654,
+   "max": 56.615,
+   "repeats": 3,
+   "values": [
+    51.224,
+    56.615,
+    48.654
+   ],
+   "job": "26391568",
+   "raw": "results/gpu_profile/26391568/splat_kernel.json",
+   "kernel": "rasterize_to_pixels_3dgs_fwd_kernel"
+  },
+  {
+   "workload": "splat",
+   "gpu": "NVIDIA A100-PCIE-40GB",
+   "metric": "memory_percent_of_peak",
+   "unit": "%",
+   "mean": 0.558,
+   "min": 0.514,
+   "max": 0.613,
+   "repeats": 3,
+   "values": [
+    0.548,
+    0.613,
+    0.514
+   ],
+   "job": "26391568",
+   "raw": "results/gpu_profile/26391568/splat_kernel.json",
+   "kernel": "rasterize_to_pixels_3dgs_fwd_kernel"
+  },
+  {
+   "workload": "splat",
+   "gpu": "NVIDIA L40S",
+   "metric": "fit_seconds",
+   "unit": "s",
+   "mean": 74.334,
+   "min": 68.847,
+   "max": 82.246,
+   "repeats": 3,
+   "values": [
+    82.246,
+    71.91,
+    68.847
+   ],
+   "job": "26391569",
+   "raw": "results/gpu_profile/26391569/splat_*.json"
+  },
+  {
+   "workload": "splat",
+   "gpu": "NVIDIA L40S",
+   "metric": "psnr_db",
+   "unit": "dB",
+   "mean": 35.02,
+   "min": 34.956,
+   "max": 35.087,
+   "repeats": 3,
+   "values": [
+    35.017,
+    34.956,
+    35.087
+   ],
+   "job": "26391569",
+   "raw": "results/gpu_profile/26391569/splat_*.json"
+  },
+  {
+   "workload": "splat",
+   "gpu": "NVIDIA L40S",
+   "metric": "gpu_busy_percent",
+   "unit": "%",
+   "mean": 63.667,
+   "min": 55.1,
+   "max": 69.3,
+   "repeats": 3,
+   "values": [
+    55.1,
+    66.6,
+    69.3
+   ],
+   "job": "26391569",
+   "raw": "results/gpu_profile/26391569/splat_*.json"
+  },
+  {
+   "workload": "splat",
+   "gpu": "NVIDIA L40S",
+   "metric": "copy_megabytes",
+   "unit": "MB",
+   "mean": 236.0,
+   "min": 236.0,
+   "max": 236.0,
+   "repeats": 3,
+   "values": [
+    236.0,
+    236.0,
+    236.0
+   ],
+   "job": "26391569",
+   "raw": "results/gpu_profile/26391569/splat_*.json"
+  },
+  {
+   "workload": "splat",
+   "gpu": "NVIDIA L40S",
+   "metric": "top_kernel_percent",
+   "unit": "%",
+   "mean": 27.833,
+   "min": 27.8,
+   "max": 27.9,
+   "repeats": 3,
+   "values": [
+    27.8,
+    27.8,
+    27.9
+   ],
+   "job": "26391569",
+   "raw": "results/gpu_profile/26391569/splat_*.json",
+   "kernel": "rasterize_to_pixels_3dgs_bwd_kernel"
+  },
+  {
+   "workload": "policy",
+   "gpu": "NVIDIA L40S",
+   "metric": "answer_ms_p50",
+   "unit": "ms",
+   "mean": 101.567,
+   "min": 100.4,
+   "max": 103.7,
+   "repeats": 3,
+   "values": [
+    100.6,
+    100.4,
+    103.7
+   ],
+   "job": "26391569",
+   "raw": "results/gpu_profile/26391569/policy_*.json"
+  },
+  {
+   "workload": "policy",
+   "gpu": "NVIDIA L40S",
+   "metric": "answer_ms_p95",
+   "unit": "ms",
+   "mean": 104.667,
+   "min": 102.8,
+   "max": 107.6,
+   "repeats": 3,
+   "values": [
+    103.6,
+    102.8,
+    107.6
+   ],
+   "job": "26391569",
+   "raw": "results/gpu_profile/26391569/policy_*.json"
+  },
+  {
+   "workload": "policy",
+   "gpu": "NVIDIA L40S",
+   "metric": "gpu_busy_percent",
+   "unit": "%",
+   "mean": 70.233,
+   "min": 68.9,
+   "max": 71.0,
+   "repeats": 3,
+   "values": [
+    71.0,
+    70.8,
+    68.9
+   ],
+   "job": "26391569",
+   "raw": "results/gpu_profile/26391569/policy_*.json"
+  },
+  {
+   "workload": "policy",
+   "gpu": "NVIDIA L40S",
+   "metric": "copy_megabytes",
+   "unit": "MB",
+   "mean": 13.6,
+   "min": 13.6,
+   "max": 13.6,
+   "repeats": 3,
+   "values": [
+    13.6,
+    13.6,
+    13.6
+   ],
+   "job": "26391569",
+   "raw": "results/gpu_profile/26391569/policy_*.json"
+  },
+  {
+   "workload": "splat",
+   "gpu": "NVIDIA L40S",
+   "metric": "compute_percent_of_peak",
+   "unit": "%",
+   "mean": 78.701,
+   "min": 76.374,
+   "max": 81.028,
+   "repeats": 2,
+   "values": [
+    76.374,
+    81.028
+   ],
+   "job": "26391569",
+   "raw": "results/gpu_profile/26391569/splat_kernel.json",
+   "kernel": "rasterize_to_pixels_3dgs_bwd_kernel"
+  },
+  {
+   "workload": "splat",
+   "gpu": "NVIDIA L40S",
+   "metric": "memory_percent_of_peak",
+   "unit": "%",
+   "mean": 2.481,
+   "min": 2.412,
+   "max": 2.551,
+   "repeats": 2,
+   "values": [
+    2.412,
+    2.551
+   ],
+   "job": "26391569",
+   "raw": "results/gpu_profile/26391569/splat_kernel.json",
+   "kernel": "rasterize_to_pixels_3dgs_bwd_kernel"
+  },
+  {
+   "workload": "splat",
+   "gpu": "NVIDIA L40S",
+   "metric": "compute_percent_of_peak",
+   "unit": "%",
+   "mean": 56.072,
+   "min": 55.184,
+   "max": 57.457,
+   "repeats": 3,
+   "values": [
+    57.457,
+    55.184,
+    55.575
+   ],
+   "job": "26391569",
+   "raw": "results/gpu_profile/26391569/splat_kernel.json",
+   "kernel": "rasterize_to_pixels_3dgs_fwd_kernel"
+  },
+  {
+   "workload": "splat",
+   "gpu": "NVIDIA L40S",
+   "metric": "memory_percent_of_peak",
+   "unit": "%",
+   "mean": 3.641,
+   "min": 3.57,
+   "max": 3.749,
+   "repeats": 3,
+   "values": [
+    3.749,
+    3.603,
+    3.57
+   ],
+   "job": "26391569",
+   "raw": "results/gpu_profile/26391569/splat_kernel.json",
+   "kernel": "rasterize_to_pixels_3dgs_fwd_kernel"
+  }
+ ]
+}

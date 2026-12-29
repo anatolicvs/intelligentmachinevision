@@ -1,0 +1,80 @@
+# pixi workspace of real2sim2real alone. It does not need the pixi.toml in the root of the repository.
+#
+#   cd real2sim2real
+#   pixi run check                # environment `default`: scenes, physics, robots. No GPU
+#   pixi run install-env seg      # one of the other environments in envs.yaml, built by envs/seg.sh
+#
+# The Python packages stand in pyproject.toml, which uv reads too. This file adds Python itself, the CUDA compiler
+# and the tasks. After a change in pyproject.toml run `pixi run lock`: it writes pixi.lock and uv.lock.
+[workspace]
+name = "real2sim2real"
+channels = ["conda-forge"]
+platforms = ["linux-64"]
+requires-pixi = ">=0.83"      # older versions cannot read pixi.lock
+
+[environments]
+default = { features = ["core"], no-default-feature = true }
+demo = { features = ["demo"], no-default-feature = true }
+
+# --- core: the testbed without a GPU ---
+[feature.core.dependencies]
+python = "3.12.*"
+uv = "*"
+
+[feature.core.pypi-dependencies]
+real2sim2real = { path = ".", editable = true, extras = ["core"] }
+spz = { git = "https://github.com/nianticlabs/spz.git", rev = "467602e5fb483717f1b83a7cc3b63a11d1f1b6ab" }
+openpi-client = { git = "https://github.com/Physical-Intelligence/openpi.git", rev = "215abfb217dbac7d5f1273282331b9b1866c0479", subdirectory = "packages/openpi-client" }
+
+[feature.core.pypi-options.dependency-overrides]
+numpy = ">=2.1,<2.4"          # openpi-client asks for numpy<2
+
+[feature.core.activation.env]
+PYTHONNOUSERSITE = "1"        # Python ignores ~/.local, so only the locked packages count
+MUJOCO_GL = "egl"             # draws without a screen
+
+# A task runs in the root of the repository, because the tests and scripts use paths from there.
+[feature.core.tasks]
+check = { cmd = "python -c \"import av, coacd, mujoco, onnxruntime, openpi_client, pxr, shapely, spz, trimesh; from real2sim2real.core.registry import Registry; print('mujoco', mujoco.__version__, '|', len(Registry.load().plugins), 'plugins')\"", cwd = ".." }
+lock = "pixi lock && uv lock"
+
+[feature.core.tasks.install-env]
+args = ["name"]
+cmd = "bash real2sim2real/envs/{{ name }}.sh"
+cwd = ".."
+
+# --- demo: the notebook on one GPU ---
+[feature.demo.dependencies]
+python = "3.13.*"
+cuda-version = "12.6.*"       # the CUDA version of the PyTorch wheels
+cuda-nvcc = "*"               # compiles gsplat at the first use
+cuda-cudart-dev = "*"
+libcublas-dev = "*"           # 3DGRUT compiles C++ code with the headers of PyTorch, and these include
+libcusparse-dev = "*"         # the headers of three CUDA libraries
+libcusolver-dev = "*"
+cuda-nvrtc-dev = "*"          # and it links with this CUDA library
+gxx_linux-64 = "13.*"
+
+[feature.demo.pypi-dependencies]
+real2sim2real = { path = ".", editable = true, extras = ["demo"] }
+torch = { version = "==2.9.1", index = "https://download.pytorch.org/whl/cu126" }
+torchvision = { version = "==0.24.1", index = "https://download.pytorch.org/whl/cu126" }
+
+[feature.demo.pypi-options.dependency-overrides]
+protobuf = "==7.37.0"         # tensorboard needs it. This is the version of uv.lock, so both lock files agree
+
+[feature.demo.activation.env]
+PYTHONNOUSERSITE = "1"
+MUJOCO_GL = "egl"
+CUDA_HOME = "$CONDA_PREFIX"
+CPATH = "$CONDA_PREFIX/targets/x86_64-linux/include"      # the CUDA headers of conda-forge, for the compile of gsplat
+
+[feature.demo.tasks]
+# VGGT asks for numpy<2 and a second copy of OpenCV. pixi cannot leave a package out
+# (https://github.com/prefix-dev/pixi/issues/7215), so this task installs VGGT without its list.
+vggt = "python -c 'import vggt' 2>/dev/null || python -m pip install -q --no-deps git+https://github.com/facebookresearch/vggt@a288dd0f14786c93483e45524328726ab7b1b4ce"
+check-gpu = { depends-on = ["vggt"], cmd = "python -c \"import torch, mujoco, pycolmap, vggt, gsplat.cuda._backend; print('torch', torch.__version__, 'mujoco', mujoco.__version__, torch.cuda.get_device_name())\"" }
+
+[feature.demo.tasks.kernel]   # for VS Code: choose the kernel "real2sim2real (pixi)"
+depends-on = ["vggt"]
+cmd = "python -m ipykernel install --user --name real2sim2real --display-name 'real2sim2real (pixi)' --env PATH \"$PATH\" --env CUDA_HOME \"$CUDA_HOME\" --env CPATH \"$CPATH\" --env CXX \"$CXX\" --env NVCC_PREPEND_FLAGS \"$NVCC_PREPEND_FLAGS\" --env PYTHONNOUSERSITE 1 --env MUJOCO_GL egl"

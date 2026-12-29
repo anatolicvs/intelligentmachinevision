@@ -1,0 +1,14 @@
+# Splat viewer of the testbed (real2sim2real/tools/view_splat.py): viser web viewer with the gsplat renderer.
+# Same torch and gsplat wheels as gsplat.in (CPython 3.10, sm_70 to sm_90), plus viser and the checkpoint reader.
+--extra-index-url https://download.pytorch.org/whl/cu124
+--extra-index-url https://docs.gsplat.studio/whl/pt24cu124
+torch==2.4.1+cu124
+gsplat==1.5.3+pt24cu124
+numpy>=1.26,<2.1
+pillow>=10.4
+pyyaml>=6.0
+plyfile>=1.1
+setuptools<80
+omegaconf>=2.3  # 3DGRUT checkpoints pickle their DictConfig
+viser>=1.0
+pytest>=8.3

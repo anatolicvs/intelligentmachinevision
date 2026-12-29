@@ -1,0 +1,870 @@
+[
+ {
+  "env_name": "antsoccer",
+  "agent": "dsrl_n1.0",
+  "base_agent": "dsrl",
+  "runs": 8,
+  "episodes": 400,
+  "successes": 1,
+  "success_rate": 0.0025,
+  "success_wilson95": [
+   0.0004,
+   0.014
+  ],
+  "success_per_run": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.02,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "success_std_over_runs": 0.006614378277661477,
+  "seeds": [
+   100000,
+   100049
+  ],
+  "control_rate_hz": 10.0,
+  "mean_length": 998.2125,
+  "latency_gpu": {
+   "device_name": "NVIDIA H200 NVL",
+   "torch_threads": 1,
+   "per_step_ms": {
+    "p50": 1.159,
+    "p95": 1.179,
+    "max": 4.084,
+    "n": 3000
+   },
+   "per_inference_ms": {
+    "p50": 1.159,
+    "p95": 1.179,
+    "max": 4.084,
+    "n": 3000
+   }
+  },
+  "latency_cpu": {
+   "device_name": "AMD EPYC 9555 64-Core Processor",
+   "torch_threads": 1,
+   "per_step_ms": {
+    "p50": 1.006,
+    "p95": 1.069,
+    "max": 3.26,
+    "n": 3000
+   },
+   "per_inference_ms": {
+    "p50": 1.006,
+    "p95": 1.069,
+    "max": 3.26,
+    "n": 3000
+   }
+  }
+ },
+ {
+  "env_name": "antsoccer",
+  "agent": "fql_a30",
+  "base_agent": "fql",
+  "runs": 8,
+  "episodes": 400,
+  "successes": 1,
+  "success_rate": 0.0025,
+  "success_wilson95": [
+   0.0004,
+   0.014
+  ],
+  "success_per_run": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.02,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "success_std_over_runs": 0.006614378277661477,
+  "seeds": [
+   100000,
+   100049
+  ],
+  "control_rate_hz": 10.0,
+  "mean_length": 998.91,
+  "latency_gpu": {
+   "device_name": "NVIDIA H200 NVL",
+   "torch_threads": 1,
+   "per_step_ms": {
+    "p50": 0.149,
+    "p95": 0.158,
+    "max": 0.239,
+    "n": 3000
+   },
+   "per_inference_ms": {
+    "p50": 0.149,
+    "p95": 0.158,
+    "max": 0.239,
+    "n": 3000
+   }
+  },
+  "latency_cpu": {
+   "device_name": "AMD EPYC 9555 64-Core Processor",
+   "torch_threads": 1,
+   "per_step_ms": {
+    "p50": 0.104,
+    "p95": 0.109,
+    "max": 0.716,
+    "n": 3000
+   },
+   "per_inference_ms": {
+    "p50": 0.104,
+    "p95": 0.109,
+    "max": 0.716,
+    "n": 3000
+   }
+  }
+ },
+ {
+  "env_name": "antsoccer",
+  "agent": "ifql_e0.85",
+  "base_agent": "ifql",
+  "runs": 8,
+  "episodes": 400,
+  "successes": 3,
+  "success_rate": 0.0075,
+  "success_wilson95": [
+   0.0026,
+   0.0218
+  ],
+  "success_per_run": [
+   0.0,
+   0.04,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.02
+  ],
+  "success_std_over_runs": 0.013919410907075056,
+  "seeds": [
+   100000,
+   100049
+  ],
+  "control_rate_hz": 10.0,
+  "mean_length": 996.0274999999999,
+  "latency_gpu": {
+   "device_name": "NVIDIA H200 NVL",
+   "torch_threads": 1,
+   "per_step_ms": {
+    "p50": 1.118,
+    "p95": 1.137,
+    "max": 2.009,
+    "n": 3000
+   },
+   "per_inference_ms": {
+    "p50": 1.118,
+    "p95": 1.137,
+    "max": 2.009,
+    "n": 3000
+   }
+  },
+  "latency_cpu": {
+   "device_name": "AMD EPYC 9555 64-Core Processor",
+   "torch_threads": 1,
+   "per_step_ms": {
+    "p50": 7.836,
+    "p95": 7.901,
+    "max": 9.464,
+    "n": 3000
+   },
+   "per_inference_ms": {
+    "p50": 7.836,
+    "p95": 7.901,
+    "max": 9.464,
+    "n": 3000
+   }
+  }
+ },
+ {
+  "env_name": "antsoccer",
+  "agent": "offline_a10_k1000000",
+  "base_agent": "fql",
+  "runs": 8,
+  "episodes": 400,
+  "successes": 260,
+  "success_rate": 0.65,
+  "success_wilson95": [
+   0.602,
+   0.6951
+  ],
+  "success_per_run": [
+   0.64,
+   0.44,
+   0.58,
+   0.88,
+   0.64,
+   0.62,
+   0.7,
+   0.7
+  ],
+  "success_std_over_runs": 0.1161895003862225,
+  "seeds": [
+   100000,
+   100049
+  ],
+  "control_rate_hz": 10.0,
+  "mean_length": 662.7175,
+  "latency_gpu": {
+   "device_name": "NVIDIA H200 NVL",
+   "torch_threads": 1,
+   "per_step_ms": {
+    "p50": 0.15,
+    "p95": 0.158,
+    "max": 0.823,
+    "n": 2450
+   },
+   "per_inference_ms": {
+    "p50": 0.15,
+    "p95": 0.158,
+    "max": 0.823,
+    "n": 2450
+   }
+  },
+  "latency_cpu": {
+   "device_name": "AMD EPYC 9555 64-Core Processor",
+   "torch_threads": 1,
+   "per_step_ms": {
+    "p50": 0.103,
+    "p95": 0.108,
+    "max": 0.208,
+    "n": 1452
+   },
+   "per_inference_ms": {
+    "p50": 0.103,
+    "p95": 0.108,
+    "max": 0.208,
+    "n": 1452
+   }
+  }
+ },
+ {
+  "env_name": "antsoccer",
+  "agent": "qsm_i10_a10",
+  "base_agent": "qsm",
+  "runs": 8,
+  "episodes": 400,
+  "successes": 0,
+  "success_rate": 0.0,
+  "success_wilson95": [
+   0.0,
+   0.0095
+  ],
+  "success_per_run": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "success_std_over_runs": 0.0,
+  "seeds": [
+   100000,
+   100049
+  ],
+  "control_rate_hz": 10.0,
+  "mean_length": 1000.0,
+  "latency_gpu": {
+   "device_name": "NVIDIA H200 NVL",
+   "torch_threads": 1,
+   "per_step_ms": {
+    "p50": 1.713,
+    "p95": 1.744,
+    "max": 2.429,
+    "n": 3000
+   },
+   "per_inference_ms": {
+    "p50": 1.713,
+    "p95": 1.744,
+    "max": 2.429,
+    "n": 3000
+   }
+  },
+  "latency_cpu": {
+   "device_name": "AMD EPYC 9555 64-Core Processor",
+   "torch_threads": 1,
+   "per_step_ms": {
+    "p50": 1.208,
+    "p95": 1.217,
+    "max": 2.027,
+    "n": 3000
+   },
+   "per_inference_ms": {
+    "p50": 1.208,
+    "p95": 1.217,
+    "max": 2.027,
+    "n": 3000
+   }
+  }
+ },
+ {
+  "env_name": "antsoccer",
+  "agent": "wsrl_a10_w20000",
+  "base_agent": "fql",
+  "runs": 8,
+  "episodes": 400,
+  "successes": 149,
+  "success_rate": 0.3725,
+  "success_wilson95": [
+   0.3265,
+   0.4209
+  ],
+  "success_per_run": [
+   0.44,
+   0.44,
+   0.48,
+   0.18,
+   0.34,
+   0.36,
+   0.28,
+   0.46
+  ],
+  "success_std_over_runs": 0.09692135987490064,
+  "seeds": [
+   100000,
+   100049
+  ],
+  "control_rate_hz": 10.0,
+  "mean_length": 803.145,
+  "latency_gpu": {
+   "device_name": "NVIDIA H200 NVL",
+   "torch_threads": 1,
+   "per_step_ms": {
+    "p50": 0.149,
+    "p95": 0.157,
+    "max": 0.241,
+    "n": 2385
+   },
+   "per_inference_ms": {
+    "p50": 0.149,
+    "p95": 0.157,
+    "max": 0.241,
+    "n": 2385
+   }
+  },
+  "latency_cpu": {
+   "device_name": "AMD EPYC 9555 64-Core Processor",
+   "torch_threads": 1,
+   "per_step_ms": {
+    "p50": 0.102,
+    "p95": 0.107,
+    "max": 0.193,
+    "n": 1858
+   },
+   "per_inference_ms": {
+    "p50": 0.102,
+    "p95": 0.107,
+    "max": 0.193,
+    "n": 1858
+   }
+  }
+ },
+ {
+  "env_name": "antsoccer",
+  "agent": "yours_c10",
+  "base_agent": "qcfql",
+  "runs": 8,
+  "episodes": 400,
+  "successes": 264,
+  "success_rate": 0.66,
+  "success_wilson95": [
+   0.6123,
+   0.7047
+  ],
+  "success_per_run": [
+   0.7,
+   0.52,
+   0.62,
+   0.7,
+   0.68,
+   0.7,
+   0.64,
+   0.72
+  ],
+  "success_std_over_runs": 0.061644140029689744,
+  "seeds": [
+   100000,
+   100049
+  ],
+  "control_rate_hz": 10.0,
+  "mean_length": 692.205,
+  "latency_gpu": {
+   "device_name": "NVIDIA H200 NVL",
+   "torch_threads": 1,
+   "per_step_ms": {
+    "p50": 0.0,
+    "p95": 1.081,
+    "max": 1.299,
+    "n": 1358
+   },
+   "per_inference_ms": {
+    "p50": 1.076,
+    "p95": 1.098,
+    "max": 1.299,
+    "n": 273
+   }
+  },
+  "latency_cpu": {
+   "device_name": "AMD EPYC 9555 64-Core Processor",
+   "torch_threads": 1,
+   "per_step_ms": {
+    "p50": 0.0,
+    "p95": 5.696,
+    "max": 5.905,
+    "n": 2515
+   },
+   "per_inference_ms": {
+    "p50": 5.677,
+    "p95": 5.736,
+    "max": 5.905,
+    "n": 503
+   }
+  }
+ },
+ {
+  "env_name": "cube-double",
+  "agent": "dsrl_n0.8",
+  "base_agent": "dsrl",
+  "runs": 8,
+  "episodes": 400,
+  "successes": 59,
+  "success_rate": 0.1475,
+  "success_wilson95": [
+   0.1161,
+   0.1856
+  ],
+  "success_per_run": [
+   0.0,
+   0.0,
+   0.26,
+   0.06,
+   0.0,
+   0.68,
+   0.14,
+   0.04
+  ],
+  "success_std_over_runs": 0.21815991840849228,
+  "seeds": [
+   100000,
+   100049
+  ],
+  "control_rate_hz": 20.0,
+  "mean_length": 440.2375,
+  "latency_gpu": {
+   "device_name": "NVIDIA H200 NVL",
+   "torch_threads": 1,
+   "per_step_ms": {
+    "p50": 1.232,
+    "p95": 1.249,
+    "max": 1.74,
+    "n": 1500
+   },
+   "per_inference_ms": {
+    "p50": 1.232,
+    "p95": 1.249,
+    "max": 1.74,
+    "n": 1500
+   }
+  },
+  "latency_cpu": {
+   "device_name": "AMD EPYC 9555 64-Core Processor",
+   "torch_threads": 1,
+   "per_step_ms": {
+    "p50": 1.105,
+    "p95": 1.118,
+    "max": 2.21,
+    "n": 1500
+   },
+   "per_inference_ms": {
+    "p50": 1.105,
+    "p95": 1.118,
+    "max": 2.21,
+    "n": 1500
+   }
+  }
+ },
+ {
+  "env_name": "cube-double",
+  "agent": "ifql_e0.95",
+  "base_agent": "ifql",
+  "runs": 8,
+  "episodes": 400,
+  "successes": 64,
+  "success_rate": 0.16,
+  "success_wilson95": [
+   0.1273,
+   0.1991
+  ],
+  "success_per_run": [
+   0.0,
+   0.04,
+   0.42,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.82
+  ],
+  "success_std_over_runs": 0.2840774542268358,
+  "seeds": [
+   100000,
+   100049
+  ],
+  "control_rate_hz": 20.0,
+  "mean_length": 442.955,
+  "latency_gpu": {
+   "device_name": "NVIDIA H200 NVL",
+   "torch_threads": 1,
+   "per_step_ms": {
+    "p50": 1.201,
+    "p95": 1.21,
+    "max": 2.787,
+    "n": 1500
+   },
+   "per_inference_ms": {
+    "p50": 1.201,
+    "p95": 1.21,
+    "max": 2.787,
+    "n": 1500
+   }
+  },
+  "latency_cpu": {
+   "device_name": "AMD EPYC 9555 64-Core Processor",
+   "torch_threads": 1,
+   "per_step_ms": {
+    "p50": 7.907,
+    "p95": 7.938,
+    "max": 13.644,
+    "n": 1500
+   },
+   "per_inference_ms": {
+    "p50": 7.907,
+    "p95": 7.938,
+    "max": 13.644,
+    "n": 1500
+   }
+  }
+ },
+ {
+  "env_name": "cube-double",
+  "agent": "offline_a300_k100000",
+  "base_agent": "fql",
+  "runs": 8,
+  "episodes": 400,
+  "successes": 357,
+  "success_rate": 0.8925,
+  "success_wilson95": [
+   0.8583,
+   0.9192
+  ],
+  "success_per_run": [
+   0.9,
+   0.88,
+   0.98,
+   0.94,
+   0.92,
+   0.98,
+   0.64,
+   0.9
+  ],
+  "success_std_over_runs": 0.10145811943851511,
+  "seeds": [
+   100000,
+   100049
+  ],
+  "control_rate_hz": 20.0,
+  "mean_length": 121.635,
+  "latency_gpu": {
+   "device_name": "NVIDIA H200 NVL",
+   "torch_threads": 1,
+   "per_step_ms": {
+    "p50": 0.212,
+    "p95": 0.223,
+    "max": 0.261,
+    "n": 164
+   },
+   "per_inference_ms": {
+    "p50": 0.212,
+    "p95": 0.223,
+    "max": 0.261,
+    "n": 164
+   }
+  },
+  "latency_cpu": {
+   "device_name": "AMD EPYC 9555 64-Core Processor",
+   "torch_threads": 1,
+   "per_step_ms": {
+    "p50": 0.148,
+    "p95": 0.156,
+    "max": 0.273,
+    "n": 167
+   },
+   "per_inference_ms": {
+    "p50": 0.148,
+    "p95": 0.156,
+    "max": 0.273,
+    "n": 167
+   }
+  }
+ },
+ {
+  "env_name": "cube-double",
+  "agent": "qsm_i30_a100",
+  "base_agent": "qsm",
+  "runs": 8,
+  "episodes": 400,
+  "successes": 0,
+  "success_rate": 0.0,
+  "success_wilson95": [
+   0.0,
+   0.0095
+  ],
+  "success_per_run": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "success_std_over_runs": 0.0,
+  "seeds": [
+   100000,
+   100049
+  ],
+  "control_rate_hz": 20.0,
+  "mean_length": 500.0,
+  "latency_gpu": {
+   "device_name": "NVIDIA H200 NVL",
+   "torch_threads": 1,
+   "per_step_ms": {
+    "p50": 1.81,
+    "p95": 1.821,
+    "max": 3.623,
+    "n": 1500
+   },
+   "per_inference_ms": {
+    "p50": 1.81,
+    "p95": 1.821,
+    "max": 3.623,
+    "n": 1500
+   }
+  },
+  "latency_cpu": {
+   "device_name": "AMD EPYC 9555 64-Core Processor",
+   "torch_threads": 1,
+   "per_step_ms": {
+    "p50": 1.278,
+    "p95": 1.286,
+    "max": 1.325,
+    "n": 1500
+   },
+   "per_inference_ms": {
+    "p50": 1.278,
+    "p95": 1.286,
+    "max": 1.325,
+    "n": 1500
+   }
+  }
+ },
+ {
+  "env_name": "cube-double",
+  "agent": "sacbc_a30",
+  "base_agent": "sacbc",
+  "runs": 8,
+  "episodes": 400,
+  "successes": 58,
+  "success_rate": 0.145,
+  "success_wilson95": [
+   0.1139,
+   0.1829
+  ],
+  "success_per_run": [
+   0.42,
+   0.02,
+   0.22,
+   0.0,
+   0.02,
+   0.16,
+   0.08,
+   0.24
+  ],
+  "success_std_over_runs": 0.1355544171172596,
+  "seeds": [
+   100000,
+   100049
+  ],
+  "control_rate_hz": 20.0,
+  "mean_length": 449.66999999999996,
+  "latency_gpu": {
+   "device_name": "NVIDIA H200 NVL",
+   "torch_threads": 1,
+   "per_step_ms": {
+    "p50": 0.22,
+    "p95": 0.23,
+    "max": 0.271,
+    "n": 1500
+   },
+   "per_inference_ms": {
+    "p50": 0.22,
+    "p95": 0.23,
+    "max": 0.271,
+    "n": 1500
+   }
+  },
+  "latency_cpu": {
+   "device_name": "AMD EPYC 9555 64-Core Processor",
+   "torch_threads": 1,
+   "per_step_ms": {
+    "p50": 0.126,
+    "p95": 0.134,
+    "max": 0.177,
+    "n": 1500
+   },
+   "per_inference_ms": {
+    "p50": 0.126,
+    "p95": 0.134,
+    "max": 0.177,
+    "n": 1500
+   }
+  }
+ },
+ {
+  "env_name": "cube-double",
+  "agent": "wsrl_a300_w20000",
+  "base_agent": "fql",
+  "runs": 8,
+  "episodes": 400,
+  "successes": 322,
+  "success_rate": 0.805,
+  "success_wilson95": [
+   0.7633,
+   0.8408
+  ],
+  "success_per_run": [
+   0.82,
+   0.84,
+   0.72,
+   0.9,
+   0.76,
+   0.74,
+   0.88,
+   0.78
+  ],
+  "success_std_over_runs": 0.06144102863722254,
+  "seeds": [
+   100000,
+   100049
+  ],
+  "control_rate_hz": 20.0,
+  "mean_length": 153.66500000000002,
+  "latency_gpu": {
+   "device_name": "NVIDIA H200 NVL",
+   "torch_threads": 1,
+   "per_step_ms": {
+    "p50": 0.21,
+    "p95": 0.221,
+    "max": 0.257,
+    "n": 264
+   },
+   "per_inference_ms": {
+    "p50": 0.21,
+    "p95": 0.221,
+    "max": 0.257,
+    "n": 264
+   }
+  },
+  "latency_cpu": {
+   "device_name": "AMD EPYC 9555 64-Core Processor",
+   "torch_threads": 1,
+   "per_step_ms": {
+    "p50": 0.142,
+    "p95": 0.152,
+    "max": 0.186,
+    "n": 218
+   },
+   "per_inference_ms": {
+    "p50": 0.142,
+    "p95": 0.152,
+    "max": 0.186,
+    "n": 218
+   }
+  }
+ },
+ {
+  "env_name": "cube-double",
+  "agent": "yours_utd2",
+  "base_agent": "qcfql",
+  "runs": 8,
+  "episodes": 400,
+  "successes": 396,
+  "success_rate": 0.99,
+  "success_wilson95": [
+   0.9746,
+   0.9961
+  ],
+  "success_per_run": [
+   0.98,
+   0.98,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.96
+  ],
+  "success_std_over_runs": 0.014142135623730963,
+  "seeds": [
+   100000,
+   100049
+  ],
+  "control_rate_hz": 20.0,
+  "mean_length": 39.6175,
+  "latency_gpu": {
+   "device_name": "NVIDIA H200 NVL",
+   "torch_threads": 1,
+   "per_step_ms": {
+    "p50": 0.001,
+    "p95": 0.504,
+    "max": 0.551,
+    "n": 97
+   },
+   "per_inference_ms": {
+    "p50": 0.499,
+    "p95": 0.516,
+    "max": 0.551,
+    "n": 21
+   }
+  },
+  "latency_cpu": {
+   "device_name": "AMD EPYC 9555 64-Core Processor",
+   "torch_threads": 1,
+   "per_step_ms": {
+    "p50": 0.001,
+    "p95": 1.389,
+    "max": 1.435,
+    "n": 98
+   },
+   "per_inference_ms": {
+    "p50": 1.372,
+    "p95": 1.398,
+    "max": 1.435,
+    "n": 21
+   }
+  }
+ }
+]

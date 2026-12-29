@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 886" width="1800" height="886" role="img" aria-labelledby="pai-l02-layers-title pai-l02-layers-desc">
+<title id="pai-l02-layers-title">Lesson 02: the layer stack from the strongest to the weakest</title>
+<desc id="pai-l02-layers-desc">The session layer is the strongest, then the app layer with your edits, then the protected source file, then its sublayers (the first listed is the first), then references and payloads. From them a variant composes one choice, and instances share one prototype. Ex 1 shows that the strongest layer wins each value. Ex 2 shows that payloads load on request into a load set. Ex 3 shows that the prim count grows with n, not with n times P.</desc>
+<defs><marker id="pai-l02-layers-head" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#1b1b1b"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<path d="M210.0 146.0 L336.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#pai-l02-layers-head)"/><rect x="249.0" y="116.0" width="48.0" height="22" fill="#ffffff"/><text x="273.0" y="132.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="15" font-style="italic" fill="#1b1b1b" text-anchor="middle">Ex 1</text>
+<path d="M460.0 146.0 L586.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#pai-l02-layers-head)"/>
+<path d="M710.0 146.0 L836.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#pai-l02-layers-head)"/>
+<path d="M960.0 146.0 L1086.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#pai-l02-layers-head)"/>
+<path d="M1210.0 146.0 L1336.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#pai-l02-layers-head)"/>
+<path d="M1210.0 146.0 L1265.0 146.0 Q1275.0 146.0 1275.0 156.0 L1275.0 426.0 Q1275.0 436.0 1285.0 436.0 L1336.0 436.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#pai-l02-layers-head)"/>
+<path d="M1210.0 146.0 L1265.0 146.0 Q1275.0 146.0 1275.0 156.0 L1275.0 716.0 Q1275.0 726.0 1285.0 726.0 L1346.0 726.0" fill="none" stroke="#1b1b1b" stroke-width="3" stroke-dasharray="10 7" marker-end="url(#pai-l02-layers-head)"/>
+<path d="M1460.0 436.0 L1596.0 436.0" fill="none" stroke="#1b1b1b" stroke-width="3" stroke-dasharray="10 7" marker-end="url(#pai-l02-layers-head)"/><rect x="1504.0" y="406.0" width="48.0" height="22" fill="#ffffff"/><text x="1528.0" y="422.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="15" font-style="italic" fill="#1b1b1b" text-anchor="middle">Ex 3</text>
+<rect x="90.0" y="86.0" width="120" height="120" fill="#db6a2a"/>
+<g transform="translate(109.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 50 L50 70 L92 50"/><path d="M8 70 L50 90 L92 70"/><path d="M50 10 L92 30 L50 50 L8 30 Z" fill="#fff"/></g></g>
+<text x="150" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Session layer</text>
+<rect x="340.0" y="86.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(359.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><rect x="14" y="10" width="54" height="74" rx="5"/><path d="M25 28 H57 M25 42 H57 M25 56 H44" stroke-width="4"/><path d="M50 80 L80 50 L91 61 L61 91 Z" fill="#f2b200"/><path d="M50 80 L45 96 L61 91" fill="#f2b200"/><path d="M74 56 L85 67" stroke-width="4"/></g></g>
+<text x="400" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">App layer</text>
+<text x="400" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">your edits</text>
+<rect x="590.0" y="86.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(609.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M30 46 V32 C30 8 70 8 70 32 V46"/><rect x="18" y="46" width="64" height="44" rx="6" fill="#fff"/><circle cx="50" cy="64" r="6" fill="#f2b200" stroke="none"/><path d="M50 68 V78" stroke="#f2b200" stroke-width="5"/></g></g>
+<text x="650" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Source file</text>
+<text x="650" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">protected</text>
+<rect x="840.0" y="86.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(859.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="58" width="36" height="30" rx="3"/><rect x="54" y="58" width="36" height="30" rx="3"/><rect x="32" y="18" width="36" height="30" rx="3"/></g></g>
+<text x="900" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Sublayers</text>
+<text x="900" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">first listed first</text>
+<rect x="1090.0" y="86.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(1109.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 8 H50 L64 22 V90 H14 Z M50 8 V22 H64"/><path d="M38 56 H90 M78 44 L90 56 L78 68" stroke-width="6"/></g></g>
+<text x="1150" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">References</text>
+<text x="1150" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">and payloads</text>
+<rect x="1340.0" y="86.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(1359.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="24" r="6" fill="#fff"/><path d="M32 24 H86"/><circle cx="18" cy="50" r="6" fill="#fff"/><path d="M32 50 H72"/><circle cx="18" cy="76" r="6" fill="#fff"/><path d="M32 76 H80"/></g></g>
+<text x="1400" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Variant</text>
+<text x="1400" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">one choice composes</text>
+<rect x="1340.0" y="376.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(1359.2 395.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M50 8 L90 28 V72 L50 92 L10 72 V28 Z M10 28 L50 48 L90 28 M50 48 V92"/><path d="M30 18 L70 38 V54" stroke-width="4"/></g></g>
+<text x="1400" y="536.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Instances</text>
+<text x="1400" y="562.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">one shared prototype</text>
+<rect x="1600.0" y="386.0" width="100" height="100" fill="#5ba829"/>
+<g transform="translate(1616.0 402.0) scale(0.6800)"><g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"><path d="M14 10 V86 H92" stroke-width="5"/><path d="M22 22 C30 56 40 64 52 68 S76 74 88 75" stroke-width="5"/><path d="M22 78 C34 74 42 60 52 46 S72 26 88 24" stroke-width="4" stroke-dasharray="7 6"/></g></g>
+<text x="1650" y="536.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Prim count</text>
+<text x="1650" y="562.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">grows with n, not n times P</text>
+<rect x="1350.0" y="676.0" width="100" height="100" fill="#5ba829"/>
+<g transform="translate(1366.0 692.0) scale(0.6800)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"><ellipse cx="50" cy="22" rx="30" ry="10"/><path d="M20 22 V76 C20 90 80 90 80 76 V22"/><path d="M20 40 C20 54 80 54 80 40"/><path d="M20 58 C20 72 80 72 80 58"/></g></g>
+<text x="1400" y="826.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Load set</text>
+<text x="1400" y="852.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">Ex 2: load on request</text>
+</svg>

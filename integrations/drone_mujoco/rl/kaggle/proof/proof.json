@@ -1,0 +1,65 @@
+{
+ "what": "Local runs of the notebook with jupyter nbconvert --execute, before any upload",
+ "runs": [
+  {
+   "name": "local_user",
+   "env_user": "USER=(account)",
+   "wall_s": 62,
+   "user_is_root": false,
+   "renderer": "egl",
+   "versions": {
+    "python": "3.12.16",
+    "mujoco": "4.1.0",
+    "gymnasium": "1.4.0",
+    "numpy": "2.5.5",
+    "onnxruntime": "1.32.0",
+    "safetensors": "0.8.0",
+    "imageio": "2.38.2",
+    "imageio-ffmpeg": "0.8.2"
+   },
+   "times_s": {
+    "install_s": 12.6,
+    "evaluate_s": 5.8,
+    "total_s": 54.6
+   },
+   "same_outcome": "256/256",
+   "success_rate": 0.7890625,
+   "policy_sha256": {
+    "policy.onnx": "04a2938706750ec3f091a736548041df6e72c41ced2e3531510fc46a0949ee52",
+    "model.safetensors": "341af38bf58b832af19bab48372a4acba8c30f77dd2cd2afb9e0ee17f83bc9ab",
+    "config.json": "9f988c506fbce598e12bb02f2e0303a4feb1769d90cfb43f757a60a9f377f3af",
+    "io_spec.json": "ff61fa5f610d8211b3b0bb0ff81059b4410d3743d2df1d31ff028b3d2fd1f7e8"
+   }
+  },
+  {
+   "name": "local_root",
+   "env_user": "USER=root",
+   "wall_s": 58,
+   "user_is_root": false,
+   "renderer": "egl",
+   "versions": {
+    "python": "3.12.16",
+    "mujoco": "4.1.0",
+    "gymnasium": "1.4.0",
+    "numpy": "2.5.5",
+    "onnxruntime": "1.32.0",
+    "safetensors": "0.8.0",
+    "imageio": "2.38.2",
+    "imageio-ffmpeg": "0.8.2"
+   },
+   "times_s": {
+    "install_s": 15.2,
+    "evaluate_s": 4.4,
+    "total_s": 51.3
+   },
+   "same_outcome": "256/256",
+   "success_rate": 0.7890625,
+   "policy_sha256": {
+    "policy.onnx": "04a2938706750ec3f091a736548041df6e72c41ced2e3531510fc46a0949ee52",
+    "model.safetensors": "341af38bf58b832af19bab48372a4acba8c30f77dd2cd2afb9e0ee17f83bc9ab",
+    "config.json": "9f988c506fbce598e12bb02f2e0303a4feb1769d90cfb43f757a60a9f377f3af",
+    "io_spec.json": "ff61fa5f610d8211b3b0bb0ff81059b4410d3743d2df1d31ff028b3d2fd1f7e8"
+   }
+  }
+ ]
+}

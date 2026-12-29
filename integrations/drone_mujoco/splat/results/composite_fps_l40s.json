@@ -1,0 +1,807 @@
+{
+ "gpu": "NVIDIA L40S",
+ "run": "garden_30k",
+ "scene": "garden",
+ "steps": 10,
+ "rows": [
+  {
+   "fps": 4312.961835369529,
+   "wall_s": 0.0023185922764241695,
+   "peak_mem_gb": 1.875445248,
+   "n_gaussians": 7940420,
+   "obs_shape": [
+    1,
+    128,
+    128,
+    3
+   ],
+   "chunk_used": 256,
+   "frame_spread": null,
+   "mode": "plain",
+   "res": 128,
+   "n": 1
+  },
+  {
+   "fps": 47669.455547131176,
+   "wall_s": 0.0033564469777047634,
+   "peak_mem_gb": 1.883801088,
+   "n_gaussians": 7940420,
+   "obs_shape": [
+    16,
+    128,
+    128,
+    3
+   ],
+   "chunk_used": 256,
+   "frame_spread": 39.57524108886719,
+   "mode": "plain",
+   "res": 128,
+   "n": 16
+  },
+  {
+   "fps": 94056.67565016042,
+   "wall_s": 0.00680440803989768,
+   "peak_mem_gb": 1.912636928,
+   "n_gaussians": 7940420,
+   "obs_shape": [
+    64,
+    128,
+    128,
+    3
+   ],
+   "chunk_used": 256,
+   "frame_spread": 41.40283203125,
+   "mode": "plain",
+   "res": 128,
+   "n": 64
+  },
+  {
+   "fps": 113867.70866023998,
+   "wall_s": 0.022482229862362146,
+   "peak_mem_gb": 2.017494528,
+   "n_gaussians": 7940420,
+   "obs_shape": [
+    256,
+    128,
+    128,
+    3
+   ],
+   "chunk_used": 256,
+   "frame_spread": 42.50988006591797,
+   "mode": "plain",
+   "res": 128,
+   "n": 256
+  },
+  {
+   "fps": 113649.01769071152,
+   "wall_s": 0.09010196663439274,
+   "peak_mem_gb": 2.445313536,
+   "n_gaussians": 7940420,
+   "obs_shape": [
+    1024,
+    128,
+    128,
+    3
+   ],
+   "chunk_used": 256,
+   "frame_spread": 42.1796875,
+   "mode": "plain",
+   "res": 128,
+   "n": 1024
+  },
+  {
+   "fps": 68248.83733917779,
+   "wall_s": 0.6001567440107465,
+   "peak_mem_gb": 4.156589568,
+   "n_gaussians": 7940420,
+   "obs_shape": [
+    4096,
+    128,
+    128,
+    3
+   ],
+   "chunk_used": 256,
+   "frame_spread": 42.29065704345703,
+   "mode": "plain",
+   "res": 128,
+   "n": 4096
+  },
+  {
+   "fps": 4084.505006528601,
+   "wall_s": 0.0024482770822942257,
+   "peak_mem_gb": 1.877116416,
+   "n_gaussians": 7940420,
+   "obs_shape": [
+    1,
+    256,
+    256,
+    3
+   ],
+   "chunk_used": 256,
+   "frame_spread": null,
+   "mode": "plain",
+   "res": 256,
+   "n": 1
+  },
+  {
+   "fps": 25123.80174273938,
+   "wall_s": 0.006368462927639484,
+   "peak_mem_gb": 1.912636928,
+   "n_gaussians": 7940420,
+   "obs_shape": [
+    16,
+    256,
+    256,
+    3
+   ],
+   "chunk_used": 256,
+   "frame_spread": 38.62287139892578,
+   "mode": "plain",
+   "res": 256,
+   "n": 16
+  },
+  {
+   "fps": 29653.289151091973,
+   "wall_s": 0.021582765970379114,
+   "peak_mem_gb": 2.017494528,
+   "n_gaussians": 7940420,
+   "obs_shape": [
+    64,
+    256,
+    256,
+    3
+   ],
+   "chunk_used": 256,
+   "frame_spread": 41.67866516113281,
+   "mode": "plain",
+   "res": 256,
+   "n": 64
+  },
+  {
+   "fps": 29403.32719279619,
+   "wall_s": 0.08706497680395842,
+   "peak_mem_gb": 2.445313536,
+   "n_gaussians": 7940420,
+   "obs_shape": [
+    256,
+    256,
+    256,
+    3
+   ],
+   "chunk_used": 256,
+   "frame_spread": 43.08953094482422,
+   "mode": "plain",
+   "res": 256,
+   "n": 256
+  },
+  {
+   "fps": 30155.940927443055,
+   "wall_s": 0.3395682470872998,
+   "peak_mem_gb": 4.156589568,
+   "n_gaussians": 7940420,
+   "obs_shape": [
+    1024,
+    256,
+    256,
+    3
+   ],
+   "chunk_used": 6,
+   "frame_spread": 42.440120697021484,
+   "mode": "plain",
+   "res": 256,
+   "n": 1024
+  },
+  {
+   "fps": 30441.650850515918,
+   "wall_s": 1.345524925738573,
+   "peak_mem_gb": 11.001693696,
+   "n_gaussians": 7940420,
+   "obs_shape": [
+    4096,
+    256,
+    256,
+    3
+   ],
+   "chunk_used": 6,
+   "frame_spread": 42.627342224121094,
+   "mode": "plain",
+   "res": 256,
+   "n": 4096
+  },
+  {
+   "fps": 24.34990668936988,
+   "wall_s": 0.4106791918165982,
+   "peak_mem_gb": 3.109928448,
+   "n_gaussians": 7940420,
+   "obs_shape": [
+    1,
+    128,
+    128,
+    3
+   ],
+   "chunk_used": 14,
+   "frame_spread": null,
+   "mode": "splat",
+   "res": 128,
+   "n": 1
+  },
+  {
+   "fps": 65.2788635721444,
+   "wall_s": 2.4510230608284473,
+   "peak_mem_gb": 17.494669824,
+   "n_gaussians": 7940420,
+   "obs_shape": [
+    16,
+    128,
+    128,
+    3
+   ],
+   "chunk_used": 13,
+   "frame_spread": 45.53221130371094,
+   "mode": "splat",
+   "res": 128,
+   "n": 16
+  },
+  {
+   "fps": 75.99564725489437,
+   "wall_s": 8.421534957829863,
+   "peak_mem_gb": 21.117902336,
+   "n_gaussians": 7940420,
+   "obs_shape": [
+    64,
+    128,
+    128,
+    3
+   ],
+   "chunk_used": 13,
+   "frame_spread": 45.731407165527344,
+   "mode": "splat",
+   "res": 128,
+   "n": 64
+  },
+  {
+   "fps": 74.89829496836849,
+   "wall_s": 34.179683276917785,
+   "peak_mem_gb": 19.787999232,
+   "n_gaussians": 7940420,
+   "obs_shape": [
+    256,
+    128,
+    128,
+    3
+   ],
+   "chunk_used": 12,
+   "frame_spread": 45.58100128173828,
+   "mode": "splat",
+   "res": 128,
+   "n": 256
+  },
+  {
+   "fps": 74.25586628950228,
+   "wall_s": 137.90156268700957,
+   "peak_mem_gb": 20.440577536,
+   "n_gaussians": 7940420,
+   "obs_shape": [
+    1024,
+    128,
+    128,
+    3
+   ],
+   "chunk_used": 12,
+   "frame_spread": 45.83329772949219,
+   "mode": "splat",
+   "res": 128,
+   "n": 1024
+  },
+  {
+   "fps": 60.84146823967347,
+   "wall_s": 673.2250418192707,
+   "peak_mem_gb": 12.844952576,
+   "n_gaussians": 7940420,
+   "obs_shape": [
+    4096,
+    128,
+    128,
+    3
+   ],
+   "chunk_used": 6,
+   "frame_spread": 45.90333557128906,
+   "mode": "splat",
+   "res": 128,
+   "n": 4096
+  },
+  {
+   "fps": 51.37612072119034,
+   "wall_s": 0.19464295590296388,
+   "peak_mem_gb": 3.108525056,
+   "n_gaussians": 7940420,
+   "obs_shape": [
+    1,
+    256,
+    256,
+    3
+   ],
+   "chunk_used": 14,
+   "frame_spread": null,
+   "mode": "splat",
+   "res": 256,
+   "n": 1
+  },
+  {
+   "fps": 78.08122636809576,
+   "wall_s": 2.0491481428034604,
+   "peak_mem_gb": 17.444859904,
+   "n_gaussians": 7940420,
+   "obs_shape": [
+    16,
+    256,
+    256,
+    3
+   ],
+   "chunk_used": 13,
+   "frame_spread": 46.661434173583984,
+   "mode": "splat",
+   "res": 256,
+   "n": 16
+  },
+  {
+   "fps": 83.52337611464206,
+   "wall_s": 7.662525508087128,
+   "peak_mem_gb": 21.11163648,
+   "n_gaussians": 7940420,
+   "obs_shape": [
+    64,
+    256,
+    256,
+    3
+   ],
+   "chunk_used": 13,
+   "frame_spread": 47.116920471191406,
+   "mode": "splat",
+   "res": 256,
+   "n": 64
+  },
+  {
+   "fps": 83.9606545141504,
+   "wall_s": 30.490472171921283,
+   "peak_mem_gb": 21.451576832,
+   "n_gaussians": 7940420,
+   "obs_shape": [
+    256,
+    256,
+    256,
+    3
+   ],
+   "chunk_used": 13,
+   "frame_spread": 46.8602409362793,
+   "mode": "splat",
+   "res": 256,
+   "n": 256
+  },
+  {
+   "fps": 78.14136067677221,
+   "wall_s": 131.04455708619207,
+   "peak_mem_gb": 12.608377344,
+   "n_gaussians": 7940420,
+   "obs_shape": [
+    1024,
+    256,
+    256,
+    3
+   ],
+   "chunk_used": 6,
+   "frame_spread": 47.16880416870117,
+   "mode": "splat",
+   "res": 256,
+   "n": 1024
+  },
+  {
+   "error": "exit 1",
+   "tail": [
+    "    fg.step()",
+    "  File \"foreground.py\", line 191, in step",
+    "    self.wp.capture_launch(self.g_step)",
+    "  File \"context.py\", line 10486, in capture_launch",
+    "    raise RuntimeError(f\"Graph launch error: {runtime.get_error_string()}\")",
+    "RuntimeError: Graph launch error: Warp CUDA error 2: out of memory (in function wp_cuda_graph_launch, warp.cu:4316)"
+   ],
+   "mode": "splat",
+   "res": 256,
+   "n": 4096
+  },
+  {
+   "fps": 24.233948782480134,
+   "wall_s": 0.4126442656852305,
+   "peak_mem_gb": 3.110190592,
+   "n_gaussians": 7940420,
+   "obs_shape": [
+    1,
+    128,
+    128,
+    3
+   ],
+   "chunk_used": 14,
+   "frame_spread": null,
+   "mode": "hybrid",
+   "res": 128,
+   "n": 1
+  },
+  {
+   "fps": 65.23837599055886,
+   "wall_s": 2.452544189989567,
+   "peak_mem_gb": 17.498864128,
+   "n_gaussians": 7940420,
+   "obs_shape": [
+    16,
+    128,
+    128,
+    3
+   ],
+   "chunk_used": 13,
+   "frame_spread": 47.45457077026367,
+   "mode": "hybrid",
+   "res": 128,
+   "n": 16
+  },
+  {
+   "fps": 75.94410134867978,
+   "wall_s": 8.427250946871936,
+   "peak_mem_gb": 21.134578176,
+   "n_gaussians": 7940420,
+   "obs_shape": [
+    64,
+    128,
+    128,
+    3
+   ],
+   "chunk_used": 13,
+   "frame_spread": 47.325469970703125,
+   "mode": "hybrid",
+   "res": 128,
+   "n": 64
+  },
+  {
+   "fps": 74.8897993667563,
+   "wall_s": 34.18356066709384,
+   "peak_mem_gb": 19.855108096,
+   "n_gaussians": 7940420,
+   "obs_shape": [
+    256,
+    128,
+    128,
+    3
+   ],
+   "chunk_used": 12,
+   "frame_spread": 47.252410888671875,
+   "mode": "hybrid",
+   "res": 128,
+   "n": 256
+  },
+  {
+   "fps": 74.21494420507638,
+   "wall_s": 137.97760154213756,
+   "peak_mem_gb": 20.707735552,
+   "n_gaussians": 7940420,
+   "obs_shape": [
+    1024,
+    128,
+    128,
+    3
+   ],
+   "chunk_used": 12,
+   "frame_spread": 47.532798767089844,
+   "mode": "hybrid",
+   "res": 128,
+   "n": 1024
+  },
+  {
+   "fps": 60.850989593021204,
+   "wall_s": 673.1197023079731,
+   "peak_mem_gb": 13.919223808,
+   "n_gaussians": 7940420,
+   "obs_shape": [
+    4096,
+    128,
+    128,
+    3
+   ],
+   "chunk_used": 6,
+   "frame_spread": 47.61229705810547,
+   "mode": "hybrid",
+   "res": 128,
+   "n": 4096
+  },
+  {
+   "fps": 51.040197714332905,
+   "wall_s": 0.19592400593683124,
+   "peak_mem_gb": 3.109573632,
+   "n_gaussians": 7940420,
+   "obs_shape": [
+    1,
+    256,
+    256,
+    3
+   ],
+   "chunk_used": 14,
+   "frame_spread": null,
+   "mode": "hybrid",
+   "res": 256,
+   "n": 1
+  },
+  {
+   "fps": 77.88645963979623,
+   "wall_s": 2.0542723438702524,
+   "peak_mem_gb": 17.46163712,
+   "n_gaussians": 7940420,
+   "obs_shape": [
+    16,
+    256,
+    256,
+    3
+   ],
+   "chunk_used": 13,
+   "frame_spread": 47.7148551940918,
+   "mode": "hybrid",
+   "res": 256,
+   "n": 16
+  },
+  {
+   "fps": 83.39361415925075,
+   "wall_s": 7.674448534846306,
+   "peak_mem_gb": 21.179155968,
+   "n_gaussians": 7940420,
+   "obs_shape": [
+    64,
+    256,
+    256,
+    3
+   ],
+   "chunk_used": 13,
+   "frame_spread": 48.707275390625,
+   "mode": "hybrid",
+   "res": 256,
+   "n": 64
+  },
+  {
+   "fps": 84.33085789796961,
+   "wall_s": 30.35662228288129,
+   "peak_mem_gb": 21.7192064,
+   "n_gaussians": 7940420,
+   "obs_shape": [
+    256,
+    256,
+    256,
+    3
+   ],
+   "chunk_used": 13,
+   "frame_spread": 48.60935592651367,
+   "mode": "hybrid",
+   "res": 256,
+   "n": 256
+  },
+  {
+   "fps": 79.52783523713833,
+   "wall_s": 128.75994888413697,
+   "peak_mem_gb": 22.48033536,
+   "n_gaussians": 7940420,
+   "obs_shape": [
+    1024,
+    256,
+    256,
+    3
+   ],
+   "chunk_used": 6,
+   "frame_spread": 48.833465576171875,
+   "mode": "hybrid",
+   "res": 256,
+   "n": 1024
+  },
+  {
+   "fps": 77.69778747359929,
+   "wall_s": 527.1707384707406,
+   "peak_mem_gb": 21.809627648,
+   "n_gaussians": 7940420,
+   "obs_shape": [
+    4096,
+    256,
+    256,
+    3
+   ],
+   "chunk_used": 6,
+   "frame_spread": 48.91234588623047,
+   "mode": "hybrid",
+   "res": 256,
+   "n": 4096
+  },
+  {
+   "fps": 13.067984528975536,
+   "wall_s": 0.7652289438992739,
+   "peak_mem_gb": 3.110190592,
+   "n_gaussians": 7940420,
+   "obs_shape": [
+    1,
+    128,
+    128,
+    3
+   ],
+   "chunk_used": 256,
+   "frame_spread": null,
+   "mode": "hybrid_pbr",
+   "res": 128,
+   "n": 1
+  },
+  {
+   "fps": 64.61289852217291,
+   "wall_s": 2.4762857519090176,
+   "peak_mem_gb": 20.96436736,
+   "n_gaussians": 7940420,
+   "obs_shape": [
+    16,
+    128,
+    128,
+    3
+   ],
+   "chunk_used": 256,
+   "frame_spread": 46.756771087646484,
+   "mode": "hybrid_pbr",
+   "res": 128,
+   "n": 16
+  },
+  {
+   "fps": 75.01185448722882,
+   "wall_s": 8.53198476927355,
+   "peak_mem_gb": 25.583147008,
+   "n_gaussians": 7940420,
+   "obs_shape": [
+    64,
+    128,
+    128,
+    3
+   ],
+   "chunk_used": 16,
+   "frame_spread": 46.78535079956055,
+   "mode": "hybrid_pbr",
+   "res": 128,
+   "n": 64
+  },
+  {
+   "fps": 67.62991106121962,
+   "wall_s": 37.853073585778475,
+   "peak_mem_gb": 14.286605312,
+   "n_gaussians": 7940420,
+   "obs_shape": [
+    256,
+    128,
+    128,
+    3
+   ],
+   "chunk_used": 8,
+   "frame_spread": 46.71638107299805,
+   "mode": "hybrid_pbr",
+   "res": 128,
+   "n": 256
+  },
+  {
+   "fps": 71.33658335562392,
+   "wall_s": 143.54486181307584,
+   "peak_mem_gb": 20.708097024,
+   "n_gaussians": 7940420,
+   "obs_shape": [
+    1024,
+    128,
+    128,
+    3
+   ],
+   "chunk_used": 12,
+   "frame_spread": 46.96977996826172,
+   "mode": "hybrid_pbr",
+   "res": 128,
+   "n": 1024
+  },
+  {
+   "error": "timeout",
+   "mode": "hybrid_pbr",
+   "res": 128,
+   "n": 4096
+  },
+  {
+   "fps": 17.98028914276668,
+   "wall_s": 0.556164582259953,
+   "peak_mem_gb": 3.109573632,
+   "n_gaussians": 7940420,
+   "obs_shape": [
+    1,
+    256,
+    256,
+    3
+   ],
+   "chunk_used": 14,
+   "frame_spread": null,
+   "mode": "hybrid_pbr",
+   "res": 256,
+   "n": 1
+  },
+  {
+   "fps": 66.0647171201281,
+   "wall_s": 2.421867631841451,
+   "peak_mem_gb": 17.46163712,
+   "n_gaussians": 7940420,
+   "obs_shape": [
+    16,
+    256,
+    256,
+    3
+   ],
+   "chunk_used": 13,
+   "frame_spread": 47.36143112182617,
+   "mode": "hybrid_pbr",
+   "res": 256,
+   "n": 16
+  },
+  {
+   "fps": 77.25942052385864,
+   "wall_s": 8.283779449295253,
+   "peak_mem_gb": 21.179449856,
+   "n_gaussians": 7940420,
+   "obs_shape": [
+    64,
+    256,
+    256,
+    3
+   ],
+   "chunk_used": 13,
+   "frame_spread": 48.14324951171875,
+   "mode": "hybrid_pbr",
+   "res": 256,
+   "n": 64
+  },
+  {
+   "fps": 79.87571270153501,
+   "wall_s": 32.04979227622971,
+   "peak_mem_gb": 21.719891456,
+   "n_gaussians": 7940420,
+   "obs_shape": [
+    256,
+    256,
+    256,
+    3
+   ],
+   "chunk_used": 13,
+   "frame_spread": 47.992332458496094,
+   "mode": "hybrid_pbr",
+   "res": 256,
+   "n": 256
+  },
+  {
+   "fps": 80.24604766139576,
+   "wall_s": 127.60753081832081,
+   "peak_mem_gb": 22.483864064,
+   "n_gaussians": 7940420,
+   "obs_shape": [
+    1024,
+    256,
+    256,
+    3
+   ],
+   "chunk_used": 12,
+   "frame_spread": 48.28619384765625,
+   "mode": "hybrid_pbr",
+   "res": 256,
+   "n": 1024
+  },
+  {
+   "error": "exit 1",
+   "tail": [
+    "    fg.step()",
+    "  File \"foreground.py\", line 191, in step",
+    "    self.wp.capture_launch(self.g_step)",
+    "  File \"context.py\", line 10486, in capture_launch",
+    "    raise RuntimeError(f\"Graph launch error: {runtime.get_error_string()}\")",
+    "RuntimeError: Graph launch error: Warp CUDA error 2: out of memory (in function wp_cuda_graph_launch, warp.cu:4316)"
+   ],
+   "mode": "hybrid_pbr",
+   "res": 256,
+   "n": 4096
+  }
+ ]
+}

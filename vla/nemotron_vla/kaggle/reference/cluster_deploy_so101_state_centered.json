@@ -1,0 +1,1490 @@
+{
+ "what": "Per-episode outcomes of the SO-101 deployment of so101_state_centered on the cluster: so101_sim.py deploy, 20 episodes for each goal and each instruction set, 300 steps each.",
+ "source": "deploy.json of Slurm job 26182898 (README section 10), one NVIDIA H200 NVL GPU, AMD EPYC 9555 CPU, MUJOCO_GL=egl, MKL_CBWR=COMPATIBLE, ATEN_CPU_CAPABILITY=default",
+ "policy": "so101_state_centered",
+ "fields": "cube: cube centre at the last step (m, 4 decimals); dist: distance to each goal (m); nearest: the nearer goal; success: dist to the named goal < 0.05 m",
+ "instruction_sets": {
+  "train": {
+   "summary": {
+    "left": {
+     "episodes": 20,
+     "success": 20,
+     "nearest_is_goal": 20
+    },
+    "right": {
+     "episodes": 20,
+     "success": 20,
+     "nearest_is_goal": 20
+    },
+    "all": {
+     "episodes": 40,
+     "success": 40,
+     "nearest_is_goal": 40
+    }
+   },
+   "episodes": [
+    {
+     "episode": 0,
+     "goal": "left",
+     "seed": 10000,
+     "instruction": "lift the cube and hold it on the left",
+     "cube": [
+      0.2515,
+      0.0837,
+      0.1545
+     ],
+     "dist": {
+      "left": 0.0079,
+      "right": 0.1737
+     },
+     "nearest": "left",
+     "success": true,
+     "steps": 300
+    },
+    {
+     "episode": 1,
+     "goal": "right",
+     "seed": 10001,
+     "instruction": "lift the cube and hold it on the right",
+     "cube": [
+      0.252,
+      -0.089,
+      0.1562
+     ],
+     "dist": {
+      "left": 0.1791,
+      "right": 0.0065
+     },
+     "nearest": "right",
+     "success": true,
+     "steps": 300
+    },
+    {
+     "episode": 2,
+     "goal": "left",
+     "seed": 10002,
+     "instruction": "lift the cube and hold it on the left",
+     "cube": [
+      0.2527,
+      0.0764,
+      0.1541
+     ],
+     "dist": {
+      "left": 0.0145,
+      "right": 0.1665
+     },
+     "nearest": "left",
+     "success": true,
+     "steps": 300
+    },
+    {
+     "episode": 3,
+     "goal": "right",
+     "seed": 10003,
+     "instruction": "lift the cube and hold it on the right",
+     "cube": [
+      0.2503,
+      -0.0891,
+      0.1554
+     ],
+     "dist": {
+      "left": 0.1792,
+      "right": 0.0055
+     },
+     "nearest": "right",
+     "success": true,
+     "steps": 300
+    },
+    {
+     "episode": 4,
+     "goal": "left",
+     "seed": 10004,
+     "instruction": "lift the cube and hold it on the left",
+     "cube": [
+      0.2505,
+      0.0857,
+      0.1526
+     ],
+     "dist": {
+      "left": 0.0051,
+      "right": 0.1757
+     },
+     "nearest": "left",
+     "success": true,
+     "steps": 300
+    },
+    {
+     "episode": 5,
+     "goal": "right",
+     "seed": 10005,
+     "instruction": "lift the cube and hold it on the right",
+     "cube": [
+      0.2518,
+      -0.0881,
+      0.1542
+     ],
+     "dist": {
+      "left": 0.1782,
+      "right": 0.005
+     },
+     "nearest": "right",
+     "success": true,
+     "steps": 300
+    },
+    {
+     "episode": 6,
+     "goal": "left",
+     "seed": 10006,
+     "instruction": "lift the cube and hold it on the left",
+     "cube": [
+      0.2506,
+      0.0835,
+      0.1513
+     ],
+     "dist": {
+      "left": 0.0067,
+      "right": 0.1735
+     },
+     "nearest": "left",
+     "success": true,
+     "steps": 300
+    },
+    {
+     "episode": 7,
+     "goal": "right",
+     "seed": 10007,
+     "instruction": "lift the cube and hold it on the right",
+     "cube": [
+      0.2496,
+      -0.0894,
+      0.155
+     ],
+     "dist": {
+      "left": 0.1794,
+      "right": 0.005
+     },
+     "nearest": "right",
+     "success": true,
+     "steps": 300
+    },
+    {
+     "episode": 8,
+     "goal": "left",
+     "seed": 10008,
+     "instruction": "lift the cube and hold it on the left",
+     "cube": [
+      0.2528,
+      0.0826,
+      0.1529
+     ],
+     "dist": {
+      "left": 0.0084,
+      "right": 0.1726
+     },
+     "nearest": "left",
+     "success": true,
+     "steps": 300
+    },
+    {
+     "episode": 9,
+     "goal": "right",
+     "seed": 10009,
+     "instruction": "lift the cube and hold it on the right",
+     "cube": [
+      0.2523,
+      -0.086,
+      0.1536
+     ],
+     "dist": {
+      "left": 0.1761,
+      "right": 0.0058
+     },
+     "nearest": "right",
+     "success": true,
+     "steps": 300
+    },
+    {
+     "episode": 10,
+     "goal": "left",
+     "seed": 10010,
+     "instruction": "lift the cube and hold it on the left",
+     "cube": [
+      0.2534,
+      0.0807,
+      0.1551
+     ],
+     "dist": {
+      "left": 0.0112,
+      "right": 0.1708
+     },
+     "nearest": "left",
+     "success": true,
+     "steps": 300
+    },
+    {
+     "episode": 11,
+     "goal": "right",
+     "seed": 10011,
+     "instruction": "lift the cube and hold it on the right",
+     "cube": [
+      0.2517,
+      -0.0885,
+      0.1523
+     ],
+     "dist": {
+      "left": 0.1786,
+      "right": 0.0032
+     },
+     "nearest": "right",
+     "success": true,
+     "steps": 300
+    },
+    {
+     "episode": 12,
+     "goal": "left",
+     "seed": 10012,
+     "instruction": "lift the cube and hold it on the left",
+     "cube": [
+      0.2531,
+      0.0843,
+      0.1519
+     ],
+     "dist": {
+      "left": 0.0068,
+      "right": 0.1743
+     },
+     "nearest": "left",
+     "success": true,
+     "steps": 300
+    },
+    {
+     "episode": 13,
+     "goal": "right",
+     "seed": 10013,
+     "instruction": "lift the cube and hold it on the right",
+     "cube": [
+      0.2513,
+      -0.0869,
+      0.1576
+     ],
+     "dist": {
+      "left": 0.1771,
+      "right": 0.0083
+     },
+     "nearest": "right",
+     "success": true,
+     "steps": 300
+    },
+    {
+     "episode": 14,
+     "goal": "left",
+     "seed": 10014,
+     "instruction": "lift the cube and hold it on the left",
+     "cube": [
+      0.2496,
+      0.0838,
+      0.1527
+     ],
+     "dist": {
+      "left": 0.0067,
+      "right": 0.1739
+     },
+     "nearest": "left",
+     "success": true,
+     "steps": 300
+    },
+    {
+     "episode": 15,
+     "goal": "right",
+     "seed": 10015,
+     "instruction": "lift the cube and hold it on the right",
+     "cube": [
+      0.2525,
+      -0.0901,
+      0.1549
+     ],
+     "dist": {
+      "left": 0.1801,
+      "right": 0.0055
+     },
+     "nearest": "right",
+     "success": true,
+     "steps": 300
+    },
+    {
+     "episode": 16,
+     "goal": "left",
+     "seed": 10016,
+     "instruction": "lift the cube and hold it on the left",
+     "cube": [
+      0.2513,
+      0.0821,
+      0.1514
+     ],
+     "dist": {
+      "left": 0.0081,
+      "right": 0.1721
+     },
+     "nearest": "left",
+     "success": true,
+     "steps": 300
+    },
+    {
+     "episode": 17,
+     "goal": "right",
+     "seed": 10017,
+     "instruction": "lift the cube and hold it on the right",
+     "cube": [
+      0.2521,
+      -0.0882,
+      0.1551
+     ],
+     "dist": {
+      "left": 0.1783,
+      "right": 0.0058
+     },
+     "nearest": "right",
+     "success": true,
+     "steps": 300
+    },
+    {
+     "episode": 18,
+     "goal": "left",
+     "seed": 10018,
+     "instruction": "lift the cube and hold it on the left",
+     "cube": [
+      0.241,
+      0.0862,
+      0.1545
+     ],
+     "dist": {
+      "left": 0.0107,
+      "right": 0.1765
+     },
+     "nearest": "left",
+     "success": true,
+     "steps": 300
+    },
+    {
+     "episode": 19,
+     "goal": "right",
+     "seed": 10019,
+     "instruction": "lift the cube and hold it on the right",
+     "cube": [
+      0.2498,
+      -0.0896,
+      0.1546
+     ],
+     "dist": {
+      "left": 0.1797,
+      "right": 0.0046
+     },
+     "nearest": "right",
+     "success": true,
+     "steps": 300
+    },
+    {
+     "episode": 20,
+     "goal": "left",
+     "seed": 10020,
+     "instruction": "lift the cube and hold it on the left",
+     "cube": [
+      0.2513,
+      0.0819,
+      0.1518
+     ],
+     "dist": {
+      "left": 0.0084,
+      "right": 0.1719
+     },
+     "nearest": "left",
+     "success": true,
+     "steps": 300
+    },
+    {
+     "episode": 21,
+     "goal": "right",
+     "seed": 10021,
+     "instruction": "lift the cube and hold it on the right",
+     "cube": [
+      0.2537,
+      -0.0903,
+      0.1562
+     ],
+     "dist": {
+      "left": 0.1804,
+      "right": 0.0073
+     },
+     "nearest": "right",
+     "success": true,
+     "steps": 300
+    },
+    {
+     "episode": 22,
+     "goal": "left",
+     "seed": 10022,
+     "instruction": "lift the cube and hold it on the left",
+     "cube": [
+      0.2506,
+      0.084,
+      0.1549
+     ],
+     "dist": {
+      "left": 0.0078,
+      "right": 0.1741
+     },
+     "nearest": "left",
+     "success": true,
+     "steps": 300
+    },
+    {
+     "episode": 23,
+     "goal": "right",
+     "seed": 10023,
+     "instruction": "lift the cube and hold it on the right",
+     "cube": [
+      0.2529,
+      -0.0897,
+      0.1552
+     ],
+     "dist": {
+      "left": 0.1798,
+      "right": 0.006
+     },
+     "nearest": "right",
+     "success": true,
+     "steps": 300
+    },
+    {
+     "episode": 24,
+     "goal": "left",
+     "seed": 10024,
+     "instruction": "lift the cube and hold it on the left",
+     "cube": [
+      0.2528,
+      0.0836,
+      0.154
+     ],
+     "dist": {
+      "left": 0.0081,
+      "right": 0.1737
+     },
+     "nearest": "left",
+     "success": true,
+     "steps": 300
+    },
+    {
+     "episode": 25,
+     "goal": "right",
+     "seed": 10025,
+     "instruction": "lift the cube and hold it on the right",
+     "cube": [
+      0.2535,
+      -0.0901,
+      0.1563
+     ],
+     "dist": {
+      "left": 0.1802,
+      "right": 0.0072
+     },
+     "nearest": "right",
+     "success": true,
+     "steps": 300
+    },
+    {
+     "episode": 26,
+     "goal": "left",
+     "seed": 10026,
+     "instruction": "lift the cube and hold it on the left",
+     "cube": [
+      0.2495,
+      0.0789,
+      0.1521
+     ],
+     "dist": {
+      "left": 0.0114,
+      "right": 0.1689
+     },
+     "nearest": "left",
+     "success": true,
+     "steps": 300
+    },
+    {
+     "episode": 27,
+     "goal": "right",
+     "seed": 10027,
+     "instruction": "lift the cube and hold it on the right",
+     "cube": [
+      0.2522,
+      -0.0884,
+      0.1565
+     ],
+     "dist": {
+      "left": 0.1785,
+      "right": 0.0071
+     },
+     "nearest": "right",
+     "success": true,
+     "steps": 300
+    },
+    {
+     "episode": 28,
+     "goal": "left",
+     "seed": 10028,
+     "instruction": "lift the cube and hold it on the left",
+     "cube": [
+      0.2512,
+      0.0822,
+      0.1552
+     ],
+     "dist": {
+      "left": 0.0094,
+      "right": 0.1723
+     },
+     "nearest": "left",
+     "success": true,
+     "steps": 300
+    },
+    {
+     "episode": 29,
+     "goal": "right",
+     "seed": 10029,
+     "instruction": "lift the cube and hold it on the right",
+     "cube": [
+      0.2534,
+      -0.086,
+      0.154
+     ],
+     "dist": {
+      "left": 0.1761,
+      "right": 0.0067
+     },
+     "nearest": "right",
+     "success": true,
+     "steps": 300
+    },
+    {
+     "episode": 30,
+     "goal": "left",
+     "seed": 10030,
+     "instruction": "lift the cube and hold it on the left",
+     "cube": [
+      0.2479,
+      0.0786,
+      0.1545
+     ],
+     "dist": {
+      "left": 0.0124,
+      "right": 0.1687
+     },
+     "nearest": "left",
+     "success": true,
+     "steps": 300
+    },
+    {
+     "episode": 31,
+     "goal": "right",
+     "seed": 10031,
+     "instruction": "lift the cube and hold it on the right",
+     "cube": [
+      0.2516,
+      -0.0885,
+      0.1558
+     ],
+     "dist": {
+      "left": 0.1786,
+      "right": 0.0062
+     },
+     "nearest": "right",
+     "success": true,
+     "steps": 300
+    },
+    {
+     "episode": 32,
+     "goal": "left",
+     "seed": 10032,
+     "instruction": "lift the cube and hold it on the left",
+     "cube": [
+      0.2515,
+      0.0813,
+      0.1546
+     ],
+     "dist": {
+      "left": 0.01,
+      "right": 0.1713
+     },
+     "nearest": "left",
+     "success": true,
+     "steps": 300
+    },
+    {
+     "episode": 33,
+     "goal": "right",
+     "seed": 10033,
+     "instruction": "lift the cube and hold it on the right",
+     "cube": [
+      0.2493,
+      -0.0892,
+      0.1545
+     ],
+     "dist": {
+      "left": 0.1793,
+      "right": 0.0046
+     },
+     "nearest": "right",
+     "success": true,
+     "steps": 300
+    },
+    {
+     "episode": 34,
+     "goal": "left",
+     "seed": 10034,
+     "instruction": "lift the cube and hold it on the left",
+     "cube": [
+      0.2522,
+      0.0841,
+      0.1551
+     ],
+     "dist": {
+      "left": 0.0081,
+      "right": 0.1742
+     },
+     "nearest": "left",
+     "success": true,
+     "steps": 300
+    },
+    {
+     "episode": 35,
+     "goal": "right",
+     "seed": 10035,
+     "instruction": "lift the cube and hold it on the right",
+     "cube": [
+      0.2496,
+      -0.091,
+      0.1546
+     ],
+     "dist": {
+      "left": 0.1811,
+      "right": 0.0048
+     },
+     "nearest": "right",
+     "success": true,
+     "steps": 300
+    },
+    {
+     "episode": 36,
+     "goal": "left",
+     "seed": 10036,
+     "instruction": "lift the cube and hold it on the left",
+     "cube": [
+      0.2522,
+      0.0813,
+      0.1553
+     ],
+     "dist": {
+      "left": 0.0105,
+      "right": 0.1714
+     },
+     "nearest": "left",
+     "success": true,
+     "steps": 300
+    },
+    {
+     "episode": 37,
+     "goal": "right",
+     "seed": 10037,
+     "instruction": "lift the cube and hold it on the right",
+     "cube": [
+      0.2509,
+      -0.089,
+      0.1541
+     ],
+     "dist": {
+      "left": 0.179,
+      "right": 0.0043
+     },
+     "nearest": "right",
+     "success": true,
+     "steps": 300
+    },
+    {
+     "episode": 38,
+     "goal": "left",
+     "seed": 10038,
+     "instruction": "lift the cube and hold it on the left",
+     "cube": [
+      0.2507,
+      0.0849,
+      0.1523
+     ],
+     "dist": {
+      "left": 0.0056,
+      "right": 0.175
+     },
+     "nearest": "left",
+     "success": true,
+     "steps": 300
+    },
+    {
+     "episode": 39,
+     "goal": "right",
+     "seed": 10039,
+     "instruction": "lift the cube and hold it on the right",
+     "cube": [
+      0.2539,
+      -0.0862,
+      0.1542
+     ],
+     "dist": {
+      "left": 0.1763,
+      "right": 0.0069
+     },
+     "nearest": "right",
+     "success": true,
+     "steps": 300
+    }
+   ]
+  },
+  "paraphrase": {
+   "summary": {
+    "left": {
+     "episodes": 20,
+     "success": 20,
+     "nearest_is_goal": 20
+    },
+    "right": {
+     "episodes": 20,
+     "success": 0,
+     "nearest_is_goal": 0
+    },
+    "all": {
+     "episodes": 40,
+     "success": 20,
+     "nearest_is_goal": 20
+    }
+   },
+   "episodes": [
+    {
+     "episode": 0,
+     "goal": "left",
+     "seed": 10000,
+     "instruction": "pick up the block and move it to the left side",
+     "cube": [
+      0.2517,
+      0.0824,
+      0.1554
+     ],
+     "dist": {
+      "left": 0.0095,
+      "right": 0.1725
+     },
+     "nearest": "left",
+     "success": true,
+     "steps": 300
+    },
+    {
+     "episode": 1,
+     "goal": "right",
+     "seed": 10001,
+     "instruction": "pick up the block and move it to the right side",
+     "cube": [
+      0.253,
+      0.0791,
+      0.1568
+     ],
+     "dist": {
+      "left": 0.0132,
+      "right": 0.1693
+     },
+     "nearest": "left",
+     "success": false,
+     "steps": 300
+    },
+    {
+     "episode": 2,
+     "goal": "left",
+     "seed": 10002,
+     "instruction": "pick up the block and move it to the left side",
+     "cube": [
+      0.2556,
+      0.081,
+      0.1566
+     ],
+     "dist": {
+      "left": 0.0125,
+      "right": 0.1712
+     },
+     "nearest": "left",
+     "success": true,
+     "steps": 300
+    },
+    {
+     "episode": 3,
+     "goal": "right",
+     "seed": 10003,
+     "instruction": "pick up the block and move it to the right side",
+     "cube": [
+      0.2525,
+      0.0826,
+      0.1543
+     ],
+     "dist": {
+      "left": 0.0089,
+      "right": 0.1726
+     },
+     "nearest": "left",
+     "success": false,
+     "steps": 300
+    },
+    {
+     "episode": 4,
+     "goal": "left",
+     "seed": 10004,
+     "instruction": "pick up the block and move it to the left side",
+     "cube": [
+      0.251,
+      0.0837,
+      0.15
+     ],
+     "dist": {
+      "left": 0.0063,
+      "right": 0.1737
+     },
+     "nearest": "left",
+     "success": true,
+     "steps": 300
+    },
+    {
+     "episode": 5,
+     "goal": "right",
+     "seed": 10005,
+     "instruction": "pick up the block and move it to the right side",
+     "cube": [
+      0.2531,
+      0.0819,
+      0.1548
+     ],
+     "dist": {
+      "left": 0.0099,
+      "right": 0.172
+     },
+     "nearest": "left",
+     "success": false,
+     "steps": 300
+    },
+    {
+     "episode": 6,
+     "goal": "left",
+     "seed": 10006,
+     "instruction": "pick up the block and move it to the left side",
+     "cube": [
+      0.2505,
+      0.0842,
+      0.1534
+     ],
+     "dist": {
+      "left": 0.0067,
+      "right": 0.1742
+     },
+     "nearest": "left",
+     "success": true,
+     "steps": 300
+    },
+    {
+     "episode": 7,
+     "goal": "right",
+     "seed": 10007,
+     "instruction": "pick up the block and move it to the right side",
+     "cube": [
+      0.2451,
+      0.0782,
+      0.1549
+     ],
+     "dist": {
+      "left": 0.0137,
+      "right": 0.1683
+     },
+     "nearest": "left",
+     "success": false,
+     "steps": 300
+    },
+    {
+     "episode": 8,
+     "goal": "left",
+     "seed": 10008,
+     "instruction": "pick up the block and move it to the left side",
+     "cube": [
+      0.2517,
+      0.0796,
+      0.1546
+     ],
+     "dist": {
+      "left": 0.0115,
+      "right": 0.1696
+     },
+     "nearest": "left",
+     "success": true,
+     "steps": 300
+    },
+    {
+     "episode": 9,
+     "goal": "right",
+     "seed": 10009,
+     "instruction": "pick up the block and move it to the right side",
+     "cube": [
+      0.2525,
+      0.0798,
+      0.1537
+     ],
+     "dist": {
+      "left": 0.0111,
+      "right": 0.1698
+     },
+     "nearest": "left",
+     "success": false,
+     "steps": 300
+    },
+    {
+     "episode": 10,
+     "goal": "left",
+     "seed": 10010,
+     "instruction": "pick up the block and move it to the left side",
+     "cube": [
+      0.2533,
+      0.0806,
+      0.1526
+     ],
+     "dist": {
+      "left": 0.0103,
+      "right": 0.1707
+     },
+     "nearest": "left",
+     "success": true,
+     "steps": 300
+    },
+    {
+     "episode": 11,
+     "goal": "right",
+     "seed": 10011,
+     "instruction": "pick up the block and move it to the right side",
+     "cube": [
+      0.2525,
+      0.0783,
+      0.1534
+     ],
+     "dist": {
+      "left": 0.0124,
+      "right": 0.1684
+     },
+     "nearest": "left",
+     "success": false,
+     "steps": 300
+    },
+    {
+     "episode": 12,
+     "goal": "left",
+     "seed": 10012,
+     "instruction": "pick up the block and move it to the left side",
+     "cube": [
+      0.2535,
+      0.0852,
+      0.1525
+     ],
+     "dist": {
+      "left": 0.0064,
+      "right": 0.1752
+     },
+     "nearest": "left",
+     "success": true,
+     "steps": 300
+    },
+    {
+     "episode": 13,
+     "goal": "right",
+     "seed": 10013,
+     "instruction": "pick up the block and move it to the right side",
+     "cube": [
+      0.2503,
+      0.0789,
+      0.1556
+     ],
+     "dist": {
+      "left": 0.0125,
+      "right": 0.169
+     },
+     "nearest": "left",
+     "success": false,
+     "steps": 300
+    },
+    {
+     "episode": 14,
+     "goal": "left",
+     "seed": 10014,
+     "instruction": "pick up the block and move it to the left side",
+     "cube": [
+      0.2473,
+      0.0838,
+      0.1545
+     ],
+     "dist": {
+      "left": 0.0081,
+      "right": 0.1739
+     },
+     "nearest": "left",
+     "success": true,
+     "steps": 300
+    },
+    {
+     "episode": 15,
+     "goal": "right",
+     "seed": 10015,
+     "instruction": "pick up the block and move it to the right side",
+     "cube": [
+      0.253,
+      0.083,
+      0.1533
+     ],
+     "dist": {
+      "left": 0.0083,
+      "right": 0.1731
+     },
+     "nearest": "left",
+     "success": false,
+     "steps": 300
+    },
+    {
+     "episode": 16,
+     "goal": "left",
+     "seed": 10016,
+     "instruction": "pick up the block and move it to the left side",
+     "cube": [
+      0.2508,
+      0.081,
+      0.1527
+     ],
+     "dist": {
+      "left": 0.0095,
+      "right": 0.171
+     },
+     "nearest": "left",
+     "success": true,
+     "steps": 300
+    },
+    {
+     "episode": 17,
+     "goal": "right",
+     "seed": 10017,
+     "instruction": "pick up the block and move it to the right side",
+     "cube": [
+      0.2508,
+      0.0843,
+      0.1555
+     ],
+     "dist": {
+      "left": 0.008,
+      "right": 0.1743
+     },
+     "nearest": "left",
+     "success": false,
+     "steps": 300
+    },
+    {
+     "episode": 18,
+     "goal": "left",
+     "seed": 10018,
+     "instruction": "pick up the block and move it to the left side",
+     "cube": [
+      0.2502,
+      0.0802,
+      0.1556
+     ],
+     "dist": {
+      "left": 0.0113,
+      "right": 0.1703
+     },
+     "nearest": "left",
+     "success": true,
+     "steps": 300
+    },
+    {
+     "episode": 19,
+     "goal": "right",
+     "seed": 10019,
+     "instruction": "pick up the block and move it to the right side",
+     "cube": [
+      0.2537,
+      0.0829,
+      0.1544
+     ],
+     "dist": {
+      "left": 0.0091,
+      "right": 0.173
+     },
+     "nearest": "left",
+     "success": false,
+     "steps": 300
+    },
+    {
+     "episode": 20,
+     "goal": "left",
+     "seed": 10020,
+     "instruction": "pick up the block and move it to the left side",
+     "cube": [
+      0.244,
+      0.0797,
+      0.1544
+     ],
+     "dist": {
+      "left": 0.0127,
+      "right": 0.1699
+     },
+     "nearest": "left",
+     "success": true,
+     "steps": 300
+    },
+    {
+     "episode": 21,
+     "goal": "right",
+     "seed": 10021,
+     "instruction": "pick up the block and move it to the right side",
+     "cube": [
+      0.2513,
+      0.0837,
+      0.155
+     ],
+     "dist": {
+      "left": 0.0082,
+      "right": 0.1738
+     },
+     "nearest": "left",
+     "success": false,
+     "steps": 300
+    },
+    {
+     "episode": 22,
+     "goal": "left",
+     "seed": 10022,
+     "instruction": "pick up the block and move it to the left side",
+     "cube": [
+      0.2508,
+      0.0839,
+      0.1523
+     ],
+     "dist": {
+      "left": 0.0066,
+      "right": 0.1739
+     },
+     "nearest": "left",
+     "success": true,
+     "steps": 300
+    },
+    {
+     "episode": 23,
+     "goal": "right",
+     "seed": 10023,
+     "instruction": "pick up the block and move it to the right side",
+     "cube": [
+      0.2526,
+      0.0818,
+      0.1574
+     ],
+     "dist": {
+      "left": 0.0113,
+      "right": 0.1719
+     },
+     "nearest": "left",
+     "success": false,
+     "steps": 300
+    },
+    {
+     "episode": 24,
+     "goal": "left",
+     "seed": 10024,
+     "instruction": "pick up the block and move it to the left side",
+     "cube": [
+      0.2503,
+      0.0821,
+      0.1545
+     ],
+     "dist": {
+      "left": 0.0091,
+      "right": 0.1721
+     },
+     "nearest": "left",
+     "success": true,
+     "steps": 300
+    },
+    {
+     "episode": 25,
+     "goal": "right",
+     "seed": 10025,
+     "instruction": "pick up the block and move it to the right side",
+     "cube": [
+      0.2544,
+      0.0817,
+      0.1563
+     ],
+     "dist": {
+      "left": 0.0113,
+      "right": 0.1719
+     },
+     "nearest": "left",
+     "success": false,
+     "steps": 300
+    },
+    {
+     "episode": 26,
+     "goal": "left",
+     "seed": 10026,
+     "instruction": "pick up the block and move it to the left side",
+     "cube": [
+      0.2507,
+      0.0851,
+      0.1484
+     ],
+     "dist": {
+      "left": 0.0052,
+      "right": 0.1751
+     },
+     "nearest": "left",
+     "success": true,
+     "steps": 300
+    },
+    {
+     "episode": 27,
+     "goal": "right",
+     "seed": 10027,
+     "instruction": "pick up the block and move it to the right side",
+     "cube": [
+      0.2528,
+      0.0817,
+      0.1561
+     ],
+     "dist": {
+      "left": 0.0107,
+      "right": 0.1719
+     },
+     "nearest": "left",
+     "success": false,
+     "steps": 300
+    },
+    {
+     "episode": 28,
+     "goal": "left",
+     "seed": 10028,
+     "instruction": "pick up the block and move it to the left side",
+     "cube": [
+      0.2518,
+      0.0857,
+      0.1553
+     ],
+     "dist": {
+      "left": 0.0071,
+      "right": 0.1758
+     },
+     "nearest": "left",
+     "success": true,
+     "steps": 300
+    },
+    {
+     "episode": 29,
+     "goal": "right",
+     "seed": 10029,
+     "instruction": "pick up the block and move it to the right side",
+     "cube": [
+      0.2506,
+      0.0841,
+      0.1531
+     ],
+     "dist": {
+      "left": 0.0067,
+      "right": 0.1742
+     },
+     "nearest": "left",
+     "success": false,
+     "steps": 300
+    },
+    {
+     "episode": 30,
+     "goal": "left",
+     "seed": 10030,
+     "instruction": "pick up the block and move it to the left side",
+     "cube": [
+      0.2547,
+      0.0846,
+      0.1564
+     ],
+     "dist": {
+      "left": 0.0096,
+      "right": 0.1748
+     },
+     "nearest": "left",
+     "success": true,
+     "steps": 300
+    },
+    {
+     "episode": 31,
+     "goal": "right",
+     "seed": 10031,
+     "instruction": "pick up the block and move it to the right side",
+     "cube": [
+      0.2509,
+      0.0825,
+      0.155
+     ],
+     "dist": {
+      "left": 0.0091,
+      "right": 0.1726
+     },
+     "nearest": "left",
+     "success": false,
+     "steps": 300
+    },
+    {
+     "episode": 32,
+     "goal": "left",
+     "seed": 10032,
+     "instruction": "pick up the block and move it to the left side",
+     "cube": [
+      0.2513,
+      0.0816,
+      0.1528
+     ],
+     "dist": {
+      "left": 0.009,
+      "right": 0.1716
+     },
+     "nearest": "left",
+     "success": true,
+     "steps": 300
+    },
+    {
+     "episode": 33,
+     "goal": "right",
+     "seed": 10033,
+     "instruction": "pick up the block and move it to the right side",
+     "cube": [
+      0.252,
+      0.0812,
+      0.1523
+     ],
+     "dist": {
+      "left": 0.0094,
+      "right": 0.1712
+     },
+     "nearest": "left",
+     "success": false,
+     "steps": 300
+    },
+    {
+     "episode": 34,
+     "goal": "left",
+     "seed": 10034,
+     "instruction": "pick up the block and move it to the left side",
+     "cube": [
+      0.2527,
+      0.0846,
+      0.1558
+     ],
+     "dist": {
+      "left": 0.0084,
+      "right": 0.1747
+     },
+     "nearest": "left",
+     "success": true,
+     "steps": 300
+    },
+    {
+     "episode": 35,
+     "goal": "right",
+     "seed": 10035,
+     "instruction": "pick up the block and move it to the right side",
+     "cube": [
+      0.2536,
+      0.081,
+      0.1547
+     ],
+     "dist": {
+      "left": 0.0108,
+      "right": 0.1711
+     },
+     "nearest": "left",
+     "success": false,
+     "steps": 300
+    },
+    {
+     "episode": 36,
+     "goal": "left",
+     "seed": 10036,
+     "instruction": "pick up the block and move it to the left side",
+     "cube": [
+      0.2525,
+      0.0813,
+      0.1534
+     ],
+     "dist": {
+      "left": 0.0097,
+      "right": 0.1713
+     },
+     "nearest": "left",
+     "success": true,
+     "steps": 300
+    },
+    {
+     "episode": 37,
+     "goal": "right",
+     "seed": 10037,
+     "instruction": "pick up the block and move it to the right side",
+     "cube": [
+      0.2583,
+      0.0901,
+      0.1631
+     ],
+     "dist": {
+      "left": 0.0155,
+      "right": 0.1808
+     },
+     "nearest": "left",
+     "success": false,
+     "steps": 300
+    },
+    {
+     "episode": 38,
+     "goal": "left",
+     "seed": 10038,
+     "instruction": "pick up the block and move it to the left side",
+     "cube": [
+      0.2545,
+      0.0836,
+      0.153
+     ],
+     "dist": {
+      "left": 0.0084,
+      "right": 0.1737
+     },
+     "nearest": "left",
+     "success": true,
+     "steps": 300
+    },
+    {
+     "episode": 39,
+     "goal": "right",
+     "seed": 10039,
+     "instruction": "pick up the block and move it to the right side",
+     "cube": [
+      0.2533,
+      0.0839,
+      0.1528
+     ],
+     "dist": {
+      "left": 0.0075,
+      "right": 0.174
+     },
+     "nearest": "left",
+     "success": false,
+     "steps": 300
+    }
+   ]
+  }
+ }
+}

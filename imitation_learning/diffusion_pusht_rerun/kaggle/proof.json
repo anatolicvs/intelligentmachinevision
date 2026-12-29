@@ -1,0 +1,40 @@
+{
+ "date": "2026-12-08",
+ "notebook": "diffusion_pusht_rerun_hub_eval.ipynb",
+ "model": "the staged folder of anatolicvs/diffusion-pusht-rerun-20k (DPR_MODEL), SHA-256 of model.safetensors checked",
+ "gpu": "Tesla V100-PCIE-32GB, shared by the two runs at the same time",
+ "runs": [
+  {
+   "user": "root (USER=root, LOGNAME=root, empty environment)",
+   "install": "the notebook's own: pip install uv, uv venv Python 3.10.22, uv pip sync of env/requirements.lock.txt, fork from the GitHub archive",
+   "seconds_environment": 94,
+   "seconds_eval_py": 483,
+   "seconds_all_cells": 594
+  },
+  {
+   "user": "the account holder",
+   "install": "DPR_PYTHON and DPR_CODE: the lesson environment and the exported fork",
+   "seconds_environment": 0,
+   "seconds_eval_py": 454,
+   "seconds_all_cells": 465
+  }
+ ],
+ "episodes": 50,
+ "seeds": [
+  100000,
+  100049
+ ],
+ "successes": 15,
+ "pc_success": 30.0,
+ "wilson95": [
+  19.1,
+  43.8
+ ],
+ "avg_max_reward": 0.842,
+ "cluster_run_same_50_seeds": {
+  "successes": 17,
+  "same_outcome": 30
+ },
+ "both_runs_equal": true,
+ "runtime_text": "About 10 min on a V100 for 50 episodes (2026-12-08). The environment took 94 s, `eval.py` 483 s, with a second run on the same GPU. A Kaggle T4 is slower; not measured there."
+}

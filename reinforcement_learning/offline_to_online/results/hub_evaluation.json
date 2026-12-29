@@ -1,0 +1,1012 @@
+{
+ "evaluation": {
+  "episodes_per_policy": 50,
+  "first_seed": 100000,
+  "seeds_per_policy": 1000,
+  "versions": {
+   "torch": "2.9.1",
+   "numpy": "2.2.6",
+   "mujoco": "3.4.0",
+   "ogbench": "1.2.0",
+   "gymnasium": "1.2.3"
+  },
+  "rows": {
+   "cube-double/sacbc": {
+    "training_seeds": 8,
+    "successes": 54,
+    "episodes": 400,
+    "success": 0.135,
+    "ci95_seeds": [
+     0.045,
+     0.24000000000000002
+    ],
+    "wilson95": [
+     0.10496250056538574,
+     0.17198172707238119
+    ]
+   },
+   "cube-double/fql-offline-data": {
+    "training_seeds": 8,
+    "successes": 364,
+    "episodes": 400,
+    "success": 0.91,
+    "ci95_seeds": [
+     0.8400000000000001,
+     0.965
+    ],
+    "wilson95": [
+     0.877916547675384,
+     0.9342830870328781
+    ]
+   },
+   "cube-double/fql-wsrl": {
+    "training_seeds": 8,
+    "successes": 299,
+    "episodes": 400,
+    "success": 0.7475,
+    "ci95_seeds": [
+     0.6950000000000001,
+     0.8049999999999999
+    ],
+    "wilson95": [
+     0.7027074952260347,
+     0.7875837476771236
+    ]
+   },
+   "cube-double/ifql": {
+    "training_seeds": 8,
+    "successes": 59,
+    "episodes": 400,
+    "success": 0.1475,
+    "ci95_seeds": [
+     0.005,
+     0.33999999999999997
+    ],
+    "wilson95": [
+     0.1161055571050416,
+     0.18560085451773328
+    ]
+   },
+   "cube-double/dsrl": {
+    "training_seeds": 8,
+    "successes": 55,
+    "episodes": 400,
+    "success": 0.1375,
+    "ci95_seeds": [
+     0.015,
+     0.3025
+    ],
+    "wilson95": [
+     0.1071839913205175,
+     0.17471267311425104
+    ]
+   },
+   "cube-double/qsm": {
+    "training_seeds": 8,
+    "successes": 0,
+    "episodes": 400,
+    "success": 0.0,
+    "ci95_seeds": [
+     0.0,
+     0.0
+    ],
+    "wilson95": [
+     0.0,
+     0.009512640599680667
+    ]
+   },
+   "cube-double/qcfql": {
+    "training_seeds": 8,
+    "successes": 397,
+    "episodes": 400,
+    "success": 0.9925,
+    "ci95_seeds": [
+     0.9824999999999999,
+     1.0
+    ],
+    "wilson95": [
+     0.9781838919722998,
+     0.9974461570370148
+    ]
+   },
+   "antsoccer/fql": {
+    "training_seeds": 8,
+    "successes": 0,
+    "episodes": 400,
+    "success": 0.0,
+    "ci95_seeds": [
+     0.0,
+     0.0
+    ],
+    "wilson95": [
+     0.0,
+     0.009512640599680667
+    ]
+   },
+   "antsoccer/fql-offline-data": {
+    "training_seeds": 8,
+    "successes": 226,
+    "episodes": 400,
+    "success": 0.565,
+    "ci95_seeds": [
+     0.5025,
+     0.63
+    ],
+    "wilson95": [
+     0.516025173472477,
+     0.6127381832495644
+    ]
+   },
+   "antsoccer/fql-wsrl": {
+    "training_seeds": 8,
+    "successes": 162,
+    "episodes": 400,
+    "success": 0.405,
+    "ci95_seeds": [
+     0.3175,
+     0.4875
+    ],
+    "wilson95": [
+     0.35801711355168203,
+     0.45379028816225736
+    ]
+   },
+   "antsoccer/ifql": {
+    "training_seeds": 8,
+    "successes": 2,
+    "episodes": 400,
+    "success": 0.005,
+    "ci95_seeds": [
+     0.0,
+     0.0125
+    ],
+    "wilson95": [
+     0.0013722242215711469,
+     0.018045289972112716
+    ]
+   },
+   "antsoccer/dsrl": {
+    "training_seeds": 8,
+    "successes": 0,
+    "episodes": 400,
+    "success": 0.0,
+    "ci95_seeds": [
+     0.0,
+     0.0
+    ],
+    "wilson95": [
+     0.0,
+     0.009512640599680667
+    ]
+   },
+   "antsoccer/qsm": {
+    "training_seeds": 8,
+    "successes": 2,
+    "episodes": 400,
+    "success": 0.005,
+    "ci95_seeds": [
+     0.0,
+     0.015
+    ],
+    "wilson95": [
+     0.0013722242215711469,
+     0.018045289972112716
+    ]
+   },
+   "antsoccer/qcfql": {
+    "training_seeds": 8,
+    "successes": 247,
+    "episodes": 400,
+    "success": 0.6175,
+    "ci95_seeds": [
+     0.565,
+     0.6675
+    ],
+    "wilson95": [
+     0.5689683892522508,
+     0.6637961402068244
+    ]
+   }
+  },
+  "policies": {
+   "cube-double/sacbc/seed_2": {
+    "successes": 22,
+    "episodes": 50,
+    "success": 0.44,
+    "mean_steps": 314.26,
+    "outcomes": "01100001100011001010100011001010110101101000101100"
+   },
+   "cube-double/sacbc/seed_3": {
+    "successes": 2,
+    "episodes": 50,
+    "success": 0.04,
+    "mean_steps": 483.6,
+    "outcomes": "00000000000000000000100000000000001000000000000000"
+   },
+   "cube-double/sacbc/seed_4": {
+    "successes": 11,
+    "episodes": 50,
+    "success": 0.22,
+    "mean_steps": 426.16,
+    "outcomes": "00010000111011000010000000001010000000001000000001"
+   },
+   "cube-double/sacbc/seed_5": {
+    "successes": 0,
+    "episodes": 50,
+    "success": 0.0,
+    "mean_steps": 500.0,
+    "outcomes": "00000000000000000000000000000000000000000000000000"
+   },
+   "cube-double/sacbc/seed_6": {
+    "successes": 0,
+    "episodes": 50,
+    "success": 0.0,
+    "mean_steps": 500.0,
+    "outcomes": "00000000000000000000000000000000000000000000000000"
+   },
+   "cube-double/sacbc/seed_7": {
+    "successes": 6,
+    "episodes": 50,
+    "success": 0.12,
+    "mean_steps": 463.28,
+    "outcomes": "00010000000000100000000000000010100000000100000001"
+   },
+   "cube-double/sacbc/seed_8": {
+    "successes": 2,
+    "episodes": 50,
+    "success": 0.04,
+    "mean_steps": 489.18,
+    "outcomes": "00000000000000000000000000000000000001000000100000"
+   },
+   "cube-double/sacbc/seed_9": {
+    "successes": 11,
+    "episodes": 50,
+    "success": 0.22,
+    "mean_steps": 435.28,
+    "outcomes": "10000010000000000001000010110010100000000000110010"
+   },
+   "cube-double/fql-offline-data/seed_2": {
+    "successes": 48,
+    "episodes": 50,
+    "success": 0.96,
+    "mean_steps": 79.74,
+    "outcomes": "11111111111111111111111111111111111111110111111101"
+   },
+   "cube-double/fql-offline-data/seed_3": {
+    "successes": 44,
+    "episodes": 50,
+    "success": 0.88,
+    "mean_steps": 140.7,
+    "outcomes": "11111111111110111111101011110111111111111111110011"
+   },
+   "cube-double/fql-offline-data/seed_4": {
+    "successes": 50,
+    "episodes": 50,
+    "success": 1.0,
+    "mean_steps": 69.8,
+    "outcomes": "11111111111111111111111111111111111111111111111111"
+   },
+   "cube-double/fql-offline-data/seed_5": {
+    "successes": 48,
+    "episodes": 50,
+    "success": 0.96,
+    "mean_steps": 77.38,
+    "outcomes": "11110111111111111111111111111111111011111111111111"
+   },
+   "cube-double/fql-offline-data/seed_6": {
+    "successes": 43,
+    "episodes": 50,
+    "success": 0.86,
+    "mean_steps": 142.76,
+    "outcomes": "11101101111111111111111111111111101011011011111110"
+   },
+   "cube-double/fql-offline-data/seed_7": {
+    "successes": 48,
+    "episodes": 50,
+    "success": 0.96,
+    "mean_steps": 84.0,
+    "outcomes": "11110111011111111111111111111111111111111111111111"
+   },
+   "cube-double/fql-offline-data/seed_8": {
+    "successes": 35,
+    "episodes": 50,
+    "success": 0.7,
+    "mean_steps": 231.56,
+    "outcomes": "10111011110011001101000110111110111111011101111011"
+   },
+   "cube-double/fql-offline-data/seed_9": {
+    "successes": 48,
+    "episodes": 50,
+    "success": 0.96,
+    "mean_steps": 84.16,
+    "outcomes": "11111111111111111111111101111111111111111111110111"
+   },
+   "cube-double/fql-wsrl/seed_2": {
+    "successes": 37,
+    "episodes": 50,
+    "success": 0.74,
+    "mean_steps": 195.34,
+    "outcomes": "11111110010011101111111100111111110100111110100111"
+   },
+   "cube-double/fql-wsrl/seed_3": {
+    "successes": 37,
+    "episodes": 50,
+    "success": 0.74,
+    "mean_steps": 173.36,
+    "outcomes": "10101101011111110110111011111010111110111101110011"
+   },
+   "cube-double/fql-wsrl/seed_4": {
+    "successes": 34,
+    "episodes": 50,
+    "success": 0.68,
+    "mean_steps": 216.1,
+    "outcomes": "10111011111101011101111001101101001111101011011010"
+   },
+   "cube-double/fql-wsrl/seed_5": {
+    "successes": 43,
+    "episodes": 50,
+    "success": 0.86,
+    "mean_steps": 123.48,
+    "outcomes": "11111111111101111111111101010101111110111110111111"
+   },
+   "cube-double/fql-wsrl/seed_6": {
+    "successes": 32,
+    "episodes": 50,
+    "success": 0.64,
+    "mean_steps": 237.78,
+    "outcomes": "10011001100111101011000100100111111111110111011110"
+   },
+   "cube-double/fql-wsrl/seed_7": {
+    "successes": 38,
+    "episodes": 50,
+    "success": 0.76,
+    "mean_steps": 179.32,
+    "outcomes": "01101111111111110110001111011100111101111110111101"
+   },
+   "cube-double/fql-wsrl/seed_8": {
+    "successes": 44,
+    "episodes": 50,
+    "success": 0.88,
+    "mean_steps": 112.02,
+    "outcomes": "11111111111111101101111111111111111011110110101111"
+   },
+   "cube-double/fql-wsrl/seed_9": {
+    "successes": 34,
+    "episodes": 50,
+    "success": 0.68,
+    "mean_steps": 197.38,
+    "outcomes": "11111111011110111111101111010010100011000100011111"
+   },
+   "cube-double/ifql/seed_2": {
+    "successes": 0,
+    "episodes": 50,
+    "success": 0.0,
+    "mean_steps": 500.0,
+    "outcomes": "00000000000000000000000000000000000000000000000000"
+   },
+   "cube-double/ifql/seed_3": {
+    "successes": 1,
+    "episodes": 50,
+    "success": 0.02,
+    "mean_steps": 495.58,
+    "outcomes": "00000000000000010000000000000000000000000000000000"
+   },
+   "cube-double/ifql/seed_4": {
+    "successes": 21,
+    "episodes": 50,
+    "success": 0.42,
+    "mean_steps": 360.84,
+    "outcomes": "00011010011100001011100011000101110000011000100101"
+   },
+   "cube-double/ifql/seed_5": {
+    "successes": 0,
+    "episodes": 50,
+    "success": 0.0,
+    "mean_steps": 500.0,
+    "outcomes": "00000000000000000000000000000000000000000000000000"
+   },
+   "cube-double/ifql/seed_6": {
+    "successes": 0,
+    "episodes": 50,
+    "success": 0.0,
+    "mean_steps": 500.0,
+    "outcomes": "00000000000000000000000000000000000000000000000000"
+   },
+   "cube-double/ifql/seed_7": {
+    "successes": 1,
+    "episodes": 50,
+    "success": 0.02,
+    "mean_steps": 497.82,
+    "outcomes": "00000000000000000000000000000000000000000000010000"
+   },
+   "cube-double/ifql/seed_8": {
+    "successes": 0,
+    "episodes": 50,
+    "success": 0.0,
+    "mean_steps": 500.0,
+    "outcomes": "00000000000000000000000000000000000000000000000000"
+   },
+   "cube-double/ifql/seed_9": {
+    "successes": 36,
+    "episodes": 50,
+    "success": 0.72,
+    "mean_steps": 245.74,
+    "outcomes": "11110001101111011011110110100110110111011111110111"
+   },
+   "cube-double/dsrl/seed_2": {
+    "successes": 0,
+    "episodes": 50,
+    "success": 0.0,
+    "mean_steps": 500.0,
+    "outcomes": "00000000000000000000000000000000000000000000000000"
+   },
+   "cube-double/dsrl/seed_3": {
+    "successes": 0,
+    "episodes": 50,
+    "success": 0.0,
+    "mean_steps": 500.0,
+    "outcomes": "00000000000000000000000000000000000000000000000000"
+   },
+   "cube-double/dsrl/seed_4": {
+    "successes": 14,
+    "episodes": 50,
+    "success": 0.28,
+    "mean_steps": 377.56,
+    "outcomes": "10000010111000100000000100000001100000000010101011"
+   },
+   "cube-double/dsrl/seed_5": {
+    "successes": 2,
+    "episodes": 50,
+    "success": 0.04,
+    "mean_steps": 495.18,
+    "outcomes": "00000000000000000000000000000000000000000000010100"
+   },
+   "cube-double/dsrl/seed_6": {
+    "successes": 0,
+    "episodes": 50,
+    "success": 0.0,
+    "mean_steps": 500.0,
+    "outcomes": "00000000000000000000000000000000000000000000000000"
+   },
+   "cube-double/dsrl/seed_7": {
+    "successes": 33,
+    "episodes": 50,
+    "success": 0.66,
+    "mean_steps": 215.36,
+    "outcomes": "11011001110111001111011111111001000001101011011111"
+   },
+   "cube-double/dsrl/seed_8": {
+    "successes": 6,
+    "episodes": 50,
+    "success": 0.12,
+    "mean_steps": 456.42,
+    "outcomes": "00100010000000000000000010000001100000000010000000"
+   },
+   "cube-double/dsrl/seed_9": {
+    "successes": 0,
+    "episodes": 50,
+    "success": 0.0,
+    "mean_steps": 500.0,
+    "outcomes": "00000000000000000000000000000000000000000000000000"
+   },
+   "cube-double/qsm/seed_2": {
+    "successes": 0,
+    "episodes": 50,
+    "success": 0.0,
+    "mean_steps": 500.0,
+    "outcomes": "00000000000000000000000000000000000000000000000000"
+   },
+   "cube-double/qsm/seed_3": {
+    "successes": 0,
+    "episodes": 50,
+    "success": 0.0,
+    "mean_steps": 500.0,
+    "outcomes": "00000000000000000000000000000000000000000000000000"
+   },
+   "cube-double/qsm/seed_4": {
+    "successes": 0,
+    "episodes": 50,
+    "success": 0.0,
+    "mean_steps": 500.0,
+    "outcomes": "00000000000000000000000000000000000000000000000000"
+   },
+   "cube-double/qsm/seed_5": {
+    "successes": 0,
+    "episodes": 50,
+    "success": 0.0,
+    "mean_steps": 500.0,
+    "outcomes": "00000000000000000000000000000000000000000000000000"
+   },
+   "cube-double/qsm/seed_6": {
+    "successes": 0,
+    "episodes": 50,
+    "success": 0.0,
+    "mean_steps": 500.0,
+    "outcomes": "00000000000000000000000000000000000000000000000000"
+   },
+   "cube-double/qsm/seed_7": {
+    "successes": 0,
+    "episodes": 50,
+    "success": 0.0,
+    "mean_steps": 500.0,
+    "outcomes": "00000000000000000000000000000000000000000000000000"
+   },
+   "cube-double/qsm/seed_8": {
+    "successes": 0,
+    "episodes": 50,
+    "success": 0.0,
+    "mean_steps": 500.0,
+    "outcomes": "00000000000000000000000000000000000000000000000000"
+   },
+   "cube-double/qsm/seed_9": {
+    "successes": 0,
+    "episodes": 50,
+    "success": 0.0,
+    "mean_steps": 500.0,
+    "outcomes": "00000000000000000000000000000000000000000000000000"
+   },
+   "cube-double/qcfql/seed_2": {
+    "successes": 48,
+    "episodes": 50,
+    "success": 0.96,
+    "mean_steps": 57.96,
+    "outcomes": "11111111111011011111111111111111111111111111111111"
+   },
+   "cube-double/qcfql/seed_3": {
+    "successes": 50,
+    "episodes": 50,
+    "success": 1.0,
+    "mean_steps": 36.86,
+    "outcomes": "11111111111111111111111111111111111111111111111111"
+   },
+   "cube-double/qcfql/seed_4": {
+    "successes": 50,
+    "episodes": 50,
+    "success": 1.0,
+    "mean_steps": 34.08,
+    "outcomes": "11111111111111111111111111111111111111111111111111"
+   },
+   "cube-double/qcfql/seed_5": {
+    "successes": 50,
+    "episodes": 50,
+    "success": 1.0,
+    "mean_steps": 32.2,
+    "outcomes": "11111111111111111111111111111111111111111111111111"
+   },
+   "cube-double/qcfql/seed_6": {
+    "successes": 50,
+    "episodes": 50,
+    "success": 1.0,
+    "mean_steps": 35.76,
+    "outcomes": "11111111111111111111111111111111111111111111111111"
+   },
+   "cube-double/qcfql/seed_7": {
+    "successes": 50,
+    "episodes": 50,
+    "success": 1.0,
+    "mean_steps": 34.18,
+    "outcomes": "11111111111111111111111111111111111111111111111111"
+   },
+   "cube-double/qcfql/seed_8": {
+    "successes": 50,
+    "episodes": 50,
+    "success": 1.0,
+    "mean_steps": 37.74,
+    "outcomes": "11111111111111111111111111111111111111111111111111"
+   },
+   "cube-double/qcfql/seed_9": {
+    "successes": 49,
+    "episodes": 50,
+    "success": 0.98,
+    "mean_steps": 43.18,
+    "outcomes": "11111111111111111111110111111111111111111111111111"
+   },
+   "antsoccer/fql/seed_2": {
+    "successes": 0,
+    "episodes": 50,
+    "success": 0.0,
+    "mean_steps": 1000.0,
+    "outcomes": "00000000000000000000000000000000000000000000000000"
+   },
+   "antsoccer/fql/seed_3": {
+    "successes": 0,
+    "episodes": 50,
+    "success": 0.0,
+    "mean_steps": 1000.0,
+    "outcomes": "00000000000000000000000000000000000000000000000000"
+   },
+   "antsoccer/fql/seed_4": {
+    "successes": 0,
+    "episodes": 50,
+    "success": 0.0,
+    "mean_steps": 1000.0,
+    "outcomes": "00000000000000000000000000000000000000000000000000"
+   },
+   "antsoccer/fql/seed_5": {
+    "successes": 0,
+    "episodes": 50,
+    "success": 0.0,
+    "mean_steps": 1000.0,
+    "outcomes": "00000000000000000000000000000000000000000000000000"
+   },
+   "antsoccer/fql/seed_6": {
+    "successes": 0,
+    "episodes": 50,
+    "success": 0.0,
+    "mean_steps": 1000.0,
+    "outcomes": "00000000000000000000000000000000000000000000000000"
+   },
+   "antsoccer/fql/seed_7": {
+    "successes": 0,
+    "episodes": 50,
+    "success": 0.0,
+    "mean_steps": 1000.0,
+    "outcomes": "00000000000000000000000000000000000000000000000000"
+   },
+   "antsoccer/fql/seed_8": {
+    "successes": 0,
+    "episodes": 50,
+    "success": 0.0,
+    "mean_steps": 1000.0,
+    "outcomes": "00000000000000000000000000000000000000000000000000"
+   },
+   "antsoccer/fql/seed_9": {
+    "successes": 0,
+    "episodes": 50,
+    "success": 0.0,
+    "mean_steps": 1000.0,
+    "outcomes": "00000000000000000000000000000000000000000000000000"
+   },
+   "antsoccer/fql-offline-data/seed_2": {
+    "successes": 26,
+    "episodes": 50,
+    "success": 0.52,
+    "mean_steps": 715.82,
+    "outcomes": "00111111010000001011110101000010100001011111011011"
+   },
+   "antsoccer/fql-offline-data/seed_3": {
+    "successes": 21,
+    "episodes": 50,
+    "success": 0.42,
+    "mean_steps": 812.42,
+    "outcomes": "01001000000001000000010001100011111011111010100111"
+   },
+   "antsoccer/fql-offline-data/seed_4": {
+    "successes": 30,
+    "episodes": 50,
+    "success": 0.6,
+    "mean_steps": 683.32,
+    "outcomes": "01001111111111101010111010111110000011001101000110"
+   },
+   "antsoccer/fql-offline-data/seed_5": {
+    "successes": 30,
+    "episodes": 50,
+    "success": 0.6,
+    "mean_steps": 698.44,
+    "outcomes": "10100100111100100100101101110111111101101111011000"
+   },
+   "antsoccer/fql-offline-data/seed_6": {
+    "successes": 36,
+    "episodes": 50,
+    "success": 0.72,
+    "mean_steps": 674.76,
+    "outcomes": "01011101101011111100110110110100111111111011011111"
+   },
+   "antsoccer/fql-offline-data/seed_7": {
+    "successes": 25,
+    "episodes": 50,
+    "success": 0.5,
+    "mean_steps": 747.46,
+    "outcomes": "10001011001011100100001100010011001110111010101110"
+   },
+   "antsoccer/fql-offline-data/seed_8": {
+    "successes": 33,
+    "episodes": 50,
+    "success": 0.66,
+    "mean_steps": 609.54,
+    "outcomes": "11111011111111011011010010000111110100101111001101"
+   },
+   "antsoccer/fql-offline-data/seed_9": {
+    "successes": 25,
+    "episodes": 50,
+    "success": 0.5,
+    "mean_steps": 786.54,
+    "outcomes": "10101101001001010110110000001010101011001001111110"
+   },
+   "antsoccer/fql-wsrl/seed_2": {
+    "successes": 28,
+    "episodes": 50,
+    "success": 0.56,
+    "mean_steps": 687.16,
+    "outcomes": "10000101111010011110110100100110101011110111100100"
+   },
+   "antsoccer/fql-wsrl/seed_3": {
+    "successes": 25,
+    "episodes": 50,
+    "success": 0.5,
+    "mean_steps": 752.8,
+    "outcomes": "11110100101110110010001101000011100011000100111001"
+   },
+   "antsoccer/fql-wsrl/seed_4": {
+    "successes": 24,
+    "episodes": 50,
+    "success": 0.48,
+    "mean_steps": 742.8,
+    "outcomes": "00010001100110101011111110110110100011000000110010"
+   },
+   "antsoccer/fql-wsrl/seed_5": {
+    "successes": 9,
+    "episodes": 50,
+    "success": 0.18,
+    "mean_steps": 909.36,
+    "outcomes": "10100010001000000000000000010101000000100000010000"
+   },
+   "antsoccer/fql-wsrl/seed_6": {
+    "successes": 19,
+    "episodes": 50,
+    "success": 0.38,
+    "mean_steps": 792.48,
+    "outcomes": "00111100011100000000100011000000100101110001111000"
+   },
+   "antsoccer/fql-wsrl/seed_7": {
+    "successes": 26,
+    "episodes": 50,
+    "success": 0.52,
+    "mean_steps": 724.94,
+    "outcomes": "11100100111011010001111110100010001110001011100100"
+   },
+   "antsoccer/fql-wsrl/seed_8": {
+    "successes": 16,
+    "episodes": 50,
+    "success": 0.32,
+    "mean_steps": 833.58,
+    "outcomes": "01000000010100011000001001000011111111000000001000"
+   },
+   "antsoccer/fql-wsrl/seed_9": {
+    "successes": 15,
+    "episodes": 50,
+    "success": 0.3,
+    "mean_steps": 828.88,
+    "outcomes": "11000001001000110000001011001000101100000000001100"
+   },
+   "antsoccer/ifql/seed_2": {
+    "successes": 0,
+    "episodes": 50,
+    "success": 0.0,
+    "mean_steps": 1000.0,
+    "outcomes": "00000000000000000000000000000000000000000000000000"
+   },
+   "antsoccer/ifql/seed_3": {
+    "successes": 0,
+    "episodes": 50,
+    "success": 0.0,
+    "mean_steps": 1000.0,
+    "outcomes": "00000000000000000000000000000000000000000000000000"
+   },
+   "antsoccer/ifql/seed_4": {
+    "successes": 0,
+    "episodes": 50,
+    "success": 0.0,
+    "mean_steps": 1000.0,
+    "outcomes": "00000000000000000000000000000000000000000000000000"
+   },
+   "antsoccer/ifql/seed_5": {
+    "successes": 0,
+    "episodes": 50,
+    "success": 0.0,
+    "mean_steps": 1000.0,
+    "outcomes": "00000000000000000000000000000000000000000000000000"
+   },
+   "antsoccer/ifql/seed_6": {
+    "successes": 0,
+    "episodes": 50,
+    "success": 0.0,
+    "mean_steps": 1000.0,
+    "outcomes": "00000000000000000000000000000000000000000000000000"
+   },
+   "antsoccer/ifql/seed_7": {
+    "successes": 0,
+    "episodes": 50,
+    "success": 0.0,
+    "mean_steps": 1000.0,
+    "outcomes": "00000000000000000000000000000000000000000000000000"
+   },
+   "antsoccer/ifql/seed_8": {
+    "successes": 1,
+    "episodes": 50,
+    "success": 0.02,
+    "mean_steps": 988.78,
+    "outcomes": "00000000000000000000000000000000000000000000000001"
+   },
+   "antsoccer/ifql/seed_9": {
+    "successes": 1,
+    "episodes": 50,
+    "success": 0.02,
+    "mean_steps": 989.62,
+    "outcomes": "00000000000000000000000100000000000000000000000000"
+   },
+   "antsoccer/dsrl/seed_2": {
+    "successes": 0,
+    "episodes": 50,
+    "success": 0.0,
+    "mean_steps": 1000.0,
+    "outcomes": "00000000000000000000000000000000000000000000000000"
+   },
+   "antsoccer/dsrl/seed_3": {
+    "successes": 0,
+    "episodes": 50,
+    "success": 0.0,
+    "mean_steps": 1000.0,
+    "outcomes": "00000000000000000000000000000000000000000000000000"
+   },
+   "antsoccer/dsrl/seed_4": {
+    "successes": 0,
+    "episodes": 50,
+    "success": 0.0,
+    "mean_steps": 1000.0,
+    "outcomes": "00000000000000000000000000000000000000000000000000"
+   },
+   "antsoccer/dsrl/seed_5": {
+    "successes": 0,
+    "episodes": 50,
+    "success": 0.0,
+    "mean_steps": 1000.0,
+    "outcomes": "00000000000000000000000000000000000000000000000000"
+   },
+   "antsoccer/dsrl/seed_6": {
+    "successes": 0,
+    "episodes": 50,
+    "success": 0.0,
+    "mean_steps": 1000.0,
+    "outcomes": "00000000000000000000000000000000000000000000000000"
+   },
+   "antsoccer/dsrl/seed_7": {
+    "successes": 0,
+    "episodes": 50,
+    "success": 0.0,
+    "mean_steps": 1000.0,
+    "outcomes": "00000000000000000000000000000000000000000000000000"
+   },
+   "antsoccer/dsrl/seed_8": {
+    "successes": 0,
+    "episodes": 50,
+    "success": 0.0,
+    "mean_steps": 1000.0,
+    "outcomes": "00000000000000000000000000000000000000000000000000"
+   },
+   "antsoccer/dsrl/seed_9": {
+    "successes": 0,
+    "episodes": 50,
+    "success": 0.0,
+    "mean_steps": 1000.0,
+    "outcomes": "00000000000000000000000000000000000000000000000000"
+   },
+   "antsoccer/qsm/seed_2": {
+    "successes": 0,
+    "episodes": 50,
+    "success": 0.0,
+    "mean_steps": 1000.0,
+    "outcomes": "00000000000000000000000000000000000000000000000000"
+   },
+   "antsoccer/qsm/seed_3": {
+    "successes": 0,
+    "episodes": 50,
+    "success": 0.0,
+    "mean_steps": 1000.0,
+    "outcomes": "00000000000000000000000000000000000000000000000000"
+   },
+   "antsoccer/qsm/seed_4": {
+    "successes": 0,
+    "episodes": 50,
+    "success": 0.0,
+    "mean_steps": 1000.0,
+    "outcomes": "00000000000000000000000000000000000000000000000000"
+   },
+   "antsoccer/qsm/seed_5": {
+    "successes": 0,
+    "episodes": 50,
+    "success": 0.0,
+    "mean_steps": 1000.0,
+    "outcomes": "00000000000000000000000000000000000000000000000000"
+   },
+   "antsoccer/qsm/seed_6": {
+    "successes": 0,
+    "episodes": 50,
+    "success": 0.0,
+    "mean_steps": 1000.0,
+    "outcomes": "00000000000000000000000000000000000000000000000000"
+   },
+   "antsoccer/qsm/seed_7": {
+    "successes": 0,
+    "episodes": 50,
+    "success": 0.0,
+    "mean_steps": 1000.0,
+    "outcomes": "00000000000000000000000000000000000000000000000000"
+   },
+   "antsoccer/qsm/seed_8": {
+    "successes": 0,
+    "episodes": 50,
+    "success": 0.0,
+    "mean_steps": 1000.0,
+    "outcomes": "00000000000000000000000000000000000000000000000000"
+   },
+   "antsoccer/qsm/seed_9": {
+    "successes": 2,
+    "episodes": 50,
+    "success": 0.04,
+    "mean_steps": 972.08,
+    "outcomes": "00000000001000000000000100000000000000000000000000"
+   },
+   "antsoccer/qcfql/seed_2": {
+    "successes": 29,
+    "episodes": 50,
+    "success": 0.58,
+    "mean_steps": 737.42,
+    "outcomes": "01111111000100011000011011100001111110010100111111"
+   },
+   "antsoccer/qcfql/seed_3": {
+    "successes": 29,
+    "episodes": 50,
+    "success": 0.58,
+    "mean_steps": 735.12,
+    "outcomes": "01001110111111110000010001001001011100111101111011"
+   },
+   "antsoccer/qcfql/seed_4": {
+    "successes": 24,
+    "episodes": 50,
+    "success": 0.48,
+    "mean_steps": 764.66,
+    "outcomes": "00010000010011110010011110000001111001100111111010"
+   },
+   "antsoccer/qcfql/seed_5": {
+    "successes": 35,
+    "episodes": 50,
+    "success": 0.7,
+    "mean_steps": 707.32,
+    "outcomes": "01111001101111110111111101100011100010101111111011"
+   },
+   "antsoccer/qcfql/seed_6": {
+    "successes": 35,
+    "episodes": 50,
+    "success": 0.7,
+    "mean_steps": 666.38,
+    "outcomes": "11011101100011111111110111111111001001100010111110"
+   },
+   "antsoccer/qcfql/seed_7": {
+    "successes": 33,
+    "episodes": 50,
+    "success": 0.66,
+    "mean_steps": 734.94,
+    "outcomes": "11011010111101000010111110011111111010110011011110"
+   },
+   "antsoccer/qcfql/seed_8": {
+    "successes": 34,
+    "episodes": 50,
+    "success": 0.68,
+    "mean_steps": 655.74,
+    "outcomes": "01100111111101111011011110101010111001110111101100"
+   },
+   "antsoccer/qcfql/seed_9": {
+    "successes": 28,
+    "episodes": 50,
+    "success": 0.56,
+    "mean_steps": 726.3,
+    "outcomes": "01110110100001100010111110101111111001101010001001"
+   }
+  }
+ },
+ "cpu_types": {
+  "types": [
+   "AMD EPYC 75F3 32-Core Processor",
+   "AMD EPYC 7542 32-Core Processor",
+   "Intel(R) Xeon(R) Gold 6240 CPU @ 2.60GHz",
+   "Intel(R) Xeon(R) CPU E5-2640 v4 @ 2.40GHz"
+  ],
+  "episodes": 5600,
+  "equal_episodes": 5597,
+  "policies_with_a_difference": [
+   "antsoccer/qsm/seed_3",
+   "antsoccer/qsm/seed_9"
+  ]
+ }
+}

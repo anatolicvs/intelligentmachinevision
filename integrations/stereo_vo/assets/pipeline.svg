@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1410 446" width="1410" height="446" role="img" aria-labelledby="stereo-vo-pipeline-title stereo-vo-pipeline-desc">
+<title id="stereo-vo-pipeline-title">One frame of twin_vo</title>
+<desc id="stereo-vo-pipeline-desc">A rectified stereo pair enters. KLT follows the corners of the last left image, the right image gives each corner a depth in metres, PnP with RANSAC gives the motion, and a sliding window of 10 frames refines it. The pose leaves as ROS 2 odometry; the tracks and the window go on to the next frame.</desc>
+<defs><marker id="stereo-vo-pipeline-head" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#1b1b1b"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="265.0" y="24" width="880.0" height="338.0" rx="16" fill="none" stroke="#1b1b1b" stroke-width="2.5" stroke-dasharray="9 7"/>
+<text x="705.0" y="116.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="27" font-weight="700" fill="#1b1b1b" text-anchor="middle">twin_vo_core: C++, no ROS</text>
+<line x1="190.0" y1="210.0" x2="296.0" y2="210.0" stroke="#1b1b1b" stroke-width="3" marker-end="url(#stereo-vo-pipeline-head)"/>
+<line x1="420.0" y1="210.0" x2="526.0" y2="210.0" stroke="#1b1b1b" stroke-width="3" marker-end="url(#stereo-vo-pipeline-head)"/>
+<line x1="650.0" y1="210.0" x2="756.0" y2="210.0" stroke="#1b1b1b" stroke-width="3" marker-end="url(#stereo-vo-pipeline-head)"/>
+<line x1="880.0" y1="210.0" x2="986.0" y2="210.0" stroke="#1b1b1b" stroke-width="3" marker-end="url(#stereo-vo-pipeline-head)"/>
+<line x1="1110.0" y1="210.0" x2="1226.0" y2="210.0" stroke="#1b1b1b" stroke-width="3" marker-end="url(#stereo-vo-pipeline-head)"/>
+<path d="M1050 348.0 V396.0 Q1050 406.0 1040 406.0 H370 Q360 406.0 360 396.0 V348.0" fill="none" stroke="#1b1b1b" stroke-width="3" stroke-dasharray="10 7" marker-end="url(#stereo-vo-pipeline-head)"/>
+<rect x="507.4" y="390.0" width="395.2" height="32" fill="#ffffff"/>
+<text x="705.0" y="412.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="18" font-style="italic" fill="#1b1b1b" text-anchor="middle">tracks and pose go to the next frame</text>
+<rect x="70.0" y="150.0" width="120" height="120" fill="#db6a2a"/>
+<g transform="translate(89.2 169.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="30" width="84" height="40" rx="8"/><circle cx="28" cy="50" r="12" fill="#db6a2a"/><circle cx="28" cy="50" r="4" fill="#fff"/><circle cx="72" cy="50" r="12" fill="#db6a2a"/><circle cx="72" cy="50" r="4" fill="#fff"/><path d="M28 82 H72 M28 77 V87 M72 77 V87" stroke-width="3.5"/></g></g>
+<text x="130" y="310.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Stereo pair</text>
+<text x="130" y="336.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">rectified, gray</text>
+<rect x="300.0" y="150.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(319.2 169.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 70 L34 30 L54 70" stroke-width="4" stroke-dasharray="7 6"/><path d="M46 62 L66 22 L86 62" stroke-width="6"/><path d="M36 34 L60 26 M52 20 L62 26 L54 34" stroke-width="4"/></g></g>
+<text x="360" y="310.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Track</text>
+<text x="360" y="336.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">KLT, round trip</text>
+<rect x="530.0" y="150.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(549.2 169.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 84 H36 M64 84 H88" stroke-width="6"/><path d="M24 84 L50 20 M76 84 L50 20" stroke-width="4"/><circle cx="50" cy="20" r="8" fill="#fff"/><path d="M90 20 V84 M84 20 H96 M84 84 H96" stroke-width="3.5"/></g></g>
+<text x="590" y="310.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Depth</text>
+<text x="590" y="336.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">z = f b / d</text>
+<rect x="760.0" y="150.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(779.2 169.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="14" width="72" height="72" rx="12"/><circle cx="32" cy="32" r="6" fill="#fff" stroke="none"/><circle cx="68" cy="32" r="6" fill="#fff" stroke="none"/><circle cx="50" cy="50" r="6" fill="#fff" stroke="none"/><circle cx="32" cy="68" r="6" fill="#fff" stroke="none"/><circle cx="68" cy="68" r="6" fill="#fff" stroke="none"/></g></g>
+<text x="820" y="310.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Motion</text>
+<text x="820" y="336.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">PnP + RANSAC</text>
+<rect x="990.0" y="150.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(1009.2 169.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 76 H86" stroke-width="5"/><path d="M14 76 L32 22 L50 76 L68 22 L86 76" stroke-width="3"/><circle cx="14" cy="76" r="9" fill="#fff"/><circle cx="50" cy="76" r="9" fill="#fff"/><circle cx="86" cy="76" r="9" fill="#fff"/><rect x="24" y="14" width="16" height="16" fill="#f2b200"/><rect x="60" y="14" width="16" height="16" fill="#f2b200"/></g></g>
+<text x="1050" y="310.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Window</text>
+<text x="1050" y="336.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">GTSAM, 10 frames</text>
+<rect x="1230.0" y="160.0" width="100" height="100" fill="#5ba829"/>
+<g transform="translate(1246.0 176.0) scale(0.6800)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 8 H50 L64 22 V90 H14 Z M50 8 V22 H64"/><path d="M38 56 H90 M78 44 L90 56 L78 68" stroke-width="6"/></g></g>
+<text x="1280" y="310.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Odometry</text>
+<text x="1280" y="336.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">Odometry, TF</text>
+</svg>

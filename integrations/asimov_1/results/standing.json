@@ -1,0 +1,61 @@
+{
+ "meta": {
+  "upstream_commit": "ed233c1",
+  "mujoco": "4.0.1",
+  "job": "local",
+  "host": "node-2076"
+ },
+ "formula": {
+  "kp_critical": 104.96,
+  "mass_above": 34.027,
+  "height": 0.6288
+ },
+ "cases": {
+  "uniform_kd5": {
+   "case": {
+    "k_other": null,
+    "kd_rule": 5.0
+   },
+   "stands_at": 178.52,
+   "falls_at": 178.17
+  },
+  "ankles_only_others400_kd5": {
+   "case": {
+    "k_other": 400.0,
+    "kd_rule": 5.0
+   },
+   "stands_at": 134.77,
+   "falls_at": 134.42
+  },
+  "ankles_only_others4000_kd005kp": {
+   "case": {
+    "k_other": 4000.0,
+    "kd_rule": "ratio:0.05"
+   },
+   "stands_at": 116.65,
+   "falls_at": 116.31
+  },
+  "stiff_contact_dt1ms": {
+   "case": {
+    "k_other": 4000.0,
+    "kd_rule": "ratio:0.05",
+    "contact_solref": 0.004,
+    "timestep": 0.001
+   },
+   "stands_at": 106.4,
+   "falls_at": 106.05
+  }
+ },
+ "upstream_gains": {
+  "kp": 65.0,
+  "kd": 5.0,
+  "stands": false,
+  "fall_time": 2.064999999999978
+ },
+ "template_gains": {
+  "ankle_kp": 223.08,
+  "stands": true,
+  "lowest": 0.6298
+ },
+ "seconds": 30.6
+}

@@ -1,0 +1,1010 @@
+{
+ "scenes": 49,
+ "frames_per_scene": 100,
+ "good_rule": {
+  "min_registered": 95,
+  "max_ate_over_path": 0.01
+ },
+ "summary": {
+  "colmap": {
+   "registered": {
+    "mean": 95.85714285714286,
+    "ci95": [
+     90.24489795918367,
+     99.73469387755102
+    ],
+    "median": 100.0,
+    "n": 49
+   },
+   "ate_over_path": {
+    "mean": 0.04543397320449766,
+    "ci95": [
+     0.025027575014449126,
+     0.06752172547564346
+    ],
+    "median": 0.0028249580648868427,
+    "n": 49
+   },
+   "rpe_rot_deg": {
+    "mean": 0.35676103211594995,
+    "ci95": [
+     0.14328618349554578,
+     0.6298536539321208
+    ],
+    "median": 0.04098379753339352,
+    "n": 49
+   },
+   "good_scenes": 33,
+   "worst_ate_over_path": 0.29589560263525766
+  },
+  "lingbot_network": {
+   "registered": {
+    "mean": 100.0,
+    "ci95": [
+     100.0,
+     100.0
+    ],
+    "median": 100.0,
+    "n": 49
+   },
+   "ate_over_path": {
+    "mean": 0.007144172025569483,
+    "ci95": [
+     0.0059955395944418155,
+     0.008433817384985226
+    ],
+    "median": 0.0060279327041612195,
+    "n": 49
+   },
+   "rpe_rot_deg": {
+    "mean": 0.16958021351024918,
+    "ci95": [
+     0.14728991617692352,
+     0.19429225612740153
+    ],
+    "median": 0.1414773237593259,
+    "n": 49
+   },
+   "good_scenes": 40,
+   "worst_ate_over_path": 0.024950891197198708
+  },
+  "lingbot_output": {
+   "registered": {
+    "mean": 100.0,
+    "ci95": [
+     100.0,
+     100.0
+    ],
+    "median": 100.0,
+    "n": 49
+   },
+   "ate_over_path": {
+    "mean": 0.0035226271744020765,
+    "ci95": [
+     0.002133964569458441,
+     0.005314203340162802
+    ],
+    "median": 0.0015427700841367728,
+    "n": 49
+   },
+   "rpe_rot_deg": {
+    "mean": 0.040375913765305554,
+    "ci95": [
+     0.028410008799202247,
+     0.05851642250253983
+    ],
+    "median": 0.025698495920724956,
+    "n": 49
+   },
+   "good_scenes": 44,
+   "worst_ate_over_path": 0.032084371863936825
+  },
+  "colmap_then_lingbot": {
+   "registered": {
+    "mean": 99.9795918367347,
+    "ci95": [
+     99.93877551020408,
+     100.0
+    ],
+    "median": 100.0,
+    "n": 49
+   },
+   "ate_over_path": {
+    "mean": 0.04188754436357315,
+    "ci95": [
+     0.021717512299416576,
+     0.06419554022617893
+    ],
+    "median": 0.0028249580648868427,
+    "n": 49
+   },
+   "rpe_rot_deg": {
+    "mean": 0.2819101267700115,
+    "ci95": [
+     0.10325674082201476,
+     0.5205146103832002
+    ],
+    "median": 0.039878195536878415,
+    "n": 49
+   },
+   "good_scenes": 35,
+   "worst_ate_over_path": 0.29589560263525766
+  }
+ },
+ "refinement": {
+  "accepted": 48,
+  "accepted_and_better_than_network": 43
+ },
+ "seconds": {
+  "lingbot_stage": {
+   "mean": 239.2178536337249,
+   "ci95": [
+    206.77824489668924,
+    273.40346674663675
+   ],
+   "median": 204.39115476608276,
+   "n": 49
+  },
+  "lingbot_network": {
+   "mean": 15.801678278008286,
+   "ci95": [
+    14.104444779425252,
+    17.67379787807562
+   ],
+   "median": 12.443950653076172,
+   "n": 49
+  },
+  "colmap_stage": {
+   "mean": 647.3977960567086,
+   "ci95": [
+    511.3868719797961,
+    791.6694987280027
+   ],
+   "median": 452.86395931243896,
+   "n": 49
+  },
+  "note": "COLMAP ran on CPU nodes, poses.lingbot on a GPU node"
+ },
+ "gpu": [
+  "NVIDIA A100-SXM4-80GB"
+ ],
+ "peak_gpu_gib": 11.230758666992188,
+ "weights": [
+  "robbyant/lingbot-map@832df2c9083d335a0b0eb02859a35ae577ad37ed"
+ ],
+ "per_scene": {
+  "02a377f93b5a_split-58": {
+   "colmap": {
+    "registered": 100,
+    "ate_over_path": 0.0015474858797631897
+   },
+   "lingbot_network": {
+    "registered": 100,
+    "ate_over_path": 0.003489645968110037
+   },
+   "lingbot_output": {
+    "registered": 100,
+    "ate_over_path": 0.0015427700841367728
+   },
+   "refined": true,
+   "reason": "accepted",
+   "turn_jumps": []
+  },
+  "02d4fb13eb5d_split-2": {
+   "colmap": {
+    "registered": 100,
+    "ate_over_path": 0.14618680671953435
+   },
+   "lingbot_network": {
+    "registered": 100,
+    "ate_over_path": 0.024950891197198708
+   },
+   "lingbot_output": {
+    "registered": 100,
+    "ate_over_path": 0.0008424151519035288
+   },
+   "refined": true,
+   "reason": "accepted",
+   "turn_jumps": []
+  },
+  "02f528258318_split-31": {
+   "colmap": {
+    "registered": 100,
+    "ate_over_path": 0.0006895661769102424
+   },
+   "lingbot_network": {
+    "registered": 100,
+    "ate_over_path": 0.00943511773496163
+   },
+   "lingbot_output": {
+    "registered": 100,
+    "ate_over_path": 0.0006937841200929148
+   },
+   "refined": true,
+   "reason": "accepted",
+   "turn_jumps": []
+  },
+  "032832bada7c_split-72": {
+   "colmap": {
+    "registered": 100,
+    "ate_over_path": 0.2032316791780527
+   },
+   "lingbot_network": {
+    "registered": 100,
+    "ate_over_path": 0.004173528610096541
+   },
+   "lingbot_output": {
+    "registered": 100,
+    "ate_over_path": 0.01385562760453593
+   },
+   "refined": true,
+   "reason": "accepted",
+   "turn_jumps": []
+  },
+  "0598713c0db0_split-0": {
+   "colmap": {
+    "registered": 100,
+    "ate_over_path": 0.0009526884271617268
+   },
+   "lingbot_network": {
+    "registered": 100,
+    "ate_over_path": 0.01158927912493985
+   },
+   "lingbot_output": {
+    "registered": 100,
+    "ate_over_path": 0.0007405738099962645
+   },
+   "refined": true,
+   "reason": "accepted",
+   "turn_jumps": []
+  },
+  "0ba8a7ac9bb7_split-32": {
+   "colmap": {
+    "registered": 100,
+    "ate_over_path": 0.0015297552987834045
+   },
+   "lingbot_network": {
+    "registered": 100,
+    "ate_over_path": 0.007207243894029119
+   },
+   "lingbot_output": {
+    "registered": 100,
+    "ate_over_path": 0.0014299301187223618
+   },
+   "refined": true,
+   "reason": "accepted",
+   "turn_jumps": []
+  },
+  "1288a69fff12_split-35": {
+   "colmap": {
+    "registered": 100,
+    "ate_over_path": 0.001290508636908789
+   },
+   "lingbot_network": {
+    "registered": 100,
+    "ate_over_path": 0.0035503873169899654
+   },
+   "lingbot_output": {
+    "registered": 100,
+    "ate_over_path": 0.0010875386199502269
+   },
+   "refined": true,
+   "reason": "accepted",
+   "turn_jumps": []
+  },
+  "2290df2d9105_split-7": {
+   "colmap": {
+    "registered": 100,
+    "ate_over_path": 0.0007459416581172994
+   },
+   "lingbot_network": {
+    "registered": 100,
+    "ate_over_path": 0.007018537314146509
+   },
+   "lingbot_output": {
+    "registered": 100,
+    "ate_over_path": 0.0007146210468739831
+   },
+   "refined": true,
+   "reason": "accepted",
+   "turn_jumps": []
+  },
+  "2421ec63b890_split-37": {
+   "colmap": {
+    "registered": 100,
+    "ate_over_path": 0.16948737083111157
+   },
+   "lingbot_network": {
+    "registered": 100,
+    "ate_over_path": 0.004506846288028978
+   },
+   "lingbot_output": {
+    "registered": 100,
+    "ate_over_path": 0.0006897265858408553
+   },
+   "refined": true,
+   "reason": "accepted",
+   "turn_jumps": []
+  },
+  "2676c5fbc54b_split-26": {
+   "colmap": {
+    "registered": 100,
+    "ate_over_path": 0.007293654998710673
+   },
+   "lingbot_network": {
+    "registered": 100,
+    "ate_over_path": 0.004484301266821123
+   },
+   "lingbot_output": {
+    "registered": 100,
+    "ate_over_path": 0.0033327928993286265
+   },
+   "refined": true,
+   "reason": "accepted",
+   "turn_jumps": []
+  },
+  "2681cc2716e0_split-18": {
+   "colmap": {
+    "registered": 100,
+    "ate_over_path": 0.04553002482024072
+   },
+   "lingbot_network": {
+    "registered": 100,
+    "ate_over_path": 0.005242721867355892
+   },
+   "lingbot_output": {
+    "registered": 100,
+    "ate_over_path": 0.0019034135570529713
+   },
+   "refined": true,
+   "reason": "accepted",
+   "turn_jumps": []
+  },
+  "270ff4b087e5_split-13": {
+   "colmap": {
+    "registered": 100,
+    "ate_over_path": 0.002976253161705812
+   },
+   "lingbot_network": {
+    "registered": 100,
+    "ate_over_path": 0.0045911880420631485
+   },
+   "lingbot_output": {
+    "registered": 100,
+    "ate_over_path": 0.002898284777875736
+   },
+   "refined": true,
+   "reason": "accepted",
+   "turn_jumps": []
+  },
+  "2dadcd05ea5b_split-24": {
+   "colmap": {
+    "registered": 100,
+    "ate_over_path": 0.0024671412470834713
+   },
+   "lingbot_network": {
+    "registered": 100,
+    "ate_over_path": 0.015620335596260502
+   },
+   "lingbot_output": {
+    "registered": 100,
+    "ate_over_path": 0.0024854852473350547
+   },
+   "refined": true,
+   "reason": "accepted",
+   "turn_jumps": []
+  },
+  "40d14df21fa9_split-23": {
+   "colmap": {
+    "registered": 13,
+    "ate_over_path": 0.0012196007419410992
+   },
+   "lingbot_network": {
+    "registered": 100,
+    "ate_over_path": 0.004560505979169016
+   },
+   "lingbot_output": {
+    "registered": 100,
+    "ate_over_path": 0.0014251773868029284
+   },
+   "refined": true,
+   "reason": "accepted",
+   "turn_jumps": []
+  },
+  "54eebbd430e4_split-7": {
+   "colmap": {
+    "registered": 100,
+    "ate_over_path": 0.0005636910811841838
+   },
+   "lingbot_network": {
+    "registered": 100,
+    "ate_over_path": 0.006641109605173278
+   },
+   "lingbot_output": {
+    "registered": 100,
+    "ate_over_path": 0.0005505257302950224
+   },
+   "refined": true,
+   "reason": "accepted",
+   "turn_jumps": []
+  },
+  "5873d6f49cfc_split-34": {
+   "colmap": {
+    "registered": 100,
+    "ate_over_path": 0.003142054043720055
+   },
+   "lingbot_network": {
+    "registered": 100,
+    "ate_over_path": 0.0062377774373207325
+   },
+   "lingbot_output": {
+    "registered": 100,
+    "ate_over_path": 0.003167866268997075
+   },
+   "refined": true,
+   "reason": "accepted",
+   "turn_jumps": []
+  },
+  "59003da43d8c_split-31": {
+   "colmap": {
+    "registered": 11,
+    "ate_over_path": 0.0990891380501525
+   },
+   "lingbot_network": {
+    "registered": 100,
+    "ate_over_path": 0.004593294709942357
+   },
+   "lingbot_output": {
+    "registered": 100,
+    "ate_over_path": 0.0029080024099548303
+   },
+   "refined": true,
+   "reason": "accepted",
+   "turn_jumps": []
+  },
+  "5a5076ea54ae_split-15": {
+   "colmap": {
+    "registered": 100,
+    "ate_over_path": 0.0015497892586779389
+   },
+   "lingbot_network": {
+    "registered": 100,
+    "ate_over_path": 0.005261744263897823
+   },
+   "lingbot_output": {
+    "registered": 100,
+    "ate_over_path": 0.001592303334169163
+   },
+   "refined": true,
+   "reason": "accepted",
+   "turn_jumps": []
+  },
+  "67616d5d24de_split-51": {
+   "colmap": {
+    "registered": 100,
+    "ate_over_path": 0.0023884142656195075
+   },
+   "lingbot_network": {
+    "registered": 100,
+    "ate_over_path": 0.006147525388488705
+   },
+   "lingbot_output": {
+    "registered": 100,
+    "ate_over_path": 0.0023476641711201434
+   },
+   "refined": true,
+   "reason": "accepted",
+   "turn_jumps": []
+  },
+  "6881ebc6ae07_split-8": {
+   "colmap": {
+    "registered": 87,
+    "ate_over_path": 0.08596970331699427
+   },
+   "lingbot_network": {
+    "registered": 100,
+    "ate_over_path": 0.012073488813381786
+   },
+   "lingbot_output": {
+    "registered": 100,
+    "ate_over_path": 0.012073488813381784
+   },
+   "refined": false,
+   "reason": "only 87 of 100 frames have enough observations",
+   "turn_jumps": []
+  },
+  "6d8a47afa1ea_split-13": {
+   "colmap": {
+    "registered": 100,
+    "ate_over_path": 0.004201293858751126
+   },
+   "lingbot_network": {
+    "registered": 100,
+    "ate_over_path": 0.008350776406331006
+   },
+   "lingbot_output": {
+    "registered": 100,
+    "ate_over_path": 0.004924394061578626
+   },
+   "refined": true,
+   "reason": "accepted",
+   "turn_jumps": []
+  },
+  "6e8fb3d17ec2_split-9": {
+   "colmap": {
+    "registered": 100,
+    "ate_over_path": 0.0014743406139299164
+   },
+   "lingbot_network": {
+    "registered": 100,
+    "ate_over_path": 0.004696954174021844
+   },
+   "lingbot_output": {
+    "registered": 100,
+    "ate_over_path": 0.001536036200902532
+   },
+   "refined": true,
+   "reason": "accepted",
+   "turn_jumps": []
+  },
+  "6ee1157fb307_split-6": {
+   "colmap": {
+    "registered": 100,
+    "ate_over_path": 0.21939751700846202
+   },
+   "lingbot_network": {
+    "registered": 100,
+    "ate_over_path": 0.014250311151908645
+   },
+   "lingbot_output": {
+    "registered": 100,
+    "ate_over_path": 0.0019326191270641674
+   },
+   "refined": true,
+   "reason": "accepted",
+   "turn_jumps": []
+  },
+  "7b0ad9cf7481_split-54": {
+   "colmap": {
+    "registered": 100,
+    "ate_over_path": 0.04161872324639191
+   },
+   "lingbot_network": {
+    "registered": 100,
+    "ate_over_path": 0.0066713875584318676
+   },
+   "lingbot_output": {
+    "registered": 100,
+    "ate_over_path": 0.004125747437928568
+   },
+   "refined": true,
+   "reason": "accepted",
+   "turn_jumps": []
+  },
+  "7b9a6cb6f7ce_split-41": {
+   "colmap": {
+    "registered": 100,
+    "ate_over_path": 0.005876760908276159
+   },
+   "lingbot_network": {
+    "registered": 100,
+    "ate_over_path": 0.003126046336461404
+   },
+   "lingbot_output": {
+    "registered": 100,
+    "ate_over_path": 0.02176843822880073
+   },
+   "refined": true,
+   "reason": "accepted",
+   "turn_jumps": []
+  },
+  "7fcce036251e_split-2": {
+   "colmap": {
+    "registered": 99,
+    "ate_over_path": 0.29589560263525766
+   },
+   "lingbot_network": {
+    "registered": 100,
+    "ate_over_path": 0.005775067684449614
+   },
+   "lingbot_output": {
+    "registered": 100,
+    "ate_over_path": 0.0005482729258111646
+   },
+   "refined": true,
+   "reason": "accepted",
+   "turn_jumps": []
+  },
+  "8094fe3bf5b8_split-33": {
+   "colmap": {
+    "registered": 100,
+    "ate_over_path": 0.0008527399701458507
+   },
+   "lingbot_network": {
+    "registered": 100,
+    "ate_over_path": 0.0071395769607980036
+   },
+   "lingbot_output": {
+    "registered": 100,
+    "ate_over_path": 0.0008536403238213365
+   },
+   "refined": true,
+   "reason": "accepted",
+   "turn_jumps": []
+  },
+  "815dfb5fd323_split-2": {
+   "colmap": {
+    "registered": 100,
+    "ate_over_path": 0.001116304667917013
+   },
+   "lingbot_network": {
+    "registered": 100,
+    "ate_over_path": 0.0022367062201372524
+   },
+   "lingbot_output": {
+    "registered": 100,
+    "ate_over_path": 0.0010172193373436914
+   },
+   "refined": true,
+   "reason": "accepted",
+   "turn_jumps": []
+  },
+  "8f35ca1c9c4d_split-13": {
+   "colmap": {
+    "registered": 100,
+    "ate_over_path": 0.0028249580648868427
+   },
+   "lingbot_network": {
+    "registered": 100,
+    "ate_over_path": 0.01162911423595943
+   },
+   "lingbot_output": {
+    "registered": 100,
+    "ate_over_path": 0.0029036563200878743
+   },
+   "refined": true,
+   "reason": "accepted",
+   "turn_jumps": []
+  },
+  "9468aeeb66f0_split-25": {
+   "colmap": {
+    "registered": 100,
+    "ate_over_path": 0.0009707016915941237
+   },
+   "lingbot_network": {
+    "registered": 100,
+    "ate_over_path": 0.0060279327041612195
+   },
+   "lingbot_output": {
+    "registered": 100,
+    "ate_over_path": 0.0004507797404495673
+   },
+   "refined": true,
+   "reason": "accepted",
+   "turn_jumps": []
+  },
+  "a034ea240570_split-34": {
+   "colmap": {
+    "registered": 100,
+    "ate_over_path": 0.0005383980833686356
+   },
+   "lingbot_network": {
+    "registered": 100,
+    "ate_over_path": 0.004910250734740772
+   },
+   "lingbot_output": {
+    "registered": 100,
+    "ate_over_path": 0.00045316612529459443
+   },
+   "refined": true,
+   "reason": "accepted",
+   "turn_jumps": []
+  },
+  "a07b93b6682e_split-31": {
+   "colmap": {
+    "registered": 100,
+    "ate_over_path": 0.0021847581054779443
+   },
+   "lingbot_network": {
+    "registered": 100,
+    "ate_over_path": 0.00438375029879723
+   },
+   "lingbot_output": {
+    "registered": 100,
+    "ate_over_path": 0.002209294500502484
+   },
+   "refined": true,
+   "reason": "accepted",
+   "turn_jumps": []
+  },
+  "a6c18a2a760d_split-35": {
+   "colmap": {
+    "registered": 100,
+    "ate_over_path": 0.11865808835855307
+   },
+   "lingbot_network": {
+    "registered": 100,
+    "ate_over_path": 0.007194296061172366
+   },
+   "lingbot_output": {
+    "registered": 100,
+    "ate_over_path": 0.002128427973737084
+   },
+   "refined": true,
+   "reason": "accepted",
+   "turn_jumps": []
+  },
+  "a83766a025e8_split-3": {
+   "colmap": {
+    "registered": 87,
+    "ate_over_path": 0.03598761157028896
+   },
+   "lingbot_network": {
+    "registered": 100,
+    "ate_over_path": 0.004257107959770571
+   },
+   "lingbot_output": {
+    "registered": 100,
+    "ate_over_path": 0.032084371863936825
+   },
+   "refined": true,
+   "reason": "accepted",
+   "turn_jumps": []
+  },
+  "aeeec21ad026_split-43": {
+   "colmap": {
+    "registered": 100,
+    "ate_over_path": 0.001159317172952141
+   },
+   "lingbot_network": {
+    "registered": 100,
+    "ate_over_path": 0.006720567524253076
+   },
+   "lingbot_output": {
+    "registered": 100,
+    "ate_over_path": 0.0012844672264194202
+   },
+   "refined": true,
+   "reason": "accepted",
+   "turn_jumps": []
+  },
+  "b0c3ded5a950_split-20": {
+   "colmap": {
+    "registered": 100,
+    "ate_over_path": 0.0036059804222989904
+   },
+   "lingbot_network": {
+    "registered": 100,
+    "ate_over_path": 0.00604565659675538
+   },
+   "lingbot_output": {
+    "registered": 100,
+    "ate_over_path": 0.004392845017082251
+   },
+   "refined": true,
+   "reason": "accepted",
+   "turn_jumps": []
+  },
+  "b5a7efd9e270_split-2": {
+   "colmap": {
+    "registered": 100,
+    "ate_over_path": 0.0013863017665652103
+   },
+   "lingbot_network": {
+    "registered": 100,
+    "ate_over_path": 0.003951712950999616
+   },
+   "lingbot_output": {
+    "registered": 100,
+    "ate_over_path": 0.0005700074414260678
+   },
+   "refined": true,
+   "reason": "accepted",
+   "turn_jumps": []
+  },
+  "b86406ea3978_split-3": {
+   "colmap": {
+    "registered": 100,
+    "ate_over_path": 0.06762347055015508
+   },
+   "lingbot_network": {
+    "registered": 100,
+    "ate_over_path": 0.0026978757370103197
+   },
+   "lingbot_output": {
+    "registered": 100,
+    "ate_over_path": 0.0005504024282540106
+   },
+   "refined": true,
+   "reason": "accepted",
+   "turn_jumps": []
+  },
+  "b8c6110b2b45_split-15": {
+   "colmap": {
+    "registered": 100,
+    "ate_over_path": 0.0010113315608024954
+   },
+   "lingbot_network": {
+    "registered": 100,
+    "ate_over_path": 0.006464627418227482
+   },
+   "lingbot_output": {
+    "registered": 100,
+    "ate_over_path": 0.0010074169247144297
+   },
+   "refined": true,
+   "reason": "accepted",
+   "turn_jumps": []
+  },
+  "bbddbec055ae_split-19": {
+   "colmap": {
+    "registered": 100,
+    "ate_over_path": 0.15484051824409678
+   },
+   "lingbot_network": {
+    "registered": 100,
+    "ate_over_path": 0.016725827690610717
+   },
+   "lingbot_output": {
+    "registered": 100,
+    "ate_over_path": 0.001388401805076767
+   },
+   "refined": true,
+   "reason": "accepted",
+   "turn_jumps": []
+  },
+  "cee9bcd2672f_split-19": {
+   "colmap": {
+    "registered": 100,
+    "ate_over_path": 0.21942944054326297
+   },
+   "lingbot_network": {
+    "registered": 100,
+    "ate_over_path": 0.0049133964573614365
+   },
+   "lingbot_output": {
+    "registered": 100,
+    "ate_over_path": 0.0018526946032763794
+   },
+   "refined": true,
+   "reason": "accepted",
+   "turn_jumps": []
+  },
+  "d0fc85c3fe50_split-3": {
+   "colmap": {
+    "registered": 100,
+    "ate_over_path": 0.006623879999994751
+   },
+   "lingbot_network": {
+    "registered": 100,
+    "ate_over_path": 0.0054403018842876716
+   },
+   "lingbot_output": {
+    "registered": 100,
+    "ate_over_path": 0.00671205941091774
+   },
+   "refined": true,
+   "reason": "accepted",
+   "turn_jumps": []
+  },
+  "d4d48de9d2f6_split-15": {
+   "colmap": {
+    "registered": 100,
+    "ate_over_path": 0.000745707406809667
+   },
+   "lingbot_network": {
+    "registered": 100,
+    "ate_over_path": 0.004262835809140755
+   },
+   "lingbot_output": {
+    "registered": 100,
+    "ate_over_path": 0.0007440432489784234
+   },
+   "refined": true,
+   "reason": "accepted",
+   "turn_jumps": []
+  },
+  "d62c17cf83b4_split-63": {
+   "colmap": {
+    "registered": 100,
+    "ate_over_path": 0.008096130422511063
+   },
+   "lingbot_network": {
+    "registered": 100,
+    "ate_over_path": 0.01585258905081967
+   },
+   "lingbot_output": {
+    "registered": 100,
+    "ate_over_path": 0.011219898243413493
+   },
+   "refined": true,
+   "reason": "accepted",
+   "turn_jumps": []
+  },
+  "e2a0fd908bbb_split-38": {
+   "colmap": {
+    "registered": 100,
+    "ate_over_path": 0.000874908895630184
+   },
+   "lingbot_network": {
+    "registered": 100,
+    "ate_over_path": 0.004179006801358041
+   },
+   "lingbot_output": {
+    "registered": 100,
+    "ate_over_path": 0.0008590818809613396
+   },
+   "refined": true,
+   "reason": "accepted",
+   "turn_jumps": []
+  },
+  "e8b61ed83856_split-4": {
+   "colmap": {
+    "registered": 100,
+    "ate_over_path": 0.0027447087186678746
+   },
+   "lingbot_network": {
+    "registered": 100,
+    "ate_over_path": 0.013002066637251947
+   },
+   "lingbot_output": {
+    "registered": 100,
+    "ate_over_path": 0.0017939075511945652
+   },
+   "refined": true,
+   "reason": "accepted",
+   "turn_jumps": []
+  },
+  "e8fa676e3601_split-9": {
+   "colmap": {
+    "registered": 100,
+    "ate_over_path": 0.0011326353326644254
+   },
+   "lingbot_network": {
+    "registered": 100,
+    "ate_over_path": 0.006071218295682019
+   },
+   "lingbot_output": {
+    "registered": 100,
+    "ate_over_path": 0.0011423515298260559
+   },
+   "refined": true,
+   "reason": "accepted",
+   "turn_jumps": []
+  },
+  "f462d5625b7b_split-19": {
+   "colmap": {
+    "registered": 100,
+    "ate_over_path": 0.2436979596505678
+   },
+   "lingbot_network": {
+    "registered": 100,
+    "ate_over_path": 0.00910161477054695
+   },
+   "lingbot_output": {
+    "registered": 100,
+    "ate_over_path": 0.00138276496897481
+   },
+   "refined": true,
+   "reason": "accepted",
+   "turn_jumps": []
+  },
+  "f4ce6d1766ca_split-91": {
+   "colmap": {
+    "registered": 100,
+    "ate_over_path": 0.0038433297577305588
+   },
+   "lingbot_network": {
+    "registered": 100,
+    "ate_over_path": 0.002610382723082613
+   },
+   "lingbot_output": {
+    "registered": 100,
+    "ate_over_path": 0.004490333359560574
+   },
+   "refined": true,
+   "reason": "accepted",
+   "turn_jumps": []
+  }
+ }
+}

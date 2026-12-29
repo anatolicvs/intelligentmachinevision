@@ -1,0 +1,363 @@
+{
+  "training": {
+    "ppo_train_sec": 7.62,
+    "ppo_steps_per_sec": 13712.6,
+    "sac_train_sec": 2.66,
+    "act_train_sec": 17.53,
+    "flow_matching_train_sec": 4.66,
+    "sigma_distillation_sec": 9.28,
+    "bispectrum_vla_train_sec": 7.82
+  },
+  "sigma_nfe_sweep": {
+    "nfe": [
+      1,
+      2,
+      4,
+      8,
+      16
+    ],
+    "teacher_id_success_pct": [
+      0.0,
+      2.8,
+      2.8,
+      2.8,
+      2.8
+    ],
+    "student_id_success_pct": [
+      25.0,
+      30.6,
+      41.7,
+      44.4,
+      41.7
+    ],
+    "speculative_mean_nfe_id": 6.81,
+    "student_mflops": [
+      0.59,
+      0.692,
+      0.897,
+      1.306,
+      2.126
+    ],
+    "student_latency_ms": [
+      1.123,
+      1.337,
+      1.745,
+      2.542,
+      4.143
+    ]
+  },
+  "leaderboard": {
+    "PPO (RL)": {
+      "params": 53593,
+      "mflops_per_call": 0.239,
+      "mflops_per_env_step": 0.239,
+      "inference_latency_ms": 0.372,
+      "effective_control_hz": 2688.1,
+      "robodojo_websocket_roundtrip_ms": 2.114,
+      "name": "PPO (RL)",
+      "regimes": {
+        "id_clean": {
+          "success_pct": 0.0,
+          "robodojo_staged_score": 0.33,
+          "ee_isj_m2_s5": 1400.6,
+          "joint_isj_rad2_s5": 8103.22,
+          "sparc": -1.955,
+          "path_length_m": 0.534
+        },
+        "ood_pose_shift": {
+          "success_pct": 0.0,
+          "robodojo_staged_score": 0.33,
+          "ee_isj_m2_s5": 1215.79,
+          "joint_isj_rad2_s5": 7306.45,
+          "sparc": -1.999,
+          "path_length_m": 0.495
+        },
+        "ood_lighting_glare": {
+          "success_pct": 0.0,
+          "robodojo_staged_score": 0.33,
+          "ee_isj_m2_s5": 1580.48,
+          "joint_isj_rad2_s5": 9230.51,
+          "sparc": -2.048,
+          "path_length_m": 0.549
+        },
+        "ood_camera_roll": {
+          "success_pct": 0.0,
+          "robodojo_staged_score": 0.124,
+          "ee_isj_m2_s5": 941.52,
+          "joint_isj_rad2_s5": 4316.1,
+          "sparc": -2.33,
+          "path_length_m": 0.541
+        }
+      },
+      "ood_mean_success_pct": 0.0
+    },
+    "SAC (RL)": {
+      "params": 54202,
+      "mflops_per_call": 0.239,
+      "mflops_per_env_step": 0.239,
+      "inference_latency_ms": 0.393,
+      "effective_control_hz": 2546.4,
+      "robodojo_websocket_roundtrip_ms": 2.069,
+      "name": "SAC (RL)",
+      "regimes": {
+        "id_clean": {
+          "success_pct": 43.8,
+          "robodojo_staged_score": 0.802,
+          "ee_isj_m2_s5": 3339.42,
+          "joint_isj_rad2_s5": 18035.54,
+          "sparc": -2.013,
+          "path_length_m": 0.526
+        },
+        "ood_pose_shift": {
+          "success_pct": 12.5,
+          "robodojo_staged_score": 0.558,
+          "ee_isj_m2_s5": 2982.45,
+          "joint_isj_rad2_s5": 16501.35,
+          "sparc": -2.266,
+          "path_length_m": 0.508
+        },
+        "ood_lighting_glare": {
+          "success_pct": 16.7,
+          "robodojo_staged_score": 0.71,
+          "ee_isj_m2_s5": 7041.23,
+          "joint_isj_rad2_s5": 38521.48,
+          "sparc": -2.804,
+          "path_length_m": 0.738
+        },
+        "ood_camera_roll": {
+          "success_pct": 0.0,
+          "robodojo_staged_score": 0.083,
+          "ee_isj_m2_s5": 2802.16,
+          "joint_isj_rad2_s5": 10889.46,
+          "sparc": -2.475,
+          "path_length_m": 0.549
+        }
+      },
+      "ood_mean_success_pct": 9.7
+    },
+    "ACT (Chunk H=6)": {
+      "params": 242052,
+      "mflops_per_call": 2.099,
+      "mflops_per_env_step": 0.7,
+      "inference_latency_ms": 1.514,
+      "effective_control_hz": 1981.4,
+      "robodojo_websocket_roundtrip_ms": 3.341,
+      "name": "ACT (Chunk H=6)",
+      "regimes": {
+        "id_clean": {
+          "success_pct": 35.4,
+          "robodojo_staged_score": 0.43,
+          "ee_isj_m2_s5": 20104.01,
+          "joint_isj_rad2_s5": 124584.49,
+          "sparc": -2.684,
+          "path_length_m": 0.772
+        },
+        "ood_pose_shift": {
+          "success_pct": 10.4,
+          "robodojo_staged_score": 0.152,
+          "ee_isj_m2_s5": 27672.59,
+          "joint_isj_rad2_s5": 172316.82,
+          "sparc": -2.976,
+          "path_length_m": 0.934
+        },
+        "ood_lighting_glare": {
+          "success_pct": 33.3,
+          "robodojo_staged_score": 0.395,
+          "ee_isj_m2_s5": 20609.35,
+          "joint_isj_rad2_s5": 127651.46,
+          "sparc": -2.695,
+          "path_length_m": 0.786
+        },
+        "ood_camera_roll": {
+          "success_pct": 0.0,
+          "robodojo_staged_score": 0.11,
+          "ee_isj_m2_s5": 10099.31,
+          "joint_isj_rad2_s5": 78696.15,
+          "sparc": -2.897,
+          "path_length_m": 0.655
+        }
+      },
+      "ood_mean_success_pct": 14.6
+    },
+    "FlowMatchingVLA (NFE=8)": {
+      "params": 145184,
+      "mflops_per_call": 1.306,
+      "mflops_per_env_step": 0.435,
+      "inference_latency_ms": 2.562,
+      "effective_control_hz": 1171.1,
+      "robodojo_websocket_roundtrip_ms": 4.359,
+      "name": "FlowMatchingVLA (NFE=8)",
+      "regimes": {
+        "id_clean": {
+          "success_pct": 8.3,
+          "robodojo_staged_score": 0.152,
+          "ee_isj_m2_s5": 12534.56,
+          "joint_isj_rad2_s5": 67160.51,
+          "sparc": -3.118,
+          "path_length_m": 0.793
+        },
+        "ood_pose_shift": {
+          "success_pct": 2.1,
+          "robodojo_staged_score": 0.076,
+          "ee_isj_m2_s5": 12527.21,
+          "joint_isj_rad2_s5": 67199.24,
+          "sparc": -3.157,
+          "path_length_m": 0.798
+        },
+        "ood_lighting_glare": {
+          "success_pct": 6.2,
+          "robodojo_staged_score": 0.145,
+          "ee_isj_m2_s5": 12134.54,
+          "joint_isj_rad2_s5": 65037.83,
+          "sparc": -3.114,
+          "path_length_m": 0.783
+        },
+        "ood_camera_roll": {
+          "success_pct": 0.0,
+          "robodojo_staged_score": 0.282,
+          "ee_isj_m2_s5": 15862.39,
+          "joint_isj_rad2_s5": 109160.13,
+          "sparc": -3.084,
+          "path_length_m": 0.81
+        }
+      },
+      "ood_mean_success_pct": 2.8
+    },
+    "SigmaDistilledVLA (NFE=2)": {
+      "params": 145184,
+      "mflops_per_call": 0.692,
+      "mflops_per_env_step": 0.231,
+      "inference_latency_ms": 1.336,
+      "effective_control_hz": 2245.8,
+      "robodojo_websocket_roundtrip_ms": 3.198,
+      "name": "SigmaDistilledVLA (NFE=2)",
+      "regimes": {
+        "id_clean": {
+          "success_pct": 27.1,
+          "robodojo_staged_score": 0.353,
+          "ee_isj_m2_s5": 16852.33,
+          "joint_isj_rad2_s5": 91066.28,
+          "sparc": -2.575,
+          "path_length_m": 0.741
+        },
+        "ood_pose_shift": {
+          "success_pct": 8.3,
+          "robodojo_staged_score": 0.118,
+          "ee_isj_m2_s5": 19016.32,
+          "joint_isj_rad2_s5": 103266.39,
+          "sparc": -2.682,
+          "path_length_m": 0.792
+        },
+        "ood_lighting_glare": {
+          "success_pct": 27.1,
+          "robodojo_staged_score": 0.353,
+          "ee_isj_m2_s5": 16124.67,
+          "joint_isj_rad2_s5": 87084.65,
+          "sparc": -2.588,
+          "path_length_m": 0.732
+        },
+        "ood_camera_roll": {
+          "success_pct": 0.0,
+          "robodojo_staged_score": 0.192,
+          "ee_isj_m2_s5": 34962.35,
+          "joint_isj_rad2_s5": 201702.43,
+          "sparc": -2.888,
+          "path_length_m": 1.021
+        }
+      },
+      "ood_mean_success_pct": 11.8
+    },
+    "SigmaDistilledVLA-Spec": {
+      "params": 145184,
+      "mflops_per_call": 1.306,
+      "mflops_per_env_step": 0.435,
+      "inference_latency_ms": 2.985,
+      "effective_control_hz": 1005.1,
+      "robodojo_websocket_roundtrip_ms": 4.653,
+      "name": "SigmaDistilledVLA-Spec",
+      "regimes": {
+        "id_clean": {
+          "success_pct": 29.2,
+          "robodojo_staged_score": 0.367,
+          "ee_isj_m2_s5": 17847.11,
+          "joint_isj_rad2_s5": 96386.83,
+          "sparc": -2.568,
+          "path_length_m": 0.756
+        },
+        "ood_pose_shift": {
+          "success_pct": 10.4,
+          "robodojo_staged_score": 0.132,
+          "ee_isj_m2_s5": 20379.42,
+          "joint_isj_rad2_s5": 110597.78,
+          "sparc": -2.672,
+          "path_length_m": 0.809
+        },
+        "ood_lighting_glare": {
+          "success_pct": 35.4,
+          "robodojo_staged_score": 0.409,
+          "ee_isj_m2_s5": 16204.92,
+          "joint_isj_rad2_s5": 87510.73,
+          "sparc": -2.542,
+          "path_length_m": 0.725
+        },
+        "ood_camera_roll": {
+          "success_pct": 0.0,
+          "robodojo_staged_score": 0.199,
+          "ee_isj_m2_s5": 33156.8,
+          "joint_isj_rad2_s5": 189343.25,
+          "sparc": -2.807,
+          "path_length_m": 0.994
+        }
+      },
+      "ood_mean_success_pct": 15.3
+    },
+    "BispectrumActVLA (SO2)": {
+      "params": 82828,
+      "mflops_per_call": 0.878,
+      "mflops_per_env_step": 0.293,
+      "inference_latency_ms": 2.107,
+      "effective_control_hz": 1423.5,
+      "robodojo_websocket_roundtrip_ms": 3.855,
+      "name": "BispectrumActVLA (SO2)",
+      "regimes": {
+        "id_clean": {
+          "success_pct": 45.8,
+          "robodojo_staged_score": 0.5,
+          "ee_isj_m2_s5": 10504.04,
+          "joint_isj_rad2_s5": 60500.41,
+          "sparc": -2.613,
+          "path_length_m": 0.718
+        },
+        "ood_pose_shift": {
+          "success_pct": 22.9,
+          "robodojo_staged_score": 0.264,
+          "ee_isj_m2_s5": 8457.6,
+          "joint_isj_rad2_s5": 52010.89,
+          "sparc": -2.821,
+          "path_length_m": 0.709
+        },
+        "ood_lighting_glare": {
+          "success_pct": 43.8,
+          "robodojo_staged_score": 0.486,
+          "ee_isj_m2_s5": 10726.67,
+          "joint_isj_rad2_s5": 63013.72,
+          "sparc": -2.768,
+          "path_length_m": 0.738
+        },
+        "ood_camera_roll": {
+          "success_pct": 58.3,
+          "robodojo_staged_score": 0.625,
+          "ee_isj_m2_s5": 9541.61,
+          "joint_isj_rad2_s5": 54746.33,
+          "sparc": -2.511,
+          "path_length_m": 0.677
+        }
+      },
+      "ood_mean_success_pct": 41.7
+    }
+  },
+  "figures": [
+    "benchmarks/figures/01_unified_rl_vla_training_and_pareto.png",
+    "benchmarks/figures/02_robolab_ood_and_smoothness_radar.png"
+  ]
+}

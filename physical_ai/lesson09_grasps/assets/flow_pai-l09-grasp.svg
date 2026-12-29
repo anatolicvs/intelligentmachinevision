@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1940 640" width="1940" height="640" role="img" aria-labelledby="pai-l09-grasp-title pai-l09-grasp-desc">
+<title id="pai-l09-grasp-title">Lesson 09: from a grasp set to a pick</title>
+<desc id="pai-l09-grasp-desc">A grasp set holds tool frames in the box frame. Ex 1 puts the box pose into the world, which gives the target in the base frame and its pre-grasp. Ex 2 asks whether the approach gap is small. If not, skip the grasp: no joint vector reaches it. If yes, inverse kinematics solves the grasp and the pre-grasp. When both are reached, Ex 3 closes, lifts and holds; when friction holds, the result is a pick. When one is missed, try the next grasp of the set.</desc>
+<defs><marker id="pai-l09-grasp-head" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#1b1b1b"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<path d="M190.0 146.0 L346.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#pai-l09-grasp-head)"/>
+<path d="M470.0 146.0 L626.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#pai-l09-grasp-head)"/>
+<path d="M750.0 146.0 L906.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#pai-l09-grasp-head)"/>
+<path d="M1030.0 146.0 L1186.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#pai-l09-grasp-head)"/><rect x="1088.5" y="116.0" width="39.0" height="22" fill="#ffffff"/><text x="1108.0" y="132.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="15" font-style="italic" fill="#1b1b1b" text-anchor="middle">yes</text>
+<path d="M1310.0 146.0 L1466.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#pai-l09-grasp-head)"/><rect x="1328.0" y="116.0" width="120.0" height="22" fill="#ffffff"/><text x="1388.0" y="132.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="15" font-style="italic" fill="#1b1b1b" text-anchor="middle">both reached</text>
+<path d="M1590.0 146.0 L1746.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#pai-l09-grasp-head)"/><rect x="1599.0" y="116.0" width="138.0" height="22" fill="#ffffff"/><text x="1668.0" y="132.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="15" font-style="italic" fill="#1b1b1b" text-anchor="middle">friction holds</text>
+<path d="M970.0 286.0 L970.0 416.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#pai-l09-grasp-head)"/><rect x="976.0" y="342.0" width="30.0" height="22" fill="#ffffff"/><text x="982.0" y="358.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="15" font-style="italic" fill="#1b1b1b" text-anchor="start">no</text>
+<path d="M1250.0 286.0 L1250.0 416.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#pai-l09-grasp-head)"/><rect x="1256.0" y="342.0" width="66.0" height="22" fill="#ffffff"/><text x="1262.0" y="358.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="15" font-style="italic" fill="#1b1b1b" text-anchor="start">missed</text>
+<rect x="70.0" y="86.0" width="120" height="120" fill="#db6a2a"/>
+<g transform="translate(89.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M50 8 V30 M28 30 H72"/><path d="M30 30 V58 L40 76 M70 30 V58 L60 76"/><rect x="38" y="62" width="24" height="24" rx="3" fill="#fff"/></g></g>
+<text x="130" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Grasp set</text>
+<text x="130" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">tool frames in box frame</text>
+<rect x="350.0" y="86.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(369.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M30 84 V14 M22 24 L30 12 L38 24"/><path d="M14 84 H90 M80 76 L92 84 L80 92"/><path d="M46 84 V76 M62 84 V76 M78 84 V78" stroke-width="3.5"/><path d="M30 84 L72 42 M60 40 L74 40 L74 54" stroke-width="4"/></g></g>
+<text x="410" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Ex 1: box pose</text>
+<text x="410" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">in the world</text>
+<rect x="630.0" y="86.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(649.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="50" r="38"/><circle cx="50" cy="50" r="24"/><circle cx="50" cy="50" r="9" fill="#fff"/><path d="M50 50 L88 12 M76 12 H88 V24" stroke-width="5"/></g></g>
+<text x="690" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Target</text>
+<text x="690" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">base frame, pre-grasp</text>
+<rect x="910.0" y="86.0" width="120" height="120" fill="#3f3f3f"/>
+<g transform="translate(929.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M50 6 L94 50 L50 94 L6 50 Z"/><path d="M38 38 C38 24 62 24 62 38 C62 48 50 48 50 58" stroke-width="6"/><circle cx="50" cy="71" r="4.5" fill="#fff" stroke="none"/></g></g>
+<text x="970" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Ex 2: gap small?</text>
+<text x="970" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">the approach gap</text>
+<rect x="910.0" y="420.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(929.2 439.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="72" r="13"/><circle cx="76" cy="72" r="13"/><path d="M33 62 L74 10 M67 62 L26 10"/></g></g>
+<text x="970" y="580.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Skip</text>
+<text x="970" y="606.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">no joint vector reaches it</text>
+<rect x="1190.0" y="86.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(1209.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 90 H62 M24 90 V80 H52 V90"/><path d="M38 80 V66 L26 38 L66 20"/><circle cx="38" cy="66" r="6" fill="#fff"/><circle cx="26" cy="38" r="6" fill="#fff"/><path d="M66 20 L76 16 M84 6 L74 10 L80 26 L90 22"/></g></g>
+<text x="1250" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Inverse kinematics</text>
+<text x="1250" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">grasp and pre-grasp</text>
+<rect x="1190.0" y="420.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(1209.2 439.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M80 40 C72 18 40 10 22 30 M20 60 C28 82 60 90 78 70"/><path d="M80 18 V40 H58 M20 82 V60 H42"/></g></g>
+<text x="1250" y="580.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Next grasp</text>
+<text x="1250" y="606.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">of the set</text>
+<rect x="1470.0" y="86.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(1489.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M50 8 V30 M28 30 H72"/><path d="M30 30 V58 L40 76 M70 30 V58 L60 76"/><rect x="38" y="62" width="24" height="24" rx="3" fill="#fff"/></g></g>
+<text x="1530" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Ex 3: hold</text>
+<text x="1530" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">close, lift, hold</text>
+<rect x="1750.0" y="86.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(1769.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 92 V8"/><path d="M20 12 H80 L66 30 L80 48 H20" fill="#fff"/></g></g>
+<text x="1810" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Pick</text>
+</svg>

@@ -1,0 +1,36 @@
+{
+ "pictures": {
+  "variant": "full",
+  "stream_views": 64,
+  "held_out_views": 16,
+  "unit_from": "metric depth model",
+  "unit_m": 3.26788,
+  "new_tokens": [
+   7776,
+   4264,
+   2107
+  ],
+  "gaussians": 422023,
+  "seconds": 11.1448,
+  "peak_gb": 15.7548,
+  "held_out_psnr_db": 31.6398,
+  "held_out_ssim": 0.883893
+ },
+ "room": {
+  "variant": "full",
+  "stream_views": 64,
+  "held_out_views": 16,
+  "unit_from": "exact depth of the simulator",
+  "unit_m": 3.26751,
+  "new_tokens": [
+   7776,
+   4258,
+   2106
+  ],
+  "gaussians": 421921,
+  "seconds": 11.3371,
+  "peak_gb": 15.7513,
+  "held_out_psnr_db": 31.6795,
+  "held_out_ssim": 0.884781
+ }
+}

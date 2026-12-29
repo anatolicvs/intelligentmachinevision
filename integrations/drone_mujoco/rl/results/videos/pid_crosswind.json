@@ -1,0 +1,16 @@
+{
+ "policy": "pid",
+ "scenario": "fixed_track_crosswind_3ms_w20_15kt",
+ "success": false,
+ "gates": 2,
+ "crash": "contact",
+ "time_s": 4.28,
+ "mean_wind_ms": [
+  0.0,
+  3.0,
+  0.0
+ ],
+ "w20_ms": 7.71666,
+ "frames": 134,
+ "fps": 25
+}

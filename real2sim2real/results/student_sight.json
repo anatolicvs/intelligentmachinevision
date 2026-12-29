@@ -1,0 +1,57 @@
+{
+ "what": "pi0.5 with LoRA, 224 x 224 pixels, four seeds, 100 new layouts each",
+ "rows": [
+  {
+   "camera": "normal",
+   "teacher runs": 200,
+   "successes": 18,
+   "episodes": 400,
+   "each seed": [
+    3,
+    6,
+    2,
+    7
+   ],
+   "bottle fell": 99
+  },
+  {
+   "camera": "normal, zoomed in",
+   "teacher runs": 200,
+   "successes": 30,
+   "episodes": 400,
+   "each seed": [
+    7,
+    6,
+    5,
+    12
+   ],
+   "bottle fell": 93
+  },
+  {
+   "camera": "normal, zoomed in",
+   "teacher runs": 1000,
+   "successes": 63,
+   "episodes": 400,
+   "each seed": [
+    9,
+    12,
+    20,
+    22
+   ],
+   "bottle fell": 98
+  },
+  {
+   "camera": "eye",
+   "teacher runs": 200,
+   "successes": 15,
+   "episodes": 400,
+   "each seed": [
+    0,
+    3,
+    5,
+    7
+   ],
+   "bottle fell": 118
+  }
+ ]
+}

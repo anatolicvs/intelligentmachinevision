@@ -1,0 +1,65 @@
+{
+ "url": "http://127.0.0.1:9300/?transport=http",
+ "transport": "http",
+ "instruction": "lift the cube and hold it on the right",
+ "goal": "right",
+ "console_errors": [],
+ "shots": [
+  {
+   "step": 165,
+   "png": "http_train_right_step165.png",
+   "flat": false
+  },
+  {
+   "step": 296,
+   "png": "http_train_right_step296.png",
+   "flat": false
+  },
+  {
+   "step": "final",
+   "png": "http_train_right_final.png",
+   "flat": false
+  }
+ ],
+ "active_matches": 2,
+ "samples": 2,
+ "browser": "155.0.8059.39",
+ "viewer_ready_s": 0.59,
+ "session": {
+  "id": "bdc68daf6512",
+  "recording_id": "live_bdc68daf6512",
+  "status": "queued",
+  "position": 0,
+  "seed": 10001
+ },
+ "first_running_s": 7.09,
+ "episode_wall_s": 16.81,
+ "status": "done",
+ "verdict_episode": "success",
+ "outcome": {
+  "goal": "right",
+  "cube": [
+   0.2486,
+   -0.0963,
+   0.155
+  ],
+  "dist": {
+   "left": 0.1864,
+   "right": 0.0082
+  },
+  "nearest": "right",
+  "success": true,
+  "seed": 10001,
+  "steps": 300,
+  "success_radius": 0.05
+ },
+ "result_text": "Instruction\t\u201clift the cube and hold it on the right\u201d\nStatus\tdone\nResult\tsuccess\nCube ended nearest to\tright goal\nDistance left / right\t0.186 m / 0.008 m\nvLLM embedding\t57.6 ms\nAction p50 / p95\t28.8 / 33.5 ms\nQueue wait\t0.00 s\nEpisode\t10.96 s\nText vector on the left-right axis\t-1.616",
+ "final_active_matches": true,
+ "stream_bytes": 7079652,
+ "opened": [
+  "live_bdc68daf6512"
+ ],
+ "change_3d": 3.7,
+ "change_cameras": 117.18,
+ "verdict": "ok"
+}

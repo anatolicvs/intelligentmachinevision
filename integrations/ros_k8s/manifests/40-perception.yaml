@@ -1,0 +1,44 @@
+# SPDX-License-Identifier: Apache-2.0
+# The perception node needs a GPU. The scheduler finds a node with a free one; the label keeps it off the robot.
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: perception, labels: {app: perception}}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: perception}}
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: {maxSurge: 1, maxUnavailable: 0}      # start the new pod first, then stop the old one
+  template:
+    metadata: {labels: {app: perception}}
+    spec:
+      nodeSelector: {nodetype: gpu}
+      terminationGracePeriodSeconds: 5
+      tolerations:                                       # leave a lost node after 5 s, not after 300 s
+        - {key: node.kubernetes.io/unreachable, operator: Exists, effect: NoExecute, tolerationSeconds: 5}
+        - {key: node.kubernetes.io/not-ready, operator: Exists, effect: NoExecute, tolerationSeconds: 5}
+      containers:
+        - name: perception
+          image: ros:jazzy
+          command: [/bin/bash, /app/start.sh, perception_node.py]
+          envFrom:
+            - configMapRef: {name: ros2-network}
+            - configMapRef: {name: robot-settings}
+          env:
+            - {name: POD_NAME, valueFrom: {fieldRef: {fieldPath: metadata.name}}}
+            - {name: ROBOT_LOG_DIR, value: /var/log/robot}
+            - {name: VERSION, value: v1}
+          ports: [{name: health, containerPort: 8080}]
+          resources:
+            requests: {cpu: "1", memory: 256Mi}
+            limits: {memory: 512Mi, nvidia.com/gpu: 1}
+          startupProbe: {httpGet: {path: /livez, port: health}, periodSeconds: 1, failureThreshold: 60}
+          livenessProbe:
+            {httpGet: {path: /livez, port: health}, periodSeconds: 2, failureThreshold: 3, terminationGracePeriodSeconds: 1}
+          readinessProbe: {httpGet: {path: /readyz, port: health}, periodSeconds: 1}
+          volumeMounts:
+            - {name: app, mountPath: /app, readOnly: true}
+            - {name: log, mountPath: /var/log/robot}
+      volumes:
+        - {name: app, configMap: {name: ros2-nodes}}
+        - {name: log, hostPath: {path: /var/log/robot, type: DirectoryOrCreate}}

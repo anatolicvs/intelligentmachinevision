@@ -1,0 +1,229 @@
+{
+ "meta": {
+  "experiment": "placement",
+  "reps": 5,
+  "date": "2026-12-16",
+  "kubernetes": "v1.37.4",
+  "ros_distro": "jazzy",
+  "rmw": "rmw_fastrtps_cpp",
+  "kernel": "5.14.0",
+  "host": "node-4377",
+  "camera_hz": 20,
+  "wall_s": 29.6
+ },
+ "scheduler": {
+  "robot-label": {
+   "node": "robot-1",
+   "qos_class": "BestEffort",
+   "message": null
+  },
+  "gpu-first": {
+   "node": "gpu-2",
+   "qos_class": "BestEffort",
+   "message": null
+  },
+  "gpu-second": {
+   "node": "gpu-1",
+   "qos_class": "BestEffort",
+   "message": null
+  },
+  "gpu-third": {
+   "node": null,
+   "qos_class": "BestEffort",
+   "message": "0/4 nodes are available: 1 node(s) had untolerated taint(s), 3 Insufficient nvidia.com/gpu. preemption: 0/4 nodes are available: 2 No preemption victims found for incoming pod, 2 Preemption is not helpful for scheduling."
+  },
+  "gpu-on-robot": {
+   "node": null,
+   "qos_class": "BestEffort",
+   "message": "0/4 nodes are available: 1 Insufficient nvidia.com/gpu, 1 node(s) had untolerated taint(s), 2 node(s) didn't match Pod's node affinity/selector. preemption: 0/4 nodes are available: 4 Preemption is not helpful for scheduling."
+  },
+  "cloud-no-toleration": {
+   "node": null,
+   "qos_class": "BestEffort",
+   "message": "0/4 nodes are available: 1 node(s) had untolerated taint(s), 3 node(s) didn't match Pod's node affinity/selector. preemption: 0/4 nodes are available: 4 Preemption is not helpful for scheduling."
+  },
+  "cloud-toleration": {
+   "node": "cloud",
+   "qos_class": "BestEffort",
+   "message": null
+  },
+  "memory-64Gi": {
+   "node": null,
+   "qos_class": "Burstable",
+   "message": "0/4 nodes are available: 1 node(s) had untolerated taint(s), 3 Insufficient memory. preemption: 0/4 nodes are available: 4 Preemption is not helpful for scheduling."
+  },
+  "unknown-label": {
+   "node": null,
+   "qos_class": "BestEffort",
+   "message": "0/4 nodes are available: 1 node(s) had untolerated taint(s), 3 node(s) didn't match Pod's node affinity/selector. preemption: 0/4 nodes are available: 4 Preemption is not helpful for scheduling."
+  },
+  "robot-cpu-1": {
+   "node": "robot-1",
+   "qos_class": "Burstable",
+   "message": null
+  },
+  "robot-cpu-2": {
+   "node": "robot-1",
+   "qos_class": "Burstable",
+   "message": null
+  },
+  "robot-cpu-3": {
+   "node": "robot-1",
+   "qos_class": "Burstable",
+   "message": null
+  },
+  "robot-cpu-4": {
+   "node": null,
+   "qos_class": "Burstable",
+   "message": "0/4 nodes are available: 1 Insufficient cpu, 1 node(s) had untolerated taint(s), 2 node(s) didn't match Pod's node affinity/selector. preemption: 0/4 nodes are available: 1 No preemption victims found for incoming pod, 3 Preemption is not helpful for scheduling."
+  },
+  "robot-no-request": {
+   "node": "robot-1",
+   "qos_class": "BestEffort",
+   "message": null
+  },
+  "guaranteed": {
+   "node": "gpu-2",
+   "qos_class": "Guaranteed",
+   "message": null
+  }
+ },
+ "nodes": {
+  "cloud": {
+   "capacity": {
+    "cpu": "4",
+    "memory": "8Gi",
+    "pods": "110"
+   },
+   "allocatable": {
+    "cpu": "3500m",
+    "memory": "7Gi",
+    "pods": "110"
+   },
+   "labels": {
+    "nodetype": "cloud"
+   },
+   "taints": [
+    {
+     "key": "node-role.kubernetes.io/control-plane",
+     "effect": "NoSchedule"
+    }
+   ]
+  },
+  "gpu-1": {
+   "capacity": {
+    "cpu": "8",
+    "memory": "32Gi",
+    "nvidia.com/gpu": "1",
+    "pods": "110"
+   },
+   "allocatable": {
+    "cpu": "7500m",
+    "memory": "31Gi",
+    "nvidia.com/gpu": "1",
+    "pods": "110"
+   },
+   "labels": {
+    "nodetype": "gpu"
+   },
+   "taints": []
+  },
+  "gpu-2": {
+   "capacity": {
+    "cpu": "8",
+    "memory": "32Gi",
+    "nvidia.com/gpu": "1",
+    "pods": "110"
+   },
+   "allocatable": {
+    "cpu": "7500m",
+    "memory": "31Gi",
+    "nvidia.com/gpu": "1",
+    "pods": "110"
+   },
+   "labels": {
+    "nodetype": "gpu"
+   },
+   "taints": []
+  },
+  "robot-1": {
+   "capacity": {
+    "cpu": "4",
+    "memory": "8Gi",
+    "pods": "110"
+   },
+   "allocatable": {
+    "cpu": "3",
+    "memory": "7Gi",
+    "pods": "110"
+   },
+   "labels": {
+    "nodetype": "robot"
+   },
+   "taints": []
+  }
+ },
+ "limits_become_requests": {
+  "limits": {
+   "cpu": "100m",
+   "memory": "64Mi"
+  },
+  "requests": {
+   "cpu": "100m",
+   "memory": "64Mi"
+  }
+ },
+ "memory_limit": {
+  "limit": "64Mi",
+  "wanted_mib": 200,
+  "enforced_by_kernel": true,
+  "rows": [
+   {
+    "reason": "OOMKilled",
+    "exit_code": 137,
+    "phase": "Failed"
+   },
+   {
+    "reason": "OOMKilled",
+    "exit_code": 137,
+    "phase": "Failed"
+   },
+   {
+    "reason": "OOMKilled",
+    "exit_code": 137,
+    "phase": "Failed"
+   },
+   {
+    "reason": "OOMKilled",
+    "exit_code": 137,
+    "phase": "Failed"
+   },
+   {
+    "reason": "OOMKilled",
+    "exit_code": 137,
+    "phase": "Failed"
+   }
+  ]
+ },
+ "cpu_limit": {
+  "limit_cpus": 0.2,
+  "used_cpus": {
+   "n": 5,
+   "mean": 0.9916581602943803,
+   "min": 0.979653152243833,
+   "max": 0.9996999210832969,
+   "values": [
+    0.9896434804680377,
+    0.9996436912254376,
+    0.979653152243833,
+    0.989650556451296,
+    0.9996999210832969
+   ],
+   "ci95": [
+    0.9812576353395228,
+    1.0020586852492377
+   ]
+  },
+  "enforced": false
+ }
+}

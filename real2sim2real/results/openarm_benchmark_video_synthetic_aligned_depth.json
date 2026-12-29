@@ -1,0 +1,5397 @@
+{
+ "scene": "tabletop_synthetic",
+ "depth_maps": "recon.splat_depth with the camera matrix that fits the splat (pixel_rule opencv)",
+ "jitter_m": 0.03,
+ "seconds": 31.4,
+ "workers": 16,
+ "robot": {
+  "audit_ok": true,
+  "target": "red_tin",
+  "arm": "left",
+  "target_reachable": true,
+  "grasp_tilt_deg": 45.0,
+  "reach_coverage": {
+   "left": 0.2771929824561403,
+   "right": 0.14385964912280702,
+   "either": 0.34035087719298246
+  },
+  "reach_points": 285,
+  "reach_seconds": 72.6,
+  "settle_s": 2.0,
+  "object_drift_max_m": 4.729814999163165e-06,
+  "robot_scene_contacts_at_rest": [],
+  "ready_tracking_error_max_rad": 0.00012319832655172114,
+  "pedestal_z_m": 0.2943523793220538,
+  "table_z_m": 0.7413523793220538,
+  "views": [
+   "exterior.png",
+   "camera_head_left.png",
+   "camera_wrist_left.png",
+   "camera_wrist_right.png"
+  ]
+ },
+ "table": [
+  {
+   "finger_friction": "upstream 1.0",
+   "episodes": 50,
+   "successes": 44,
+   "success_rate": 0.88,
+   "wilson95": [
+    0.7619492111337642,
+    0.9438247628937535
+   ],
+   "failure_modes": {
+    "success": 44,
+    "unreachable": 6
+   },
+   "lift_m_mean": 0.06534878802599577,
+   "finger_normal_N_mean_success": 112.75745537216538
+  },
+  {
+   "finger_friction": 0.2,
+   "episodes": 50,
+   "successes": 43,
+   "success_rate": 0.86,
+   "wilson95": [
+    0.738135428014719,
+    0.9304925473797714
+   ],
+   "failure_modes": {
+    "not_lifted": 1,
+    "success": 43,
+    "unreachable": 6
+   },
+   "lift_m_mean": 0.08985449125132222,
+   "finger_normal_N_mean_success": 80.10703351766995
+  },
+  {
+   "finger_friction": 0.05,
+   "episodes": 50,
+   "successes": 43,
+   "success_rate": 0.86,
+   "wilson95": [
+    0.738135428014719,
+    0.9304925473797714
+   ],
+   "failure_modes": {
+    "not_lifted": 1,
+    "success": 43,
+    "unreachable": 6
+   },
+   "lift_m_mean": 0.08856380634896421,
+   "finger_normal_N_mean_success": 78.60161701950346
+  },
+  {
+   "finger_friction": 0.02,
+   "episodes": 50,
+   "successes": 0,
+   "success_rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.07135003417431873
+   ],
+   "failure_modes": {
+    "not_lifted": 44,
+    "unreachable": 6
+   },
+   "lift_m_mean": -0.016205667872259202,
+   "finger_normal_N_mean_success": null
+  },
+  {
+   "finger_friction": 0.01,
+   "episodes": 50,
+   "successes": 0,
+   "success_rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.07135003417431873
+   ],
+   "failure_modes": {
+    "not_lifted": 44,
+    "unreachable": 6
+   },
+   "lift_m_mean": 0.003266263553554556,
+   "finger_normal_N_mean_success": null
+  }
+ ],
+ "same_code_with_the_depth_maps_of_openarm_video_synthetic": [
+  {
+   "finger_friction": "upstream 1.0",
+   "episodes": 50,
+   "successes": 46,
+   "success_rate": 0.92,
+   "wilson95": [
+    0.8116149745493629,
+    0.9684509967442093
+   ],
+   "failure_modes": {
+    "success": 46,
+    "unreachable": 4
+   },
+   "lift_m_mean": 0.06821250339638235,
+   "finger_normal_N_mean_success": 101.31828941525394
+  },
+  {
+   "finger_friction": 0.2,
+   "episodes": 50,
+   "successes": 23,
+   "success_rate": 0.46,
+   "wilson95": [
+    0.3296943460178263,
+    0.5960136567161192
+   ],
+   "failure_modes": {
+    "not_lifted": 23,
+    "success": 23,
+    "unreachable": 4
+   },
+   "lift_m_mean": 0.03488092176995741,
+   "finger_normal_N_mean_success": 79.06593152500079
+  },
+  {
+   "finger_friction": 0.05,
+   "episodes": 50,
+   "successes": 0,
+   "success_rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.07135003417431873
+   ],
+   "failure_modes": {
+    "not_lifted": 46,
+    "unreachable": 4
+   },
+   "lift_m_mean": -0.026752485292762723,
+   "finger_normal_N_mean_success": null
+  },
+  {
+   "finger_friction": 0.02,
+   "episodes": 50,
+   "successes": 0,
+   "success_rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.07135003417431873
+   ],
+   "failure_modes": {
+    "not_lifted": 46,
+    "unreachable": 4
+   },
+   "lift_m_mean": -0.026952250957491822,
+   "finger_normal_N_mean_success": null
+  },
+  {
+   "finger_friction": 0.01,
+   "episodes": 50,
+   "successes": 0,
+   "success_rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.07135003417431873
+   ],
+   "failure_modes": {
+    "not_lifted": 46,
+    "unreachable": 4
+   },
+   "lift_m_mean": -0.026845029467989903,
+   "finger_normal_N_mean_success": null
+  }
+ ],
+ "rows": [
+  {
+   "seed": 0,
+   "target_xy": [
+    0.10008672971688436,
+    -0.057112285509268196
+   ],
+   "arm": "left",
+   "finger_friction": null,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.07349286882252815,
+   "object_to_grip_m": 0.009841762757739441,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_base_link",
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.06780708985807316,
+   "finger_normal_N": 124.0241494832353,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 1,
+   "target_xy": [
+    0.1007955374376411,
+    -0.030084969694706646
+   ],
+   "arm": "left",
+   "finger_friction": null,
+   "success": false,
+   "failure_mode": "unreachable",
+   "lift_m": 0.0
+  },
+  {
+   "seed": 2,
+   "target_xy": [
+    0.08578292123346132,
+    -0.06920318087869864
+   ],
+   "arm": "left",
+   "finger_friction": null,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.07303664376048002,
+   "object_to_grip_m": 0.010210309896647068,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_base_link",
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.06741267545264973,
+   "finger_normal_N": 108.40734666041831,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 3,
+   "target_xy": [
+    0.0752253073638384,
+    -0.07290405312448558
+   ],
+   "arm": "left",
+   "finger_friction": null,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.0733869856702738,
+   "object_to_grip_m": 0.009796114046539454,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_base_link",
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.0677662679049642,
+   "finger_normal_N": 83.59333473983028,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 4,
+   "target_xy": [
+    0.12666953743764106,
+    -0.05643296969470664
+   ],
+   "arm": "left",
+   "finger_friction": null,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.07299390494469682,
+   "object_to_grip_m": 0.010367433265165388,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.06734667752751522,
+   "finger_normal_N": 116.15549951856221,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 5,
+   "target_xy": [
+    0.11838630736383839,
+    -0.03863605312448559
+   ],
+   "arm": "left",
+   "finger_friction": null,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.07374755004722866,
+   "object_to_grip_m": 0.00980551966070078,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_base_link",
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.06803713742281903,
+   "finger_normal_N": 121.40433032714196,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 6,
+   "target_xy": [
+    0.10237598388806755,
+    -0.06651625117916171
+   ],
+   "arm": "left",
+   "finger_friction": null,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.0738928822078061,
+   "object_to_grip_m": 0.009223568106284302,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.06840129788401272,
+   "finger_normal_N": 119.0600824194488,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 7,
+   "target_xy": [
+    0.10759192123346131,
+    -0.033280180878698655
+   ],
+   "arm": "left",
+   "finger_friction": null,
+   "success": false,
+   "failure_mode": "unreachable",
+   "lift_m": 0.0
+  },
+  {
+   "seed": 8,
+   "target_xy": [
+    0.08970453743764106,
+    -0.027875969694706636
+   ],
+   "arm": "left",
+   "finger_friction": null,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.09830394122836772,
+   "object_to_grip_m": 0.019808377333944957,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.09332308269975331,
+   "finger_normal_N": 75.13800874132248,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 9,
+   "target_xy": [
+    0.12230172971688433,
+    -0.06990328550926819
+   ],
+   "arm": "left",
+   "finger_friction": null,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.07479840787863123,
+   "object_to_grip_m": 0.008188432421203592,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.06934735608189957,
+   "finger_normal_N": 115.73516894230474,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 10,
+   "target_xy": [
+    0.12744630736383844,
+    -0.07465205312448561
+   ],
+   "arm": "left",
+   "finger_friction": null,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.0749564319547088,
+   "object_to_grip_m": 0.008138387517956803,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.06950348523467875,
+   "finger_normal_N": 115.66729092366248,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 11,
+   "target_xy": [
+    0.0778004235562297,
+    -0.05715584194796261
+   ],
+   "arm": "left",
+   "finger_friction": null,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.06920184596233914,
+   "object_to_grip_m": 0.01857548664929522,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.06745416561882345,
+   "finger_normal_N": 94.99116666389708,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 12,
+   "target_xy": [
+    0.08513560009873412,
+    -0.03030703999106009
+   ],
+   "arm": "left",
+   "finger_friction": null,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.07856029615947224,
+   "object_to_grip_m": 0.004175997048832601,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_base_link",
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.07365290966116844,
+   "finger_normal_N": 119.67378378738289,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 13,
+   "target_xy": [
+    0.12197413241745335,
+    -0.03579429708287839
+   ],
+   "arm": "left",
+   "finger_friction": null,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.07366964372400953,
+   "object_to_grip_m": 0.009954719429522989,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.06788691752791365,
+   "finger_normal_N": 119.3830704312578,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 14,
+   "target_xy": [
+    0.1199453073638384,
+    -0.06545605312448559
+   ],
+   "arm": "left",
+   "finger_friction": null,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.07465957173596816,
+   "object_to_grip_m": 0.008384033661260752,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.06907897484156711,
+   "finger_normal_N": 115.74104649189307,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 15,
+   "target_xy": [
+    0.11165134360144532,
+    -0.03816341328705812
+   ],
+   "arm": "left",
+   "finger_friction": null,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.07324907048304441,
+   "object_to_grip_m": 0.010158678437522738,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.06754676099653711,
+   "finger_normal_N": 119.4439546439793,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 16,
+   "target_xy": [
+    0.10410130736383838,
+    -0.061268053124485584
+   ],
+   "arm": "left",
+   "finger_friction": null,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.07410828507732592,
+   "object_to_grip_m": 0.009218156518020434,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_base_link",
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.06859257220688031,
+   "finger_normal_N": 121.87599491486819,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 17,
+   "target_xy": [
+    0.12079060009873416,
+    -0.07745403999106011
+   ],
+   "arm": "left",
+   "finger_friction": null,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.07428762866191785,
+   "object_to_grip_m": 0.008759956660950727,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.06883977270935693,
+   "finger_normal_N": 115.99284752224541,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 18,
+   "target_xy": [
+    0.09404453743764106,
+    -0.044067969694706645
+   ],
+   "arm": "left",
+   "finger_friction": null,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.07297839355772107,
+   "object_to_grip_m": 0.010349159247711381,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.06726377780548043,
+   "finger_normal_N": 119.36416018981473,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 19,
+   "target_xy": [
+    0.09530913241745331,
+    -0.031560297082878365
+   ],
+   "arm": "left",
+   "finger_friction": null,
+   "success": false,
+   "failure_mode": "unreachable",
+   "lift_m": 0.0
+  },
+  {
+   "seed": 20,
+   "target_xy": [
+    0.08689092123346132,
+    -0.05944418087869864
+   ],
+   "arm": "left",
+   "finger_friction": null,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.07323126800028501,
+   "object_to_grip_m": 0.009976587941042614,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_base_link",
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.06758940203811059,
+   "finger_normal_N": 124.96294083973545,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 21,
+   "target_xy": [
+    0.11695330736383844,
+    -0.050762053124485604
+   ],
+   "arm": "left",
+   "finger_friction": null,
+   "success": false,
+   "failure_mode": "unreachable",
+   "lift_m": 0.0
+  },
+  {
+   "seed": 22,
+   "target_xy": [
+    0.09206692123346133,
+    -0.07515518087869863
+   ],
+   "arm": "left",
+   "finger_friction": null,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.07328367854883833,
+   "object_to_grip_m": 0.010003417692815555,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.06768105500780952,
+   "finger_normal_N": 119.2366369401132,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 23,
+   "target_xy": [
+    0.1117223073638384,
+    -0.04862505312448559
+   ],
+   "arm": "left",
+   "finger_friction": null,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.07364540318179835,
+   "object_to_grip_m": 0.009699026518714796,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.06797283391280662,
+   "finger_normal_N": 119.29219030218127,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 24,
+   "target_xy": [
+    0.0899023073638384,
+    -0.06280205312448559
+   ],
+   "arm": "left",
+   "finger_friction": null,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.07322419620176956,
+   "object_to_grip_m": 0.00995124940390361,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.06764528206820875,
+   "finger_normal_N": 119.16201797932631,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 25,
+   "target_xy": [
+    0.07972953743764105,
+    -0.08709396969470665
+   ],
+   "arm": "left",
+   "finger_friction": null,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.07359164704370547,
+   "object_to_grip_m": 0.009636978528005234,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_base_link",
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.06794681813587433,
+   "finger_normal_N": 84.52291731084745,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 26,
+   "target_xy": [
+    0.09958230736383841,
+    -0.07304905312448559
+   ],
+   "arm": "left",
+   "finger_friction": null,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.07378570260558515,
+   "object_to_grip_m": 0.009408427169102873,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.06822078543248467,
+   "finger_normal_N": 119.09054543274011,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 27,
+   "target_xy": [
+    0.11195030736383842,
+    -0.0682840531244856
+   ],
+   "arm": "left",
+   "finger_friction": null,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.07458595100377108,
+   "object_to_grip_m": 0.008484453987398234,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.06904621119010901,
+   "finger_normal_N": 118.84137307268244,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 28,
+   "target_xy": [
+    0.12119630736383842,
+    -0.034019053124485596
+   ],
+   "arm": "left",
+   "finger_friction": null,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.07384418933183301,
+   "object_to_grip_m": 0.009616931332819224,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.06809637621116638,
+   "finger_normal_N": 119.26737731429465,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 29,
+   "target_xy": [
+    0.07308898388806756,
+    -0.056733251179161726
+   ],
+   "arm": "left",
+   "finger_friction": null,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.0729211271119482,
+   "object_to_grip_m": 0.010311891015406922,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_base_link",
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.06719451097604157,
+   "finger_normal_N": 90.10428089435213,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 30,
+   "target_xy": [
+    0.08423430736383841,
+    -0.06136605312448559
+   ],
+   "arm": "left",
+   "finger_friction": null,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.07306073286133241,
+   "object_to_grip_m": 0.010158046803430713,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_base_link",
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.06742183338066987,
+   "finger_normal_N": 107.8454187787676,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 31,
+   "target_xy": [
+    0.12427653743764104,
+    -0.08305196969470664
+   ],
+   "arm": "left",
+   "finger_friction": null,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.0747909991572906,
+   "object_to_grip_m": 0.008313321029892714,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.06929170970682774,
+   "finger_normal_N": 115.6812174447864,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 32,
+   "target_xy": [
+    0.07970092123346131,
+    -0.05277918087869865
+   ],
+   "arm": "left",
+   "finger_friction": null,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.07289414501393943,
+   "object_to_grip_m": 0.010458826809554414,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_base_link",
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.06713256195863149,
+   "finger_normal_N": 90.44994265634264,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 33,
+   "target_xy": [
+    0.09670453743764104,
+    -0.053002969694706636
+   ],
+   "arm": "left",
+   "finger_friction": null,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.07287216861863532,
+   "object_to_grip_m": 0.01045196650814696,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.06716012330785615,
+   "finger_normal_N": 119.45396819776062,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 34,
+   "target_xy": [
+    0.07032792123346135,
+    -0.03478218087869865
+   ],
+   "arm": "left",
+   "finger_friction": null,
+   "success": false,
+   "failure_mode": "unreachable",
+   "lift_m": 0.0
+  },
+  {
+   "seed": 35,
+   "target_xy": [
+    0.0903633073638384,
+    -0.05960305312448559
+   ],
+   "arm": "left",
+   "finger_friction": null,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.07332455596044163,
+   "object_to_grip_m": 0.00994078200797704,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.06764829608483591,
+   "finger_normal_N": 119.1908953035254,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 36,
+   "target_xy": [
+    0.08092437002015283,
+    -0.06321812341896486
+   ],
+   "arm": "left",
+   "finger_friction": null,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.07332591230292851,
+   "object_to_grip_m": 0.009834729231085191,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_base_link",
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.06772108800976773,
+   "finger_normal_N": 94.14127517569324,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 37,
+   "target_xy": [
+    0.11233551854036138,
+    -0.0474121693168769
+   ],
+   "arm": "left",
+   "finger_friction": null,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.07345574399698007,
+   "object_to_grip_m": 0.009909001677205369,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.06779671830220169,
+   "finger_normal_N": 119.36594380087442,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 38,
+   "target_xy": [
+    0.09923213241745332,
+    -0.07212829708287838
+   ],
+   "arm": "left",
+   "finger_friction": null,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.07371877567771734,
+   "object_to_grip_m": 0.009525301501867783,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_base_link",
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.06815096382812114,
+   "finger_normal_N": 120.25150965031654,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 39,
+   "target_xy": [
+    0.10018913241745332,
+    -0.05475229708287837
+   ],
+   "arm": "left",
+   "finger_friction": null,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.0733261896853108,
+   "object_to_grip_m": 0.009913708892849314,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.06766513918935113,
+   "finger_normal_N": 119.28193188967079,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 40,
+   "target_xy": [
+    0.1138801911714471,
+    -0.045508264301008565
+   ],
+   "arm": "left",
+   "finger_friction": null,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.07374536877686622,
+   "object_to_grip_m": 0.009606666321100686,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.06806850832281452,
+   "finger_normal_N": 119.25383161633162,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 41,
+   "target_xy": [
+    0.1273353073638384,
+    -0.04103705312448559
+   ],
+   "arm": "left",
+   "finger_friction": null,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.07467666634226566,
+   "object_to_grip_m": 0.008870650266513224,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.0689516204908116,
+   "finger_normal_N": 125.8652044906778,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 42,
+   "target_xy": [
+    0.11652353743764103,
+    -0.06077996969470663
+   ],
+   "arm": "left",
+   "finger_friction": null,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.07441447855996297,
+   "object_to_grip_m": 0.008563265497440383,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.06887411823182688,
+   "finger_normal_N": 115.90314350743463,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 43,
+   "target_xy": [
+    0.10922430736383838,
+    -0.0844860531244856
+   ],
+   "arm": "left",
+   "finger_friction": null,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.07409701634384713,
+   "object_to_grip_m": 0.009114107607236074,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.06849650043557176,
+   "finger_normal_N": 117.72335732408763,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 44,
+   "target_xy": [
+    0.07744030736383839,
+    -0.07162605312448558
+   ],
+   "arm": "left",
+   "finger_friction": null,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.07351281525816267,
+   "object_to_grip_m": 0.00964433724176922,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_base_link",
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.06790854066034802,
+   "finger_normal_N": 83.03073318094961,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 45,
+   "target_xy": [
+    0.10447392123346132,
+    -0.05540318087869865
+   ],
+   "arm": "left",
+   "finger_friction": null,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.07347498947141629,
+   "object_to_grip_m": 0.009939321390615203,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.06776593302360712,
+   "finger_normal_N": 119.33091400439476,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 46,
+   "target_xy": [
+    0.12442253743764105,
+    -0.08247896969470664
+   ],
+   "arm": "left",
+   "finger_friction": null,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.07473738011233932,
+   "object_to_grip_m": 0.008380134007729577,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.06924479653484561,
+   "finger_normal_N": 115.72725108408562,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 47,
+   "target_xy": [
+    0.11459451854036139,
+    -0.04189216931687689
+   ],
+   "arm": "left",
+   "finger_friction": null,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.07365709968547518,
+   "object_to_grip_m": 0.009718084666403575,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.06799153726507978,
+   "finger_normal_N": 119.29702140541065,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 48,
+   "target_xy": [
+    0.09334830736383841,
+    -0.0513660531244856
+   ],
+   "arm": "left",
+   "finger_friction": null,
+   "success": false,
+   "failure_mode": "unreachable",
+   "lift_m": 0.0
+  },
+  {
+   "seed": 49,
+   "target_xy": [
+    0.09185784360144532,
+    -0.0515194132870581
+   ],
+   "arm": "left",
+   "finger_friction": null,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.07291684856882286,
+   "object_to_grip_m": 0.010466720246538838,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.0671860057735878,
+   "finger_normal_N": 119.40296037662809,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 0,
+   "target_xy": [
+    0.10008672971688436,
+    -0.057112285509268196
+   ],
+   "arm": "left",
+   "finger_friction": 0.2,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.10435087479637184,
+   "object_to_grip_m": 0.03505042623363472,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.09867033346171716,
+   "finger_normal_N": 80.42473456064235,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 1,
+   "target_xy": [
+    0.1007955374376411,
+    -0.030084969694706646
+   ],
+   "arm": "left",
+   "finger_friction": 0.2,
+   "success": false,
+   "failure_mode": "unreachable",
+   "lift_m": 0.0
+  },
+  {
+   "seed": 2,
+   "target_xy": [
+    0.08578292123346132,
+    -0.06920318087869864
+   ],
+   "arm": "left",
+   "finger_friction": 0.2,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.10566684221753342,
+   "object_to_grip_m": 0.03589472909897623,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.09824281463205564,
+   "finger_normal_N": 84.21725179381372,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 3,
+   "target_xy": [
+    0.0752253073638384,
+    -0.07290405312448558
+   ],
+   "arm": "left",
+   "finger_friction": 0.2,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.10533405953511876,
+   "object_to_grip_m": 0.03598939844756916,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.09855330856946565,
+   "finger_normal_N": 78.0806741438463,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 4,
+   "target_xy": [
+    0.12666953743764106,
+    -0.05643296969470664
+   ],
+   "arm": "left",
+   "finger_friction": 0.2,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.10587414006450468,
+   "object_to_grip_m": 0.035734490061199047,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.09863577118064093,
+   "finger_normal_N": 77.97047238205563,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 5,
+   "target_xy": [
+    0.11838630736383839,
+    -0.03863605312448559
+   ],
+   "arm": "left",
+   "finger_friction": 0.2,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.10573877580962954,
+   "object_to_grip_m": 0.0357390372309942,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.09866541051302646,
+   "finger_normal_N": 77.99257492138145,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 6,
+   "target_xy": [
+    0.10237598388806755,
+    -0.06651625117916171
+   ],
+   "arm": "left",
+   "finger_friction": 0.2,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.1053171976112135,
+   "object_to_grip_m": 0.035502638241679374,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.09857642596723437,
+   "finger_normal_N": 84.18713617414589,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 7,
+   "target_xy": [
+    0.10759192123346131,
+    -0.033280180878698655
+   ],
+   "arm": "left",
+   "finger_friction": 0.2,
+   "success": false,
+   "failure_mode": "unreachable",
+   "lift_m": 0.0
+  },
+  {
+   "seed": 8,
+   "target_xy": [
+    0.08970453743764106,
+    -0.027875969694706636
+   ],
+   "arm": "left",
+   "finger_friction": 0.2,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.10193117481206981,
+   "object_to_grip_m": 0.032544089076314626,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.09530708551834755,
+   "finger_normal_N": 81.85006870754134,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 9,
+   "target_xy": [
+    0.12230172971688433,
+    -0.06990328550926819
+   ],
+   "arm": "left",
+   "finger_friction": 0.2,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.10653488615935669,
+   "object_to_grip_m": 0.03631112080651593,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.09860258185646431,
+   "finger_normal_N": 79.96700222069953,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 10,
+   "target_xy": [
+    0.12744630736383844,
+    -0.07465205312448561
+   ],
+   "arm": "left",
+   "finger_friction": 0.2,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.10570247528743082,
+   "object_to_grip_m": 0.035851947307025116,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.09883177403349463,
+   "finger_normal_N": 79.21502540704284,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 11,
+   "target_xy": [
+    0.0778004235562297,
+    -0.05715584194796261
+   ],
+   "arm": "left",
+   "finger_friction": 0.2,
+   "success": false,
+   "failure_mode": "not_lifted",
+   "lift_m": -0.028593810153386245,
+   "object_to_grip_m": 0.19177550314594274,
+   "touching_at_end": [
+    "wooden_table"
+   ],
+   "hand_rise_m": 0.07981396227389803,
+   "finger_normal_N": 0.0,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 12,
+   "target_xy": [
+    0.08513560009873412,
+    -0.03030703999106009
+   ],
+   "arm": "left",
+   "finger_friction": 0.2,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.09648136862325873,
+   "object_to_grip_m": 0.027661596704093065,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.08958898835356588,
+   "finger_normal_N": 81.18481450890758,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 13,
+   "target_xy": [
+    0.12197413241745335,
+    -0.03579429708287839
+   ],
+   "arm": "left",
+   "finger_friction": 0.2,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.10600424240491313,
+   "object_to_grip_m": 0.03575834737453766,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.09863094572131725,
+   "finger_normal_N": 80.36099257207945,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 14,
+   "target_xy": [
+    0.1199453073638384,
+    -0.06545605312448559
+   ],
+   "arm": "left",
+   "finger_friction": 0.2,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.10622084619568473,
+   "object_to_grip_m": 0.03595876380859646,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.09884909286166998,
+   "finger_normal_N": 80.44986467754063,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 15,
+   "target_xy": [
+    0.11165134360144532,
+    -0.03816341328705812
+   ],
+   "arm": "left",
+   "finger_friction": 0.2,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.10603608371490447,
+   "object_to_grip_m": 0.03592740358960517,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.09862971204773907,
+   "finger_normal_N": 79.6239617285475,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 16,
+   "target_xy": [
+    0.10410130736383838,
+    -0.061268053124485584
+   ],
+   "arm": "left",
+   "finger_friction": 0.2,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.10528584198819246,
+   "object_to_grip_m": 0.03554180297427806,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.09876229058637898,
+   "finger_normal_N": 77.84969011478412,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 17,
+   "target_xy": [
+    0.12079060009873416,
+    -0.07745403999106011
+   ],
+   "arm": "left",
+   "finger_friction": 0.2,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.10711858047008749,
+   "object_to_grip_m": 0.03662667623555331,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.09825743030466949,
+   "finger_normal_N": 80.94486501830707,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 18,
+   "target_xy": [
+    0.09404453743764106,
+    -0.044067969694706645
+   ],
+   "arm": "left",
+   "finger_friction": 0.2,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.10509792962674436,
+   "object_to_grip_m": 0.03543312613680554,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.09845834238971984,
+   "finger_normal_N": 85.3263753454015,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 19,
+   "target_xy": [
+    0.09530913241745331,
+    -0.031560297082878365
+   ],
+   "arm": "left",
+   "finger_friction": 0.2,
+   "success": false,
+   "failure_mode": "unreachable",
+   "lift_m": 0.0
+  },
+  {
+   "seed": 20,
+   "target_xy": [
+    0.08689092123346132,
+    -0.05944418087869864
+   ],
+   "arm": "left",
+   "finger_friction": 0.2,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.10457544067119395,
+   "object_to_grip_m": 0.035385592242681584,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.09884036548189112,
+   "finger_normal_N": 77.9343511238368,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 21,
+   "target_xy": [
+    0.11695330736383844,
+    -0.050762053124485604
+   ],
+   "arm": "left",
+   "finger_friction": 0.2,
+   "success": false,
+   "failure_mode": "unreachable",
+   "lift_m": 0.0
+  },
+  {
+   "seed": 22,
+   "target_xy": [
+    0.09206692123346133,
+    -0.07515518087869863
+   ],
+   "arm": "left",
+   "finger_friction": 0.2,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.10524733849627776,
+   "object_to_grip_m": 0.03549836909428829,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.09860258048366322,
+   "finger_normal_N": 77.83723378977842,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 23,
+   "target_xy": [
+    0.1117223073638384,
+    -0.04862505312448559
+   ],
+   "arm": "left",
+   "finger_friction": 0.2,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.10606839932513668,
+   "object_to_grip_m": 0.03631864142191795,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.09863242087046997,
+   "finger_normal_N": 77.967153863525,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 24,
+   "target_xy": [
+    0.0899023073638384,
+    -0.06280205312448559
+   ],
+   "arm": "left",
+   "finger_friction": 0.2,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.10436930449832937,
+   "object_to_grip_m": 0.0351911306577078,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.09884593261621366,
+   "finger_normal_N": 80.42809190173155,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 25,
+   "target_xy": [
+    0.07972953743764105,
+    -0.08709396969470665
+   ],
+   "arm": "left",
+   "finger_friction": 0.2,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.1047217767643368,
+   "object_to_grip_m": 0.03534625802414827,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.09879665982353136,
+   "finger_normal_N": 84.4055637243872,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 26,
+   "target_xy": [
+    0.09958230736383841,
+    -0.07304905312448559
+   ],
+   "arm": "left",
+   "finger_friction": 0.2,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.1049465155434729,
+   "object_to_grip_m": 0.03542970355305348,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.09857295635583307,
+   "finger_normal_N": 77.95482607234824,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 27,
+   "target_xy": [
+    0.11195030736383842,
+    -0.0682840531244856
+   ],
+   "arm": "left",
+   "finger_friction": 0.2,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.10520675288108938,
+   "object_to_grip_m": 0.03553269786653681,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.09857690078955439,
+   "finger_normal_N": 77.93150899630314,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 28,
+   "target_xy": [
+    0.12119630736383842,
+    -0.034019053124485596
+   ],
+   "arm": "left",
+   "finger_friction": 0.2,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.10589253334918847,
+   "object_to_grip_m": 0.03572295347057145,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.09854216432099483,
+   "finger_normal_N": 79.45504446408418,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 29,
+   "target_xy": [
+    0.07308898388806756,
+    -0.056733251179161726
+   ],
+   "arm": "left",
+   "finger_friction": 0.2,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.10547583130916605,
+   "object_to_grip_m": 0.036017732675779346,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.09831453592939299,
+   "finger_normal_N": 78.02799945576223,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 30,
+   "target_xy": [
+    0.08423430736383841,
+    -0.06136605312448559
+   ],
+   "arm": "left",
+   "finger_friction": 0.2,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.1050622714909718,
+   "object_to_grip_m": 0.03552297953652738,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.09859740847986731,
+   "finger_normal_N": 79.4685184457806,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 31,
+   "target_xy": [
+    0.12427653743764104,
+    -0.08305196969470664
+   ],
+   "arm": "left",
+   "finger_friction": 0.2,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.105667277809942,
+   "object_to_grip_m": 0.03592295613259693,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.0988655233497624,
+   "finger_normal_N": 78.05432111020444,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 32,
+   "target_xy": [
+    0.07970092123346131,
+    -0.05277918087869865
+   ],
+   "arm": "left",
+   "finger_friction": 0.2,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.1052762985621819,
+   "object_to_grip_m": 0.03552159568168586,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.09846592926178788,
+   "finger_normal_N": 84.32420507689554,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 33,
+   "target_xy": [
+    0.09670453743764104,
+    -0.053002969694706636
+   ],
+   "arm": "left",
+   "finger_friction": 0.2,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.10506686898694573,
+   "object_to_grip_m": 0.035444432090590464,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.09843840206666254,
+   "finger_normal_N": 77.88952086302518,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 34,
+   "target_xy": [
+    0.07032792123346135,
+    -0.03478218087869865
+   ],
+   "arm": "left",
+   "finger_friction": 0.2,
+   "success": false,
+   "failure_mode": "unreachable",
+   "lift_m": 0.0
+  },
+  {
+   "seed": 35,
+   "target_xy": [
+    0.0903633073638384,
+    -0.05960305312448559
+   ],
+   "arm": "left",
+   "finger_friction": 0.2,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.10515811800965713,
+   "object_to_grip_m": 0.03559163996119663,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.09860400445629158,
+   "finger_normal_N": 80.41252208155993,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 36,
+   "target_xy": [
+    0.08092437002015283,
+    -0.06321812341896486
+   ],
+   "arm": "left",
+   "finger_friction": 0.2,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.10523731533390979,
+   "object_to_grip_m": 0.03558286044424414,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.09856177333979221,
+   "finger_normal_N": 84.7583119264116,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 37,
+   "target_xy": [
+    0.11233551854036138,
+    -0.0474121693168769
+   ],
+   "arm": "left",
+   "finger_friction": 0.2,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.1055964144632523,
+   "object_to_grip_m": 0.03565705840519977,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.0986524103832147,
+   "finger_normal_N": 81.76507935794982,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 38,
+   "target_xy": [
+    0.09923213241745332,
+    -0.07212829708287838
+   ],
+   "arm": "left",
+   "finger_friction": 0.2,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.10528759402115129,
+   "object_to_grip_m": 0.035667783945606275,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.09863029103717713,
+   "finger_normal_N": 77.85290799149288,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 39,
+   "target_xy": [
+    0.10018913241745332,
+    -0.05475229708287837
+   ],
+   "arm": "left",
+   "finger_friction": 0.2,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.10541969687475139,
+   "object_to_grip_m": 0.035798496128071726,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.09860035655738997,
+   "finger_normal_N": 77.85159183501472,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 40,
+   "target_xy": [
+    0.1138801911714471,
+    -0.045508264301008565
+   ],
+   "arm": "left",
+   "finger_friction": 0.2,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.10539210004868382,
+   "object_to_grip_m": 0.03582816542670495,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.09862265063916809,
+   "finger_normal_N": 78.07412170905381,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 41,
+   "target_xy": [
+    0.1273353073638384,
+    -0.04103705312448559
+   ],
+   "arm": "left",
+   "finger_friction": 0.2,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.10608101025503214,
+   "object_to_grip_m": 0.03580247861129429,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.09857193382622642,
+   "finger_normal_N": 79.98254451650182,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 42,
+   "target_xy": [
+    0.11652353743764103,
+    -0.06077996969470663
+   ],
+   "arm": "left",
+   "finger_friction": 0.2,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.10604269784056108,
+   "object_to_grip_m": 0.03598355006206748,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.0988490871794293,
+   "finger_normal_N": 83.54681994482418,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 43,
+   "target_xy": [
+    0.10922430736383838,
+    -0.0844860531244856
+   ],
+   "arm": "left",
+   "finger_friction": 0.2,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.10485098538719739,
+   "object_to_grip_m": 0.03541693665612193,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.09867130708623084,
+   "finger_normal_N": 79.82952775350255,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 44,
+   "target_xy": [
+    0.07744030736383839,
+    -0.07162605312448558
+   ],
+   "arm": "left",
+   "finger_friction": 0.2,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.10389817761954079,
+   "object_to_grip_m": 0.0350186759453706,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.09882785210106004,
+   "finger_normal_N": 78.08036395684799,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 45,
+   "target_xy": [
+    0.10447392123346132,
+    -0.05540318087869865
+   ],
+   "arm": "left",
+   "finger_friction": 0.2,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.10527407890269658,
+   "object_to_grip_m": 0.03569499474050722,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.09861425809946511,
+   "finger_normal_N": 77.97371522931317,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 46,
+   "target_xy": [
+    0.12442253743764105,
+    -0.08247896969470664
+   ],
+   "arm": "left",
+   "finger_friction": 0.2,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.1059064596145064,
+   "object_to_grip_m": 0.03579814888718214,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.09878980640900137,
+   "finger_normal_N": 83.53627745172439,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 47,
+   "target_xy": [
+    0.11459451854036139,
+    -0.04189216931687689
+   ],
+   "arm": "left",
+   "finger_friction": 0.2,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.10567147472861305,
+   "object_to_grip_m": 0.03574879717609411,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.09865404252719534,
+   "finger_normal_N": 78.02646338799323,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 48,
+   "target_xy": [
+    0.09334830736383841,
+    -0.0513660531244856
+   ],
+   "arm": "left",
+   "finger_friction": 0.2,
+   "success": false,
+   "failure_mode": "unreachable",
+   "lift_m": 0.0
+  },
+  {
+   "seed": 49,
+   "target_xy": [
+    0.09185784360144532,
+    -0.0515194132870581
+   ],
+   "arm": "left",
+   "finger_friction": 0.2,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.10523032061469662,
+   "object_to_grip_m": 0.035388904196653574,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.09844556274072136,
+   "finger_normal_N": 81.5883509532183,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 0,
+   "target_xy": [
+    0.10008672971688436,
+    -0.057112285509268196
+   ],
+   "arm": "left",
+   "finger_friction": 0.05,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.10337927458361063,
+   "object_to_grip_m": 0.03664820367078593,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.0987336004605962,
+   "finger_normal_N": 78.495342381717,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 1,
+   "target_xy": [
+    0.1007955374376411,
+    -0.030084969694706646
+   ],
+   "arm": "left",
+   "finger_friction": 0.05,
+   "success": false,
+   "failure_mode": "unreachable",
+   "lift_m": 0.0
+  },
+  {
+   "seed": 2,
+   "target_xy": [
+    0.08578292123346132,
+    -0.06920318087869864
+   ],
+   "arm": "left",
+   "finger_friction": 0.05,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.10313620469177032,
+   "object_to_grip_m": 0.03659223405658058,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.09891698225305212,
+   "finger_normal_N": 78.49394987193769,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 3,
+   "target_xy": [
+    0.0752253073638384,
+    -0.07290405312448558
+   ],
+   "arm": "left",
+   "finger_friction": 0.05,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.10387110626389895,
+   "object_to_grip_m": 0.03716618683957126,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.09878004806490348,
+   "finger_normal_N": 78.66018904391345,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 4,
+   "target_xy": [
+    0.12666953743764106,
+    -0.05643296969470664
+   ],
+   "arm": "left",
+   "finger_friction": 0.05,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.10418184203805836,
+   "object_to_grip_m": 0.03693387320990872,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.09872138679553066,
+   "finger_normal_N": 78.49314716256626,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 5,
+   "target_xy": [
+    0.11838630736383839,
+    -0.03863605312448559
+   ],
+   "arm": "left",
+   "finger_friction": 0.05,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.10370685783955669,
+   "object_to_grip_m": 0.0369812773610077,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.09867622194109005,
+   "finger_normal_N": 78.49464101108839,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 6,
+   "target_xy": [
+    0.10237598388806755,
+    -0.06651625117916171
+   ],
+   "arm": "left",
+   "finger_friction": 0.05,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.10392586343192567,
+   "object_to_grip_m": 0.03706570495097288,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.09885382659143371,
+   "finger_normal_N": 78.49334386201141,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 7,
+   "target_xy": [
+    0.10759192123346131,
+    -0.033280180878698655
+   ],
+   "arm": "left",
+   "finger_friction": 0.05,
+   "success": false,
+   "failure_mode": "unreachable",
+   "lift_m": 0.0
+  },
+  {
+   "seed": 8,
+   "target_xy": [
+    0.08970453743764106,
+    -0.027875969694706636
+   ],
+   "arm": "left",
+   "finger_friction": 0.05,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.09836035479415384,
+   "object_to_grip_m": 0.03358756594253998,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.09439328907272693,
+   "finger_normal_N": 78.49560018912416,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 9,
+   "target_xy": [
+    0.12230172971688433,
+    -0.06990328550926819
+   ],
+   "arm": "left",
+   "finger_friction": 0.05,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.10408434660973676,
+   "object_to_grip_m": 0.03688374760270517,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.09875004598699122,
+   "finger_normal_N": 78.49280909487402,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 10,
+   "target_xy": [
+    0.12744630736383844,
+    -0.07465205312448561
+   ],
+   "arm": "left",
+   "finger_friction": 0.05,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.10406462162154506,
+   "object_to_grip_m": 0.036870122436621106,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.09875035235503571,
+   "finger_normal_N": 78.49345661044879,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 11,
+   "target_xy": [
+    0.0778004235562297,
+    -0.05715584194796261
+   ],
+   "arm": "left",
+   "finger_friction": 0.05,
+   "success": false,
+   "failure_mode": "not_lifted",
+   "lift_m": -0.029161126487925904,
+   "object_to_grip_m": 0.17437735177207456,
+   "touching_at_end": [
+    "wooden_table"
+   ],
+   "hand_rise_m": 0.0850491775510519,
+   "finger_normal_N": 0.0,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 12,
+   "target_xy": [
+    0.08513560009873412,
+    -0.03030703999106009
+   ],
+   "arm": "left",
+   "finger_friction": 0.05,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.09774660561739579,
+   "object_to_grip_m": 0.03282494721246038,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.0931812300569147,
+   "finger_normal_N": 78.49438129712803,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 13,
+   "target_xy": [
+    0.12197413241745335,
+    -0.03579429708287839
+   ],
+   "arm": "left",
+   "finger_friction": 0.05,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.10418837744456844,
+   "object_to_grip_m": 0.03701734232953141,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.0987619430780029,
+   "finger_normal_N": 78.49397019009865,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 14,
+   "target_xy": [
+    0.1199453073638384,
+    -0.06545605312448559
+   ],
+   "arm": "left",
+   "finger_friction": 0.05,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.10396487616735683,
+   "object_to_grip_m": 0.03703729511297846,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.09880989105527938,
+   "finger_normal_N": 78.49385143571583,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 15,
+   "target_xy": [
+    0.11165134360144532,
+    -0.03816341328705812
+   ],
+   "arm": "left",
+   "finger_friction": 0.05,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.10393643413191,
+   "object_to_grip_m": 0.03720616185065458,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.09867414237800376,
+   "finger_normal_N": 78.49559332927309,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 16,
+   "target_xy": [
+    0.10410130736383838,
+    -0.061268053124485584
+   ],
+   "arm": "left",
+   "finger_friction": 0.05,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.10405269968017927,
+   "object_to_grip_m": 0.0368594833386817,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.09889917088839684,
+   "finger_normal_N": 78.49258320650088,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 17,
+   "target_xy": [
+    0.12079060009873416,
+    -0.07745403999106011
+   ],
+   "arm": "left",
+   "finger_friction": 0.05,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.10355177651153147,
+   "object_to_grip_m": 0.036593533671391267,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.0988626275594886,
+   "finger_normal_N": 78.49328245062348,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 18,
+   "target_xy": [
+    0.09404453743764106,
+    -0.044067969694706645
+   ],
+   "arm": "left",
+   "finger_friction": 0.05,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.10375471365446232,
+   "object_to_grip_m": 0.036918860572022726,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.09873582871333597,
+   "finger_normal_N": 78.49454099680239,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 19,
+   "target_xy": [
+    0.09530913241745331,
+    -0.031560297082878365
+   ],
+   "arm": "left",
+   "finger_friction": 0.05,
+   "success": false,
+   "failure_mode": "unreachable",
+   "lift_m": 0.0
+  },
+  {
+   "seed": 20,
+   "target_xy": [
+    0.08689092123346132,
+    -0.05944418087869864
+   ],
+   "arm": "left",
+   "finger_friction": 0.05,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.10420922899330864,
+   "object_to_grip_m": 0.03734372949877286,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.09886718192930088,
+   "finger_normal_N": 78.49177368678023,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 21,
+   "target_xy": [
+    0.11695330736383844,
+    -0.050762053124485604
+   ],
+   "arm": "left",
+   "finger_friction": 0.05,
+   "success": false,
+   "failure_mode": "unreachable",
+   "lift_m": 0.0
+  },
+  {
+   "seed": 22,
+   "target_xy": [
+    0.09206692123346133,
+    -0.07515518087869863
+   ],
+   "arm": "left",
+   "finger_friction": 0.05,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.10412987113236516,
+   "object_to_grip_m": 0.037204630656846066,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.09894543627973584,
+   "finger_normal_N": 78.4921987046074,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 23,
+   "target_xy": [
+    0.1117223073638384,
+    -0.04862505312448559
+   ],
+   "arm": "left",
+   "finger_friction": 0.05,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.10380378968025294,
+   "object_to_grip_m": 0.036718397177218115,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.09865467847970233,
+   "finger_normal_N": 78.49480390853324,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 24,
+   "target_xy": [
+    0.0899023073638384,
+    -0.06280205312448559
+   ],
+   "arm": "left",
+   "finger_friction": 0.05,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.10378194256680007,
+   "object_to_grip_m": 0.03701658293179939,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.09886101179396833,
+   "finger_normal_N": 78.49394147171334,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 25,
+   "target_xy": [
+    0.07972953743764105,
+    -0.08709396969470665
+   ],
+   "arm": "left",
+   "finger_friction": 0.05,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.10443888713729033,
+   "object_to_grip_m": 0.03743252974967655,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.09895407649308607,
+   "finger_normal_N": 78.91399463822862,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 26,
+   "target_xy": [
+    0.09958230736383841,
+    -0.07304905312448559
+   ],
+   "arm": "left",
+   "finger_friction": 0.05,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.10419947655786088,
+   "object_to_grip_m": 0.037217790630431236,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.09888903956159889,
+   "finger_normal_N": 78.49125088800376,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 27,
+   "target_xy": [
+    0.11195030736383842,
+    -0.0682840531244856
+   ],
+   "arm": "left",
+   "finger_friction": 0.05,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.10415673526974745,
+   "object_to_grip_m": 0.03699809063831924,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.09886682722485007,
+   "finger_normal_N": 78.49287551736981,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 28,
+   "target_xy": [
+    0.12119630736383842,
+    -0.034019053124485596
+   ],
+   "arm": "left",
+   "finger_friction": 0.05,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.10395730681168003,
+   "object_to_grip_m": 0.037259596788682466,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.09863609364835657,
+   "finger_normal_N": 78.49575084951078,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 29,
+   "target_xy": [
+    0.07308898388806756,
+    -0.056733251179161726
+   ],
+   "arm": "left",
+   "finger_friction": 0.05,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.10423255744968696,
+   "object_to_grip_m": 0.03738991780563477,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.098682197217703,
+   "finger_normal_N": 79.170559471192,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 30,
+   "target_xy": [
+    0.08423430736383841,
+    -0.06136605312448559
+   ],
+   "arm": "left",
+   "finger_friction": 0.05,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.10451370963349471,
+   "object_to_grip_m": 0.0374881348049974,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.0989261281264543,
+   "finger_normal_N": 79.09338969010486,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 31,
+   "target_xy": [
+    0.12427653743764104,
+    -0.08305196969470664
+   ],
+   "arm": "left",
+   "finger_friction": 0.05,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.10436747875338515,
+   "object_to_grip_m": 0.03706492943307634,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.09891940704677327,
+   "finger_normal_N": 78.49210272691471,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 32,
+   "target_xy": [
+    0.07970092123346131,
+    -0.05277918087869865
+   ],
+   "arm": "left",
+   "finger_friction": 0.05,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.10374739200326799,
+   "object_to_grip_m": 0.03698290666868707,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.09860991311493161,
+   "finger_normal_N": 78.49299301939864,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 33,
+   "target_xy": [
+    0.09670453743764104,
+    -0.053002969694706636
+   ],
+   "arm": "left",
+   "finger_friction": 0.05,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.1042460786951136,
+   "object_to_grip_m": 0.037234595440012834,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.09867947761114759,
+   "finger_normal_N": 78.68238824119251,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 34,
+   "target_xy": [
+    0.07032792123346135,
+    -0.03478218087869865
+   ],
+   "arm": "left",
+   "finger_friction": 0.05,
+   "success": false,
+   "failure_mode": "unreachable",
+   "lift_m": 0.0
+  },
+  {
+   "seed": 35,
+   "target_xy": [
+    0.0903633073638384,
+    -0.05960305312448559
+   ],
+   "arm": "left",
+   "finger_friction": 0.05,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.10430243948494444,
+   "object_to_grip_m": 0.037340127164102246,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.0989014787089264,
+   "finger_normal_N": 78.74744699883891,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 36,
+   "target_xy": [
+    0.08092437002015283,
+    -0.06321812341896486
+   ],
+   "arm": "left",
+   "finger_friction": 0.05,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.1032495304775729,
+   "object_to_grip_m": 0.03669414773071408,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.09883140364705223,
+   "finger_normal_N": 79.85932372671388,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 37,
+   "target_xy": [
+    0.11233551854036138,
+    -0.0474121693168769
+   ],
+   "arm": "left",
+   "finger_friction": 0.05,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.1037445869838386,
+   "object_to_grip_m": 0.03669885217594204,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.09863624277338356,
+   "finger_normal_N": 78.49480089092172,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 38,
+   "target_xy": [
+    0.09923213241745332,
+    -0.07212829708287838
+   ],
+   "arm": "left",
+   "finger_friction": 0.05,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.10404677969397036,
+   "object_to_grip_m": 0.03710293474131035,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.09894552675681267,
+   "finger_normal_N": 78.49253322649776,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 39,
+   "target_xy": [
+    0.10018913241745332,
+    -0.05475229708287837
+   ],
+   "arm": "left",
+   "finger_friction": 0.05,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.10388081425209861,
+   "object_to_grip_m": 0.03684473604862218,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.09868235395873182,
+   "finger_normal_N": 78.49351076070168,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 40,
+   "target_xy": [
+    0.1138801911714471,
+    -0.045508264301008565
+   ],
+   "arm": "left",
+   "finger_friction": 0.05,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.10423029628587566,
+   "object_to_grip_m": 0.037004895318126264,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.09868517303233726,
+   "finger_normal_N": 78.49315546397655,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 41,
+   "target_xy": [
+    0.1273353073638384,
+    -0.04103705312448559
+   ],
+   "arm": "left",
+   "finger_friction": 0.05,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.10365138462179269,
+   "object_to_grip_m": 0.03662345998704941,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.09866023463844542,
+   "finger_normal_N": 78.49380563797004,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 42,
+   "target_xy": [
+    0.11652353743764103,
+    -0.06077996969470663
+   ],
+   "arm": "left",
+   "finger_friction": 0.05,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.10404730139966811,
+   "object_to_grip_m": 0.03692752995435443,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.09888112990081399,
+   "finger_normal_N": 78.49461683178055,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 43,
+   "target_xy": [
+    0.10922430736383838,
+    -0.0844860531244856
+   ],
+   "arm": "left",
+   "finger_friction": 0.05,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.10371264159326932,
+   "object_to_grip_m": 0.0367390605249707,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.09893099257476545,
+   "finger_normal_N": 78.49340105677246,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 44,
+   "target_xy": [
+    0.07744030736383839,
+    -0.07162605312448558
+   ],
+   "arm": "left",
+   "finger_friction": 0.05,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.10327381718198247,
+   "object_to_grip_m": 0.03670912665961179,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.09890286021787231,
+   "finger_normal_N": 79.46298879836164,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 45,
+   "target_xy": [
+    0.10447392123346132,
+    -0.05540318087869865
+   ],
+   "arm": "left",
+   "finger_friction": 0.05,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.10346919016713862,
+   "object_to_grip_m": 0.03672507188432052,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.0986996955778573,
+   "finger_normal_N": 78.49414701552446,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 46,
+   "target_xy": [
+    0.12442253743764105,
+    -0.08247896969470664
+   ],
+   "arm": "left",
+   "finger_friction": 0.05,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.10427929709230754,
+   "object_to_grip_m": 0.03702555973109895,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.09892485354762115,
+   "finger_normal_N": 78.49331413803361,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 47,
+   "target_xy": [
+    0.11459451854036139,
+    -0.04189216931687689
+   ],
+   "arm": "left",
+   "finger_friction": 0.05,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.10403447913484642,
+   "object_to_grip_m": 0.03686588180670735,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.09866089882994145,
+   "finger_normal_N": 78.49333316587843,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 48,
+   "target_xy": [
+    0.09334830736383841,
+    -0.0513660531244856
+   ],
+   "arm": "left",
+   "finger_friction": 0.05,
+   "success": false,
+   "failure_mode": "unreachable",
+   "lift_m": 0.0
+  },
+  {
+   "seed": 49,
+   "target_xy": [
+    0.09185784360144532,
+    -0.0515194132870581
+   ],
+   "arm": "left",
+   "finger_friction": 0.05,
+   "success": true,
+   "failure_mode": "success",
+   "lift_m": 0.10373847580091622,
+   "object_to_grip_m": 0.036937264100912505,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger"
+   ],
+   "hand_rise_m": 0.09868623158364409,
+   "finger_normal_N": 78.49444917930391,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 0,
+   "target_xy": [
+    0.10008672971688436,
+    -0.057112285509268196
+   ],
+   "arm": "left",
+   "finger_friction": 0.02,
+   "success": false,
+   "failure_mode": "not_lifted",
+   "lift_m": -0.02989569333452169,
+   "object_to_grip_m": 0.20155315925166925,
+   "touching_at_end": [
+    "wooden_table"
+   ],
+   "hand_rise_m": 0.10468850965484588,
+   "finger_normal_N": 0.0,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 1,
+   "target_xy": [
+    0.1007955374376411,
+    -0.030084969694706646
+   ],
+   "arm": "left",
+   "finger_friction": 0.02,
+   "success": false,
+   "failure_mode": "unreachable",
+   "lift_m": 0.0
+  },
+  {
+   "seed": 2,
+   "target_xy": [
+    0.08578292123346132,
+    -0.06920318087869864
+   ],
+   "arm": "left",
+   "finger_friction": 0.02,
+   "success": false,
+   "failure_mode": "not_lifted",
+   "lift_m": -0.029895693336893014,
+   "object_to_grip_m": 0.20709937683236124,
+   "touching_at_end": [
+    "wooden_table"
+   ],
+   "hand_rise_m": 0.10461130421606879,
+   "finger_normal_N": 0.0,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 3,
+   "target_xy": [
+    0.0752253073638384,
+    -0.07290405312448558
+   ],
+   "arm": "left",
+   "finger_friction": 0.02,
+   "success": false,
+   "failure_mode": "not_lifted",
+   "lift_m": 0.010213928042251852,
+   "object_to_grip_m": 0.0962498019513272,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger",
+    "wooden_table"
+   ],
+   "hand_rise_m": 0.10568792771711943,
+   "finger_normal_N": 1.1360451960655533,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 4,
+   "target_xy": [
+    0.12666953743764106,
+    -0.05643296969470664
+   ],
+   "arm": "left",
+   "finger_friction": 0.02,
+   "success": false,
+   "failure_mode": "not_lifted",
+   "lift_m": -0.02358960392553,
+   "object_to_grip_m": 0.1838535799608375,
+   "touching_at_end": [
+    "wooden_table",
+    "yellow_block"
+   ],
+   "hand_rise_m": 0.10485000578821291,
+   "finger_normal_N": 0.0,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 5,
+   "target_xy": [
+    0.11838630736383839,
+    -0.03863605312448559
+   ],
+   "arm": "left",
+   "finger_friction": 0.02,
+   "success": false,
+   "failure_mode": "not_lifted",
+   "lift_m": -0.027041786751208607,
+   "object_to_grip_m": 0.1693267531178711,
+   "touching_at_end": [
+    "wooden_table"
+   ],
+   "hand_rise_m": 0.10486777524346624,
+   "finger_normal_N": 0.0,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 6,
+   "target_xy": [
+    0.10237598388806755,
+    -0.06651625117916171
+   ],
+   "arm": "left",
+   "finger_friction": 0.02,
+   "success": false,
+   "failure_mode": "not_lifted",
+   "lift_m": -0.029895693334521578,
+   "object_to_grip_m": 0.20206964532283014,
+   "touching_at_end": [
+    "wooden_table"
+   ],
+   "hand_rise_m": 0.10469438171967893,
+   "finger_normal_N": 0.0,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 7,
+   "target_xy": [
+    0.10759192123346131,
+    -0.033280180878698655
+   ],
+   "arm": "left",
+   "finger_friction": 0.02,
+   "success": false,
+   "failure_mode": "unreachable",
+   "lift_m": 0.0
+  },
+  {
+   "seed": 8,
+   "target_xy": [
+    0.08970453743764106,
+    -0.027875969694706636
+   ],
+   "arm": "left",
+   "finger_friction": 0.02,
+   "success": false,
+   "failure_mode": "not_lifted",
+   "lift_m": -0.024210273930796333,
+   "object_to_grip_m": 0.1898248107118222,
+   "touching_at_end": [
+    "wooden_table",
+    "yellow_block"
+   ],
+   "hand_rise_m": 0.100353296410989,
+   "finger_normal_N": 0.0,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 9,
+   "target_xy": [
+    0.12230172971688433,
+    -0.06990328550926819
+   ],
+   "arm": "left",
+   "finger_friction": 0.02,
+   "success": false,
+   "failure_mode": "not_lifted",
+   "lift_m": -0.02711062877603021,
+   "object_to_grip_m": 0.19933425089974346,
+   "touching_at_end": [
+    "wooden_table",
+    "yellow_block"
+   ],
+   "hand_rise_m": 0.10472996300455417,
+   "finger_normal_N": 0.0,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 10,
+   "target_xy": [
+    0.12744630736383844,
+    -0.07465205312448561
+   ],
+   "arm": "left",
+   "finger_friction": 0.02,
+   "success": false,
+   "failure_mode": "not_lifted",
+   "lift_m": -0.026368432303347955,
+   "object_to_grip_m": 0.19545834031321727,
+   "touching_at_end": [
+    "wooden_table",
+    "yellow_block"
+   ],
+   "hand_rise_m": 0.10462747186836963,
+   "finger_normal_N": 0.0,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 11,
+   "target_xy": [
+    0.0778004235562297,
+    -0.05715584194796261
+   ],
+   "arm": "left",
+   "finger_friction": 0.02,
+   "success": false,
+   "failure_mode": "not_lifted",
+   "lift_m": -7.771561172376096e-16,
+   "object_to_grip_m": 0.1614617163825997,
+   "touching_at_end": [
+    "wooden_table"
+   ],
+   "hand_rise_m": 0.10730427195808612,
+   "finger_normal_N": 0.0,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 12,
+   "target_xy": [
+    0.08513560009873412,
+    -0.03030703999106009
+   ],
+   "arm": "left",
+   "finger_friction": 0.02,
+   "success": false,
+   "failure_mode": "not_lifted",
+   "lift_m": -0.02989569333452169,
+   "object_to_grip_m": 0.20055085641359324,
+   "touching_at_end": [
+    "wooden_table"
+   ],
+   "hand_rise_m": 0.09856960866797404,
+   "finger_normal_N": 0.0,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 13,
+   "target_xy": [
+    0.12197413241745335,
+    -0.03579429708287839
+   ],
+   "arm": "left",
+   "finger_friction": 0.02,
+   "success": false,
+   "failure_mode": "not_lifted",
+   "lift_m": -0.027369515767998176,
+   "object_to_grip_m": 0.1736249943056866,
+   "touching_at_end": [
+    "wooden_table"
+   ],
+   "hand_rise_m": 0.10506666966821798,
+   "finger_normal_N": 0.0,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 14,
+   "target_xy": [
+    0.1199453073638384,
+    -0.06545605312448559
+   ],
+   "arm": "left",
+   "finger_friction": 0.02,
+   "success": false,
+   "failure_mode": "not_lifted",
+   "lift_m": -0.02550565381430303,
+   "object_to_grip_m": 0.1937675602942782,
+   "touching_at_end": [
+    "wooden_table",
+    "yellow_block"
+   ],
+   "hand_rise_m": 0.10481691385112457,
+   "finger_normal_N": 0.0,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 15,
+   "target_xy": [
+    0.11165134360144532,
+    -0.03816341328705812
+   ],
+   "arm": "left",
+   "finger_friction": 0.02,
+   "success": false,
+   "failure_mode": "not_lifted",
+   "lift_m": -0.023923921272081095,
+   "object_to_grip_m": 0.1865315452916445,
+   "touching_at_end": [
+    "wooden_table",
+    "yellow_block"
+   ],
+   "hand_rise_m": 0.10499314468683651,
+   "finger_normal_N": 0.0,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 16,
+   "target_xy": [
+    0.10410130736383838,
+    -0.061268053124485584
+   ],
+   "arm": "left",
+   "finger_friction": 0.02,
+   "success": false,
+   "failure_mode": "not_lifted",
+   "lift_m": -0.02989569333452169,
+   "object_to_grip_m": 0.20228781768897622,
+   "touching_at_end": [
+    "wooden_table"
+   ],
+   "hand_rise_m": 0.10489571309448065,
+   "finger_normal_N": 0.0,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 17,
+   "target_xy": [
+    0.12079060009873416,
+    -0.07745403999106011
+   ],
+   "arm": "left",
+   "finger_friction": 0.02,
+   "success": false,
+   "failure_mode": "not_lifted",
+   "lift_m": -0.02989569333452169,
+   "object_to_grip_m": 0.20247921090670254,
+   "touching_at_end": [
+    "wooden_table"
+   ],
+   "hand_rise_m": 0.10454953965258795,
+   "finger_normal_N": 0.0,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 18,
+   "target_xy": [
+    0.09404453743764106,
+    -0.044067969694706645
+   ],
+   "arm": "left",
+   "finger_friction": 0.02,
+   "success": false,
+   "failure_mode": "not_lifted",
+   "lift_m": -0.02989569333452169,
+   "object_to_grip_m": 0.2016192116812721,
+   "touching_at_end": [
+    "wooden_table"
+   ],
+   "hand_rise_m": 0.1047895529803361,
+   "finger_normal_N": 0.0,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 19,
+   "target_xy": [
+    0.09530913241745331,
+    -0.031560297082878365
+   ],
+   "arm": "left",
+   "finger_friction": 0.02,
+   "success": false,
+   "failure_mode": "unreachable",
+   "lift_m": 0.0
+  },
+  {
+   "seed": 20,
+   "target_xy": [
+    0.08689092123346132,
+    -0.05944418087869864
+   ],
+   "arm": "left",
+   "finger_friction": 0.02,
+   "success": false,
+   "failure_mode": "not_lifted",
+   "lift_m": -0.029895693334521578,
+   "object_to_grip_m": 0.2042277746955429,
+   "touching_at_end": [
+    "wooden_table"
+   ],
+   "hand_rise_m": 0.10484208839799125,
+   "finger_normal_N": 0.0,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 21,
+   "target_xy": [
+    0.11695330736383844,
+    -0.050762053124485604
+   ],
+   "arm": "left",
+   "finger_friction": 0.02,
+   "success": false,
+   "failure_mode": "unreachable",
+   "lift_m": 0.0
+  },
+  {
+   "seed": 22,
+   "target_xy": [
+    0.09206692123346133,
+    -0.07515518087869863
+   ],
+   "arm": "left",
+   "finger_friction": 0.02,
+   "success": false,
+   "failure_mode": "not_lifted",
+   "lift_m": 0.009694796388387883,
+   "object_to_grip_m": 0.09700841784395407,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger",
+    "wooden_table"
+   ],
+   "hand_rise_m": 0.105809485434318,
+   "finger_normal_N": 1.1950637861466664,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 23,
+   "target_xy": [
+    0.1117223073638384,
+    -0.04862505312448559
+   ],
+   "arm": "left",
+   "finger_friction": 0.02,
+   "success": false,
+   "failure_mode": "not_lifted",
+   "lift_m": -0.023812700463298198,
+   "object_to_grip_m": 0.18766392392209402,
+   "touching_at_end": [
+    "wooden_table",
+    "yellow_block"
+   ],
+   "hand_rise_m": 0.10484266665046471,
+   "finger_normal_N": 0.0,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 24,
+   "target_xy": [
+    0.0899023073638384,
+    -0.06280205312448559
+   ],
+   "arm": "left",
+   "finger_friction": 0.02,
+   "success": false,
+   "failure_mode": "not_lifted",
+   "lift_m": 0.011168682842309208,
+   "object_to_grip_m": 0.09430986439799546,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_outer_finger",
+    "wooden_table"
+   ],
+   "hand_rise_m": 0.10554324852120334,
+   "finger_normal_N": 1.1370156305647419,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 25,
+   "target_xy": [
+    0.07972953743764105,
+    -0.08709396969470665
+   ],
+   "arm": "left",
+   "finger_friction": 0.02,
+   "success": false,
+   "failure_mode": "not_lifted",
+   "lift_m": 0.010229376632100884,
+   "object_to_grip_m": 0.09624415671527817,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger",
+    "wooden_table"
+   ],
+   "hand_rise_m": 0.10561935135868616,
+   "finger_normal_N": 1.1280428649909606,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 26,
+   "target_xy": [
+    0.09958230736383841,
+    -0.07304905312448559
+   ],
+   "arm": "left",
+   "finger_friction": 0.02,
+   "success": false,
+   "failure_mode": "not_lifted",
+   "lift_m": 0.0115052508858291,
+   "object_to_grip_m": 0.0937108539473618,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_outer_finger",
+    "wooden_table"
+   ],
+   "hand_rise_m": 0.10552257369939888,
+   "finger_normal_N": 1.1443859962079221,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 27,
+   "target_xy": [
+    0.11195030736383842,
+    -0.0682840531244856
+   ],
+   "arm": "left",
+   "finger_friction": 0.02,
+   "success": false,
+   "failure_mode": "not_lifted",
+   "lift_m": -0.029895693334521578,
+   "object_to_grip_m": 0.1997093500773277,
+   "touching_at_end": [
+    "wooden_table"
+   ],
+   "hand_rise_m": 0.10472269730631578,
+   "finger_normal_N": 0.0,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 28,
+   "target_xy": [
+    0.12119630736383842,
+    -0.034019053124485596
+   ],
+   "arm": "left",
+   "finger_friction": 0.02,
+   "success": false,
+   "failure_mode": "not_lifted",
+   "lift_m": -0.02703504683994351,
+   "object_to_grip_m": 0.16833074973272524,
+   "touching_at_end": [
+    "wooden_table"
+   ],
+   "hand_rise_m": 0.1049386899873912,
+   "finger_normal_N": 0.0,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 29,
+   "target_xy": [
+    0.07308898388806756,
+    -0.056733251179161726
+   ],
+   "arm": "left",
+   "finger_friction": 0.02,
+   "success": false,
+   "failure_mode": "not_lifted",
+   "lift_m": 0.011153379933706686,
+   "object_to_grip_m": 0.09454402929997757,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_outer_finger",
+    "wooden_table"
+   ],
+   "hand_rise_m": 0.10542853989168699,
+   "finger_normal_N": 0.9754447251208579,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 30,
+   "target_xy": [
+    0.08423430736383841,
+    -0.06136605312448559
+   ],
+   "arm": "left",
+   "finger_friction": 0.02,
+   "success": false,
+   "failure_mode": "not_lifted",
+   "lift_m": 0.01127070939588426,
+   "object_to_grip_m": 0.09422118569242523,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_outer_finger",
+    "wooden_table"
+   ],
+   "hand_rise_m": 0.10562515802242667,
+   "finger_normal_N": 1.1443980419335977,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 31,
+   "target_xy": [
+    0.12427653743764104,
+    -0.08305196969470664
+   ],
+   "arm": "left",
+   "finger_friction": 0.02,
+   "success": false,
+   "failure_mode": "not_lifted",
+   "lift_m": -0.02989569333452169,
+   "object_to_grip_m": 0.20396830740367983,
+   "touching_at_end": [
+    "wooden_table"
+   ],
+   "hand_rise_m": 0.10460139020988757,
+   "finger_normal_N": 0.0,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 32,
+   "target_xy": [
+    0.07970092123346131,
+    -0.05277918087869865
+   ],
+   "arm": "left",
+   "finger_friction": 0.02,
+   "success": false,
+   "failure_mode": "not_lifted",
+   "lift_m": -0.029895693334521578,
+   "object_to_grip_m": 0.20530360523683527,
+   "touching_at_end": [
+    "wooden_table"
+   ],
+   "hand_rise_m": 0.10461344823331753,
+   "finger_normal_N": 0.0,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 33,
+   "target_xy": [
+    0.09670453743764104,
+    -0.053002969694706636
+   ],
+   "arm": "left",
+   "finger_friction": 0.02,
+   "success": false,
+   "failure_mode": "not_lifted",
+   "lift_m": -0.029895693334521578,
+   "object_to_grip_m": 0.20383889421224688,
+   "touching_at_end": [
+    "wooden_table"
+   ],
+   "hand_rise_m": 0.10477183283243596,
+   "finger_normal_N": 0.0,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 34,
+   "target_xy": [
+    0.07032792123346135,
+    -0.03478218087869865
+   ],
+   "arm": "left",
+   "finger_friction": 0.02,
+   "success": false,
+   "failure_mode": "unreachable",
+   "lift_m": 0.0
+  },
+  {
+   "seed": 35,
+   "target_xy": [
+    0.0903633073638384,
+    -0.05960305312448559
+   ],
+   "arm": "left",
+   "finger_friction": 0.02,
+   "success": false,
+   "failure_mode": "not_lifted",
+   "lift_m": 0.01138724888697562,
+   "object_to_grip_m": 0.09396408475856237,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_outer_finger",
+    "wooden_table"
+   ],
+   "hand_rise_m": 0.10558328416324803,
+   "finger_normal_N": 1.1142178917558387,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 36,
+   "target_xy": [
+    0.08092437002015283,
+    -0.06321812341896486
+   ],
+   "arm": "left",
+   "finger_friction": 0.02,
+   "success": false,
+   "failure_mode": "not_lifted",
+   "lift_m": -0.029895693352579022,
+   "object_to_grip_m": 0.20467814735050732,
+   "touching_at_end": [
+    "wooden_table"
+   ],
+   "hand_rise_m": 0.10467565687295466,
+   "finger_normal_N": 0.0,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 37,
+   "target_xy": [
+    0.11233551854036138,
+    -0.0474121693168769
+   ],
+   "arm": "left",
+   "finger_friction": 0.02,
+   "success": false,
+   "failure_mode": "not_lifted",
+   "lift_m": -0.023780981314524885,
+   "object_to_grip_m": 0.1862698899745526,
+   "touching_at_end": [
+    "wooden_table",
+    "yellow_block"
+   ],
+   "hand_rise_m": 0.1047959412448406,
+   "finger_normal_N": 0.0,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 38,
+   "target_xy": [
+    0.09923213241745332,
+    -0.07212829708287838
+   ],
+   "arm": "left",
+   "finger_friction": 0.02,
+   "success": false,
+   "failure_mode": "not_lifted",
+   "lift_m": 0.01034947869188707,
+   "object_to_grip_m": 0.09571966506522563,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_outer_finger",
+    "wooden_table"
+   ],
+   "hand_rise_m": 0.1055969381123607,
+   "finger_normal_N": 1.0616682932995296,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 39,
+   "target_xy": [
+    0.10018913241745332,
+    -0.05475229708287837
+   ],
+   "arm": "left",
+   "finger_friction": 0.02,
+   "success": false,
+   "failure_mode": "not_lifted",
+   "lift_m": -0.02989569333452169,
+   "object_to_grip_m": 0.20224873044385272,
+   "touching_at_end": [
+    "wooden_table"
+   ],
+   "hand_rise_m": 0.10479011480217093,
+   "finger_normal_N": 0.0,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 40,
+   "target_xy": [
+    0.1138801911714471,
+    -0.045508264301008565
+   ],
+   "arm": "left",
+   "finger_friction": 0.02,
+   "success": false,
+   "failure_mode": "not_lifted",
+   "lift_m": -0.023622007216233643,
+   "object_to_grip_m": 0.18461894081073793,
+   "touching_at_end": [
+    "wooden_table",
+    "yellow_block"
+   ],
+   "hand_rise_m": 0.10493968620394534,
+   "finger_normal_N": 0.0,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 41,
+   "target_xy": [
+    0.1273353073638384,
+    -0.04103705312448559
+   ],
+   "arm": "left",
+   "finger_friction": 0.02,
+   "success": false,
+   "failure_mode": "not_lifted",
+   "lift_m": -0.027032703470367347,
+   "object_to_grip_m": 0.1679645099299784,
+   "touching_at_end": [
+    "wooden_table"
+   ],
+   "hand_rise_m": 0.10499032888880189,
+   "finger_normal_N": 0.0,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 42,
+   "target_xy": [
+    0.11652353743764103,
+    -0.06077996969470663
+   ],
+   "arm": "left",
+   "finger_friction": 0.02,
+   "success": false,
+   "failure_mode": "not_lifted",
+   "lift_m": -0.02477178680413461,
+   "object_to_grip_m": 0.19242362955979825,
+   "touching_at_end": [
+    "wooden_table",
+    "yellow_block"
+   ],
+   "hand_rise_m": 0.10490377445259991,
+   "finger_normal_N": 0.0,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 43,
+   "target_xy": [
+    0.10922430736383838,
+    -0.0844860531244856
+   ],
+   "arm": "left",
+   "finger_friction": 0.02,
+   "success": false,
+   "failure_mode": "not_lifted",
+   "lift_m": -0.029895693717456595,
+   "object_to_grip_m": 0.20409626336427353,
+   "touching_at_end": [
+    "wooden_table"
+   ],
+   "hand_rise_m": 0.10443496998168322,
+   "finger_normal_N": 0.0,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 44,
+   "target_xy": [
+    0.07744030736383839,
+    -0.07162605312448558
+   ],
+   "arm": "left",
+   "finger_friction": 0.02,
+   "success": false,
+   "failure_mode": "not_lifted",
+   "lift_m": 0.010587257307256626,
+   "object_to_grip_m": 0.09517806987558122,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_outer_finger",
+    "wooden_table"
+   ],
+   "hand_rise_m": 0.1055332827224813,
+   "finger_normal_N": 1.1926335996807562,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 45,
+   "target_xy": [
+    0.10447392123346132,
+    -0.05540318087869865
+   ],
+   "arm": "left",
+   "finger_friction": 0.02,
+   "success": false,
+   "failure_mode": "not_lifted",
+   "lift_m": -0.02989569333452169,
+   "object_to_grip_m": 0.20083394335010987,
+   "touching_at_end": [
+    "wooden_table"
+   ],
+   "hand_rise_m": 0.10469133508961015,
+   "finger_normal_N": 0.0,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 46,
+   "target_xy": [
+    0.12442253743764105,
+    -0.08247896969470664
+   ],
+   "arm": "left",
+   "finger_friction": 0.02,
+   "success": false,
+   "failure_mode": "not_lifted",
+   "lift_m": -0.029895693334521578,
+   "object_to_grip_m": 0.20209876663344545,
+   "touching_at_end": [
+    "wooden_table"
+   ],
+   "hand_rise_m": 0.10449154239348912,
+   "finger_normal_N": 0.0,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 47,
+   "target_xy": [
+    0.11459451854036139,
+    -0.04189216931687689
+   ],
+   "arm": "left",
+   "finger_friction": 0.02,
+   "success": false,
+   "failure_mode": "not_lifted",
+   "lift_m": -0.02454597954499771,
+   "object_to_grip_m": 0.19309056576788064,
+   "touching_at_end": [
+    "wooden_table",
+    "yellow_block"
+   ],
+   "hand_rise_m": 0.10495522042633532,
+   "finger_normal_N": 0.0,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 48,
+   "target_xy": [
+    0.09334830736383841,
+    -0.0513660531244856
+   ],
+   "arm": "left",
+   "finger_friction": 0.02,
+   "success": false,
+   "failure_mode": "unreachable",
+   "lift_m": 0.0
+  },
+  {
+   "seed": 49,
+   "target_xy": [
+    0.09185784360144532,
+    -0.0515194132870581
+   ],
+   "arm": "left",
+   "finger_friction": 0.02,
+   "success": false,
+   "failure_mode": "not_lifted",
+   "lift_m": -0.02989569333452169,
+   "object_to_grip_m": 0.20275637502044727,
+   "touching_at_end": [
+    "wooden_table"
+   ],
+   "hand_rise_m": 0.10471958931390712,
+   "finger_normal_N": 0.0,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 0,
+   "target_xy": [
+    0.10008672971688436,
+    -0.057112285509268196
+   ],
+   "arm": "left",
+   "finger_friction": 0.01,
+   "success": false,
+   "failure_mode": "not_lifted",
+   "lift_m": 0.011606080535502716,
+   "object_to_grip_m": 0.0943825168149858,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger",
+    "wooden_table"
+   ],
+   "hand_rise_m": 0.10584675132692567,
+   "finger_normal_N": 1.4931556517501465,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 1,
+   "target_xy": [
+    0.1007955374376411,
+    -0.030084969694706646
+   ],
+   "arm": "left",
+   "finger_friction": 0.01,
+   "success": false,
+   "failure_mode": "unreachable",
+   "lift_m": 0.0
+  },
+  {
+   "seed": 2,
+   "target_xy": [
+    0.08578292123346132,
+    -0.06920318087869864
+   ],
+   "arm": "left",
+   "finger_friction": 0.01,
+   "success": false,
+   "failure_mode": "not_lifted",
+   "lift_m": 0.011263400246907529,
+   "object_to_grip_m": 0.09411236101794938,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_outer_finger",
+    "wooden_table"
+   ],
+   "hand_rise_m": 0.10535126075432488,
+   "finger_normal_N": 1.1628342875715636,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 3,
+   "target_xy": [
+    0.0752253073638384,
+    -0.07290405312448558
+   ],
+   "arm": "left",
+   "finger_friction": 0.01,
+   "success": false,
+   "failure_mode": "not_lifted",
+   "lift_m": 0.012229728385142136,
+   "object_to_grip_m": 0.09312361635275487,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger",
+    "wooden_table"
+   ],
+   "hand_rise_m": 0.10535501902518585,
+   "finger_normal_N": 1.3387620641142726,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 4,
+   "target_xy": [
+    0.12666953743764106,
+    -0.05643296969470664
+   ],
+   "arm": "left",
+   "finger_friction": 0.01,
+   "success": false,
+   "failure_mode": "not_lifted",
+   "lift_m": -0.027379367307927005,
+   "object_to_grip_m": 0.18633649153976684,
+   "touching_at_end": [
+    "wooden_table"
+   ],
+   "hand_rise_m": 0.10459292113623764,
+   "finger_normal_N": 0.0,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 5,
+   "target_xy": [
+    0.11838630736383839,
+    -0.03863605312448559
+   ],
+   "arm": "left",
+   "finger_friction": 0.01,
+   "success": false,
+   "failure_mode": "not_lifted",
+   "lift_m": -0.025147240755418077,
+   "object_to_grip_m": 0.19165021519542963,
+   "touching_at_end": [
+    "wooden_table",
+    "yellow_block"
+   ],
+   "hand_rise_m": 0.10455382436696181,
+   "finger_normal_N": 0.0,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 6,
+   "target_xy": [
+    0.10237598388806755,
+    -0.06651625117916171
+   ],
+   "arm": "left",
+   "finger_friction": 0.01,
+   "success": false,
+   "failure_mode": "not_lifted",
+   "lift_m": 0.012388947405922002,
+   "object_to_grip_m": 0.09221365896962123,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_outer_finger",
+    "wooden_table"
+   ],
+   "hand_rise_m": 0.10524483650407923,
+   "finger_normal_N": 1.0098076227476631,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 7,
+   "target_xy": [
+    0.10759192123346131,
+    -0.033280180878698655
+   ],
+   "arm": "left",
+   "finger_friction": 0.01,
+   "success": false,
+   "failure_mode": "unreachable",
+   "lift_m": 0.0
+  },
+  {
+   "seed": 8,
+   "target_xy": [
+    0.08970453743764106,
+    -0.027875969694706636
+   ],
+   "arm": "left",
+   "finger_friction": 0.01,
+   "success": false,
+   "failure_mode": "not_lifted",
+   "lift_m": 0.010247992262377714,
+   "object_to_grip_m": 0.09645100851639765,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_outer_finger",
+    "wooden_table"
+   ],
+   "hand_rise_m": 0.09816604627835357,
+   "finger_normal_N": 1.071239612851981,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 9,
+   "target_xy": [
+    0.12230172971688433,
+    -0.06990328550926819
+   ],
+   "arm": "left",
+   "finger_friction": 0.01,
+   "success": false,
+   "failure_mode": "not_lifted",
+   "lift_m": 0.012408862509213248,
+   "object_to_grip_m": 0.09223188391951954,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_outer_finger",
+    "wooden_table"
+   ],
+   "hand_rise_m": 0.10521819535777843,
+   "finger_normal_N": 1.0768158567705437,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 10,
+   "target_xy": [
+    0.12744630736383844,
+    -0.07465205312448561
+   ],
+   "arm": "left",
+   "finger_friction": 0.01,
+   "success": false,
+   "failure_mode": "not_lifted",
+   "lift_m": 0.012272391328115306,
+   "object_to_grip_m": 0.09234485285810924,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_outer_finger",
+    "wooden_table"
+   ],
+   "hand_rise_m": 0.10521422955368975,
+   "finger_normal_N": 1.0428866677474975,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 11,
+   "target_xy": [
+    0.0778004235562297,
+    -0.05715584194796261
+   ],
+   "arm": "left",
+   "finger_friction": 0.01,
+   "success": false,
+   "failure_mode": "not_lifted",
+   "lift_m": -7.771561172376096e-16,
+   "object_to_grip_m": 0.1655106079032133,
+   "touching_at_end": [
+    "wooden_table"
+   ],
+   "hand_rise_m": 0.1056717739534,
+   "finger_normal_N": 0.0,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 12,
+   "target_xy": [
+    0.08513560009873412,
+    -0.03030703999106009
+   ],
+   "arm": "left",
+   "finger_friction": 0.01,
+   "success": false,
+   "failure_mode": "not_lifted",
+   "lift_m": 0.011632782104919692,
+   "object_to_grip_m": 0.09515393911260811,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger",
+    "wooden_table"
+   ],
+   "hand_rise_m": 0.09680710541821225,
+   "finger_normal_N": 1.4595684244319016,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 13,
+   "target_xy": [
+    0.12197413241745335,
+    -0.03579429708287839
+   ],
+   "arm": "left",
+   "finger_friction": 0.01,
+   "success": false,
+   "failure_mode": "not_lifted",
+   "lift_m": 0.012207526857952677,
+   "object_to_grip_m": 0.09263996360932449,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_outer_finger",
+    "wooden_table"
+   ],
+   "hand_rise_m": 0.10532444409549391,
+   "finger_normal_N": 0.8110229078049941,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 14,
+   "target_xy": [
+    0.1199453073638384,
+    -0.06545605312448559
+   ],
+   "arm": "left",
+   "finger_friction": 0.01,
+   "success": false,
+   "failure_mode": "not_lifted",
+   "lift_m": 0.012363844145722558,
+   "object_to_grip_m": 0.09233428516366322,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_outer_finger",
+    "wooden_table"
+   ],
+   "hand_rise_m": 0.10541579066130335,
+   "finger_normal_N": 1.0660050024292316,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 15,
+   "target_xy": [
+    0.11165134360144532,
+    -0.03816341328705812
+   ],
+   "arm": "left",
+   "finger_friction": 0.01,
+   "success": false,
+   "failure_mode": "not_lifted",
+   "lift_m": -0.023545016037462285,
+   "object_to_grip_m": 0.18687247870465282,
+   "touching_at_end": [
+    "wooden_table",
+    "yellow_block"
+   ],
+   "hand_rise_m": 0.1045498691212553,
+   "finger_normal_N": 0.0,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 16,
+   "target_xy": [
+    0.10410130736383838,
+    -0.061268053124485584
+   ],
+   "arm": "left",
+   "finger_friction": 0.01,
+   "success": false,
+   "failure_mode": "not_lifted",
+   "lift_m": 0.012364920141693547,
+   "object_to_grip_m": 0.09231662069318068,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_outer_finger",
+    "wooden_table"
+   ],
+   "hand_rise_m": 0.10528459165901505,
+   "finger_normal_N": 0.8070652659150247,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 17,
+   "target_xy": [
+    0.12079060009873416,
+    -0.07745403999106011
+   ],
+   "arm": "left",
+   "finger_friction": 0.01,
+   "success": false,
+   "failure_mode": "not_lifted",
+   "lift_m": 0.012366085330860255,
+   "object_to_grip_m": 0.09215559311271852,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_outer_finger",
+    "wooden_table"
+   ],
+   "hand_rise_m": 0.10502043576741593,
+   "finger_normal_N": 0.8116013724189108,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 18,
+   "target_xy": [
+    0.09404453743764106,
+    -0.044067969694706645
+   ],
+   "arm": "left",
+   "finger_friction": 0.01,
+   "success": false,
+   "failure_mode": "not_lifted",
+   "lift_m": 0.011520594722355004,
+   "object_to_grip_m": 0.09401028345217531,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger",
+    "wooden_table"
+   ],
+   "hand_rise_m": 0.10556470240742222,
+   "finger_normal_N": 1.4183584150012114,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 19,
+   "target_xy": [
+    0.09530913241745331,
+    -0.031560297082878365
+   ],
+   "arm": "left",
+   "finger_friction": 0.01,
+   "success": false,
+   "failure_mode": "unreachable",
+   "lift_m": 0.0
+  },
+  {
+   "seed": 20,
+   "target_xy": [
+    0.08689092123346132,
+    -0.05944418087869864
+   ],
+   "arm": "left",
+   "finger_friction": 0.01,
+   "success": false,
+   "failure_mode": "not_lifted",
+   "lift_m": 0.011310477101631355,
+   "object_to_grip_m": 0.09399944148625325,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_outer_finger",
+    "wooden_table"
+   ],
+   "hand_rise_m": 0.10543271504844098,
+   "finger_normal_N": 1.1635070850987526,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 21,
+   "target_xy": [
+    0.11695330736383844,
+    -0.050762053124485604
+   ],
+   "arm": "left",
+   "finger_friction": 0.01,
+   "success": false,
+   "failure_mode": "unreachable",
+   "lift_m": 0.0
+  },
+  {
+   "seed": 22,
+   "target_xy": [
+    0.09206692123346133,
+    -0.07515518087869863
+   ],
+   "arm": "left",
+   "finger_friction": 0.01,
+   "success": false,
+   "failure_mode": "not_lifted",
+   "lift_m": 0.011628663661853889,
+   "object_to_grip_m": 0.09342578700179949,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_outer_finger",
+    "wooden_table"
+   ],
+   "hand_rise_m": 0.10526017645404917,
+   "finger_normal_N": 1.1316176711558255,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 23,
+   "target_xy": [
+    0.1117223073638384,
+    -0.04862505312448559
+   ],
+   "arm": "left",
+   "finger_friction": 0.01,
+   "success": false,
+   "failure_mode": "not_lifted",
+   "lift_m": -0.025086452835094808,
+   "object_to_grip_m": 0.19831496628487968,
+   "touching_at_end": [
+    "wooden_table",
+    "yellow_block"
+   ],
+   "hand_rise_m": 0.10459557674884301,
+   "finger_normal_N": 0.0,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 24,
+   "target_xy": [
+    0.0899023073638384,
+    -0.06280205312448559
+   ],
+   "arm": "left",
+   "finger_friction": 0.01,
+   "success": false,
+   "failure_mode": "not_lifted",
+   "lift_m": 0.011049619015384482,
+   "object_to_grip_m": 0.09438634361248535,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_outer_finger",
+    "wooden_table"
+   ],
+   "hand_rise_m": 0.1053531856130151,
+   "finger_normal_N": 0.9512334039721526,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 25,
+   "target_xy": [
+    0.07972953743764105,
+    -0.08709396969470665
+   ],
+   "arm": "left",
+   "finger_friction": 0.01,
+   "success": false,
+   "failure_mode": "not_lifted",
+   "lift_m": 0.012486377572578533,
+   "object_to_grip_m": 0.0927428869321002,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger",
+    "wooden_table"
+   ],
+   "hand_rise_m": 0.10527871025509061,
+   "finger_normal_N": 1.2985084930872948,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 26,
+   "target_xy": [
+    0.09958230736383841,
+    -0.07304905312448559
+   ],
+   "arm": "left",
+   "finger_friction": 0.01,
+   "success": false,
+   "failure_mode": "not_lifted",
+   "lift_m": 0.011458522836177654,
+   "object_to_grip_m": 0.09360622500318347,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_outer_finger",
+    "wooden_table"
+   ],
+   "hand_rise_m": 0.10524939636270703,
+   "finger_normal_N": 0.9102849842628221,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 27,
+   "target_xy": [
+    0.11195030736383842,
+    -0.0682840531244856
+   ],
+   "arm": "left",
+   "finger_friction": 0.01,
+   "success": false,
+   "failure_mode": "not_lifted",
+   "lift_m": 0.01231932102285127,
+   "object_to_grip_m": 0.0923430661229993,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_outer_finger",
+    "wooden_table"
+   ],
+   "hand_rise_m": 0.10525381050293081,
+   "finger_normal_N": 1.0807520865002769,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 28,
+   "target_xy": [
+    0.12119630736383842,
+    -0.034019053124485596
+   ],
+   "arm": "left",
+   "finger_friction": 0.01,
+   "success": false,
+   "failure_mode": "not_lifted",
+   "lift_m": -0.02705358505236133,
+   "object_to_grip_m": 0.1775270856565138,
+   "touching_at_end": [
+    "wooden_table"
+   ],
+   "hand_rise_m": 0.10465182041021548,
+   "finger_normal_N": 0.0,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 29,
+   "target_xy": [
+    0.07308898388806756,
+    -0.056733251179161726
+   ],
+   "arm": "left",
+   "finger_friction": 0.01,
+   "success": false,
+   "failure_mode": "not_lifted",
+   "lift_m": 0.011347053930482631,
+   "object_to_grip_m": 0.09414518276068684,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger",
+    "wooden_table"
+   ],
+   "hand_rise_m": 0.10549832255086966,
+   "finger_normal_N": 1.4466185165465135,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 30,
+   "target_xy": [
+    0.08423430736383841,
+    -0.06136605312448559
+   ],
+   "arm": "left",
+   "finger_friction": 0.01,
+   "success": false,
+   "failure_mode": "not_lifted",
+   "lift_m": 0.011966997698093507,
+   "object_to_grip_m": 0.09373265622588542,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger",
+    "wooden_table"
+   ],
+   "hand_rise_m": 0.10557132602155128,
+   "finger_normal_N": 1.3563990094071265,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 31,
+   "target_xy": [
+    0.12427653743764104,
+    -0.08305196969470664
+   ],
+   "arm": "left",
+   "finger_friction": 0.01,
+   "success": false,
+   "failure_mode": "not_lifted",
+   "lift_m": 0.012528298745965949,
+   "object_to_grip_m": 0.09187238460642536,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_outer_finger",
+    "wooden_table"
+   ],
+   "hand_rise_m": 0.10514308231004976,
+   "finger_normal_N": 1.0444205741365686,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 32,
+   "target_xy": [
+    0.07970092123346131,
+    -0.05277918087869865
+   ],
+   "arm": "left",
+   "finger_friction": 0.01,
+   "success": false,
+   "failure_mode": "not_lifted",
+   "lift_m": 0.012768088949643874,
+   "object_to_grip_m": 0.09308032188591266,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger",
+    "wooden_table"
+   ],
+   "hand_rise_m": 0.10537861793748926,
+   "finger_normal_N": 1.2082031396561026,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 33,
+   "target_xy": [
+    0.09670453743764104,
+    -0.053002969694706636
+   ],
+   "arm": "left",
+   "finger_friction": 0.01,
+   "success": false,
+   "failure_mode": "not_lifted",
+   "lift_m": -0.029895693334521578,
+   "object_to_grip_m": 0.20427988467417107,
+   "touching_at_end": [
+    "wooden_table"
+   ],
+   "hand_rise_m": 0.10484730276736354,
+   "finger_normal_N": 0.0,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 34,
+   "target_xy": [
+    0.07032792123346135,
+    -0.03478218087869865
+   ],
+   "arm": "left",
+   "finger_friction": 0.01,
+   "success": false,
+   "failure_mode": "unreachable",
+   "lift_m": 0.0
+  },
+  {
+   "seed": 35,
+   "target_xy": [
+    0.0903633073638384,
+    -0.05960305312448559
+   ],
+   "arm": "left",
+   "finger_friction": 0.01,
+   "success": false,
+   "failure_mode": "not_lifted",
+   "lift_m": 0.011522154275113272,
+   "object_to_grip_m": 0.09368895752293992,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_outer_finger",
+    "wooden_table"
+   ],
+   "hand_rise_m": 0.10537713927032721,
+   "finger_normal_N": 1.140420549814306,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 36,
+   "target_xy": [
+    0.08092437002015283,
+    -0.06321812341896486
+   ],
+   "arm": "left",
+   "finger_friction": 0.01,
+   "success": false,
+   "failure_mode": "not_lifted",
+   "lift_m": 0.011612634375514186,
+   "object_to_grip_m": 0.09359285791924339,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_outer_finger",
+    "wooden_table"
+   ],
+   "hand_rise_m": 0.10526571114477701,
+   "finger_normal_N": 1.1458221218128708,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 37,
+   "target_xy": [
+    0.11233551854036138,
+    -0.0474121693168769
+   ],
+   "arm": "left",
+   "finger_friction": 0.01,
+   "success": false,
+   "failure_mode": "not_lifted",
+   "lift_m": 0.012410960416372907,
+   "object_to_grip_m": 0.09231393047295271,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_outer_finger",
+    "wooden_table"
+   ],
+   "hand_rise_m": 0.10531102377260504,
+   "finger_normal_N": 1.0625660137768924,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 38,
+   "target_xy": [
+    0.09923213241745332,
+    -0.07212829708287838
+   ],
+   "arm": "left",
+   "finger_friction": 0.01,
+   "success": false,
+   "failure_mode": "not_lifted",
+   "lift_m": 0.011138010282744304,
+   "object_to_grip_m": 0.09403436251205151,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_outer_finger",
+    "wooden_table"
+   ],
+   "hand_rise_m": 0.10525067529223586,
+   "finger_normal_N": 1.0829986608679683,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 39,
+   "target_xy": [
+    0.10018913241745332,
+    -0.05475229708287837
+   ],
+   "arm": "left",
+   "finger_friction": 0.01,
+   "success": false,
+   "failure_mode": "not_lifted",
+   "lift_m": 0.012371928000029397,
+   "object_to_grip_m": 0.09230285632593989,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_outer_finger",
+    "wooden_table"
+   ],
+   "hand_rise_m": 0.10524249338894454,
+   "finger_normal_N": 1.009984088154242,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 40,
+   "target_xy": [
+    0.1138801911714471,
+    -0.045508264301008565
+   ],
+   "arm": "left",
+   "finger_friction": 0.01,
+   "success": false,
+   "failure_mode": "not_lifted",
+   "lift_m": 0.012253268811022844,
+   "object_to_grip_m": 0.09256532274512982,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_outer_finger",
+    "wooden_table"
+   ],
+   "hand_rise_m": 0.10533581552558902,
+   "finger_normal_N": 0.9759248116528021,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 41,
+   "target_xy": [
+    0.1273353073638384,
+    -0.04103705312448559
+   ],
+   "arm": "left",
+   "finger_friction": 0.01,
+   "success": false,
+   "failure_mode": "not_lifted",
+   "lift_m": -0.027031324435241144,
+   "object_to_grip_m": 0.1727863283109249,
+   "touching_at_end": [
+    "wooden_table"
+   ],
+   "hand_rise_m": 0.10479889572278145,
+   "finger_normal_N": 0.0,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 42,
+   "target_xy": [
+    0.11652353743764103,
+    -0.06077996969470663
+   ],
+   "arm": "left",
+   "finger_friction": 0.01,
+   "success": false,
+   "failure_mode": "not_lifted",
+   "lift_m": 0.01247482400138722,
+   "object_to_grip_m": 0.09214529384587233,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_outer_finger",
+    "wooden_table"
+   ],
+   "hand_rise_m": 0.10533665085010635,
+   "finger_normal_N": 1.0523386902058283,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 43,
+   "target_xy": [
+    0.10922430736383838,
+    -0.0844860531244856
+   ],
+   "arm": "left",
+   "finger_friction": 0.01,
+   "success": false,
+   "failure_mode": "not_lifted",
+   "lift_m": 0.012451991158096032,
+   "object_to_grip_m": 0.09209109310752957,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_outer_finger",
+    "wooden_table"
+   ],
+   "hand_rise_m": 0.10514966109366541,
+   "finger_normal_N": 1.0597102748253449,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 44,
+   "target_xy": [
+    0.07744030736383839,
+    -0.07162605312448558
+   ],
+   "arm": "left",
+   "finger_friction": 0.01,
+   "success": false,
+   "failure_mode": "not_lifted",
+   "lift_m": 0.012138845895942607,
+   "object_to_grip_m": 0.09334091271228778,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_inner_finger",
+    "openarm/openarm_left_ee_outer_finger",
+    "wooden_table"
+   ],
+   "hand_rise_m": 0.10541030657178474,
+   "finger_normal_N": 1.3449621805580394,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 45,
+   "target_xy": [
+    0.10447392123346132,
+    -0.05540318087869865
+   ],
+   "arm": "left",
+   "finger_friction": 0.01,
+   "success": false,
+   "failure_mode": "not_lifted",
+   "lift_m": -0.02989569333452169,
+   "object_to_grip_m": 0.20421189537677956,
+   "touching_at_end": [
+    "wooden_table"
+   ],
+   "hand_rise_m": 0.10454405557104407,
+   "finger_normal_N": 0.0,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 46,
+   "target_xy": [
+    0.12442253743764105,
+    -0.08247896969470664
+   ],
+   "arm": "left",
+   "finger_friction": 0.01,
+   "success": false,
+   "failure_mode": "not_lifted",
+   "lift_m": 0.012379921619957712,
+   "object_to_grip_m": 0.09208766703215741,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_outer_finger",
+    "wooden_table"
+   ],
+   "hand_rise_m": 0.10508183416423111,
+   "finger_normal_N": 0.8090505856336193,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 47,
+   "target_xy": [
+    0.11459451854036139,
+    -0.04189216931687689
+   ],
+   "arm": "left",
+   "finger_friction": 0.01,
+   "success": false,
+   "failure_mode": "not_lifted",
+   "lift_m": -0.02690953583630562,
+   "object_to_grip_m": 0.19352231801414993,
+   "touching_at_end": [
+    "wooden_table",
+    "yellow_block"
+   ],
+   "hand_rise_m": 0.10455536162757073,
+   "finger_normal_N": 0.0,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  },
+  {
+   "seed": 48,
+   "target_xy": [
+    0.09334830736383841,
+    -0.0513660531244856
+   ],
+   "arm": "left",
+   "finger_friction": 0.01,
+   "success": false,
+   "failure_mode": "unreachable",
+   "lift_m": 0.0
+  },
+  {
+   "seed": 49,
+   "target_xy": [
+    0.09185784360144532,
+    -0.0515194132870581
+   ],
+   "arm": "left",
+   "finger_friction": 0.01,
+   "success": false,
+   "failure_mode": "not_lifted",
+   "lift_m": 0.010765971259054097,
+   "object_to_grip_m": 0.09480966176662496,
+   "touching_at_end": [
+    "openarm/openarm_left_ee_outer_finger",
+    "wooden_table"
+   ],
+   "hand_rise_m": 0.10530276213604894,
+   "finger_normal_N": 1.192220818327472,
+   "weight_N": 3.43264653,
+   "tilt_deg": 45.0,
+   "sim_seconds": 6.600000000000539
+  }
+ ]
+}

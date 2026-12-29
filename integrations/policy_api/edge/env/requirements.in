@@ -1,0 +1,16 @@
+# Edge-inference environment of integrations/policy_api/edge (ours). Solve: bash install_env.sh --lock
+--extra-index-url https://download.pytorch.org/whl/cu130
+torch==2.15.0
+torchvision
+transformers==5.25.1
+tensorrt-cu13==11.5.0.63
+nvidia-modelopt[onnx]==0.48.0
+onnx==1.21.0
+onnxruntime-gpu==1.30.0
+av==19.0.2
+pillow
+numpy
+opencv-python-headless
+matplotlib
+pytest
+nvidia-ml-py

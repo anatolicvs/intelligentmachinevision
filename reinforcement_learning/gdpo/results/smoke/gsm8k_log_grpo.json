@@ -1,0 +1,39 @@
+{
+"job": "26181208",
+"method": "grpo",
+"source": "model/trainer_state.json",
+"steps": [
+{
+"step": 1,
+"epoch": 0.004280363830925628,
+"rewards/correctness_reward_func/mean": 0.34375,
+"rewards/int_reward_func/mean": 0.712890625,
+"rewards/format_reward_func/mean": 0.193359375,
+"reward": 1.25,
+"reward_std": 0.8852040767669678,
+"frac_reward_zero_std": 0.0,
+"completions/mean_length": 1024.0,
+"completions/clipped_ratio": 1.0,
+"completions/mean_terminated_length": 0.0,
+"kl": 0.0284881591796875,
+"loss": 0.0011,
+"learning_rate": 0.0
+},
+{
+"step": 2,
+"epoch": 0.008560727661851257,
+"rewards/correctness_reward_func/mean": 0.42578125,
+"rewards/int_reward_func/mean": 0.70703125,
+"rewards/format_reward_func/mean": 0.2265625,
+"reward": 1.359375,
+"reward_std": 0.8839181661605835,
+"frac_reward_zero_std": 0.0,
+"completions/mean_length": 1024.0,
+"completions/clipped_ratio": 1.0,
+"completions/mean_terminated_length": 0.0,
+"kl": 0.030029296875,
+"loss": 0.0012,
+"learning_rate": 5e-06
+}
+]
+}

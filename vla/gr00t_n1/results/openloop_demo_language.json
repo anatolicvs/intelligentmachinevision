@@ -1,0 +1,11157 @@
+{
+ "source": "openloop.run",
+ "tag": "demo_language",
+ "dataset": "demo",
+ "model": "nvidia/GR00T-N1-2B",
+ "statistics": "model",
+ "env": {
+  "python": "3.10.22",
+  "torch": "2.5.1+cu124",
+  "slurm_job": "26235944",
+  "gpu": "NVIDIA H200 NVL",
+  "gpu_memory_gib": 139.8
+ },
+ "groups": [
+  "left_arm",
+  "right_arm",
+  "left_hand",
+  "right_hand"
+ ],
+ "denoising_steps": [
+  4
+ ],
+ "samples": 16,
+ "modes": [
+  "correct",
+  "empty",
+  "wrong"
+ ],
+ "max_steps": null,
+ "episodes": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "instructions": {
+  "0": "pick the pear from the counter and place it in the plate",
+  "1": "pick the sweet potato from the counter and place it in the plate",
+  "2": "pick the meat from the counter and place it in the plate",
+  "3": "pick the salt from the counter and place it in the plate",
+  "4": "pick the cupcake from the counter and place it in the plate"
+ },
+ "wrong_instructions": {
+  "0": "pick the sweet potato from the counter and place it in the plate",
+  "1": "pick the meat from the counter and place it in the plate",
+  "2": "pick the salt from the counter and place it in the plate",
+  "3": "pick the cupcake from the counter and place it in the plate",
+  "4": "pick the pear from the counter and place it in the plate"
+ },
+ "rows": [
+  {
+   "steps": 4,
+   "mode": "correct",
+   "sample": 0,
+   "episode": 0,
+   "n_steps": 416,
+   "n_calls": 26,
+   "mse": {
+    "left_arm": 0.017116788483306587,
+    "right_arm": 0.061248230732247715,
+    "left_hand": 3.0433188824986828,
+    "right_hand": 1.754374364762906,
+    "all": 1.1282582545414774
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "correct",
+   "sample": 1,
+   "episode": 0,
+   "n_steps": 416,
+   "n_calls": 26,
+   "mse": {
+    "left_arm": 0.016626127627512016,
+    "right_arm": 0.05876265781127493,
+    "left_hand": 3.0364313451719984,
+    "right_hand": 2.1626436954926587,
+    "all": 1.220083528540748
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "correct",
+   "sample": 2,
+   "episode": 0,
+   "n_steps": 416,
+   "n_calls": 26,
+   "mse": {
+    "left_arm": 0.017360862170965326,
+    "right_arm": 0.06364701334877865,
+    "left_hand": 3.0492185027063416,
+    "right_hand": 1.9759357543453762,
+    "all": 1.1814607950364815
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "correct",
+   "sample": 3,
+   "episode": 0,
+   "n_steps": 416,
+   "n_calls": 26,
+   "mse": {
+    "left_arm": 0.017245072507649988,
+    "right_arm": 0.057350424750195333,
+    "left_hand": 3.0761546101620914,
+    "right_hand": 1.904317895293167,
+    "all": 1.1694232120590948
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "correct",
+   "sample": 4,
+   "episode": 0,
+   "n_steps": 416,
+   "n_calls": 26,
+   "mse": {
+    "left_arm": 0.017208821332383283,
+    "right_arm": 0.06035892685357335,
+    "left_hand": 3.052116946612307,
+    "right_hand": 1.9069607991998885,
+    "all": 1.165286181237495
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "correct",
+   "sample": 5,
+   "episode": 0,
+   "n_steps": 416,
+   "n_calls": 26,
+   "mse": {
+    "left_arm": 0.016496556042830738,
+    "right_arm": 0.057585580293608565,
+    "left_hand": 3.0511942162054626,
+    "right_hand": 2.0690408495128163,
+    "all": 1.2015378980255673
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "correct",
+   "sample": 6,
+   "episode": 0,
+   "n_steps": 416,
+   "n_calls": 26,
+   "mse": {
+    "left_arm": 0.017429009487645405,
+    "right_arm": 0.058696636877309825,
+    "left_hand": 3.0481703633210415,
+    "right_hand": 2.038173492325495,
+    "all": 1.194267025324381
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "correct",
+   "sample": 7,
+   "episode": 0,
+   "n_steps": 416,
+   "n_calls": 26,
+   "mse": {
+    "left_arm": 0.01777894767335801,
+    "right_arm": 0.06117898675900614,
+    "left_hand": 3.084231894177344,
+    "right_hand": 2.599879738908306,
+    "all": 1.3329759745977094
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "correct",
+   "sample": 8,
+   "episode": 0,
+   "n_steps": 416,
+   "n_calls": 26,
+   "mse": {
+    "left_arm": 0.017104315813294673,
+    "right_arm": 0.05799298412408652,
+    "left_hand": 3.0849415732188814,
+    "right_hand": 1.7520831919132995,
+    "all": 1.1364549880905674
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "correct",
+   "sample": 9,
+   "episode": 0,
+   "n_steps": 416,
+   "n_calls": 26,
+   "mse": {
+    "left_arm": 0.01696064158190159,
+    "right_arm": 0.0574928941635023,
+    "left_hand": 3.0324648480854366,
+    "right_hand": 3.0715775346848613,
+    "all": 1.42867034795537
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "correct",
+   "sample": 10,
+   "episode": 0,
+   "n_steps": 416,
+   "n_calls": 26,
+   "mse": {
+    "left_arm": 0.016842671734662987,
+    "right_arm": 0.06439988864365472,
+    "left_hand": 3.0696055363794343,
+    "right_hand": 2.648300829496698,
+    "all": 1.3413898506886546
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "correct",
+   "sample": 11,
+   "episode": 0,
+   "n_steps": 416,
+   "n_calls": 26,
+   "mse": {
+    "left_arm": 0.01683165414077561,
+    "right_arm": 0.06372922107444251,
+    "left_hand": 3.0972816006045343,
+    "right_hand": 2.1122473778238042,
+    "all": 1.2238884614260215
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "correct",
+   "sample": 12,
+   "episode": 0,
+   "n_steps": 416,
+   "n_calls": 26,
+   "mse": {
+    "left_arm": 0.01780157892443178,
+    "right_arm": 0.05471968625159792,
+    "left_hand": 3.023377293924081,
+    "right_hand": 2.313185063160257,
+    "all": 1.2510393461053166
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "correct",
+   "sample": 13,
+   "episode": 0,
+   "n_steps": 416,
+   "n_calls": 26,
+   "mse": {
+    "left_arm": 0.01694082857009092,
+    "right_arm": 0.06305850886193358,
+    "left_hand": 3.024924133188061,
+    "right_hand": 1.9268996230431061,
+    "all": 1.164266842285045
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "correct",
+   "sample": 14,
+   "episode": 0,
+   "n_steps": 416,
+   "n_calls": 26,
+   "mse": {
+    "left_arm": 0.01718907020317249,
+    "right_arm": 0.057481134044867696,
+    "left_hand": 3.031472832941685,
+    "right_hand": 2.8944029929190034,
+    "all": 1.3876133224961698
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "correct",
+   "sample": 15,
+   "episode": 0,
+   "n_steps": 416,
+   "n_calls": 26,
+   "mse": {
+    "left_arm": 0.016815337777293944,
+    "right_arm": 0.05036886782890158,
+    "left_hand": 3.023668980016484,
+    "right_hand": 2.8279995217560825,
+    "all": 1.3684730942261065
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "empty",
+   "sample": 0,
+   "episode": 0,
+   "n_steps": 416,
+   "n_calls": 26,
+   "mse": {
+    "left_arm": 0.01674003482810116,
+    "right_arm": 0.06377733971759847,
+    "left_hand": 2.6786356334437826,
+    "right_hand": 1.83799875744573,
+    "all": 1.0639779987368068
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "empty",
+   "sample": 1,
+   "episode": 0,
+   "n_steps": 416,
+   "n_calls": 26,
+   "mse": {
+    "left_arm": 0.0161215350307515,
+    "right_arm": 0.05880361938051816,
+    "left_hand": 2.657679406002072,
+    "right_hand": 2.2974976181578417,
+    "all": 1.1636745471476297
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "empty",
+   "sample": 2,
+   "episode": 0,
+   "n_steps": 416,
+   "n_calls": 26,
+   "mse": {
+    "left_arm": 0.01657437158032079,
+    "right_arm": 0.06514557558225803,
+    "left_hand": 2.674017283005946,
+    "right_hand": 1.9768074576237473,
+    "all": 1.0952687720737007
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "empty",
+   "sample": 3,
+   "episode": 0,
+   "n_steps": 416,
+   "n_calls": 26,
+   "mse": {
+    "left_arm": 0.01682697317446174,
+    "right_arm": 0.05787347202775402,
+    "left_hand": 2.6920112657970883,
+    "right_hand": 1.938541802010601,
+    "all": 1.0887008278177557
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "empty",
+   "sample": 4,
+   "episode": 0,
+   "n_steps": 416,
+   "n_calls": 26,
+   "mse": {
+    "left_arm": 0.016473110200247228,
+    "right_arm": 0.061484709492090374,
+    "left_hand": 2.687722579268392,
+    "right_hand": 1.7725897418831245,
+    "all": 1.0502914871059792
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "empty",
+   "sample": 5,
+   "episode": 0,
+   "n_steps": 416,
+   "n_calls": 26,
+   "mse": {
+    "left_arm": 0.015937943551024996,
+    "right_arm": 0.059007408031025395,
+    "left_hand": 2.6614878589004083,
+    "right_hand": 2.2839616554263604,
+    "all": 1.1614351748859602
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "empty",
+   "sample": 6,
+   "episode": 0,
+   "n_steps": 416,
+   "n_calls": 26,
+   "mse": {
+    "left_arm": 0.01678060203815994,
+    "right_arm": 0.06057664559878574,
+    "left_hand": 2.6497176406629595,
+    "right_hand": 1.939988823893225,
+    "all": 1.0799899815690663
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "empty",
+   "sample": 7,
+   "episode": 0,
+   "n_steps": 416,
+   "n_calls": 26,
+   "mse": {
+    "left_arm": 0.017095459012492854,
+    "right_arm": 0.06228069070230374,
+    "left_hand": 2.69613761888654,
+    "right_hand": 2.3170146770340683,
+    "all": 1.1782518009048932
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "empty",
+   "sample": 8,
+   "episode": 0,
+   "n_steps": 416,
+   "n_calls": 26,
+   "mse": {
+    "left_arm": 0.016379221866209864,
+    "right_arm": 0.05810272346117648,
+    "left_hand": 2.711781662742144,
+    "right_hand": 1.7855362754642878,
+    "all": 1.0578954325588577
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "empty",
+   "sample": 9,
+   "episode": 0,
+   "n_steps": 416,
+   "n_calls": 26,
+   "mse": {
+    "left_arm": 0.016378754121009868,
+    "right_arm": 0.0576421647082439,
+    "left_hand": 2.66859545409307,
+    "right_hand": 3.076181884237414,
+    "all": 1.345646556222603
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "empty",
+   "sample": 10,
+   "episode": 0,
+   "n_steps": 416,
+   "n_calls": 26,
+   "mse": {
+    "left_arm": 0.01613764252884711,
+    "right_arm": 0.06608353445053669,
+    "left_hand": 2.687177375191376,
+    "right_hand": 2.343968628874406,
+    "all": 1.1831701639711683
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "empty",
+   "sample": 11,
+   "episode": 0,
+   "n_steps": 416,
+   "n_calls": 26,
+   "mse": {
+    "left_arm": 0.016301244370494693,
+    "right_arm": 0.06379908553241528,
+    "left_hand": 2.724987622379009,
+    "right_hand": 1.9004591605721843,
+    "all": 1.0889762695010587
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "empty",
+   "sample": 12,
+   "episode": 0,
+   "n_steps": 416,
+   "n_calls": 26,
+   "mse": {
+    "left_arm": 0.017199935956925486,
+    "right_arm": 0.056619525825615885,
+    "left_hand": 2.652983221033851,
+    "right_hand": 2.4483071144402313,
+    "all": 1.19709531712778
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "empty",
+   "sample": 13,
+   "episode": 0,
+   "n_steps": 416,
+   "n_calls": 26,
+   "mse": {
+    "left_arm": 0.016350776115779026,
+    "right_arm": 0.06471819278390945,
+    "left_hand": 2.650516199055274,
+    "right_hand": 1.9701653084457542,
+    "all": 1.0881373779732304
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "empty",
+   "sample": 14,
+   "episode": 0,
+   "n_steps": 416,
+   "n_calls": 26,
+   "mse": {
+    "left_arm": 0.01655101469092922,
+    "right_arm": 0.05871408760274145,
+    "left_hand": 2.6316613653696233,
+    "right_hand": 2.455288556699402,
+    "all": 1.194175201864225
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "empty",
+   "sample": 15,
+   "episode": 0,
+   "n_steps": 416,
+   "n_calls": 26,
+   "mse": {
+    "left_arm": 0.016522621850163774,
+    "right_arm": 0.05311576714517078,
+    "left_hand": 2.64203189731639,
+    "right_hand": 2.260508983424317,
+    "all": 1.1501043849004453
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "wrong",
+   "sample": 0,
+   "episode": 0,
+   "n_steps": 416,
+   "n_calls": 26,
+   "mse": {
+    "left_arm": 0.01703972568020002,
+    "right_arm": 0.061293014417733445,
+    "left_hand": 3.066805606861633,
+    "right_hand": 1.6895453581675555,
+    "all": 1.1187090373407946
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "wrong",
+   "sample": 1,
+   "episode": 0,
+   "n_steps": 416,
+   "n_calls": 26,
+   "mse": {
+    "left_arm": 0.016564118483796277,
+    "right_arm": 0.058212589552070114,
+    "left_hand": 3.0535473943442217,
+    "right_hand": 2.087015656633521,
+    "all": 1.2064159716199045
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "wrong",
+   "sample": 2,
+   "episode": 0,
+   "n_steps": 416,
+   "n_calls": 26,
+   "mse": {
+    "left_arm": 0.017369203138235017,
+    "right_arm": 0.06319101034067695,
+    "left_hand": 3.0690230261052185,
+    "right_hand": 1.8665006991883297,
+    "all": 1.1606563017736031
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "wrong",
+   "sample": 3,
+   "episode": 0,
+   "n_steps": 416,
+   "n_calls": 26,
+   "mse": {
+    "left_arm": 0.017226544139125312,
+    "right_arm": 0.05710311963094112,
+    "left_hand": 3.0814543655916746,
+    "right_hand": 1.6275086322621315,
+    "all": 1.106695601288973
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "wrong",
+   "sample": 4,
+   "episode": 0,
+   "n_steps": 416,
+   "n_calls": 26,
+   "mse": {
+    "left_arm": 0.01715687652172841,
+    "right_arm": 0.06015927070474819,
+    "left_hand": 3.07271246405559,
+    "right_hand": 1.9381755757988413,
+    "all": 1.1771746642196894
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "wrong",
+   "sample": 5,
+   "episode": 0,
+   "n_steps": 416,
+   "n_calls": 26,
+   "mse": {
+    "left_arm": 0.016480646566390506,
+    "right_arm": 0.05760425934059135,
+    "left_hand": 3.079052733650011,
+    "right_hand": 2.0646557439672373,
+    "all": 1.2069555848866291
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "wrong",
+   "sample": 6,
+   "episode": 0,
+   "n_steps": 416,
+   "n_calls": 26,
+   "mse": {
+    "left_arm": 0.017391472731853416,
+    "right_arm": 0.058072550712106076,
+    "left_hand": 3.0591054933664688,
+    "right_hand": 2.1766384778992625,
+    "all": 1.2285658458346962
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "wrong",
+   "sample": 7,
+   "episode": 0,
+   "n_steps": 416,
+   "n_calls": 26,
+   "mse": {
+    "left_arm": 0.017816528395626138,
+    "right_arm": 0.06057741485451596,
+    "left_hand": 3.089464211831689,
+    "right_hand": 2.367402216384995,
+    "all": 1.2803829296942728
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "wrong",
+   "sample": 8,
+   "episode": 0,
+   "n_steps": 416,
+   "n_calls": 26,
+   "mse": {
+    "left_arm": 0.0170801713202717,
+    "right_arm": 0.057503784684397284,
+    "left_hand": 3.103853034508303,
+    "right_hand": 1.6551185056110205,
+    "all": 1.1183044974134084
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "wrong",
+   "sample": 9,
+   "episode": 0,
+   "n_steps": 416,
+   "n_calls": 26,
+   "mse": {
+    "left_arm": 0.01690010079617743,
+    "right_arm": 0.05766225651220157,
+    "left_hand": 3.0573541995943616,
+    "right_hand": 3.0380697396457594,
+    "all": 1.4267107744845915
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "wrong",
+   "sample": 10,
+   "episode": 0,
+   "n_steps": 416,
+   "n_calls": 26,
+   "mse": {
+    "left_arm": 0.016822516419734434,
+    "right_arm": 0.06411991307048279,
+    "left_hand": 3.068174942261735,
+    "right_hand": 2.3338099895442443,
+    "all": 1.2684040998948998
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "wrong",
+   "sample": 11,
+   "episode": 0,
+   "n_steps": 416,
+   "n_calls": 26,
+   "mse": {
+    "left_arm": 0.016804862119720515,
+    "right_arm": 0.0632784669568564,
+    "left_hand": 3.113864990616188,
+    "right_hand": 1.9805558497884852,
+    "all": 1.1971964748447725
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "wrong",
+   "sample": 12,
+   "episode": 0,
+   "n_steps": 416,
+   "n_calls": 26,
+   "mse": {
+    "left_arm": 0.017749116686651287,
+    "right_arm": 0.05493362137341721,
+    "left_hand": 3.0443476944038363,
+    "right_hand": 2.2033173184527404,
+    "all": 1.2305680478292287
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "wrong",
+   "sample": 13,
+   "episode": 0,
+   "n_steps": 416,
+   "n_calls": 26,
+   "mse": {
+    "left_arm": 0.016918585045854504,
+    "right_arm": 0.06357150534879544,
+    "left_hand": 3.046732265336792,
+    "right_hand": 1.6058615421287425,
+    "all": 1.095345902982914
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "wrong",
+   "sample": 14,
+   "episode": 0,
+   "n_steps": 416,
+   "n_calls": 26,
+   "mse": {
+    "left_arm": 0.017281399591655637,
+    "right_arm": 0.0570533099228077,
+    "left_hand": 3.0293967652114597,
+    "right_hand": 2.4257997018192987,
+    "all": 1.278904683414838
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "wrong",
+   "sample": 15,
+   "episode": 0,
+   "n_steps": 416,
+   "n_calls": 26,
+   "mse": {
+    "left_arm": 0.01688738072611105,
+    "right_arm": 0.05024051660908898,
+    "left_hand": 3.0332047293129945,
+    "right_hand": 2.5000605144256176,
+    "all": 1.29498025937608
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "correct",
+   "sample": 0,
+   "episode": 1,
+   "n_steps": 470,
+   "n_calls": 30,
+   "mse": {
+    "left_arm": 0.016147353354103614,
+    "right_arm": 0.06017625193749449,
+    "left_hand": 1.8541542184179014,
+    "right_hand": 1.3426236263933327,
+    "all": 0.7582666271503306
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "correct",
+   "sample": 1,
+   "episode": 1,
+   "n_steps": 470,
+   "n_calls": 30,
+   "mse": {
+    "left_arm": 0.01553207478286852,
+    "right_arm": 0.06029677053484114,
+    "left_hand": 1.8806613073412137,
+    "right_hand": 1.466952878425763,
+    "all": 0.7929418089163781
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "correct",
+   "sample": 2,
+   "episode": 1,
+   "n_steps": 470,
+   "n_calls": 30,
+   "mse": {
+    "left_arm": 0.01609653805273646,
+    "right_arm": 0.0558566101702182,
+    "left_hand": 1.8865139088540699,
+    "right_hand": 1.1450680537590252,
+    "all": 0.7189678389707405
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "correct",
+   "sample": 3,
+   "episode": 1,
+   "n_steps": 470,
+   "n_calls": 30,
+   "mse": {
+    "left_arm": 0.01606920910944133,
+    "right_arm": 0.06293973627278054,
+    "left_hand": 1.8495153421092887,
+    "right_hand": 1.2542183257664423,
+    "all": 0.737517870189613
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "correct",
+   "sample": 4,
+   "episode": 1,
+   "n_steps": 470,
+   "n_calls": 30,
+   "mse": {
+    "left_arm": 0.015868556416504143,
+    "right_arm": 0.05753130670378321,
+    "left_hand": 1.8000494818174608,
+    "right_hand": 1.5196597972924641,
+    "all": 0.7858482583269832
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "correct",
+   "sample": 5,
+   "episode": 1,
+   "n_steps": 470,
+   "n_calls": 30,
+   "mse": {
+    "left_arm": 0.016748765265284408,
+    "right_arm": 0.06434509985134848,
+    "left_hand": 1.8084362683014468,
+    "right_hand": 1.2191263804943273,
+    "all": 0.720501267253503
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "correct",
+   "sample": 6,
+   "episode": 1,
+   "n_steps": 470,
+   "n_calls": 30,
+   "mse": {
+    "left_arm": 0.016121243305782726,
+    "right_arm": 0.05980630181085267,
+    "left_hand": 1.93192569906887,
+    "right_hand": 1.3867427810400326,
+    "all": 0.7862886037103793
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "correct",
+   "sample": 7,
+   "episode": 1,
+   "n_steps": 470,
+   "n_calls": 30,
+   "mse": {
+    "left_arm": 0.01738912644378111,
+    "right_arm": 0.061980120791706374,
+    "left_hand": 1.8295891661317645,
+    "right_hand": 1.2562714786434999,
+    "all": 0.7334903307423077
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "correct",
+   "sample": 8,
+   "episode": 1,
+   "n_steps": 470,
+   "n_calls": 30,
+   "mse": {
+    "left_arm": 0.016513874586742795,
+    "right_arm": 0.05899528308691902,
+    "left_hand": 1.8256484861971012,
+    "right_hand": 1.3562657669486842,
+    "all": 0.7546172931765517
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "correct",
+   "sample": 9,
+   "episode": 1,
+   "n_steps": 470,
+   "n_calls": 30,
+   "mse": {
+    "left_arm": 0.016890763883833988,
+    "right_arm": 0.056757471174580916,
+    "left_hand": 1.8769629376553998,
+    "right_hand": 1.5586071532707786,
+    "all": 0.8126522381140758
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "correct",
+   "sample": 10,
+   "episode": 1,
+   "n_steps": 470,
+   "n_calls": 30,
+   "mse": {
+    "left_arm": 0.01655488785552541,
+    "right_arm": 0.06096365205311408,
+    "left_hand": 1.8251670588551034,
+    "right_hand": 1.2357036539458972,
+    "all": 0.7272251560064033
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "correct",
+   "sample": 11,
+   "episode": 1,
+   "n_steps": 470,
+   "n_calls": 30,
+   "mse": {
+    "left_arm": 0.01561590744843818,
+    "right_arm": 0.06365648427520375,
+    "left_hand": 1.94440400942496,
+    "right_hand": 1.2948594082029712,
+    "all": 0.7688648941474261
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "correct",
+   "sample": 12,
+   "episode": 1,
+   "n_steps": 470,
+   "n_calls": 30,
+   "mse": {
+    "left_arm": 0.016434613394804617,
+    "right_arm": 0.05793911430821796,
+    "left_hand": 1.8074129712723705,
+    "right_hand": 1.3529089506582996,
+    "all": 0.7493287548271221
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "correct",
+   "sample": 13,
+   "episode": 1,
+   "n_steps": 470,
+   "n_calls": 30,
+   "mse": {
+    "left_arm": 0.016063909765654825,
+    "right_arm": 0.05743079819677152,
+    "left_hand": 1.8837593961568686,
+    "right_hand": 1.270911178568283,
+    "all": 0.7477879386187651
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "correct",
+   "sample": 14,
+   "episode": 1,
+   "n_steps": 470,
+   "n_calls": 30,
+   "mse": {
+    "left_arm": 0.01618349887483137,
+    "right_arm": 0.06368361145446313,
+    "left_hand": 1.843015531579528,
+    "right_hand": 1.342809982341527,
+    "all": 0.7566931867627458
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "correct",
+   "sample": 15,
+   "episode": 1,
+   "n_steps": 470,
+   "n_calls": 30,
+   "mse": {
+    "left_arm": 0.01673109849260853,
+    "right_arm": 0.060446445029622535,
+    "left_hand": 1.8005619892117273,
+    "right_hand": 1.2890179419398629,
+    "all": 0.7337585535217367
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "empty",
+   "sample": 0,
+   "episode": 1,
+   "n_steps": 470,
+   "n_calls": 30,
+   "mse": {
+    "left_arm": 0.016271400542122963,
+    "right_arm": 0.06244947750468005,
+    "left_hand": 1.5690847664821963,
+    "right_hand": 1.4129121313429402,
+    "all": 0.7093472128184016
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "empty",
+   "sample": 1,
+   "episode": 1,
+   "n_steps": 470,
+   "n_calls": 30,
+   "mse": {
+    "left_arm": 0.015787237173790478,
+    "right_arm": 0.06288241123004998,
+    "left_hand": 1.6114596770390293,
+    "right_hand": 1.6165154821219796,
+    "all": 0.7660976343766515
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "empty",
+   "sample": 2,
+   "episode": 1,
+   "n_steps": 470,
+   "n_calls": 30,
+   "mse": {
+    "left_arm": 0.016335504298316404,
+    "right_arm": 0.05777510974009156,
+    "left_hand": 1.5901501584721058,
+    "right_hand": 1.3801440710102248,
+    "all": 0.7054053721216477
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "empty",
+   "sample": 3,
+   "episode": 1,
+   "n_steps": 470,
+   "n_calls": 30,
+   "mse": {
+    "left_arm": 0.01621112233495018,
+    "right_arm": 0.06550242255415503,
+    "left_hand": 1.58199905662208,
+    "right_hand": 1.2998216556955868,
+    "all": 0.6870353495434515
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "empty",
+   "sample": 4,
+   "episode": 1,
+   "n_steps": 470,
+   "n_calls": 30,
+   "mse": {
+    "left_arm": 0.015683298179169525,
+    "right_arm": 0.06063555890563754,
+    "left_hand": 1.5247139646820418,
+    "right_hand": 1.6279400500708565,
+    "all": 0.7480829264658091
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "empty",
+   "sample": 5,
+   "episode": 1,
+   "n_steps": 470,
+   "n_calls": 30,
+   "mse": {
+    "left_arm": 0.0168734702717331,
+    "right_arm": 0.06716513108404312,
+    "left_hand": 1.5553484178587123,
+    "right_hand": 1.4659439435291244,
+    "all": 0.7198470914545173
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "empty",
+   "sample": 6,
+   "episode": 1,
+   "n_steps": 470,
+   "n_calls": 30,
+   "mse": {
+    "left_arm": 0.01615328918872816,
+    "right_arm": 0.061593168858817604,
+    "left_hand": 1.600225034681227,
+    "right_hand": 1.5826339961239446,
+    "all": 0.7554376688909173
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "empty",
+   "sample": 7,
+   "episode": 1,
+   "n_steps": 470,
+   "n_calls": 30,
+   "mse": {
+    "left_arm": 0.017583907078770267,
+    "right_arm": 0.06395030111126199,
+    "left_hand": 1.5636728614193895,
+    "right_hand": 1.2447613372155268,
+    "all": 0.6700517172746049
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "empty",
+   "sample": 8,
+   "episode": 1,
+   "n_steps": 470,
+   "n_calls": 30,
+   "mse": {
+    "left_arm": 0.016326535421090117,
+    "right_arm": 0.06218915686137243,
+    "left_hand": 1.5828744022267778,
+    "right_hand": 1.5287127386575705,
+    "all": 0.7391974112032049
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "empty",
+   "sample": 9,
+   "episode": 1,
+   "n_steps": 470,
+   "n_calls": 30,
+   "mse": {
+    "left_arm": 0.017103995893417892,
+    "right_arm": 0.05976856496632257,
+    "left_hand": 1.613496898392718,
+    "right_hand": 1.5567955240474405,
+    "all": 0.7523024023330436
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "empty",
+   "sample": 10,
+   "episode": 1,
+   "n_steps": 470,
+   "n_calls": 30,
+   "mse": {
+    "left_arm": 0.016607547791893853,
+    "right_arm": 0.06384513254836072,
+    "left_hand": 1.556853854776525,
+    "right_hand": 1.4796404169481605,
+    "all": 0.7223897843357653
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "empty",
+   "sample": 11,
+   "episode": 1,
+   "n_steps": 470,
+   "n_calls": 30,
+   "mse": {
+    "left_arm": 0.015861657844528816,
+    "right_arm": 0.06635981805757589,
+    "left_hand": 1.682084766592146,
+    "right_hand": 1.7599076925469577,
+    "all": 0.8164425033134367
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "empty",
+   "sample": 12,
+   "episode": 1,
+   "n_steps": 470,
+   "n_calls": 30,
+   "mse": {
+    "left_arm": 0.01644876030180472,
+    "right_arm": 0.06000226275174797,
+    "left_hand": 1.5633701829782636,
+    "right_hand": 1.5957801861979923,
+    "all": 0.7496176683243233
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "empty",
+   "sample": 13,
+   "episode": 1,
+   "n_steps": 470,
+   "n_calls": 30,
+   "mse": {
+    "left_arm": 0.016129488195988723,
+    "right_arm": 0.06011120762429699,
+    "left_hand": 1.6146845945210586,
+    "right_hand": 1.2973583925933234,
+    "all": 0.6925362612857037
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "empty",
+   "sample": 14,
+   "episode": 1,
+   "n_steps": 470,
+   "n_calls": 30,
+   "mse": {
+    "left_arm": 0.016471276695067507,
+    "right_arm": 0.0660386579207735,
+    "left_hand": 1.582899623927178,
+    "right_hand": 1.5046168141669287,
+    "all": 0.7347180065721357
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "empty",
+   "sample": 15,
+   "episode": 1,
+   "n_steps": 470,
+   "n_calls": 30,
+   "mse": {
+    "left_arm": 0.016776152256703314,
+    "right_arm": 0.06197729461346317,
+    "left_hand": 1.5461260972909672,
+    "right_hand": 1.3676341927434628,
+    "all": 0.6936090718576056
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "wrong",
+   "sample": 0,
+   "episode": 1,
+   "n_steps": 470,
+   "n_calls": 30,
+   "mse": {
+    "left_arm": 0.016427172455306623,
+    "right_arm": 0.061994092154391875,
+    "left_hand": 1.8005922025671397,
+    "right_hand": 1.3573996204279541,
+    "all": 0.7498807611630174
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "wrong",
+   "sample": 1,
+   "episode": 1,
+   "n_steps": 470,
+   "n_calls": 30,
+   "mse": {
+    "left_arm": 0.015807297364071278,
+    "right_arm": 0.06251365450236043,
+    "left_hand": 1.8330345369444248,
+    "right_hand": 1.5582381773267506,
+    "all": 0.8036878057189258
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "wrong",
+   "sample": 2,
+   "episode": 1,
+   "n_steps": 470,
+   "n_calls": 30,
+   "mse": {
+    "left_arm": 0.01640867060883452,
+    "right_arm": 0.057777925442712576,
+    "left_hand": 1.8351630105156582,
+    "right_hand": 1.18929629616535,
+    "all": 0.7179254620171874
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "wrong",
+   "sample": 3,
+   "episode": 1,
+   "n_steps": 470,
+   "n_calls": 30,
+   "mse": {
+    "left_arm": 0.016400072368090317,
+    "right_arm": 0.0652734718348979,
+    "left_hand": 1.7986859697451971,
+    "right_hand": 1.2675565577500902,
+    "all": 0.7295834605535633
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "wrong",
+   "sample": 4,
+   "episode": 1,
+   "n_steps": 470,
+   "n_calls": 30,
+   "mse": {
+    "left_arm": 0.016128399704813338,
+    "right_arm": 0.059677505465532354,
+    "left_hand": 1.7457224767616577,
+    "right_hand": 1.526273902732957,
+    "all": 0.7754853697369274
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "wrong",
+   "sample": 5,
+   "episode": 1,
+   "n_steps": 470,
+   "n_calls": 30,
+   "mse": {
+    "left_arm": 0.017069911850277307,
+    "right_arm": 0.0664431694852622,
+    "left_hand": 1.7641104081098624,
+    "right_hand": 1.2232420011336753,
+    "all": 0.7118733086465386
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "wrong",
+   "sample": 6,
+   "episode": 1,
+   "n_steps": 470,
+   "n_calls": 30,
+   "mse": {
+    "left_arm": 0.016458086638170277,
+    "right_arm": 0.0620144514886952,
+    "left_hand": 1.867493860117547,
+    "right_hand": 1.37162747873066,
+    "all": 0.7686167615375885
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "wrong",
+   "sample": 7,
+   "episode": 1,
+   "n_steps": 470,
+   "n_calls": 30,
+   "mse": {
+    "left_arm": 0.017717018064175336,
+    "right_arm": 0.06376077758937987,
+    "left_hand": 1.7848446751499245,
+    "right_hand": 1.2628596375688197,
+    "all": 0.7252527094572059
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "wrong",
+   "sample": 8,
+   "episode": 1,
+   "n_steps": 470,
+   "n_calls": 30,
+   "mse": {
+    "left_arm": 0.01677991433165684,
+    "right_arm": 0.06102236073870635,
+    "left_hand": 1.784258707102711,
+    "right_hand": 1.4871599150388337,
+    "all": 0.7758895253208389
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "wrong",
+   "sample": 9,
+   "episode": 1,
+   "n_steps": 470,
+   "n_calls": 30,
+   "mse": {
+    "left_arm": 0.017249883351018166,
+    "right_arm": 0.05889590853743908,
+    "left_hand": 1.8275829171797147,
+    "right_hand": 1.566076794880273,
+    "all": 0.8036530313684279
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "wrong",
+   "sample": 10,
+   "episode": 1,
+   "n_steps": 470,
+   "n_calls": 30,
+   "mse": {
+    "left_arm": 0.016843688261251696,
+    "right_arm": 0.06300594558204291,
+    "left_hand": 1.7772986071050272,
+    "right_hand": 1.2784520439196834,
+    "all": 0.7266712055019741
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "wrong",
+   "sample": 11,
+   "episode": 1,
+   "n_steps": 470,
+   "n_calls": 30,
+   "mse": {
+    "left_arm": 0.01596499905582179,
+    "right_arm": 0.06610304817320475,
+    "left_hand": 1.8939806755809763,
+    "right_hand": 1.3373115835539109,
+    "all": 0.7677780725158657
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "wrong",
+   "sample": 12,
+   "episode": 1,
+   "n_steps": 470,
+   "n_calls": 30,
+   "mse": {
+    "left_arm": 0.01673173415375157,
+    "right_arm": 0.05984457840442729,
+    "left_hand": 1.7687427511269536,
+    "right_hand": 1.5054908854869207,
+    "all": 0.7762090772150192
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "wrong",
+   "sample": 13,
+   "episode": 1,
+   "n_steps": 470,
+   "n_calls": 30,
+   "mse": {
+    "left_arm": 0.016395304948438088,
+    "right_arm": 0.059442928788587805,
+    "left_hand": 1.8380840937455956,
+    "right_hand": 1.3087959713998816,
+    "all": 0.746621077962771
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "wrong",
+   "sample": 14,
+   "episode": 1,
+   "n_steps": 470,
+   "n_calls": 30,
+   "mse": {
+    "left_arm": 0.016503157137462095,
+    "right_arm": 0.06583000559044509,
+    "left_hand": 1.7952871464648124,
+    "right_hand": 1.335884269413131,
+    "all": 0.7447446397831926
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "wrong",
+   "sample": 15,
+   "episode": 1,
+   "n_steps": 470,
+   "n_calls": 30,
+   "mse": {
+    "left_arm": 0.017029696547649832,
+    "right_arm": 0.062105187615883656,
+    "left_hand": 1.7558732075912786,
+    "right_hand": 1.314890086231343,
+    "all": 0.7299432289261717
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "correct",
+   "sample": 0,
+   "episode": 2,
+   "n_steps": 470,
+   "n_calls": 30,
+   "mse": {
+    "left_arm": 0.013276966848758856,
+    "right_arm": 0.041765908635569476,
+    "left_hand": 2.4784404018298947,
+    "right_hand": 2.9416518624837997,
+    "all": 1.2656097582412487
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "correct",
+   "sample": 1,
+   "episode": 2,
+   "n_steps": 470,
+   "n_calls": 30,
+   "mse": {
+    "left_arm": 0.012548286478929478,
+    "right_arm": 0.04054094949904591,
+    "left_hand": 2.4462992616211605,
+    "right_hand": 2.9316156578408603,
+    "all": 1.2553505449468443
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "correct",
+   "sample": 2,
+   "episode": 2,
+   "n_steps": 470,
+   "n_calls": 30,
+   "mse": {
+    "left_arm": 0.012965854415071143,
+    "right_arm": 0.04512404925974118,
+    "left_hand": 2.480131150891558,
+    "right_hand": 2.767574154913362,
+    "all": 1.226648506175123
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "correct",
+   "sample": 3,
+   "episode": 2,
+   "n_steps": 470,
+   "n_calls": 30,
+   "mse": {
+    "left_arm": 0.01262501031339798,
+    "right_arm": 0.04064255740032026,
+    "left_hand": 2.491047854682725,
+    "right_hand": 2.5852504056104633,
+    "all": 1.1857947129136597
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "correct",
+   "sample": 4,
+   "episode": 2,
+   "n_steps": 470,
+   "n_calls": 30,
+   "mse": {
+    "left_arm": 0.01284587625189729,
+    "right_arm": 0.043707669123054065,
+    "left_hand": 2.4565330604813953,
+    "right_hand": 3.1464154732733127,
+    "all": 1.3082140776981888
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "correct",
+   "sample": 5,
+   "episode": 2,
+   "n_steps": 470,
+   "n_calls": 30,
+   "mse": {
+    "left_arm": 0.012377600361292674,
+    "right_arm": 0.042162931466407524,
+    "left_hand": 2.471731094188876,
+    "right_hand": 3.3465444411388865,
+    "all": 1.3573629590292486
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "correct",
+   "sample": 6,
+   "episode": 2,
+   "n_steps": 470,
+   "n_calls": 30,
+   "mse": {
+    "left_arm": 0.013152978066593128,
+    "right_arm": 0.03917531736505741,
+    "left_hand": 2.5129591804923344,
+    "right_hand": 3.160958285865398,
+    "all": 1.3234539563910748
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "correct",
+   "sample": 7,
+   "episode": 2,
+   "n_steps": 470,
+   "n_calls": 30,
+   "mse": {
+    "left_arm": 0.012763815183117009,
+    "right_arm": 0.042981621822978454,
+    "left_hand": 2.47064944570058,
+    "right_hand": 3.0250800729622997,
+    "all": 1.2832536604238443
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "correct",
+   "sample": 8,
+   "episode": 2,
+   "n_steps": 470,
+   "n_calls": 30,
+   "mse": {
+    "left_arm": 0.012637269140925457,
+    "right_arm": 0.04080831262286834,
+    "left_hand": 2.442315837739937,
+    "right_hand": 2.604493539392338,
+    "all": 1.179037512890008
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "correct",
+   "sample": 9,
+   "episode": 2,
+   "n_steps": 470,
+   "n_calls": 30,
+   "mse": {
+    "left_arm": 0.01235041004764876,
+    "right_arm": 0.04265020368843542,
+    "left_hand": 2.443895210427373,
+    "right_hand": 3.0553472421261203,
+    "all": 1.2838638081335982
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "correct",
+   "sample": 10,
+   "episode": 2,
+   "n_steps": 470,
+   "n_calls": 30,
+   "mse": {
+    "left_arm": 0.011852796787774832,
+    "right_arm": 0.04633450817686921,
+    "left_hand": 2.476470900026884,
+    "right_hand": 2.771341724275617,
+    "all": 1.226699495406443
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "correct",
+   "sample": 11,
+   "episode": 2,
+   "n_steps": 470,
+   "n_calls": 30,
+   "mse": {
+    "left_arm": 0.012626781152374672,
+    "right_arm": 0.04398302357536856,
+    "left_hand": 2.4724416487727847,
+    "right_hand": 2.8917083588055843,
+    "all": 1.2531218722524777
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "correct",
+   "sample": 12,
+   "episode": 2,
+   "n_steps": 470,
+   "n_calls": 30,
+   "mse": {
+    "left_arm": 0.012134600359357988,
+    "right_arm": 0.04328683423338415,
+    "left_hand": 2.457152749611449,
+    "right_hand": 2.8707170438994076,
+    "all": 1.2444295693543974
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "correct",
+   "sample": 13,
+   "episode": 2,
+   "n_steps": 470,
+   "n_calls": 30,
+   "mse": {
+    "left_arm": 0.012639345971240083,
+    "right_arm": 0.04211535643589161,
+    "left_hand": 2.438618588852632,
+    "right_hand": 2.8586841802890666,
+    "all": 1.2371961358346197
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "correct",
+   "sample": 14,
+   "episode": 2,
+   "n_steps": 470,
+   "n_calls": 30,
+   "mse": {
+    "left_arm": 0.012123513563596616,
+    "right_arm": 0.04717475980397177,
+    "left_hand": 2.4470626978584753,
+    "right_hand": 2.8266100615658334,
+    "all": 1.232966325773801
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "correct",
+   "sample": 15,
+   "episode": 2,
+   "n_steps": 470,
+   "n_calls": 30,
+   "mse": {
+    "left_arm": 0.012911037444641558,
+    "right_arm": 0.04057365475535863,
+    "left_hand": 2.4363780232268395,
+    "right_hand": 2.78221604076342,
+    "all": 1.2186906626669833
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "empty",
+   "sample": 0,
+   "episode": 2,
+   "n_steps": 470,
+   "n_calls": 30,
+   "mse": {
+    "left_arm": 0.01254544286126737,
+    "right_arm": 0.04346295001753485,
+    "left_hand": 1.949353937689711,
+    "right_hand": 2.7192096385971465,
+    "all": 1.0924400079951062
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "empty",
+   "sample": 1,
+   "episode": 2,
+   "n_steps": 470,
+   "n_calls": 30,
+   "mse": {
+    "left_arm": 0.012673451674318176,
+    "right_arm": 0.04478101065580593,
+    "left_hand": 1.91380963499547,
+    "right_hand": 2.710602142261861,
+    "all": 1.0826404576867252
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "empty",
+   "sample": 2,
+   "episode": 2,
+   "n_steps": 470,
+   "n_calls": 30,
+   "mse": {
+    "left_arm": 0.012963579165646359,
+    "right_arm": 0.047162717560373435,
+    "left_hand": 1.923892358215894,
+    "right_hand": 2.681079648706713,
+    "all": 1.0788736968699149
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "empty",
+   "sample": 3,
+   "episode": 2,
+   "n_steps": 470,
+   "n_calls": 30,
+   "mse": {
+    "left_arm": 0.012871030611823465,
+    "right_arm": 0.04371848996899184,
+    "left_hand": 1.9509455905155033,
+    "right_hand": 2.378905157050846,
+    "all": 1.0144319665178387
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "empty",
+   "sample": 4,
+   "episode": 2,
+   "n_steps": 470,
+   "n_calls": 30,
+   "mse": {
+    "left_arm": 0.013097932692338133,
+    "right_arm": 0.04650317316093812,
+    "left_hand": 1.9481708225332912,
+    "right_hand": 3.1124188368249284,
+    "all": 1.1838748345047019
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "empty",
+   "sample": 5,
+   "episode": 2,
+   "n_steps": 470,
+   "n_calls": 30,
+   "mse": {
+    "left_arm": 0.012509064583096077,
+    "right_arm": 0.04572104898013303,
+    "left_hand": 1.937076167170032,
+    "right_hand": 3.0878858707554184,
+    "all": 1.175283962403666
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "empty",
+   "sample": 6,
+   "episode": 2,
+   "n_steps": 470,
+   "n_calls": 30,
+   "mse": {
+    "left_arm": 0.013414095437973493,
+    "right_arm": 0.041907404891014244,
+    "left_hand": 1.9915409368152361,
+    "right_hand": 2.7405269609356373,
+    "all": 1.1069099188003138
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "empty",
+   "sample": 7,
+   "episode": 2,
+   "n_steps": 470,
+   "n_calls": 30,
+   "mse": {
+    "left_arm": 0.012143243717927724,
+    "right_arm": 0.04578778548052851,
+    "left_hand": 1.9292957690606534,
+    "right_hand": 2.815722731903692,
+    "all": 1.110601085006741
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "empty",
+   "sample": 8,
+   "episode": 2,
+   "n_steps": 470,
+   "n_calls": 30,
+   "mse": {
+    "left_arm": 0.012773413275833798,
+    "right_arm": 0.04403054273182055,
+    "left_hand": 1.8843438194602846,
+    "right_hand": 2.7015921640557514,
+    "all": 1.073586292044223
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "empty",
+   "sample": 9,
+   "episode": 2,
+   "n_steps": 470,
+   "n_calls": 30,
+   "mse": {
+    "left_arm": 0.012474229731744344,
+    "right_arm": 0.04682866927423027,
+    "left_hand": 1.9169729965237137,
+    "right_hand": 2.9224315319739387,
+    "all": 1.1327518255395284
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "empty",
+   "sample": 10,
+   "episode": 2,
+   "n_steps": 470,
+   "n_calls": 30,
+   "mse": {
+    "left_arm": 0.012039127286121463,
+    "right_arm": 0.049524671654910105,
+    "left_hand": 1.9566223826929656,
+    "right_hand": 2.470315763319468,
+    "all": 1.0381759795639163
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "empty",
+   "sample": 11,
+   "episode": 2,
+   "n_steps": 470,
+   "n_calls": 30,
+   "mse": {
+    "left_arm": 0.012874969025783504,
+    "right_arm": 0.04658761188121381,
+    "left_hand": 1.9445790510749204,
+    "right_hand": 2.5681380119445527,
+    "all": 1.057405401710224
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "empty",
+   "sample": 12,
+   "episode": 2,
+   "n_steps": 470,
+   "n_calls": 30,
+   "mse": {
+    "left_arm": 0.012335342301861426,
+    "right_arm": 0.04702845154567853,
+    "left_hand": 1.9268408074419119,
+    "right_hand": 2.877284778413056,
+    "all": 1.1246269258485608
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "empty",
+   "sample": 13,
+   "episode": 2,
+   "n_steps": 470,
+   "n_calls": 30,
+   "mse": {
+    "left_arm": 0.012868195715339334,
+    "right_arm": 0.04533456330871324,
+    "left_hand": 1.8939419173114802,
+    "right_hand": 2.6511677197292807,
+    "all": 1.0645414282851131
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "empty",
+   "sample": 14,
+   "episode": 2,
+   "n_steps": 470,
+   "n_calls": 30,
+   "mse": {
+    "left_arm": 0.012167301083273315,
+    "right_arm": 0.049876464139279854,
+    "left_hand": 1.9082535045040752,
+    "right_hand": 2.727495278131951,
+    "all": 1.086492271245155
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "empty",
+   "sample": 15,
+   "episode": 2,
+   "n_steps": 470,
+   "n_calls": 30,
+   "mse": {
+    "left_arm": 0.012755115425158016,
+    "right_arm": 0.04370880173327373,
+    "left_hand": 1.893520059985661,
+    "right_hand": 2.6663461030358,
+    "all": 1.0674786307014534
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "wrong",
+   "sample": 0,
+   "episode": 2,
+   "n_steps": 470,
+   "n_calls": 30,
+   "mse": {
+    "left_arm": 0.01289944138693818,
+    "right_arm": 0.04105462955323588,
+    "left_hand": 2.504600165788359,
+    "right_hand": 3.135955508519733,
+    "all": 1.316192790093453
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "wrong",
+   "sample": 1,
+   "episode": 2,
+   "n_steps": 470,
+   "n_calls": 30,
+   "mse": {
+    "left_arm": 0.012650245328092263,
+    "right_arm": 0.040501613861288324,
+    "left_hand": 2.485843192007355,
+    "right_hand": 3.1179103108873685,
+    "all": 1.3074840012189999
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "wrong",
+   "sample": 2,
+   "episode": 2,
+   "n_steps": 470,
+   "n_calls": 30,
+   "mse": {
+    "left_arm": 0.01289683346647415,
+    "right_arm": 0.0444884102678393,
+    "left_hand": 2.5076785725276576,
+    "right_hand": 2.954359179200664,
+    "all": 1.275920123711928
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "wrong",
+   "sample": 3,
+   "episode": 2,
+   "n_steps": 470,
+   "n_calls": 30,
+   "mse": {
+    "left_arm": 0.012652929432687617,
+    "right_arm": 0.04048709709005849,
+    "left_hand": 2.5149277250191937,
+    "right_hand": 2.7184939712805996,
+    "all": 1.2220196293637686
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "wrong",
+   "sample": 4,
+   "episode": 2,
+   "n_steps": 470,
+   "n_calls": 30,
+   "mse": {
+    "left_arm": 0.012840648301685624,
+    "right_arm": 0.04349325982965133,
+    "left_hand": 2.492358809460457,
+    "right_hand": 3.4581756498964893,
+    "all": 1.3883670812715785
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "wrong",
+   "sample": 5,
+   "episode": 2,
+   "n_steps": 470,
+   "n_calls": 30,
+   "mse": {
+    "left_arm": 0.012427312701401502,
+    "right_arm": 0.04190252306690456,
+    "left_hand": 2.5078848523350734,
+    "right_hand": 3.6154381638246744,
+    "all": 1.4277018056667934
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "wrong",
+   "sample": 6,
+   "episode": 2,
+   "n_steps": 470,
+   "n_calls": 30,
+   "mse": {
+    "left_arm": 0.013184850467961445,
+    "right_arm": 0.03887634858412493,
+    "left_hand": 2.533702557404533,
+    "right_hand": 3.2643307098828926,
+    "all": 1.3520241537341986
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "wrong",
+   "sample": 7,
+   "episode": 2,
+   "n_steps": 470,
+   "n_calls": 30,
+   "mse": {
+    "left_arm": 0.012263132100640726,
+    "right_arm": 0.04157529006112063,
+    "left_hand": 2.5138042633611564,
+    "right_hand": 3.4764780283044274,
+    "all": 1.3968677963509935
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "wrong",
+   "sample": 8,
+   "episode": 2,
+   "n_steps": 470,
+   "n_calls": 30,
+   "mse": {
+    "left_arm": 0.012648421784761235,
+    "right_arm": 0.04063400626907778,
+    "left_hand": 2.480758460828426,
+    "right_hand": 2.987615957966732,
+    "all": 1.276277827274916
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "wrong",
+   "sample": 9,
+   "episode": 2,
+   "n_steps": 470,
+   "n_calls": 30,
+   "mse": {
+    "left_arm": 0.012370567130881718,
+    "right_arm": 0.042330524396111936,
+    "left_hand": 2.4815786996552225,
+    "right_hand": 3.3895215838169346,
+    "all": 1.3695965131354573
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "wrong",
+   "sample": 10,
+   "episode": 2,
+   "n_steps": 470,
+   "n_calls": 30,
+   "mse": {
+    "left_arm": 0.011903754709104321,
+    "right_arm": 0.04634540987141844,
+    "left_hand": 2.521238848652514,
+    "right_hand": 3.1383767595635197,
+    "all": 1.3217476077446104
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "wrong",
+   "sample": 11,
+   "episode": 2,
+   "n_steps": 470,
+   "n_calls": 30,
+   "mse": {
+    "left_arm": 0.01256260495261313,
+    "right_arm": 0.043703932432839335,
+    "left_hand": 2.5063500744394163,
+    "right_hand": 3.0352745880175727,
+    "all": 1.2939851437092347
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "wrong",
+   "sample": 12,
+   "episode": 2,
+   "n_steps": 470,
+   "n_calls": 30,
+   "mse": {
+    "left_arm": 0.012127944867915824,
+    "right_arm": 0.04326223600693382,
+    "left_hand": 2.4988433456763235,
+    "right_hand": 3.2381405693280643,
+    "all": 1.3388321060057797
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "wrong",
+   "sample": 13,
+   "episode": 2,
+   "n_steps": 470,
+   "n_calls": 30,
+   "mse": {
+    "left_arm": 0.012673503784883968,
+    "right_arm": 0.04177413968684541,
+    "left_hand": 2.4618401654522324,
+    "right_hand": 2.9309667761233396,
+    "all": 1.2591528905290592
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "wrong",
+   "sample": 14,
+   "episode": 2,
+   "n_steps": 470,
+   "n_calls": 30,
+   "mse": {
+    "left_arm": 0.012169900323979995,
+    "right_arm": 0.046649137568121314,
+    "left_hand": 2.473559966689459,
+    "right_hand": 2.9576500055622104,
+    "all": 1.269192042259797
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "wrong",
+   "sample": 15,
+   "episode": 2,
+   "n_steps": 470,
+   "n_calls": 30,
+   "mse": {
+    "left_arm": 0.012864574828068718,
+    "right_arm": 0.04040795354261875,
+    "left_hand": 2.459289083353971,
+    "right_hand": 2.700641223565245,
+    "all": 1.2050957515426963
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "correct",
+   "sample": 0,
+   "episode": 3,
+   "n_steps": 412,
+   "n_calls": 26,
+   "mse": {
+    "left_arm": 0.01933864879894728,
+    "right_arm": 0.06057174050439014,
+    "left_hand": 2.7475823537162065,
+    "right_hand": 1.9757432830000448,
+    "all": 1.1115125594392645
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "correct",
+   "sample": 1,
+   "episode": 3,
+   "n_steps": 412,
+   "n_calls": 26,
+   "mse": {
+    "left_arm": 0.017540135916190316,
+    "right_arm": 0.06099695321343711,
+    "left_hand": 2.5939297185172534,
+    "right_hand": 0.9395429031301669,
+    "all": 0.8365613597612273
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "correct",
+   "sample": 2,
+   "episode": 3,
+   "n_steps": 412,
+   "n_calls": 26,
+   "mse": {
+    "left_arm": 0.018084878959606834,
+    "right_arm": 0.06439947823064952,
+    "left_hand": 2.5601545364116243,
+    "right_hand": 1.821112734455122,
+    "all": 1.0332690048281645
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "correct",
+   "sample": 3,
+   "episode": 3,
+   "n_steps": 412,
+   "n_calls": 26,
+   "mse": {
+    "left_arm": 0.01945255221150087,
+    "right_arm": 0.06457242742743077,
+    "left_hand": 2.6042914745384054,
+    "right_hand": 2.003156477289046,
+    "all": 1.085879329555278
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "correct",
+   "sample": 4,
+   "episode": 3,
+   "n_steps": 412,
+   "n_calls": 26,
+   "mse": {
+    "left_arm": 0.018491319633007233,
+    "right_arm": 0.06160847745502817,
+    "left_hand": 2.593195682384377,
+    "right_hand": 1.9017909618048179,
+    "all": 1.0588699401827466
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "correct",
+   "sample": 5,
+   "episode": 3,
+   "n_steps": 412,
+   "n_calls": 26,
+   "mse": {
+    "left_arm": 0.019243069995178944,
+    "right_arm": 0.07035195216925336,
+    "left_hand": 2.6197270965837633,
+    "right_hand": 1.852461169817379,
+    "all": 1.0561651828291492
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "correct",
+   "sample": 6,
+   "episode": 3,
+   "n_steps": 412,
+   "n_calls": 26,
+   "mse": {
+    "left_arm": 0.01897729447103079,
+    "right_arm": 0.06784094876406835,
+    "left_hand": 2.762021510773657,
+    "right_hand": 1.6584381734222144,
+    "all": 1.0434802233777278
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "correct",
+   "sample": 7,
+   "episode": 3,
+   "n_steps": 412,
+   "n_calls": 26,
+   "mse": {
+    "left_arm": 0.018609866517046016,
+    "right_arm": 0.07061837387305984,
+    "left_hand": 2.7177850628212137,
+    "right_hand": 1.5733571077887276,
+    "all": 1.0142865656303994
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "correct",
+   "sample": 8,
+   "episode": 3,
+   "n_steps": 412,
+   "n_calls": 26,
+   "mse": {
+    "left_arm": 0.018177976614118935,
+    "right_arm": 0.06300512323431857,
+    "left_hand": 2.6358470177043616,
+    "right_hand": 1.4605724316631774,
+    "all": 0.967184553659396
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "correct",
+   "sample": 9,
+   "episode": 3,
+   "n_steps": 412,
+   "n_calls": 26,
+   "mse": {
+    "left_arm": 0.017587387107779708,
+    "right_arm": 0.06817373719794505,
+    "left_hand": 2.6520976118686987,
+    "right_hand": 1.7563566907067594,
+    "all": 1.04042514175357
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "correct",
+   "sample": 10,
+   "episode": 3,
+   "n_steps": 412,
+   "n_calls": 26,
+   "mse": {
+    "left_arm": 0.017693434841029265,
+    "right_arm": 0.06829021647830714,
+    "left_hand": 2.652697299867983,
+    "right_hand": 2.168166363552304,
+    "all": 1.1356564438368106
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "correct",
+   "sample": 11,
+   "episode": 3,
+   "n_steps": 412,
+   "n_calls": 26,
+   "mse": {
+    "left_arm": 0.018584910068134664,
+    "right_arm": 0.0661817753077988,
+    "left_hand": 2.747404253709932,
+    "right_hand": 1.8652624127967503,
+    "all": 1.087283338333524
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "correct",
+   "sample": 12,
+   "episode": 3,
+   "n_steps": 412,
+   "n_calls": 26,
+   "mse": {
+    "left_arm": 0.01828204022308518,
+    "right_arm": 0.06906954096685711,
+    "left_hand": 2.6173476711491532,
+    "right_hand": 1.8751789213151437,
+    "all": 1.0602546393505914
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "correct",
+   "sample": 13,
+   "episode": 3,
+   "n_steps": 412,
+   "n_calls": 26,
+   "mse": {
+    "left_arm": 0.018054885779915295,
+    "right_arm": 0.06993674028098226,
+    "left_hand": 2.633690850739302,
+    "right_hand": 1.3170067455942818,
+    "all": 0.9353894984779919
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "correct",
+   "sample": 14,
+   "episode": 3,
+   "n_steps": 412,
+   "n_calls": 26,
+   "mse": {
+    "left_arm": 0.01835435159976344,
+    "right_arm": 0.06723355734420486,
+    "left_hand": 2.6085367735306795,
+    "right_hand": 1.587993720177137,
+    "all": 0.9914730124944107
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "correct",
+   "sample": 15,
+   "episode": 3,
+   "n_steps": 412,
+   "n_calls": 26,
+   "mse": {
+    "left_arm": 0.017318878738809836,
+    "right_arm": 0.05978175513317605,
+    "left_hand": 2.5980201227010267,
+    "right_hand": 1.7950009847859232,
+    "all": 1.0345319646932922
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "empty",
+   "sample": 0,
+   "episode": 3,
+   "n_steps": 412,
+   "n_calls": 26,
+   "mse": {
+    "left_arm": 0.018184292601485137,
+    "right_arm": 0.06013219464224525,
+    "left_hand": 2.301025562173782,
+    "right_hand": 1.4248249795778076,
+    "all": 0.8808968715852172
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "empty",
+   "sample": 1,
+   "episode": 3,
+   "n_steps": 412,
+   "n_calls": 26,
+   "mse": {
+    "left_arm": 0.016667977638751042,
+    "right_arm": 0.06094662909959498,
+    "left_hand": 2.162852408035691,
+    "right_hand": 1.011633959058315,
+    "all": 0.7534700172974023
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "empty",
+   "sample": 2,
+   "episode": 3,
+   "n_steps": 412,
+   "n_calls": 26,
+   "mse": {
+    "left_arm": 0.016890515714329098,
+    "right_arm": 0.06436362010534165,
+    "left_hand": 2.1393036189576717,
+    "right_hand": 1.7089800885888047,
+    "all": 0.9099415844621751
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "empty",
+   "sample": 3,
+   "episode": 3,
+   "n_steps": 412,
+   "n_calls": 26,
+   "mse": {
+    "left_arm": 0.018070007687719415,
+    "right_arm": 0.06485244038482237,
+    "left_hand": 2.203080053916604,
+    "right_hand": 1.6556731476250255,
+    "all": 0.912806782529137
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "empty",
+   "sample": 4,
+   "episode": 3,
+   "n_steps": 412,
+   "n_calls": 26,
+   "mse": {
+    "left_arm": 0.01711078619063958,
+    "right_arm": 0.06072289911374403,
+    "left_hand": 2.1619552894308205,
+    "right_hand": 1.5260655717135005,
+    "all": 0.8720369601537157
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "empty",
+   "sample": 5,
+   "episode": 3,
+   "n_steps": 412,
+   "n_calls": 26,
+   "mse": {
+    "left_arm": 0.01764544479622673,
+    "right_arm": 0.0685015309491839,
+    "left_hand": 2.1855818157013904,
+    "right_hand": 1.53772841335242,
+    "all": 0.8824188540207976
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "empty",
+   "sample": 6,
+   "episode": 3,
+   "n_steps": 412,
+   "n_calls": 26,
+   "mse": {
+    "left_arm": 0.017858940275271337,
+    "right_arm": 0.06671731292004733,
+    "left_hand": 2.363993724773171,
+    "right_hand": 1.6317467374200332,
+    "all": 0.9448644825202482
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "empty",
+   "sample": 7,
+   "episode": 3,
+   "n_steps": 412,
+   "n_calls": 26,
+   "mse": {
+    "left_arm": 0.017475813484026437,
+    "right_arm": 0.06892551421814837,
+    "left_hand": 2.3258705248251643,
+    "right_hand": 1.3393680423599785,
+    "all": 0.8690861806548492
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "empty",
+   "sample": 8,
+   "episode": 3,
+   "n_steps": 412,
+   "n_calls": 26,
+   "mse": {
+    "left_arm": 0.01706343206443494,
+    "right_arm": 0.06282239494351823,
+    "left_hand": 2.2154834530566085,
+    "right_hand": 1.2777387540853578,
+    "all": 0.8276359243041335
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "empty",
+   "sample": 9,
+   "episode": 3,
+   "n_steps": 412,
+   "n_calls": 26,
+   "mse": {
+    "left_arm": 0.01664566077573885,
+    "right_arm": 0.06605081795928233,
+    "left_hand": 2.1771259619102366,
+    "right_hand": 1.228762562280882,
+    "all": 0.8082387113958407
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "empty",
+   "sample": 10,
+   "episode": 3,
+   "n_steps": 412,
+   "n_calls": 26,
+   "mse": {
+    "left_arm": 0.01667209293302142,
+    "right_arm": 0.06822022216859315,
+    "left_hand": 2.2591992299327943,
+    "right_hand": 2.20453248612657,
+    "all": 1.0529475577718266
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "empty",
+   "sample": 11,
+   "episode": 3,
+   "n_steps": 412,
+   "n_calls": 26,
+   "mse": {
+    "left_arm": 0.017542233792883756,
+    "right_arm": 0.0649179162495124,
+    "left_hand": 2.3204232448563795,
+    "right_hand": 1.3545839771542327,
+    "all": 0.8702793993215557
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "empty",
+   "sample": 12,
+   "episode": 3,
+   "n_steps": 412,
+   "n_calls": 26,
+   "mse": {
+    "left_arm": 0.017038724083082112,
+    "right_arm": 0.0681083624219834,
+    "left_hand": 2.2048888028039255,
+    "right_hand": 2.1903903568272796,
+    "all": 1.037219406281642
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "empty",
+   "sample": 13,
+   "episode": 3,
+   "n_steps": 412,
+   "n_calls": 26,
+   "mse": {
+    "left_arm": 0.01710540968390429,
+    "right_arm": 0.06875391259180269,
+    "left_hand": 2.2477737971643545,
+    "right_hand": 1.3767457632231703,
+    "all": 0.8595435622405808
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "empty",
+   "sample": 14,
+   "episode": 3,
+   "n_steps": 412,
+   "n_calls": 26,
+   "mse": {
+    "left_arm": 0.017196873058422463,
+    "right_arm": 0.06587433725173325,
+    "left_hand": 2.217653203375424,
+    "right_hand": 1.8998440642009127,
+    "all": 0.9725570029857351
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "empty",
+   "sample": 15,
+   "episode": 3,
+   "n_steps": 412,
+   "n_calls": 26,
+   "mse": {
+    "left_arm": 0.016305874115716747,
+    "right_arm": 0.05903037340726408,
+    "left_hand": 2.189719348192081,
+    "right_hand": 1.3208899328619899,
+    "all": 0.8304234391917418
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "wrong",
+   "sample": 0,
+   "episode": 3,
+   "n_steps": 412,
+   "n_calls": 26,
+   "mse": {
+    "left_arm": 0.01908582053904108,
+    "right_arm": 0.060812703426792694,
+    "left_hand": 2.6976267085396293,
+    "right_hand": 1.7754887400078958,
+    "all": 1.0537685522709994
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "wrong",
+   "sample": 1,
+   "episode": 3,
+   "n_steps": 412,
+   "n_calls": 26,
+   "mse": {
+    "left_arm": 0.017263912882818498,
+    "right_arm": 0.06125299319435722,
+    "left_hand": 2.5746357503601955,
+    "right_hand": 0.5176366483134472,
+    "all": 0.7347404897916188
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "wrong",
+   "sample": 2,
+   "episode": 3,
+   "n_steps": 412,
+   "n_calls": 26,
+   "mse": {
+    "left_arm": 0.01781507938207221,
+    "right_arm": 0.06425535845611585,
+    "left_hand": 2.5523378295181485,
+    "right_hand": 1.665176825591868,
+    "all": 0.9953684998279776
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "wrong",
+   "sample": 3,
+   "episode": 3,
+   "n_steps": 412,
+   "n_calls": 26,
+   "mse": {
+    "left_arm": 0.01923483940777846,
+    "right_arm": 0.06452956223785818,
+    "left_hand": 2.586327398103638,
+    "right_hand": 1.6477695869404478,
+    "all": 0.9996512585301528
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "wrong",
+   "sample": 4,
+   "episode": 3,
+   "n_steps": 412,
+   "n_calls": 26,
+   "mse": {
+    "left_arm": 0.018168097026556796,
+    "right_arm": 0.06189648339400259,
+    "left_hand": 2.59830299576993,
+    "right_hand": 1.4519728132830736,
+    "all": 0.9562348814331514
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "wrong",
+   "sample": 5,
+   "episode": 3,
+   "n_steps": 412,
+   "n_calls": 26,
+   "mse": {
+    "left_arm": 0.019267148034594946,
+    "right_arm": 0.07096643591727884,
+    "left_hand": 2.601249611019292,
+    "right_hand": 1.6849934355331397,
+    "all": 1.0134266679606811
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "wrong",
+   "sample": 6,
+   "episode": 3,
+   "n_steps": 412,
+   "n_calls": 26,
+   "mse": {
+    "left_arm": 0.018779734419255036,
+    "right_arm": 0.0676190839638949,
+    "left_hand": 2.736636343577401,
+    "right_hand": 1.6225674989879117,
+    "all": 1.0292313378489972
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "wrong",
+   "sample": 7,
+   "episode": 3,
+   "n_steps": 412,
+   "n_calls": 26,
+   "mse": {
+    "left_arm": 0.018438462716655883,
+    "right_arm": 0.07091671280636336,
+    "left_hand": 2.6932249150974092,
+    "right_hand": 1.346420760927452,
+    "all": 0.9562830878773193
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "wrong",
+   "sample": 8,
+   "episode": 3,
+   "n_steps": 412,
+   "n_calls": 26,
+   "mse": {
+    "left_arm": 0.01808136550335018,
+    "right_arm": 0.06273347602294302,
+    "left_hand": 2.622940243823114,
+    "right_hand": 1.3030358687419468,
+    "all": 0.9277523294644007
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "wrong",
+   "sample": 9,
+   "episode": 3,
+   "n_steps": 412,
+   "n_calls": 26,
+   "mse": {
+    "left_arm": 0.017329620933698088,
+    "right_arm": 0.06768589348089238,
+    "left_hand": 2.639052067455013,
+    "right_hand": 1.436415030980877,
+    "all": 0.9633811996737491
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "wrong",
+   "sample": 10,
+   "episode": 3,
+   "n_steps": 412,
+   "n_calls": 26,
+   "mse": {
+    "left_arm": 0.017486897277042206,
+    "right_arm": 0.06823112158080259,
+    "left_hand": 2.6397809084724746,
+    "right_hand": 2.087390300978608,
+    "all": 1.1139635918735156
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "wrong",
+   "sample": 11,
+   "episode": 3,
+   "n_steps": 412,
+   "n_calls": 26,
+   "mse": {
+    "left_arm": 0.018293012554816964,
+    "right_arm": 0.06613826405503287,
+    "left_hand": 2.726212181575709,
+    "right_hand": 1.9022921849165642,
+    "all": 1.0908478898162535
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "wrong",
+   "sample": 12,
+   "episode": 3,
+   "n_steps": 412,
+   "n_calls": 26,
+   "mse": {
+    "left_arm": 0.017948440758994693,
+    "right_arm": 0.06876042788541266,
+    "left_hand": 2.6092194896178245,
+    "right_hand": 1.6735022188968947,
+    "all": 1.011665089676891
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "wrong",
+   "sample": 13,
+   "episode": 3,
+   "n_steps": 412,
+   "n_calls": 26,
+   "mse": {
+    "left_arm": 0.01783324272751619,
+    "right_arm": 0.06932908338821557,
+    "left_hand": 2.616570590295726,
+    "right_hand": 1.2480415911680598,
+    "all": 0.9153003604458785
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "wrong",
+   "sample": 14,
+   "episode": 3,
+   "n_steps": 412,
+   "n_calls": 26,
+   "mse": {
+    "left_arm": 0.01815158646858301,
+    "right_arm": 0.06757417444316305,
+    "left_hand": 2.604534440372452,
+    "right_hand": 1.4572420186288848,
+    "all": 0.960413041553471
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "wrong",
+   "sample": 15,
+   "episode": 3,
+   "n_steps": 412,
+   "n_calls": 26,
+   "mse": {
+    "left_arm": 0.01710693787588154,
+    "right_arm": 0.059490253617497664,
+    "left_hand": 2.5883473332341906,
+    "right_hand": 1.744415301079243,
+    "all": 1.0204906210128561
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "correct",
+   "sample": 0,
+   "episode": 4,
+   "n_steps": 328,
+   "n_calls": 21,
+   "mse": {
+    "left_arm": 0.015818450833903767,
+    "right_arm": 0.06395715171453696,
+    "left_hand": 2.5640278912946184,
+    "right_hand": 2.3007717060384865,
+    "all": 1.1441241077629887
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "correct",
+   "sample": 1,
+   "episode": 4,
+   "n_steps": 328,
+   "n_calls": 21,
+   "mse": {
+    "left_arm": 0.016164899079342186,
+    "right_arm": 0.06702255341837236,
+    "left_hand": 2.5556572106778077,
+    "right_hand": 2.7618417481253656,
+    "all": 1.2495117661655017
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "correct",
+   "sample": 2,
+   "episode": 4,
+   "n_steps": 328,
+   "n_calls": 21,
+   "mse": {
+    "left_arm": 0.015523096089559584,
+    "right_arm": 0.06191461205765059,
+    "left_hand": 2.487287893830099,
+    "right_hand": 2.6414696439293404,
+    "all": 1.2044080455225812
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "correct",
+   "sample": 3,
+   "episode": 4,
+   "n_steps": 328,
+   "n_calls": 21,
+   "mse": {
+    "left_arm": 0.015040692236336374,
+    "right_arm": 0.058854777956012426,
+    "left_hand": 2.551306205278195,
+    "right_hand": 2.4318851024962966,
+    "all": 1.1698621591535918
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "correct",
+   "sample": 4,
+   "episode": 4,
+   "n_steps": 328,
+   "n_calls": 21,
+   "mse": {
+    "left_arm": 0.015331008793353043,
+    "right_arm": 0.05991849754768225,
+    "left_hand": 2.542181199486002,
+    "right_hand": 2.745519826745956,
+    "all": 1.2404981808376536
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "correct",
+   "sample": 5,
+   "episode": 4,
+   "n_steps": 328,
+   "n_calls": 21,
+   "mse": {
+    "left_arm": 0.015424445049161932,
+    "right_arm": 0.06233966759487432,
+    "left_hand": 2.5114440063072085,
+    "right_hand": 2.367906625032408,
+    "all": 1.1469404837133061
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "correct",
+   "sample": 6,
+   "episode": 4,
+   "n_steps": 328,
+   "n_calls": 21,
+   "mse": {
+    "left_arm": 0.015445752131576099,
+    "right_arm": 0.06058672664858627,
+    "left_hand": 2.6210476972045145,
+    "right_hand": 3.7042448025483754,
+    "all": 1.4801531673068644
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "correct",
+   "sample": 7,
+   "episode": 4,
+   "n_steps": 328,
+   "n_calls": 21,
+   "mse": {
+    "left_arm": 0.015228137361623028,
+    "right_arm": 0.065076091054518,
+    "left_hand": 2.5405376988387838,
+    "right_hand": 2.9934068883899227,
+    "all": 1.2986845047032782
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "correct",
+   "sample": 8,
+   "episode": 4,
+   "n_steps": 328,
+   "n_calls": 21,
+   "mse": {
+    "left_arm": 0.015240355793631852,
+    "right_arm": 0.06156897373043048,
+    "left_hand": 2.4956599260089285,
+    "right_hand": 1.8744448339970905,
+    "all": 1.0291651487194058
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "correct",
+   "sample": 9,
+   "episode": 4,
+   "n_steps": 328,
+   "n_calls": 21,
+   "mse": {
+    "left_arm": 0.016244636489610928,
+    "right_arm": 0.062296931068799244,
+    "left_hand": 2.5760412396037076,
+    "right_hand": 3.0569423494540904,
+    "all": 1.3210650964329103
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "correct",
+   "sample": 10,
+   "episode": 4,
+   "n_steps": 328,
+   "n_calls": 21,
+   "mse": {
+    "left_arm": 0.015512272976819072,
+    "right_arm": 0.06134421352306504,
+    "left_hand": 2.588245864713511,
+    "right_hand": 3.244513344374803,
+    "all": 1.3667134869241955
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "correct",
+   "sample": 11,
+   "episode": 4,
+   "n_steps": 328,
+   "n_calls": 21,
+   "mse": {
+    "left_arm": 0.01546144986010868,
+    "right_arm": 0.05892555544579089,
+    "left_hand": 2.5351910586547133,
+    "right_hand": 3.603797684348178,
+    "all": 1.4367169805830249
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "correct",
+   "sample": 12,
+   "episode": 4,
+   "n_steps": 328,
+   "n_calls": 21,
+   "mse": {
+    "left_arm": 0.015672544897474654,
+    "right_arm": 0.0613852431582298,
+    "left_hand": 2.5324817221085403,
+    "right_hand": 2.762948805598573,
+    "all": 1.2427687570243313
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "correct",
+   "sample": 13,
+   "episode": 4,
+   "n_steps": 328,
+   "n_calls": 21,
+   "mse": {
+    "left_arm": 0.015714091443354117,
+    "right_arm": 0.0644644132308175,
+    "left_hand": 2.586621452043104,
+    "right_hand": 2.787754021764633,
+    "all": 1.2618270144448316
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "correct",
+   "sample": 14,
+   "episode": 4,
+   "n_steps": 328,
+   "n_calls": 21,
+   "mse": {
+    "left_arm": 0.015945384757387042,
+    "right_arm": 0.064477463974072,
+    "left_hand": 2.5164110203475327,
+    "right_hand": 3.3465639981172455,
+    "all": 1.3746465404580341
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "correct",
+   "sample": 15,
+   "episode": 4,
+   "n_steps": 328,
+   "n_calls": 21,
+   "mse": {
+    "left_arm": 0.015865275228988347,
+    "right_arm": 0.0636139088076383,
+    "left_hand": 2.533418902032953,
+    "right_hand": 3.05756137843582,
+    "all": 1.3116244604257319
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "empty",
+   "sample": 0,
+   "episode": 4,
+   "n_steps": 328,
+   "n_calls": 21,
+   "mse": {
+    "left_arm": 0.013232684778376386,
+    "right_arm": 0.08755932495590113,
+    "left_hand": 1.961877219791704,
+    "right_hand": 2.617660328164562,
+    "all": 1.0839526675337514
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "empty",
+   "sample": 1,
+   "episode": 4,
+   "n_steps": 328,
+   "n_calls": 21,
+   "mse": {
+    "left_arm": 0.013541082727559132,
+    "right_arm": 0.0904517838517032,
+    "left_hand": 1.991177638367632,
+    "right_hand": 3.315667315158497,
+    "all": 1.2526546072004465
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "empty",
+   "sample": 2,
+   "episode": 4,
+   "n_steps": 328,
+   "n_calls": 21,
+   "mse": {
+    "left_arm": 0.013301567274279596,
+    "right_arm": 0.08391027054076389,
+    "left_hand": 1.9038971211552056,
+    "right_hand": 2.6210153073992064,
+    "all": 1.0703829783089145
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "empty",
+   "sample": 3,
+   "episode": 4,
+   "n_steps": 328,
+   "n_calls": 21,
+   "mse": {
+    "left_arm": 0.012687391797933099,
+    "right_arm": 0.0825458999739198,
+    "left_hand": 2.0045524646677553,
+    "right_hand": 2.740075581587714,
+    "all": 1.1205538969206073
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "empty",
+   "sample": 4,
+   "episode": 4,
+   "n_steps": 328,
+   "n_calls": 21,
+   "mse": {
+    "left_arm": 0.012655785597702189,
+    "right_arm": 0.08603320259017506,
+    "left_hand": 1.9860796072631197,
+    "right_hand": 3.3890178014319714,
+    "all": 1.2669772065186802
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "empty",
+   "sample": 5,
+   "episode": 4,
+   "n_steps": 328,
+   "n_calls": 21,
+   "mse": {
+    "left_arm": 0.012889755417071503,
+    "right_arm": 0.0877956607241141,
+    "left_hand": 1.9644306926270205,
+    "right_hand": 2.933195505001947,
+    "all": 1.1573290422600808
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "empty",
+   "sample": 6,
+   "episode": 4,
+   "n_steps": 328,
+   "n_calls": 21,
+   "mse": {
+    "left_arm": 0.012960286819215988,
+    "right_arm": 0.08503316420385218,
+    "left_hand": 2.0146810295251822,
+    "right_hand": 4.026959536874057,
+    "all": 1.4206075982906505
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "empty",
+   "sample": 7,
+   "episode": 4,
+   "n_steps": 328,
+   "n_calls": 21,
+   "mse": {
+    "left_arm": 0.01271394371071381,
+    "right_arm": 0.08943713129356773,
+    "left_hand": 1.992558701750869,
+    "right_hand": 3.128038395929163,
+    "all": 1.2091784658119296
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "empty",
+   "sample": 8,
+   "episode": 4,
+   "n_steps": 328,
+   "n_calls": 21,
+   "mse": {
+    "left_arm": 0.012908703783660717,
+    "right_arm": 0.08602561931442813,
+    "left_hand": 1.9261786679812365,
+    "right_hand": 2.571734766509981,
+    "all": 1.064616187255151
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "empty",
+   "sample": 9,
+   "episode": 4,
+   "n_steps": 328,
+   "n_calls": 21,
+   "mse": {
+    "left_arm": 0.013727540037029948,
+    "right_arm": 0.0864903003349503,
+    "left_hand": 2.0014636555733856,
+    "right_hand": 3.0737114703461668,
+    "all": 1.1981759860815835
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "empty",
+   "sample": 10,
+   "episode": 4,
+   "n_steps": 328,
+   "n_calls": 21,
+   "mse": {
+    "left_arm": 0.013159798726571666,
+    "right_arm": 0.0862112039010552,
+    "left_hand": 2.00771545903742,
+    "right_hand": 3.592367983314889,
+    "all": 1.319080679711817
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "empty",
+   "sample": 11,
+   "episode": 4,
+   "n_steps": 328,
+   "n_calls": 21,
+   "mse": {
+    "left_arm": 0.012941354092293043,
+    "right_arm": 0.08491812339091227,
+    "left_hand": 1.9550996439833093,
+    "right_hand": 4.11918870060363,
+    "all": 1.4281056311501563
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "empty",
+   "sample": 12,
+   "episode": 4,
+   "n_steps": 328,
+   "n_calls": 21,
+   "mse": {
+    "left_arm": 0.01350409261365429,
+    "right_arm": 0.08460380985658936,
+    "left_hand": 1.9612351411756457,
+    "right_hand": 2.8366425416367305,
+    "all": 1.1336162082371526
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "empty",
+   "sample": 13,
+   "episode": 4,
+   "n_steps": 328,
+   "n_calls": 21,
+   "mse": {
+    "left_arm": 0.012985455758497496,
+    "right_arm": 0.08913468731293235,
+    "left_hand": 2.0366050334102326,
+    "right_hand": 3.0272873795269115,
+    "all": 1.1960844415047258
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "empty",
+   "sample": 14,
+   "episode": 4,
+   "n_steps": 328,
+   "n_calls": 21,
+   "mse": {
+    "left_arm": 0.01336990035056901,
+    "right_arm": 0.0898459028528079,
+    "left_hand": 1.944127408880745,
+    "right_hand": 3.558365380587795,
+    "all": 1.2975948984321106
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "empty",
+   "sample": 15,
+   "episode": 4,
+   "n_steps": 328,
+   "n_calls": 21,
+   "mse": {
+    "left_arm": 0.013316506971271234,
+    "right_arm": 0.08949267598974284,
+    "left_hand": 1.9382367765765969,
+    "right_hand": 3.331975333965556,
+    "all": 1.2438821901530777
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "wrong",
+   "sample": 0,
+   "episode": 4,
+   "n_steps": 328,
+   "n_calls": 21,
+   "mse": {
+    "left_arm": 0.015745670119717888,
+    "right_arm": 0.06216442581574878,
+    "left_hand": 2.5536194986720724,
+    "right_hand": 1.90953302342169,
+    "all": 1.0509340693888785
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "wrong",
+   "sample": 1,
+   "episode": 4,
+   "n_steps": 328,
+   "n_calls": 21,
+   "mse": {
+    "left_arm": 0.01598017708246058,
+    "right_arm": 0.06613057360721103,
+    "left_hand": 2.5466661620189113,
+    "right_hand": 2.6663410162199845,
+    "all": 1.2251083970869645
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "wrong",
+   "sample": 2,
+   "episode": 4,
+   "n_steps": 328,
+   "n_calls": 21,
+   "mse": {
+    "left_arm": 0.015398319510043845,
+    "right_arm": 0.06108646785639321,
+    "left_hand": 2.49228335167228,
+    "right_hand": 2.599821374832651,
+    "all": 1.195693148869025
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "wrong",
+   "sample": 3,
+   "episode": 4,
+   "n_steps": 328,
+   "n_calls": 21,
+   "mse": {
+    "left_arm": 0.0149193901035118,
+    "right_arm": 0.05790898891653313,
+    "left_hand": 2.54527635375242,
+    "right_hand": 2.4701150625389903,
+    "all": 1.1770056596495684
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "wrong",
+   "sample": 4,
+   "episode": 4,
+   "n_steps": 328,
+   "n_calls": 21,
+   "mse": {
+    "left_arm": 0.015195130115012176,
+    "right_arm": 0.05915544763233778,
+    "left_hand": 2.550530794140832,
+    "right_hand": 2.678504519254104,
+    "all": 1.2267179201769642
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "wrong",
+   "sample": 5,
+   "episode": 4,
+   "n_steps": 328,
+   "n_calls": 21,
+   "mse": {
+    "left_arm": 0.01528432085642504,
+    "right_arm": 0.06157131603109807,
+    "left_hand": 2.511210951974024,
+    "right_hand": 2.3767689820041564,
+    "all": 1.1486872716185286
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "wrong",
+   "sample": 6,
+   "episode": 4,
+   "n_steps": 328,
+   "n_calls": 21,
+   "mse": {
+    "left_arm": 0.01526009643207369,
+    "right_arm": 0.059808259028641085,
+    "left_hand": 2.6053992537789354,
+    "right_hand": 3.5341405598704205,
+    "all": 1.4370275911585053
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "wrong",
+   "sample": 7,
+   "episode": 4,
+   "n_steps": 328,
+   "n_calls": 21,
+   "mse": {
+    "left_arm": 0.015025935398915,
+    "right_arm": 0.06360331569053376,
+    "left_hand": 2.526716016896751,
+    "right_hand": 2.695767911645461,
+    "all": 1.226358012649208
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "wrong",
+   "sample": 8,
+   "episode": 4,
+   "n_steps": 328,
+   "n_calls": 21,
+   "mse": {
+    "left_arm": 0.015148838547510262,
+    "right_arm": 0.060161753142646414,
+    "left_hand": 2.495724089471134,
+    "right_hand": 1.7577613868811188,
+    "all": 1.0018494999978695
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "wrong",
+   "sample": 9,
+   "episode": 4,
+   "n_steps": 328,
+   "n_calls": 21,
+   "mse": {
+    "left_arm": 0.01606096498136534,
+    "right_arm": 0.061483924595958084,
+    "left_hand": 2.5686900456062363,
+    "right_hand": 2.7442770078811463,
+    "all": 1.2469467903063676
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "wrong",
+   "sample": 10,
+   "episode": 4,
+   "n_steps": 328,
+   "n_calls": 21,
+   "mse": {
+    "left_arm": 0.015344116682986022,
+    "right_arm": 0.0604944636972144,
+    "left_hand": 2.595439397538605,
+    "right_hand": 3.17379346568489,
+    "all": 1.3517795093077833
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "wrong",
+   "sample": 11,
+   "episode": 4,
+   "n_steps": 328,
+   "n_calls": 21,
+   "mse": {
+    "left_arm": 0.015332857756533747,
+    "right_arm": 0.058231097132687544,
+    "left_hand": 2.5385042920448333,
+    "right_hand": 3.577261572935989,
+    "all": 1.4311362643888261
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "wrong",
+   "sample": 12,
+   "episode": 4,
+   "n_steps": 328,
+   "n_calls": 21,
+   "mse": {
+    "left_arm": 0.01558420219666625,
+    "right_arm": 0.06049678589795481,
+    "left_hand": 2.5312836354156896,
+    "right_hand": 2.932751031570797,
+    "all": 1.2814144199454336
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "wrong",
+   "sample": 13,
+   "episode": 4,
+   "n_steps": 328,
+   "n_calls": 21,
+   "mse": {
+    "left_arm": 0.01555939275701577,
+    "right_arm": 0.0635905898960036,
+    "left_hand": 2.582885674210773,
+    "right_hand": 2.816543051910029,
+    "all": 1.2673316244344595
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "wrong",
+   "sample": 14,
+   "episode": 4,
+   "n_steps": 328,
+   "n_calls": 21,
+   "mse": {
+    "left_arm": 0.01574658467598668,
+    "right_arm": 0.06377622336597631,
+    "left_hand": 2.5140170473036996,
+    "right_hand": 3.159231619988528,
+    "all": 1.33062121769412
+   }
+  },
+  {
+   "steps": 4,
+   "mode": "wrong",
+   "sample": 15,
+   "episode": 4,
+   "n_steps": 328,
+   "n_calls": 21,
+   "mse": {
+    "left_arm": 0.01562518155260348,
+    "right_arm": 0.062263696880514925,
+    "left_hand": 2.5370314893791495,
+    "right_hand": 2.8478105955414637,
+    "all": 1.263625948405981
+   }
+  }
+ ],
+ "trace_right_arm": {
+  "4": {
+   "gt": [
+    [
+     0.0022,
+     -0.0938,
+     -0.0398,
+     -2.0681,
+     -0.0857,
+     0.0579,
+     -0.0577
+    ],
+    [
+     0.0,
+     -0.1045,
+     -0.0772,
+     -2.0436,
+     -0.149,
+     0.0912,
+     -0.1095
+    ],
+    [
+     -0.0032,
+     -0.1131,
+     -0.1107,
+     -2.0208,
+     -0.2065,
+     0.1246,
+     -0.1554
+    ],
+    [
+     -0.0074,
+     -0.1212,
+     -0.1419,
+     -1.9976,
+     -0.2605,
+     0.1592,
+     -0.1976
+    ],
+    [
+     -0.0125,
+     -0.1295,
+     -0.1717,
+     -1.9729,
+     -0.3125,
+     0.1956,
+     -0.2373
+    ],
+    [
+     -0.0182,
+     -0.1386,
+     -0.2007,
+     -1.9463,
+     -0.3632,
+     0.2341,
+     -0.2751
+    ],
+    [
+     0.0893,
+     -0.4265,
+     -0.127,
+     -1.9393,
+     0.0988,
+     0.2328,
+     -0.0287
+    ],
+    [
+     0.0994,
+     -0.4845,
+     -0.12,
+     -1.9292,
+     0.1564,
+     0.2588,
+     -0.0058
+    ],
+    [
+     0.1059,
+     -0.5336,
+     -0.1093,
+     -1.9201,
+     0.2078,
+     0.2813,
+     0.0196
+    ],
+    [
+     0.1057,
+     -0.5702,
+     -0.0995,
+     -1.9146,
+     0.2475,
+     0.2976,
+     0.0443
+    ],
+    [
+     0.0988,
+     -0.5937,
+     -0.0883,
+     -1.9116,
+     0.2707,
+     0.3123,
+     0.0716
+    ],
+    [
+     0.085,
+     -0.6077,
+     -0.0818,
+     -1.9118,
+     0.2818,
+     0.3231,
+     0.1026
+    ],
+    [
+     0.0672,
+     -0.6189,
+     -0.0761,
+     -1.9147,
+     0.2816,
+     0.3404,
+     0.135
+    ],
+    [
+     0.0465,
+     -0.6277,
+     -0.0753,
+     -1.9193,
+     0.2752,
+     0.3593,
+     0.1671
+    ],
+    [
+     0.0246,
+     -0.6331,
+     -0.0788,
+     -1.924,
+     0.261,
+     0.3812,
+     0.1984
+    ],
+    [
+     0.005,
+     -0.6395,
+     -0.0839,
+     -1.9264,
+     0.2476,
+     0.4061,
+     0.2247
+    ],
+    [
+     -0.0125,
+     -0.6461,
+     -0.0906,
+     -1.9259,
+     0.2416,
+     0.4272,
+     0.2456
+    ],
+    [
+     -0.0298,
+     -0.6486,
+     -0.0989,
+     -1.923,
+     0.2332,
+     0.449,
+     0.2641
+    ],
+    [
+     -0.0452,
+     -0.6488,
+     -0.1077,
+     -1.9175,
+     0.2226,
+     0.4725,
+     0.2826
+    ],
+    [
+     -0.0596,
+     -0.6434,
+     -0.1188,
+     -1.9109,
+     0.2052,
+     0.4966,
+     0.3066
+    ],
+    [
+     -0.0711,
+     -0.6426,
+     -0.1251,
+     -1.9051,
+     0.195,
+     0.522,
+     0.3167
+    ],
+    [
+     -0.0796,
+     -0.645,
+     -0.1262,
+     -1.9018,
+     0.1887,
+     0.5493,
+     0.3151
+    ],
+    [
+     -0.0842,
+     -0.658,
+     -0.1172,
+     -1.9029,
+     0.2082,
+     0.5667,
+     0.2894
+    ],
+    [
+     -0.087,
+     -0.673,
+     -0.1036,
+     -1.9083,
+     0.2334,
+     0.5768,
+     0.264
+    ],
+    [
+     -0.0884,
+     -0.6963,
+     -0.0816,
+     -1.919,
+     0.2641,
+     0.5862,
+     0.2308
+    ],
+    [
+     -0.0926,
+     -0.7071,
+     -0.0673,
+     -1.9289,
+     0.2894,
+     0.5939,
+     0.2168
+    ],
+    [
+     -0.0962,
+     -0.7301,
+     -0.0439,
+     -1.9404,
+     0.3225,
+     0.6052,
+     0.1977
+    ],
+    [
+     -0.1014,
+     -0.7346,
+     -0.0304,
+     -1.9451,
+     0.3409,
+     0.6162,
+     0.1958
+    ],
+    [
+     -0.1077,
+     -0.7334,
+     -0.0198,
+     -1.948,
+     0.3577,
+     0.6256,
+     0.1972
+    ],
+    [
+     -0.1136,
+     -0.735,
+     -0.0068,
+     -1.9492,
+     0.3714,
+     0.641,
+     0.1992
+    ],
+    [
+     -0.1205,
+     -0.7336,
+     0.0041,
+     -1.9493,
+     0.3843,
+     0.6549,
+     0.1984
+    ],
+    [
+     -0.1269,
+     -0.7428,
+     0.0202,
+     -1.9499,
+     0.4088,
+     0.6634,
+     0.1851
+    ],
+    [
+     -0.1341,
+     -0.7442,
+     0.0323,
+     -1.9484,
+     0.4306,
+     0.6695,
+     0.1719
+    ],
+    [
+     -0.141,
+     -0.7463,
+     0.0449,
+     -1.9463,
+     0.4549,
+     0.6727,
+     0.1553
+    ],
+    [
+     -0.1487,
+     -0.7674,
+     0.068,
+     -1.9511,
+     0.4968,
+     0.6623,
+     0.1157
+    ],
+    [
+     -0.1567,
+     -0.7875,
+     0.0911,
+     -1.9579,
+     0.5374,
+     0.6516,
+     0.0795
+    ],
+    [
+     -0.1616,
+     -0.788,
+     0.1067,
+     -1.9548,
+     0.5637,
+     0.6436,
+     0.0524
+    ],
+    [
+     -0.1675,
+     -0.7932,
+     0.1253,
+     -1.9552,
+     0.5937,
+     0.6322,
+     0.0228
+    ],
+    [
+     -0.1733,
+     -0.7976,
+     0.1442,
+     -1.9556,
+     0.6216,
+     0.6203,
+     -0.0074
+    ],
+    [
+     -0.1803,
+     -0.8018,
+     0.1627,
+     -1.9573,
+     0.6544,
+     0.6014,
+     -0.0354
+    ],
+    [
+     -0.1858,
+     -0.7988,
+     0.1767,
+     -1.9559,
+     0.6887,
+     0.5783,
+     -0.0548
+    ],
+    [
+     -0.1874,
+     -0.7855,
+     0.1855,
+     -1.9472,
+     0.7162,
+     0.5684,
+     -0.0608
+    ],
+    [
+     -0.1883,
+     -0.7645,
+     0.1883,
+     -1.9375,
+     0.739,
+     0.5747,
+     -0.0534
+    ],
+    [
+     -0.1848,
+     -0.7176,
+     0.1694,
+     -1.9288,
+     0.7448,
+     0.6076,
+     0.009
+    ],
+    [
+     -0.1766,
+     -0.6854,
+     0.1503,
+     -1.9193,
+     0.694,
+     0.6373,
+     0.0933
+    ],
+    [
+     -0.1623,
+     -0.656,
+     0.1266,
+     -1.9033,
+     0.6472,
+     0.6568,
+     0.1559
+    ],
+    [
+     -0.1341,
+     -0.6108,
+     0.0822,
+     -1.8725,
+     0.597,
+     0.6558,
+     0.2201
+    ],
+    [
+     -0.1218,
+     -0.5732,
+     0.0515,
+     -1.8596,
+     0.5757,
+     0.6444,
+     0.2683
+    ],
+    [
+     -0.1186,
+     -0.5439,
+     0.0366,
+     -1.8592,
+     0.5603,
+     0.6444,
+     0.3081
+    ],
+    [
+     -0.1163,
+     -0.5183,
+     0.027,
+     -1.8627,
+     0.5467,
+     0.6487,
+     0.3457
+    ],
+    [
+     -0.1134,
+     -0.4944,
+     0.0205,
+     -1.8692,
+     0.5327,
+     0.655,
+     0.3785
+    ],
+    [
+     -0.1119,
+     -0.4786,
+     0.0214,
+     -1.8814,
+     0.5283,
+     0.6654,
+     0.4064
+    ],
+    [
+     -0.1071,
+     -0.463,
+     0.0195,
+     -1.8911,
+     0.529,
+     0.6681,
+     0.432
+    ],
+    [
+     -0.0995,
+     -0.4434,
+     0.0139,
+     -1.8966,
+     0.5188,
+     0.6714,
+     0.4534
+    ],
+    [
+     -0.0831,
+     -0.4108,
+     -0.0042,
+     -1.8848,
+     0.4774,
+     0.6814,
+     0.4911
+    ],
+    [
+     -0.0656,
+     -0.3713,
+     -0.0298,
+     -1.8739,
+     0.4476,
+     0.6679,
+     0.5321
+    ],
+    [
+     -0.0498,
+     -0.326,
+     -0.0572,
+     -1.8675,
+     0.4139,
+     0.6447,
+     0.5621
+    ],
+    [
+     -0.0346,
+     -0.2828,
+     -0.0789,
+     -1.8634,
+     0.3789,
+     0.6279,
+     0.5913
+    ],
+    [
+     -0.0214,
+     -0.2348,
+     -0.1031,
+     -1.8625,
+     0.3425,
+     0.5998,
+     0.6126
+    ],
+    [
+     -0.0138,
+     -0.1992,
+     -0.1155,
+     -1.877,
+     0.3196,
+     0.5784,
+     0.6379
+    ],
+    [
+     -0.0026,
+     -0.1542,
+     -0.1379,
+     -1.8804,
+     0.2911,
+     0.5441,
+     0.6596
+    ],
+    [
+     0.0049,
+     -0.1071,
+     -0.1614,
+     -1.8871,
+     0.2617,
+     0.5029,
+     0.6717
+    ],
+    [
+     0.0132,
+     -0.0457,
+     -0.1966,
+     -1.8827,
+     0.2174,
+     0.4501,
+     0.6741
+    ],
+    [
+     0.029,
+     -0.0102,
+     -0.2242,
+     -1.8658,
+     0.1518,
+     0.3944,
+     0.6878
+    ],
+    [
+     0.0561,
+     -0.0081,
+     -0.2434,
+     -1.8261,
+     0.0532,
+     0.3353,
+     0.7078
+    ],
+    [
+     0.0692,
+     -0.0063,
+     -0.247,
+     -1.8102,
+     -0.019,
+     0.2879,
+     0.7319
+    ],
+    [
+     0.0784,
+     -0.005,
+     -0.2421,
+     -1.8063,
+     -0.0739,
+     0.2415,
+     0.7641
+    ],
+    [
+     0.0841,
+     -0.0039,
+     -0.221,
+     -1.8219,
+     -0.1094,
+     0.1993,
+     0.8016
+    ],
+    [
+     0.0936,
+     -0.0031,
+     -0.1916,
+     -1.8508,
+     -0.1289,
+     0.1532,
+     0.8373
+    ],
+    [
+     0.1099,
+     -0.0024,
+     -0.154,
+     -1.886,
+     -0.1356,
+     0.1068,
+     0.8704
+    ],
+    [
+     0.1323,
+     -0.0019,
+     -0.1103,
+     -1.9227,
+     -0.1306,
+     0.061,
+     0.8979
+    ],
+    [
+     0.1574,
+     -0.0015,
+     -0.0623,
+     -1.9574,
+     -0.1201,
+     0.0186,
+     0.9131
+    ],
+    [
+     0.1836,
+     -0.0012,
+     -0.0115,
+     -1.9848,
+     -0.1045,
+     -0.0121,
+     0.9266
+    ],
+    [
+     0.2074,
+     -0.0009,
+     0.0398,
+     -2.0026,
+     -0.0892,
+     -0.0209,
+     0.9417
+    ],
+    [
+     0.2277,
+     -0.0007,
+     0.0822,
+     -2.0139,
+     -0.0753,
+     -0.0354,
+     0.947
+    ],
+    [
+     0.2455,
+     -0.0006,
+     0.1215,
+     -2.0221,
+     -0.0589,
+     -0.0494,
+     0.9506
+    ],
+    [
+     0.2616,
+     -0.0005,
+     0.1594,
+     -2.0305,
+     -0.0379,
+     -0.0692,
+     0.9429
+    ],
+    [
+     0.2742,
+     -0.0004,
+     0.1938,
+     -2.0361,
+     -0.0144,
+     -0.0884,
+     0.9332
+    ],
+    [
+     0.2829,
+     -0.0003,
+     0.224,
+     -2.0393,
+     0.0063,
+     -0.106,
+     0.9197
+    ],
+    [
+     0.2891,
+     -0.0002,
+     0.2498,
+     -2.0392,
+     0.021,
+     -0.1297,
+     0.9058
+    ],
+    [
+     0.2934,
+     -0.0002,
+     0.2697,
+     -2.0352,
+     0.0316,
+     -0.1645,
+     0.9015
+    ],
+    [
+     0.2952,
+     -0.0001,
+     0.2848,
+     -2.0283,
+     0.0336,
+     -0.2009,
+     0.9029
+    ],
+    [
+     0.2926,
+     -0.0001,
+     0.2973,
+     -2.0227,
+     0.062,
+     -0.2224,
+     0.8985
+    ],
+    [
+     0.2839,
+     -0.0001,
+     0.3032,
+     -2.0181,
+     0.1216,
+     -0.206,
+     0.8851
+    ],
+    [
+     0.2753,
+     -0.0001,
+     0.3036,
+     -2.013,
+     0.1627,
+     -0.2006,
+     0.8755
+    ],
+    [
+     0.2669,
+     -0.003,
+     0.3047,
+     -2.0063,
+     0.193,
+     -0.2043,
+     0.8828
+    ],
+    [
+     0.2563,
+     -0.0113,
+     0.3063,
+     -2.0003,
+     0.2162,
+     -0.2072,
+     0.8894
+    ],
+    [
+     0.2438,
+     -0.0221,
+     0.3071,
+     -1.9949,
+     0.2397,
+     -0.2063,
+     0.8938
+    ],
+    [
+     0.2314,
+     -0.029,
+     0.3071,
+     -1.99,
+     0.2543,
+     -0.204,
+     0.9039
+    ],
+    [
+     0.2166,
+     -0.0508,
+     0.3109,
+     -1.9839,
+     0.2813,
+     -0.1902,
+     0.918
+    ],
+    [
+     0.2022,
+     -0.0735,
+     0.315,
+     -1.9774,
+     0.3065,
+     -0.174,
+     0.9396
+    ],
+    [
+     0.1876,
+     -0.0867,
+     0.3176,
+     -1.9703,
+     0.318,
+     -0.158,
+     0.9678
+    ],
+    [
+     0.1712,
+     -0.0934,
+     0.3166,
+     -1.9643,
+     0.323,
+     -0.1446,
+     0.9899
+    ],
+    [
+     0.1543,
+     -0.0958,
+     0.3115,
+     -1.9584,
+     0.3234,
+     -0.1335,
+     1.0125
+    ],
+    [
+     0.138,
+     -0.1033,
+     0.3074,
+     -1.9506,
+     0.3232,
+     -0.1169,
+     1.0378
+    ],
+    [
+     0.1211,
+     -0.1103,
+     0.3012,
+     -1.9426,
+     0.327,
+     -0.1045,
+     1.0588
+    ],
+    [
+     0.1039,
+     -0.1138,
+     0.2923,
+     -1.9347,
+     0.3286,
+     -0.0952,
+     1.0773
+    ],
+    [
+     0.0873,
+     -0.1128,
+     0.2807,
+     -1.9267,
+     0.3272,
+     -0.0891,
+     1.0929
+    ],
+    [
+     0.0716,
+     -0.12,
+     0.2747,
+     -1.9169,
+     0.3311,
+     -0.0774,
+     1.1059
+    ],
+    [
+     0.0562,
+     -0.1217,
+     0.2669,
+     -1.9074,
+     0.3338,
+     -0.0703,
+     1.1135
+    ],
+    [
+     0.0436,
+     -0.1194,
+     0.2592,
+     -1.8975,
+     0.3284,
+     -0.0627,
+     1.1234
+    ],
+    [
+     0.0331,
+     -0.1181,
+     0.2542,
+     -1.8869,
+     0.322,
+     -0.0539,
+     1.1296
+    ],
+    [
+     0.0247,
+     -0.1107,
+     0.2464,
+     -1.8768,
+     0.3124,
+     -0.0515,
+     1.1333
+    ],
+    [
+     0.018,
+     -0.1053,
+     0.2398,
+     -1.8666,
+     0.305,
+     -0.0497,
+     1.139
+    ],
+    [
+     0.0112,
+     -0.1046,
+     0.2355,
+     -1.8564,
+     0.3014,
+     -0.044,
+     1.1423
+    ],
+    [
+     0.0054,
+     -0.1089,
+     0.2347,
+     -1.8461,
+     0.3015,
+     -0.0345,
+     1.1494
+    ],
+    [
+     0.0002,
+     -0.1129,
+     0.2336,
+     -1.8368,
+     0.3029,
+     -0.0263,
+     1.1532
+    ],
+    [
+     -0.0042,
+     -0.1126,
+     0.2298,
+     -1.8285,
+     0.3023,
+     -0.0224,
+     1.1538
+    ],
+    [
+     -0.0073,
+     -0.1125,
+     0.2271,
+     -1.8212,
+     0.2978,
+     -0.0151,
+     1.1533
+    ],
+    [
+     -0.0086,
+     -0.113,
+     0.2261,
+     -1.814,
+     0.2928,
+     -0.0073,
+     1.1565
+    ],
+    [
+     -0.0081,
+     -0.1087,
+     0.2224,
+     -1.8081,
+     0.286,
+     -0.0057,
+     1.1588
+    ],
+    [
+     -0.0055,
+     -0.1052,
+     0.2205,
+     -1.8011,
+     0.2775,
+     -0.0034,
+     1.1662
+    ],
+    [
+     -0.0032,
+     -0.1033,
+     0.2194,
+     -1.7942,
+     0.2724,
+     -0.0005,
+     1.1682
+    ],
+    [
+     -0.0007,
+     -0.1047,
+     0.2207,
+     -1.7862,
+     0.2661,
+     0.0081,
+     1.1698
+    ],
+    [
+     0.0014,
+     -0.1064,
+     0.2216,
+     -1.7782,
+     0.2641,
+     0.0135,
+     1.1683
+    ],
+    [
+     0.004,
+     -0.1068,
+     0.2218,
+     -1.7698,
+     0.2605,
+     0.018,
+     1.1695
+    ],
+    [
+     0.0057,
+     -0.1062,
+     0.221,
+     -1.7621,
+     0.257,
+     0.0213,
+     1.1673
+    ],
+    [
+     0.0057,
+     -0.1064,
+     0.2205,
+     -1.755,
+     0.2597,
+     0.0226,
+     1.16
+    ],
+    [
+     0.0051,
+     -0.1057,
+     0.2193,
+     -1.7482,
+     0.2612,
+     0.0247,
+     1.1524
+    ],
+    [
+     0.003,
+     -0.1056,
+     0.2186,
+     -1.7416,
+     0.2659,
+     0.0269,
+     1.1432
+    ],
+    [
+     0.0,
+     -0.103,
+     0.2163,
+     -1.7349,
+     0.2687,
+     0.0281,
+     1.1341
+    ],
+    [
+     -0.004,
+     -0.1011,
+     0.2142,
+     -1.7279,
+     0.2767,
+     0.0279,
+     1.1233
+    ],
+    [
+     -0.0078,
+     -0.0967,
+     0.2098,
+     -1.7204,
+     0.2812,
+     0.0249,
+     1.1198
+    ],
+    [
+     -0.013,
+     -0.0969,
+     0.2081,
+     -1.7118,
+     0.2884,
+     0.0269,
+     1.1169
+    ],
+    [
+     -0.0174,
+     -0.0917,
+     0.2023,
+     -1.7035,
+     0.2898,
+     0.0247,
+     1.1156
+    ],
+    [
+     -0.0221,
+     -0.0879,
+     0.1978,
+     -1.6945,
+     0.2913,
+     0.0251,
+     1.1139
+    ],
+    [
+     -0.0283,
+     -0.091,
+     0.1978,
+     -1.6845,
+     0.3019,
+     0.0287,
+     1.1119
+    ],
+    [
+     -0.0341,
+     -0.0918,
+     0.1959,
+     -1.6751,
+     0.3121,
+     0.029,
+     1.1092
+    ],
+    [
+     -0.0392,
+     -0.09,
+     0.1927,
+     -1.6662,
+     0.3159,
+     0.0319,
+     1.1058
+    ],
+    [
+     -0.0434,
+     -0.0858,
+     0.1889,
+     -1.6575,
+     0.3181,
+     0.0334,
+     1.1005
+    ],
+    [
+     -0.0472,
+     -0.0815,
+     0.1853,
+     -1.6487,
+     0.3195,
+     0.035,
+     1.0957
+    ],
+    [
+     -0.0505,
+     -0.0763,
+     0.1816,
+     -1.6397,
+     0.3182,
+     0.0372,
+     1.0918
+    ],
+    [
+     -0.0538,
+     -0.0722,
+     0.1789,
+     -1.6304,
+     0.3185,
+     0.0392,
+     1.0887
+    ],
+    [
+     -0.057,
+     -0.0677,
+     0.1762,
+     -1.621,
+     0.3182,
+     0.041,
+     1.0853
+    ],
+    [
+     -0.0607,
+     -0.0639,
+     0.1738,
+     -1.6115,
+     0.3198,
+     0.0427,
+     1.0794
+    ],
+    [
+     -0.0645,
+     -0.0578,
+     0.1693,
+     -1.6021,
+     0.3183,
+     0.0418,
+     1.0765
+    ],
+    [
+     -0.0686,
+     -0.0528,
+     0.166,
+     -1.5926,
+     0.3192,
+     0.0413,
+     1.0734
+    ],
+    [
+     -0.0725,
+     -0.0467,
+     0.1621,
+     -1.5833,
+     0.3202,
+     0.0388,
+     1.0671
+    ],
+    [
+     -0.0757,
+     -0.0388,
+     0.1571,
+     -1.5734,
+     0.3192,
+     0.0339,
+     1.0609
+    ],
+    [
+     -0.0792,
+     -0.033,
+     0.1537,
+     -1.5627,
+     0.3213,
+     0.0302,
+     1.056
+    ],
+    [
+     -0.0828,
+     -0.0281,
+     0.1505,
+     -1.5514,
+     0.3224,
+     0.0289,
+     1.0529
+    ],
+    [
+     -0.0868,
+     -0.025,
+     0.1482,
+     -1.5396,
+     0.3265,
+     0.0285,
+     1.0487
+    ],
+    [
+     -0.0906,
+     -0.0222,
+     0.1455,
+     -1.5281,
+     0.3297,
+     0.0281,
+     1.0413
+    ],
+    [
+     -0.094,
+     -0.0187,
+     0.1417,
+     -1.517,
+     0.3318,
+     0.0259,
+     1.0337
+    ],
+    [
+     -0.0968,
+     -0.0149,
+     0.1376,
+     -1.507,
+     0.3325,
+     0.0238,
+     1.0271
+    ],
+    [
+     -0.0991,
+     -0.011,
+     0.134,
+     -1.4979,
+     0.3316,
+     0.0227,
+     1.0191
+    ],
+    [
+     -0.1009,
+     -0.0084,
+     0.1324,
+     -1.4889,
+     0.331,
+     0.0248,
+     1.0108
+    ],
+    [
+     -0.1031,
+     -0.01,
+     0.135,
+     -1.4791,
+     0.3359,
+     0.0311,
+     1.0035
+    ],
+    [
+     -0.1049,
+     -0.0131,
+     0.1394,
+     -1.4692,
+     0.338,
+     0.0424,
+     1.0025
+    ],
+    [
+     -0.1054,
+     -0.0139,
+     0.1425,
+     -1.4594,
+     0.3381,
+     0.0499,
+     1.0035
+    ],
+    [
+     -0.105,
+     -0.0123,
+     0.1432,
+     -1.4499,
+     0.3376,
+     0.0524,
+     0.9998
+    ],
+    [
+     -0.1041,
+     -0.0108,
+     0.1442,
+     -1.4404,
+     0.3341,
+     0.0578,
+     1.0003
+    ],
+    [
+     -0.1029,
+     -0.0089,
+     0.1451,
+     -1.4312,
+     0.3323,
+     0.0608,
+     0.9973
+    ],
+    [
+     -0.1015,
+     -0.007,
+     0.1464,
+     -1.4218,
+     0.3335,
+     0.061,
+     0.9926
+    ],
+    [
+     -0.1003,
+     -0.0054,
+     0.1478,
+     -1.4123,
+     0.3356,
+     0.0611,
+     0.9861
+    ],
+    [
+     -0.0995,
+     -0.0033,
+     0.1475,
+     -1.403,
+     0.3391,
+     0.0575,
+     0.9772
+    ],
+    [
+     -0.1003,
+     -0.0039,
+     0.148,
+     -1.3937,
+     0.3461,
+     0.0552,
+     0.9671
+    ],
+    [
+     -0.102,
+     -0.0066,
+     0.1495,
+     -1.3847,
+     0.3542,
+     0.055,
+     0.954
+    ],
+    [
+     -0.1043,
+     -0.0096,
+     0.1504,
+     -1.3753,
+     0.3607,
+     0.0567,
+     0.9446
+    ],
+    [
+     -0.1064,
+     -0.01,
+     0.148,
+     -1.3665,
+     0.3664,
+     0.0536,
+     0.9354
+    ],
+    [
+     -0.109,
+     -0.0116,
+     0.1465,
+     -1.3579,
+     0.3727,
+     0.0521,
+     0.9256
+    ],
+    [
+     -0.1117,
+     -0.0123,
+     0.1439,
+     -1.3495,
+     0.3787,
+     0.0491,
+     0.9176
+    ],
+    [
+     -0.1147,
+     -0.0124,
+     0.1404,
+     -1.3411,
+     0.3811,
+     0.0496,
+     0.9111
+    ],
+    [
+     -0.1179,
+     -0.0141,
+     0.1393,
+     -1.3325,
+     0.3844,
+     0.0535,
+     0.9052
+    ],
+    [
+     -0.1212,
+     -0.0156,
+     0.1382,
+     -1.3239,
+     0.3874,
+     0.0574,
+     0.8994
+    ],
+    [
+     -0.1244,
+     -0.0167,
+     0.1367,
+     -1.3153,
+     0.3911,
+     0.0594,
+     0.8928
+    ],
+    [
+     -0.1277,
+     -0.0172,
+     0.1345,
+     -1.3067,
+     0.3937,
+     0.0611,
+     0.8841
+    ],
+    [
+     -0.1311,
+     -0.0187,
+     0.1336,
+     -1.2978,
+     0.3995,
+     0.0621,
+     0.8791
+    ],
+    [
+     -0.1343,
+     -0.0195,
+     0.1323,
+     -1.289,
+     0.4062,
+     0.061,
+     0.8746
+    ],
+    [
+     -0.1372,
+     -0.0187,
+     0.1295,
+     -1.2803,
+     0.4094,
+     0.0607,
+     0.8691
+    ],
+    [
+     -0.14,
+     -0.018,
+     0.1271,
+     -1.2717,
+     0.4114,
+     0.0624,
+     0.8636
+    ],
+    [
+     -0.1427,
+     -0.0171,
+     0.1245,
+     -1.2631,
+     0.413,
+     0.0638,
+     0.8585
+    ],
+    [
+     -0.1453,
+     -0.0162,
+     0.1221,
+     -1.2542,
+     0.4144,
+     0.0656,
+     0.8546
+    ],
+    [
+     -0.1479,
+     -0.0152,
+     0.1197,
+     -1.245,
+     0.416,
+     0.0666,
+     0.85
+    ],
+    [
+     -0.1507,
+     -0.0155,
+     0.119,
+     -1.2359,
+     0.4184,
+     0.0699,
+     0.8449
+    ],
+    [
+     -0.1532,
+     -0.0146,
+     0.1166,
+     -1.2274,
+     0.4204,
+     0.0697,
+     0.838
+    ],
+    [
+     -0.1556,
+     -0.0129,
+     0.1132,
+     -1.2193,
+     0.4219,
+     0.0676,
+     0.832
+    ],
+    [
+     -0.1579,
+     -0.0117,
+     0.1108,
+     -1.2118,
+     0.4246,
+     0.0651,
+     0.8258
+    ],
+    [
+     -0.1602,
+     -0.0106,
+     0.1087,
+     -1.2047,
+     0.4266,
+     0.0638,
+     0.8206
+    ],
+    [
+     -0.1624,
+     -0.0089,
+     0.106,
+     -1.1981,
+     0.4282,
+     0.061,
+     0.8146
+    ],
+    [
+     -0.1649,
+     -0.0076,
+     0.1037,
+     -1.1915,
+     0.4293,
+     0.0598,
+     0.8097
+    ],
+    [
+     -0.1676,
+     -0.0064,
+     0.1014,
+     -1.1851,
+     0.4303,
+     0.0591,
+     0.8061
+    ],
+    [
+     -0.1704,
+     -0.0049,
+     0.0987,
+     -1.1788,
+     0.4306,
+     0.0579,
+     0.8031
+    ],
+    [
+     -0.1732,
+     -0.003,
+     0.0958,
+     -1.1726,
+     0.431,
+     0.0553,
+     0.7994
+    ],
+    [
+     -0.1759,
+     -0.0012,
+     0.0934,
+     -1.1666,
+     0.4318,
+     0.053,
+     0.7963
+    ],
+    [
+     -0.179,
+     -0.0008,
+     0.0932,
+     -1.1605,
+     0.4309,
+     0.0494,
+     0.7927
+    ],
+    [
+     -0.1821,
+     -0.0008,
+     0.0936,
+     -1.1545,
+     0.4278,
+     0.0437,
+     0.79
+    ],
+    [
+     -0.1859,
+     -0.0008,
+     0.0939,
+     -1.1481,
+     0.4282,
+     0.0428,
+     0.7866
+    ],
+    [
+     -0.1899,
+     -0.0008,
+     0.0939,
+     -1.1414,
+     0.4304,
+     0.0432,
+     0.7835
+    ],
+    [
+     -0.1938,
+     -0.0009,
+     0.0935,
+     -1.1346,
+     0.4328,
+     0.0457,
+     0.7792
+    ],
+    [
+     -0.1979,
+     -0.0009,
+     0.0927,
+     -1.1269,
+     0.4355,
+     0.0453,
+     0.7758
+    ],
+    [
+     -0.2018,
+     -0.0009,
+     0.0918,
+     -1.1189,
+     0.4347,
+     0.0436,
+     0.7734
+    ],
+    [
+     -0.2056,
+     -0.001,
+     0.091,
+     -1.1108,
+     0.4314,
+     0.0391,
+     0.77
+    ],
+    [
+     -0.2095,
+     -0.0011,
+     0.0906,
+     -1.1022,
+     0.4313,
+     0.0345,
+     0.7669
+    ],
+    [
+     -0.2136,
+     -0.0011,
+     0.0907,
+     -1.0933,
+     0.4323,
+     0.0313,
+     0.7643
+    ],
+    [
+     -0.2177,
+     -0.0012,
+     0.0916,
+     -1.0843,
+     0.435,
+     0.0316,
+     0.7618
+    ],
+    [
+     -0.2215,
+     -0.0013,
+     0.0924,
+     -1.0761,
+     0.4364,
+     0.0305,
+     0.7574
+    ],
+    [
+     -0.2251,
+     -0.0014,
+     0.0931,
+     -1.0683,
+     0.4347,
+     0.0282,
+     0.7545
+    ],
+    [
+     -0.2285,
+     -0.0015,
+     0.0935,
+     -1.0611,
+     0.4335,
+     0.0261,
+     0.7511
+    ],
+    [
+     -0.232,
+     -0.0016,
+     0.0937,
+     -1.054,
+     0.433,
+     0.0238,
+     0.7484
+    ],
+    [
+     -0.2352,
+     -0.0018,
+     0.0938,
+     -1.0473,
+     0.4328,
+     0.0221,
+     0.746
+    ],
+    [
+     -0.2382,
+     -0.0019,
+     0.0936,
+     -1.0407,
+     0.4333,
+     0.0224,
+     0.744
+    ],
+    [
+     -0.2414,
+     -0.002,
+     0.0929,
+     -1.0339,
+     0.4359,
+     0.02,
+     0.7411
+    ],
+    [
+     -0.2443,
+     -0.0022,
+     0.0917,
+     -1.0278,
+     0.4377,
+     0.0188,
+     0.7377
+    ],
+    [
+     -0.2477,
+     -0.0023,
+     0.09,
+     -1.0209,
+     0.4416,
+     0.0163,
+     0.7355
+    ],
+    [
+     -0.251,
+     -0.0024,
+     0.0879,
+     -1.0144,
+     0.4444,
+     0.0157,
+     0.7341
+    ],
+    [
+     -0.254,
+     -0.0026,
+     0.0854,
+     -1.0084,
+     0.4465,
+     0.0158,
+     0.7323
+    ],
+    [
+     -0.2572,
+     -0.0027,
+     0.0829,
+     -1.0021,
+     0.4481,
+     0.0182,
+     0.7331
+    ],
+    [
+     -0.2603,
+     -0.0028,
+     0.0802,
+     -0.9961,
+     0.449,
+     0.0178,
+     0.7315
+    ],
+    [
+     -0.2634,
+     -0.0029,
+     0.0775,
+     -0.9898,
+     0.4493,
+     0.0122,
+     0.7289
+    ],
+    [
+     -0.2666,
+     -0.003,
+     0.0754,
+     -0.9835,
+     0.4504,
+     0.0094,
+     0.7257
+    ],
+    [
+     -0.2701,
+     -0.0031,
+     0.0736,
+     -0.9763,
+     0.4539,
+     0.0086,
+     0.723
+    ],
+    [
+     -0.2739,
+     -0.0032,
+     0.0713,
+     -0.9687,
+     0.4588,
+     0.0097,
+     0.7196
+    ],
+    [
+     -0.278,
+     -0.0033,
+     0.0678,
+     -0.9598,
+     0.4646,
+     0.0091,
+     0.7181
+    ],
+    [
+     -0.2822,
+     -0.0045,
+     0.0652,
+     -0.9504,
+     0.4705,
+     0.0097,
+     0.7148
+    ],
+    [
+     -0.2864,
+     -0.0057,
+     0.0618,
+     -0.941,
+     0.4752,
+     0.0073,
+     0.7112
+    ],
+    [
+     -0.2899,
+     -0.0064,
+     0.0573,
+     -0.9328,
+     0.4781,
+     0.0043,
+     0.7061
+    ],
+    [
+     -0.2933,
+     -0.0075,
+     0.054,
+     -0.925,
+     0.4813,
+     0.0027,
+     0.7003
+    ],
+    [
+     -0.2958,
+     -0.0084,
+     0.0508,
+     -0.9186,
+     0.4833,
+     0.0024,
+     0.6956
+    ],
+    [
+     -0.2982,
+     -0.0097,
+     0.0489,
+     -0.9124,
+     0.4843,
+     0.0069,
+     0.694
+    ],
+    [
+     -0.3004,
+     -0.011,
+     0.048,
+     -0.9061,
+     0.4858,
+     0.012,
+     0.6924
+    ],
+    [
+     -0.3025,
+     -0.0121,
+     0.0471,
+     -0.8997,
+     0.4876,
+     0.016,
+     0.6901
+    ],
+    [
+     -0.3018,
+     -0.0099,
+     0.0413,
+     -0.8975,
+     0.4816,
+     0.0202,
+     0.6906
+    ],
+    [
+     -0.2948,
+     -0.0038,
+     0.0287,
+     -0.9055,
+     0.4543,
+     0.0241,
+     0.6947
+    ],
+    [
+     -0.2913,
+     -0.0038,
+     0.0233,
+     -0.9065,
+     0.4314,
+     0.0206,
+     0.6998
+    ],
+    [
+     -0.2788,
+     -0.0038,
+     0.0124,
+     -0.9264,
+     0.3867,
+     -0.0145,
+     0.68
+    ],
+    [
+     -0.2722,
+     -0.0039,
+     0.0129,
+     -0.9403,
+     0.3648,
+     -0.0297,
+     0.6318
+    ],
+    [
+     -0.2839,
+     -0.004,
+     0.0267,
+     -0.9139,
+     0.3949,
+     -0.0193,
+     0.5844
+    ],
+    [
+     -0.2795,
+     -0.0059,
+     0.0621,
+     -0.9384,
+     0.3982,
+     0.0938,
+     0.5552
+    ],
+    [
+     -0.2806,
+     -0.0302,
+     0.1513,
+     -0.9784,
+     0.4329,
+     0.2005,
+     0.5307
+    ],
+    [
+     -0.2953,
+     -0.0636,
+     0.2497,
+     -1.0055,
+     0.4996,
+     0.2792,
+     0.5072
+    ],
+    [
+     -0.3015,
+     -0.0876,
+     0.3042,
+     -1.0115,
+     0.5383,
+     0.3226,
+     0.4804
+    ],
+    [
+     -0.3004,
+     -0.1018,
+     0.3282,
+     -1.0053,
+     0.5553,
+     0.3393,
+     0.4452
+    ],
+    [
+     -0.3,
+     -0.1113,
+     0.3442,
+     -0.9932,
+     0.5675,
+     0.3475,
+     0.4102
+    ],
+    [
+     -0.3015,
+     -0.1172,
+     0.3552,
+     -0.9779,
+     0.5784,
+     0.3491,
+     0.3783
+    ],
+    [
+     -0.305,
+     -0.1199,
+     0.3644,
+     -0.9618,
+     0.5887,
+     0.3478,
+     0.3484
+    ],
+    [
+     -0.3096,
+     -0.1195,
+     0.3709,
+     -0.944,
+     0.5971,
+     0.3462,
+     0.3231
+    ],
+    [
+     -0.3152,
+     -0.1186,
+     0.3781,
+     -0.9273,
+     0.6077,
+     0.3433,
+     0.3016
+    ],
+    [
+     -0.3213,
+     -0.1175,
+     0.3854,
+     -0.9112,
+     0.6201,
+     0.339,
+     0.2829
+    ],
+    [
+     -0.3915,
+     -0.0771,
+     0.3236,
+     -0.8037,
+     0.6156,
+     0.3039,
+     0.3455
+    ],
+    [
+     -0.4374,
+     -0.0405,
+     0.2655,
+     -0.758,
+     0.6006,
+     0.2869,
+     0.4494
+    ],
+    [
+     -0.459,
+     -0.018,
+     0.212,
+     -0.7508,
+     0.583,
+     0.2742,
+     0.5577
+    ],
+    [
+     -0.4757,
+     -0.009,
+     0.1638,
+     -0.7467,
+     0.5637,
+     0.2544,
+     0.6529
+    ],
+    [
+     -0.4933,
+     -0.0081,
+     0.1197,
+     -0.7388,
+     0.5449,
+     0.2274,
+     0.7368
+    ],
+    [
+     -0.5121,
+     -0.0072,
+     0.0773,
+     -0.7278,
+     0.531,
+     0.1944,
+     0.8146
+    ],
+    [
+     -0.554,
+     -0.0062,
+     0.0728,
+     -0.6898,
+     0.5162,
+     0.169,
+     0.8374
+    ],
+    [
+     -0.5926,
+     -0.0054,
+     0.0685,
+     -0.647,
+     0.499,
+     0.1368,
+     0.8487
+    ],
+    [
+     -0.6297,
+     -0.0047,
+     0.0674,
+     -0.598,
+     0.4839,
+     0.1076,
+     0.8512
+    ],
+    [
+     -0.6631,
+     -0.0043,
+     0.0672,
+     -0.5476,
+     0.4704,
+     0.0815,
+     0.8446
+    ],
+    [
+     -0.6926,
+     -0.0039,
+     0.0675,
+     -0.4985,
+     0.459,
+     0.0597,
+     0.8324
+    ],
+    [
+     -0.7153,
+     -0.0037,
+     0.0651,
+     -0.4568,
+     0.4469,
+     0.0375,
+     0.8214
+    ],
+    [
+     -0.7362,
+     -0.0035,
+     0.0637,
+     -0.4173,
+     0.4366,
+     0.0191,
+     0.807
+    ],
+    [
+     -0.7561,
+     -0.0032,
+     0.0628,
+     -0.3791,
+     0.4279,
+     0.0019,
+     0.7938
+    ],
+    [
+     -0.7762,
+     -0.0029,
+     0.062,
+     -0.3408,
+     0.4202,
+     -0.0197,
+     0.7808
+    ],
+    [
+     -0.7948,
+     -0.0026,
+     0.0629,
+     -0.3061,
+     0.4157,
+     -0.0439,
+     0.7681
+    ],
+    [
+     -0.8144,
+     -0.0022,
+     0.0658,
+     -0.2724,
+     0.4169,
+     -0.0767,
+     0.7564
+    ],
+    [
+     -0.8321,
+     -0.0017,
+     0.069,
+     -0.2454,
+     0.4204,
+     -0.1018,
+     0.7424
+    ],
+    [
+     -0.8486,
+     -0.0014,
+     0.0753,
+     -0.2265,
+     0.4326,
+     -0.1224,
+     0.7248
+    ],
+    [
+     -0.8687,
+     -0.0011,
+     0.0835,
+     -0.2066,
+     0.4512,
+     -0.1265,
+     0.7201
+    ],
+    [
+     -0.8854,
+     -0.0008,
+     0.0824,
+     -0.1948,
+     0.4602,
+     -0.1443,
+     0.7195
+    ],
+    [
+     -0.9039,
+     -0.0006,
+     0.0875,
+     -0.1843,
+     0.4782,
+     -0.129,
+     0.7036
+    ],
+    [
+     -0.9222,
+     -0.0005,
+     0.0895,
+     -0.1759,
+     0.4951,
+     -0.1334,
+     0.7023
+    ],
+    [
+     -0.9428,
+     -0.0043,
+     0.0877,
+     -0.1657,
+     0.5027,
+     -0.144,
+     0.7094
+    ],
+    [
+     -0.9619,
+     -0.012,
+     0.0937,
+     -0.1617,
+     0.5139,
+     -0.1506,
+     0.7152
+    ],
+    [
+     -0.9826,
+     -0.0203,
+     0.1008,
+     -0.1578,
+     0.5247,
+     -0.1449,
+     0.7176
+    ],
+    [
+     -1.0034,
+     -0.0296,
+     0.1139,
+     -0.1562,
+     0.5396,
+     -0.127,
+     0.7163
+    ],
+    [
+     -1.0237,
+     -0.0401,
+     0.1353,
+     -0.1583,
+     0.5589,
+     -0.0837,
+     0.7031
+    ],
+    [
+     -1.0467,
+     -0.0477,
+     0.1413,
+     -0.1588,
+     0.567,
+     -0.0616,
+     0.7008
+    ],
+    [
+     -1.0706,
+     -0.0558,
+     0.1498,
+     -0.1594,
+     0.5776,
+     -0.0411,
+     0.7047
+    ],
+    [
+     -1.0939,
+     -0.0641,
+     0.1583,
+     -0.1638,
+     0.5889,
+     -0.0295,
+     0.7083
+    ],
+    [
+     -1.1179,
+     -0.072,
+     0.1599,
+     -0.1701,
+     0.594,
+     -0.0213,
+     0.7142
+    ],
+    [
+     -1.1422,
+     -0.0805,
+     0.1604,
+     -0.1784,
+     0.5985,
+     -0.0202,
+     0.7252
+    ],
+    [
+     -1.1678,
+     -0.0893,
+     0.1607,
+     -0.1863,
+     0.602,
+     -0.0071,
+     0.7362
+    ],
+    [
+     -1.193,
+     -0.0983,
+     0.161,
+     -0.1968,
+     0.6047,
+     0.0076,
+     0.7431
+    ],
+    [
+     -1.2191,
+     -0.1088,
+     0.1657,
+     -0.2077,
+     0.6119,
+     0.0193,
+     0.7517
+    ],
+    [
+     -1.248,
+     -0.1206,
+     0.1739,
+     -0.2166,
+     0.6224,
+     0.0376,
+     0.7657
+    ],
+    [
+     -1.2778,
+     -0.1329,
+     0.1792,
+     -0.2264,
+     0.6309,
+     0.0482,
+     0.7854
+    ],
+    [
+     -1.3076,
+     -0.1415,
+     0.1667,
+     -0.2408,
+     0.6217,
+     0.0638,
+     0.8061
+    ],
+    [
+     -1.339,
+     -0.1512,
+     0.1569,
+     -0.2535,
+     0.6144,
+     0.0864,
+     0.8292
+    ],
+    [
+     -1.3729,
+     -0.1667,
+     0.1709,
+     -0.2605,
+     0.6287,
+     0.1268,
+     0.8433
+    ],
+    [
+     -1.4072,
+     -0.183,
+     0.1859,
+     -0.2709,
+     0.6446,
+     0.1541,
+     0.8493
+    ],
+    [
+     -1.4421,
+     -0.1966,
+     0.1859,
+     -0.2854,
+     0.6476,
+     0.1699,
+     0.8624
+    ],
+    [
+     -1.4787,
+     -0.2119,
+     0.1918,
+     -0.2955,
+     0.6556,
+     0.1974,
+     0.8765
+    ],
+    [
+     -1.5156,
+     -0.2262,
+     0.1964,
+     -0.3046,
+     0.6617,
+     0.2313,
+     0.8885
+    ],
+    [
+     -1.5522,
+     -0.2386,
+     0.1943,
+     -0.314,
+     0.6619,
+     0.2618,
+     0.9026
+    ],
+    [
+     -1.5885,
+     -0.248,
+     0.1861,
+     -0.3213,
+     0.655,
+     0.3019,
+     0.9157
+    ],
+    [
+     -1.6239,
+     -0.2554,
+     0.1745,
+     -0.3245,
+     0.6439,
+     0.3494,
+     0.9312
+    ],
+    [
+     -1.658,
+     -0.2617,
+     0.1597,
+     -0.3245,
+     0.6311,
+     0.3887,
+     0.9516
+    ],
+    [
+     -1.6903,
+     -0.2675,
+     0.1435,
+     -0.3242,
+     0.6187,
+     0.4136,
+     0.9699
+    ],
+    [
+     -1.7208,
+     -0.2709,
+     0.1196,
+     -0.3205,
+     0.6009,
+     0.4249,
+     0.9955
+    ],
+    [
+     -1.7494,
+     -0.2736,
+     0.0975,
+     -0.3131,
+     0.5836,
+     0.44,
+     1.0174
+    ],
+    [
+     -1.7768,
+     -0.2784,
+     0.086,
+     -0.3031,
+     0.5759,
+     0.4593,
+     1.0308
+    ],
+    [
+     -1.8023,
+     -0.2812,
+     0.071,
+     -0.2921,
+     0.5648,
+     0.4724,
+     1.0425
+    ],
+    [
+     -1.8255,
+     -0.2817,
+     0.0503,
+     -0.2805,
+     0.5489,
+     0.4743,
+     1.0547
+    ],
+    [
+     -1.8467,
+     -0.2815,
+     0.0288,
+     -0.2684,
+     0.533,
+     0.4652,
+     1.0695
+    ],
+    [
+     -1.8656,
+     -0.2807,
+     0.0062,
+     -0.2549,
+     0.5161,
+     0.4506,
+     1.0871
+    ],
+    [
+     -1.8822,
+     -0.2785,
+     -0.0169,
+     -0.2405,
+     0.4972,
+     0.4412,
+     1.102
+    ],
+    [
+     -1.8962,
+     -0.2762,
+     -0.0383,
+     -0.2267,
+     0.4806,
+     0.4238,
+     1.1181
+    ],
+    [
+     -1.904,
+     -0.2726,
+     -0.0747,
+     -0.2081,
+     0.4511,
+     0.3837,
+     1.152
+    ],
+    [
+     -1.9091,
+     -0.2684,
+     -0.1091,
+     -0.1868,
+     0.4211,
+     0.3586,
+     1.1821
+    ],
+    [
+     -1.9122,
+     -0.2656,
+     -0.1342,
+     -0.1701,
+     0.4015,
+     0.3182,
+     1.2098
+    ],
+    [
+     -1.9168,
+     -0.2582,
+     -0.1481,
+     -0.1505,
+     0.3889,
+     0.3121,
+     1.23
+    ],
+    [
+     -1.9211,
+     -0.248,
+     -0.1529,
+     -0.1288,
+     0.3818,
+     0.3361,
+     1.2404
+    ],
+    [
+     -1.9216,
+     -0.2375,
+     -0.1515,
+     -0.1113,
+     0.3806,
+     0.3581,
+     1.2393
+    ],
+    [
+     -1.9177,
+     -0.2272,
+     -0.1469,
+     -0.0923,
+     0.3826,
+     0.3821,
+     1.2355
+    ],
+    [
+     -1.9106,
+     -0.2188,
+     -0.1443,
+     -0.0776,
+     0.3854,
+     0.3706,
+     1.2368
+    ],
+    [
+     -1.9011,
+     -0.2111,
+     -0.1358,
+     -0.0682,
+     0.3943,
+     0.3545,
+     1.2327
+    ],
+    [
+     -1.8908,
+     -0.2043,
+     -0.1139,
+     -0.0589,
+     0.4156,
+     0.3558,
+     1.2237
+    ],
+    [
+     -1.8778,
+     -0.2024,
+     -0.0904,
+     -0.0529,
+     0.4407,
+     0.3179,
+     1.2235
+    ],
+    [
+     -1.8638,
+     -0.2025,
+     -0.0794,
+     -0.0442,
+     0.4533,
+     0.2814,
+     1.2282
+    ],
+    [
+     -1.8502,
+     -0.2063,
+     -0.0672,
+     -0.033,
+     0.467,
+     0.245,
+     1.2379
+    ],
+    [
+     -1.836,
+     -0.21,
+     -0.0553,
+     -0.0259,
+     0.4795,
+     0.2193,
+     1.2396
+    ],
+    [
+     -1.8218,
+     -0.2154,
+     -0.045,
+     -0.0187,
+     0.4902,
+     0.1995,
+     1.2413
+    ],
+    [
+     -1.8082,
+     -0.2226,
+     -0.0272,
+     -0.0111,
+     0.5081,
+     0.1833,
+     1.2421
+    ],
+    [
+     -1.7941,
+     -0.2309,
+     -0.0108,
+     -0.0053,
+     0.5244,
+     0.1671,
+     1.2402
+    ],
+    [
+     -1.7781,
+     -0.2408,
+     -0.0046,
+     -0.0014,
+     0.5304,
+     0.1498,
+     1.2426
+    ],
+    [
+     -1.7599,
+     -0.2538,
+     -0.0052,
+     -0.001,
+     0.5295,
+     0.1265,
+     1.2482
+    ],
+    [
+     -1.7422,
+     -0.2641,
+     0.0009,
+     -0.0007,
+     0.5351,
+     0.1199,
+     1.2457
+    ],
+    [
+     -1.7237,
+     -0.2764,
+     0.0079,
+     -0.0005,
+     0.5417,
+     0.1113,
+     1.2467
+    ],
+    [
+     -1.7054,
+     -0.2887,
+     0.0146,
+     -0.0003,
+     0.5479,
+     0.1029,
+     1.2429
+    ],
+    [
+     -1.6865,
+     -0.3014,
+     0.0199,
+     -0.0002,
+     0.5528,
+     0.0947,
+     1.2389
+    ],
+    [
+     -1.6669,
+     -0.3157,
+     0.0183,
+     -0.0001,
+     0.5509,
+     0.0805,
+     1.237
+    ],
+    [
+     -1.6471,
+     -0.3275,
+     0.0174,
+     0.0,
+     0.5495,
+     0.073,
+     1.2267
+    ],
+    [
+     -1.6271,
+     -0.3385,
+     0.0173,
+     0.0,
+     0.549,
+     0.0657,
+     1.2122
+    ],
+    [
+     -1.6067,
+     -0.3504,
+     0.0147,
+     0.0,
+     0.546,
+     0.0544,
+     1.2002
+    ],
+    [
+     -1.5869,
+     -0.363,
+     0.0057,
+     0.0,
+     0.5366,
+     0.0365,
+     1.1851
+    ],
+    [
+     -1.5664,
+     -0.3719,
+     0.0023,
+     0.0,
+     0.5328,
+     0.0298,
+     1.166
+    ],
+    [
+     -1.5457,
+     -0.3798,
+     -0.0021,
+     -0.0008,
+     0.5279,
+     0.0221,
+     1.1452
+    ],
+    [
+     -1.5226,
+     -0.384,
+     -0.0161,
+     -0.0071,
+     0.5133,
+     0.0245,
+     1.1169
+    ],
+    [
+     -1.4992,
+     -0.3838,
+     -0.0329,
+     -0.0111,
+     0.4957,
+     0.0393,
+     1.0868
+    ],
+    [
+     -1.4763,
+     -0.3835,
+     -0.0491,
+     -0.0171,
+     0.4787,
+     0.0434,
+     1.0576
+    ],
+    [
+     -1.4525,
+     -0.3821,
+     -0.0561,
+     -0.0225,
+     0.4708,
+     0.0436,
+     1.0355
+    ],
+    [
+     -1.4277,
+     -0.3798,
+     -0.0551,
+     -0.0288,
+     0.4707,
+     0.0417,
+     1.0162
+    ],
+    [
+     -1.4026,
+     -0.3779,
+     -0.0553,
+     -0.0361,
+     0.4694,
+     0.035,
+     0.9988
+    ],
+    [
+     -1.3772,
+     -0.3753,
+     -0.0623,
+     -0.0441,
+     0.461,
+     0.0295,
+     0.9799
+    ],
+    [
+     -1.3509,
+     -0.3725,
+     -0.0599,
+     -0.0552,
+     0.4619,
+     0.0205,
+     0.9663
+    ],
+    [
+     -1.3242,
+     -0.3686,
+     -0.0585,
+     -0.0664,
+     0.4613,
+     0.0172,
+     0.953
+    ],
+    [
+     -1.2972,
+     -0.3647,
+     -0.0593,
+     -0.0781,
+     0.4583,
+     0.0155,
+     0.9405
+    ],
+    [
+     -1.2697,
+     -0.3624,
+     -0.0579,
+     -0.0914,
+     0.4574,
+     0.0098,
+     0.9309
+    ],
+    [
+     -1.2418,
+     -0.3613,
+     -0.0556,
+     -0.1057,
+     0.4571,
+     0.0024,
+     0.9242
+    ],
+    [
+     -1.2137,
+     -0.3599,
+     -0.0513,
+     -0.1228,
+     0.4583,
+     -0.0001,
+     0.9148
+    ],
+    [
+     -1.1854,
+     -0.3597,
+     -0.0465,
+     -0.1421,
+     0.4597,
+     -0.0035,
+     0.9075
+    ],
+    [
+     -1.1568,
+     -0.3602,
+     -0.0371,
+     -0.1642,
+     0.4655,
+     -0.0075,
+     0.9015
+    ],
+    [
+     -1.128,
+     -0.3601,
+     -0.0265,
+     -0.1879,
+     0.4714,
+     -0.002,
+     0.8954
+    ],
+    [
+     -1.0985,
+     -0.3606,
+     -0.0198,
+     -0.2148,
+     0.4726,
+     0.006,
+     0.8913
+    ],
+    [
+     -1.0678,
+     -0.3638,
+     -0.0136,
+     -0.2467,
+     0.4736,
+     0.0025,
+     0.8932
+    ],
+    [
+     -1.0362,
+     -0.3669,
+     -0.0081,
+     -0.283,
+     0.4731,
+     0.0025,
+     0.8957
+    ],
+    [
+     -1.0029,
+     -0.3695,
+     -0.0051,
+     -0.3236,
+     0.4691,
+     0.007,
+     0.9013
+    ],
+    [
+     -0.9685,
+     -0.3727,
+     -0.0034,
+     -0.368,
+     0.464,
+     0.0071,
+     0.9125
+    ],
+    [
+     -0.9334,
+     -0.3764,
+     -0.0018,
+     -0.4145,
+     0.4591,
+     0.0059,
+     0.9274
+    ],
+    [
+     -0.8978,
+     -0.3789,
+     -0.0033,
+     -0.4634,
+     0.4504,
+     0.0102,
+     0.9424
+    ],
+    [
+     -0.8622,
+     -0.3815,
+     -0.0013,
+     -0.5137,
+     0.4451,
+     0.018,
+     0.9591
+    ],
+    [
+     -0.8274,
+     -0.3841,
+     0.0037,
+     -0.5648,
+     0.442,
+     0.0345,
+     0.9749
+    ],
+    [
+     -0.7955,
+     -0.387,
+     0.0052,
+     -0.6128,
+     0.4382,
+     0.0434,
+     0.989
+    ],
+    [
+     -0.768,
+     -0.3897,
+     0.0058,
+     -0.6535,
+     0.4362,
+     0.0515,
+     1.0004
+    ],
+    [
+     -0.7463,
+     -0.392,
+     0.0069,
+     -0.6844,
+     0.4359,
+     0.0655,
+     1.0052
+    ],
+    [
+     -0.7305,
+     -0.3943,
+     0.0051,
+     -0.7047,
+     0.4375,
+     0.0711,
+     1.0084
+    ],
+    [
+     -0.7204,
+     -0.3966,
+     0.0015,
+     -0.7145,
+     0.4407,
+     0.0731,
+     1.0102
+    ],
+    [
+     -0.7147,
+     -0.399,
+     -0.0022,
+     -0.7164,
+     0.4446,
+     0.0765,
+     1.009
+    ],
+    [
+     -0.7115,
+     -0.4012,
+     -0.0082,
+     -0.7136,
+     0.4482,
+     0.0754,
+     1.0076
+    ],
+    [
+     -0.7101,
+     -0.4035,
+     -0.0143,
+     -0.7076,
+     0.4517,
+     0.0739,
+     1.0057
+    ],
+    [
+     -0.7097,
+     -0.4063,
+     -0.0193,
+     -0.7001,
+     0.4576,
+     0.0698,
+     1.0034
+    ],
+    [
+     -0.7096,
+     -0.4082,
+     -0.0263,
+     -0.6921,
+     0.4607,
+     0.0681,
+     0.9984
+    ],
+    [
+     -0.71,
+     -0.4097,
+     -0.034,
+     -0.6836,
+     0.4632,
+     0.0654,
+     0.9905
+    ],
+    [
+     -0.7111,
+     -0.4113,
+     -0.0409,
+     -0.6738,
+     0.4657,
+     0.0658,
+     0.9806
+    ],
+    [
+     -0.7133,
+     -0.413,
+     -0.047,
+     -0.6623,
+     0.4678,
+     0.0695,
+     0.9707
+    ],
+    [
+     -0.7162,
+     -0.4144,
+     -0.053,
+     -0.65,
+     0.4691,
+     0.0736,
+     0.96
+    ],
+    [
+     -0.7199,
+     -0.416,
+     -0.058,
+     -0.6368,
+     0.4719,
+     0.0765,
+     0.9494
+    ],
+    [
+     -0.7241,
+     -0.4183,
+     -0.0614,
+     -0.6229,
+     0.4764,
+     0.0783,
+     0.9415
+    ],
+    [
+     -0.7284,
+     -0.4197,
+     -0.0674,
+     -0.6089,
+     0.48,
+     0.0745,
+     0.9344
+    ],
+    [
+     -0.7324,
+     -0.4209,
+     -0.0735,
+     -0.5955,
+     0.4827,
+     0.0709,
+     0.9292
+    ],
+    [
+     -0.7357,
+     -0.4216,
+     -0.081,
+     -0.5838,
+     0.4851,
+     0.0617,
+     0.9255
+    ],
+    [
+     -0.739,
+     -0.4229,
+     -0.0866,
+     -0.5723,
+     0.4877,
+     0.0584,
+     0.9186
+    ],
+    [
+     -0.7423,
+     -0.4249,
+     -0.0897,
+     -0.5609,
+     0.4911,
+     0.0612,
+     0.9103
+    ],
+    [
+     -0.745,
+     -0.4264,
+     -0.0939,
+     -0.5509,
+     0.493,
+     0.0622,
+     0.9027
+    ],
+    [
+     -0.7473,
+     -0.4276,
+     -0.099,
+     -0.5419,
+     0.4942,
+     0.0608,
+     0.8966
+    ],
+    [
+     -0.7493,
+     -0.429,
+     -0.1041,
+     -0.5336,
+     0.4954,
+     0.0586,
+     0.8912
+    ],
+    [
+     -0.7508,
+     -0.4302,
+     -0.1097,
+     -0.5266,
+     0.4961,
+     0.0535,
+     0.8845
+    ],
+    [
+     -0.7522,
+     -0.4314,
+     -0.1145,
+     -0.52,
+     0.496,
+     0.0535,
+     0.8787
+    ],
+    [
+     -0.7538,
+     -0.433,
+     -0.1178,
+     -0.513,
+     0.4971,
+     0.0553,
+     0.8744
+    ],
+    [
+     -0.7552,
+     -0.4339,
+     -0.123,
+     -0.5068,
+     0.4953,
+     0.0582,
+     0.8726
+    ],
+    [
+     -0.7566,
+     -0.4345,
+     -0.1287,
+     -0.501,
+     0.4907,
+     0.067,
+     0.8731
+    ],
+    [
+     -0.758,
+     -0.4362,
+     -0.1307,
+     -0.495,
+     0.4903,
+     0.0769,
+     0.8742
+    ],
+    [
+     -0.7591,
+     -0.4381,
+     -0.1322,
+     -0.4905,
+     0.4925,
+     0.0788,
+     0.8747
+    ],
+    [
+     -0.7606,
+     -0.4396,
+     -0.1359,
+     -0.4861,
+     0.4935,
+     0.0761,
+     0.8846
+    ],
+    [
+     -0.7612,
+     -0.4389,
+     -0.1468,
+     -0.485,
+     0.4855,
+     0.0707,
+     0.89
+    ],
+    [
+     -0.7617,
+     -0.4392,
+     -0.1557,
+     -0.4848,
+     0.4813,
+     0.058,
+     0.8967
+    ],
+    [
+     -0.7638,
+     -0.4457,
+     -0.1443,
+     -0.479,
+     0.4981,
+     0.0626,
+     0.9077
+    ],
+    [
+     -0.7659,
+     -0.4567,
+     -0.1147,
+     -0.4713,
+     0.5164,
+     0.1245,
+     0.9086
+    ],
+    [
+     -0.7668,
+     -0.4739,
+     -0.0461,
+     -0.4546,
+     0.5688,
+     0.2035,
+     0.9242
+    ],
+    [
+     -0.7693,
+     -0.4824,
+     -0.0433,
+     -0.4578,
+     0.5798,
+     0.1931,
+     0.9261
+    ],
+    [
+     -0.774,
+     -0.4913,
+     -0.0338,
+     -0.4503,
+     0.5929,
+     0.2064,
+     0.9473
+    ],
+    [
+     -0.781,
+     -0.4976,
+     -0.0377,
+     -0.4423,
+     0.5924,
+     0.2241,
+     0.9719
+    ],
+    [
+     -0.7876,
+     -0.5061,
+     -0.032,
+     -0.4369,
+     0.5992,
+     0.2467,
+     0.9872
+    ],
+    [
+     -0.7942,
+     -0.5151,
+     -0.0209,
+     -0.4336,
+     0.6088,
+     0.277,
+     0.9929
+    ],
+    [
+     -0.801,
+     -0.5248,
+     -0.0061,
+     -0.4333,
+     0.6201,
+     0.3104,
+     0.9882
+    ],
+    [
+     -0.808,
+     -0.5323,
+     -0.0055,
+     -0.441,
+     0.6212,
+     0.3297,
+     0.976
+    ],
+    [
+     -0.8163,
+     -0.54,
+     -0.0017,
+     -0.4473,
+     0.6245,
+     0.3521,
+     0.9637
+    ],
+    [
+     -0.8251,
+     -0.5481,
+     0.0031,
+     -0.4569,
+     0.6292,
+     0.3688,
+     0.9414
+    ],
+    [
+     -0.8368,
+     -0.5549,
+     -0.0002,
+     -0.4665,
+     0.6298,
+     0.3746,
+     0.9249
+    ],
+    [
+     -0.8514,
+     -0.5603,
+     -0.01,
+     -0.4745,
+     0.6243,
+     0.3817,
+     0.9171
+    ],
+    [
+     -0.8681,
+     -0.5675,
+     -0.015,
+     -0.4848,
+     0.628,
+     0.3631,
+     0.9122
+    ],
+    [
+     -0.8877,
+     -0.5716,
+     -0.0287,
+     -0.4934,
+     0.6185,
+     0.3585,
+     0.9117
+    ],
+    [
+     -0.9085,
+     -0.574,
+     -0.0449,
+     -0.5027,
+     0.6051,
+     0.3491,
+     0.9086
+    ],
+    [
+     -0.9285,
+     -0.5808,
+     -0.0455,
+     -0.5145,
+     0.6096,
+     0.3364,
+     0.9051
+    ],
+    [
+     -0.9484,
+     -0.5798,
+     -0.0666,
+     -0.5263,
+     0.5972,
+     0.2975,
+     0.9091
+    ],
+    [
+     -0.967,
+     -0.5705,
+     -0.1056,
+     -0.5383,
+     0.5655,
+     0.2558,
+     0.9085
+    ],
+    [
+     -0.9836,
+     -0.55,
+     -0.1704,
+     -0.5578,
+     0.5034,
+     0.2072,
+     0.8821
+    ],
+    [
+     -0.9983,
+     -0.536,
+     -0.1841,
+     -0.5792,
+     0.4817,
+     0.2053,
+     0.837
+    ],
+    [
+     -1.011,
+     -0.523,
+     -0.1901,
+     -0.6008,
+     0.4685,
+     0.1988,
+     0.7941
+    ],
+    [
+     -1.0238,
+     -0.5051,
+     -0.2056,
+     -0.6219,
+     0.4468,
+     0.1844,
+     0.7554
+    ],
+    [
+     -1.0335,
+     -0.4932,
+     -0.1921,
+     -0.6407,
+     0.4504,
+     0.1886,
+     0.7161
+    ],
+    [
+     -1.0436,
+     -0.4792,
+     -0.1944,
+     -0.6552,
+     0.4497,
+     0.1611,
+     0.7047
+    ],
+    [
+     -1.0551,
+     -0.4619,
+     -0.2232,
+     -0.6819,
+     0.4369,
+     0.0767,
+     0.6948
+    ],
+    [
+     -1.0654,
+     -0.4438,
+     -0.2295,
+     -0.7019,
+     0.4363,
+     0.0296,
+     0.6825
+    ],
+    [
+     -1.0757,
+     -0.4258,
+     -0.2295,
+     -0.7211,
+     0.4422,
+     -0.0159,
+     0.6735
+    ]
+   ],
+   "pred": [
+    [
+     -0.0092,
+     -0.281,
+     0.017,
+     -1.9828,
+     0.2995,
+     0.0938,
+     0.0463
+    ],
+    [
+     0.0048,
+     -0.281,
+     0.041,
+     -1.9519,
+     0.2721,
+     0.0982,
+     0.0471
+    ],
+    [
+     0.0048,
+     -0.2869,
+     0.0104,
+     -1.9435,
+     0.2227,
+     0.1026,
+     0.0168
+    ],
+    [
+     -0.0052,
+     -0.2927,
+     0.0301,
+     -1.9266,
+     0.2611,
+     0.1041,
+     0.0229
+    ],
+    [
+     -0.0352,
+     -0.2927,
+     0.0191,
+     -1.9154,
+     0.2487,
+     0.0975,
+     0.0181
+    ],
+    [
+     -0.0432,
+     -0.3045,
+     0.0235,
+     -1.8985,
+     0.294,
+     0.0748,
+     0.0236
+    ],
+    [
+     -0.0773,
+     -0.3103,
+     -0.0071,
+     -1.8901,
+     0.2748,
+     0.0938,
+     -0.0232
+    ],
+    [
+     -0.0593,
+     -0.3045,
+     0.006,
+     -1.8761,
+     0.2974,
+     0.0968,
+     0.0031
+    ],
+    [
+     -0.0833,
+     -0.3103,
+     0.0323,
+     -1.8676,
+     0.3132,
+     0.0982,
+     -0.0036
+    ],
+    [
+     -0.0993,
+     -0.3045,
+     0.0323,
+     -1.8508,
+     0.3009,
+     0.0982,
+     -0.0035
+    ],
+    [
+     -0.1113,
+     -0.3162,
+     0.0323,
+     -1.8283,
+     0.3132,
+     0.0836,
+     0.009
+    ],
+    [
+     -0.1254,
+     -0.3279,
+     0.0235,
+     -1.8255,
+     0.3269,
+     0.0873,
+     -0.0232
+    ],
+    [
+     -0.1254,
+     -0.3279,
+     0.0432,
+     -1.8199,
+     0.342,
+     0.0851,
+     0.0031
+    ],
+    [
+     -0.1194,
+     -0.3279,
+     0.0148,
+     -1.8143,
+     0.3324,
+     0.0631,
+     -0.0152
+    ],
+    [
+     -0.1334,
+     -0.3338,
+     0.0323,
+     -1.8143,
+     0.3654,
+     0.0602,
+     0.0024
+    ],
+    [
+     -0.1364,
+     -0.3396,
+     0.0191,
+     -1.7904,
+     0.3606,
+     0.0543,
+     -0.013
+    ],
+    [
+     0.0249,
+     -0.615,
+     0.0497,
+     -1.8789,
+     0.3283,
+     0.3339,
+     0.2462
+    ],
+    [
+     0.0369,
+     -0.6209,
+     0.0487,
+     -1.8732,
+     0.353,
+     0.3383,
+     0.2755
+    ],
+    [
+     0.0329,
+     -0.615,
+     0.0607,
+     -1.8873,
+     0.3352,
+     0.3266,
+     0.2697
+    ],
+    [
+     0.0168,
+     -0.5975,
+     0.0792,
+     -1.8676,
+     0.3599,
+     0.3149,
+     0.2843
+    ],
+    [
+     0.0128,
+     -0.5857,
+     0.0934,
+     -1.8873,
+     0.3928,
+     0.3032,
+     0.3195
+    ],
+    [
+     0.0209,
+     -0.5857,
+     0.0869,
+     -1.8873,
+     0.3709,
+     0.3061,
+     0.3165
+    ],
+    [
+     0.0229,
+     -0.574,
+     0.0891,
+     -1.8789,
+     0.3818,
+     0.3002,
+     0.3195
+    ],
+    [
+     0.0088,
+     -0.574,
+     0.0913,
+     -1.8648,
+     0.3654,
+     0.2973,
+     0.3107
+    ],
+    [
+     0.0128,
+     -0.5506,
+     0.0978,
+     -1.8339,
+     0.3654,
+     0.2973,
+     0.3019
+    ],
+    [
+     0.0088,
+     -0.5447,
+     0.1197,
+     -1.8424,
+     0.3818,
+     0.2973,
+     0.3195
+    ],
+    [
+     -0.0032,
+     -0.5506,
+     0.1077,
+     -1.8199,
+     0.3901,
+     0.3032,
+     0.3283
+    ],
+    [
+     -0.0172,
+     -0.5506,
+     0.1022,
+     -1.8143,
+     0.375,
+     0.3046,
+     0.3312
+    ],
+    [
+     -0.0222,
+     -0.5447,
+     0.124,
+     -1.803,
+     0.401,
+     0.2988,
+     0.3312
+    ],
+    [
+     -0.0432,
+     -0.533,
+     0.124,
+     -1.7862,
+     0.3928,
+     0.2973,
+     0.3341
+    ],
+    [
+     -0.0392,
+     -0.5271,
+     0.1306,
+     -1.7792,
+     0.3956,
+     0.29,
+     0.3517
+    ],
+    [
+     -0.0483,
+     -0.5271,
+     0.1197,
+     -1.7581,
+     0.401,
+     0.3002,
+     0.3341
+    ],
+    [
+     -0.0953,
+     -0.7645,
+     0.1044,
+     -1.8058,
+     0.4683,
+     0.6076,
+     0.1891
+    ],
+    [
+     -0.1113,
+     -0.7527,
+     0.124,
+     -1.7974,
+     0.4724,
+     0.6193,
+     0.2052
+    ],
+    [
+     -0.1033,
+     -0.7439,
+     0.1284,
+     -1.8115,
+     0.4848,
+     0.5959,
+     0.2038
+    ],
+    [
+     -0.1013,
+     -0.7381,
+     0.124,
+     -1.7932,
+     0.4477,
+     0.5959,
+     0.1921
+    ],
+    [
+     -0.1234,
+     -0.7205,
+     0.1546,
+     -1.7637,
+     0.4916,
+     0.5696,
+     0.1979
+    ],
+    [
+     -0.1033,
+     -0.7205,
+     0.1721,
+     -1.7497,
+     0.541,
+     0.5666,
+     0.1994
+    ],
+    [
+     -0.1073,
+     -0.7029,
+     0.1765,
+     -1.7609,
+     0.5136,
+     0.5666,
+     0.1921
+    ],
+    [
+     -0.0953,
+     -0.7088,
+     0.1634,
+     -1.7412,
+     0.5328,
+     0.5549,
+     0.1877
+    ],
+    [
+     -0.1073,
+     -0.7029,
+     0.1825,
+     -1.7455,
+     0.53,
+     0.5403,
+     0.1847
+    ],
+    [
+     -0.1033,
+     -0.6971,
+     0.1852,
+     -1.716,
+     0.5575,
+     0.5315,
+     0.1642
+    ],
+    [
+     -0.1033,
+     -0.6912,
+     0.1983,
+     -1.6851,
+     0.5712,
+     0.5198,
+     0.1554
+    ],
+    [
+     -0.0953,
+     -0.6853,
+     0.194,
+     -1.6823,
+     0.5794,
+     0.5169,
+     0.1701
+    ],
+    [
+     -0.1033,
+     -0.6678,
+     0.2158,
+     -1.6612,
+     0.5767,
+     0.5169,
+     0.1613
+    ],
+    [
+     -0.1113,
+     -0.656,
+     0.218,
+     -1.6233,
+     0.6124,
+     0.4905,
+     0.1657
+    ],
+    [
+     -0.1113,
+     -0.6619,
+     0.2027,
+     -1.6008,
+     0.6014,
+     0.4788,
+     0.1452
+    ],
+    [
+     -0.1274,
+     -0.6502,
+     0.2115,
+     -1.5994,
+     0.6179,
+     0.4759,
+     0.1393
+    ],
+    [
+     -0.1334,
+     -0.6795,
+     0.1918,
+     -1.8002,
+     0.6398,
+     0.5637,
+     0.1657
+    ],
+    [
+     -0.1374,
+     -0.656,
+     0.1896,
+     -1.7904,
+     0.6124,
+     0.5461,
+     0.1628
+    ],
+    [
+     -0.1294,
+     -0.6678,
+     0.183,
+     -1.7932,
+     0.6261,
+     0.5608,
+     0.1789
+    ],
+    [
+     -0.1214,
+     -0.6502,
+     0.1983,
+     -1.7637,
+     0.6453,
+     0.5403,
+     0.1672
+    ],
+    [
+     -0.1354,
+     -0.6443,
+     0.194,
+     -1.73,
+     0.6206,
+     0.5344,
+     0.173
+    ],
+    [
+     -0.1274,
+     -0.6268,
+     0.1874,
+     -1.7328,
+     0.6151,
+     0.5315,
+     0.1371
+    ],
+    [
+     -0.1344,
+     -0.615,
+     0.1765,
+     -1.7314,
+     0.6014,
+     0.5315,
+     0.1342
+    ],
+    [
+     -0.1294,
+     -0.6092,
+     0.183,
+     -1.7188,
+     0.6124,
+     0.5256,
+     0.1203
+    ],
+    [
+     -0.1154,
+     -0.6268,
+     0.1765,
+     -1.7132,
+     0.6179,
+     0.5081,
+     0.1188
+    ],
+    [
+     -0.1234,
+     -0.5857,
+     0.1874,
+     -1.6921,
+     0.5932,
+     0.5052,
+     0.1027
+    ],
+    [
+     -0.1394,
+     -0.6092,
+     0.1896,
+     -1.6795,
+     0.6151,
+     0.5022,
+     0.0998
+    ],
+    [
+     -0.1314,
+     -0.6092,
+     0.1983,
+     -1.6963,
+     0.6343,
+     0.5081,
+     0.1349
+    ],
+    [
+     -0.1314,
+     -0.6033,
+     0.2104,
+     -1.6879,
+     0.6398,
+     0.5052,
+     0.1408
+    ],
+    [
+     -0.1474,
+     -0.5916,
+     0.2202,
+     -1.6851,
+     0.6179,
+     0.4847,
+     0.1218
+    ],
+    [
+     -0.1234,
+     -0.5799,
+     0.2246,
+     -1.6837,
+     0.5986,
+     0.4817,
+     0.1232
+    ],
+    [
+     -0.1614,
+     -0.5916,
+     0.2306,
+     -1.6851,
+     0.6261,
+     0.4905,
+     0.1247
+    ],
+    [
+     -0.0473,
+     -0.199,
+     -0.0246,
+     -1.7721,
+     0.2981,
+     0.4993,
+     0.6914
+    ],
+    [
+     -0.0573,
+     -0.2048,
+     -0.0333,
+     -1.7581,
+     0.294,
+     0.5052,
+     0.7032
+    ],
+    [
+     -0.0613,
+     -0.1873,
+     -0.0377,
+     -1.7623,
+     0.3077,
+     0.4964,
+     0.6739
+    ],
+    [
+     -0.0583,
+     -0.2166,
+     -0.0399,
+     -1.7497,
+     0.3434,
+     0.4847,
+     0.6856
+    ],
+    [
+     -0.0683,
+     -0.2107,
+     -0.0246,
+     -1.7637,
+     0.3324,
+     0.4905,
+     0.6563
+    ],
+    [
+     -0.0673,
+     -0.2283,
+     -0.0333,
+     -1.7455,
+     0.3215,
+     0.4671,
+     0.6534
+    ],
+    [
+     -0.0593,
+     -0.2166,
+     -0.0246,
+     -1.7384,
+     0.307,
+     0.4671,
+     0.6563
+    ],
+    [
+     -0.0773,
+     -0.2224,
+     -0.0377,
+     -1.7412,
+     0.294,
+     0.4671,
+     0.627
+    ],
+    [
+     -0.0513,
+     -0.2166,
+     -0.0399,
+     -1.7469,
+     0.2885,
+     0.4554,
+     0.6094
+    ],
+    [
+     -0.0513,
+     -0.2166,
+     -0.0289,
+     -1.7469,
+     0.3022,
+     0.4437,
+     0.5772
+    ],
+    [
+     -0.0673,
+     -0.2283,
+     -0.0289,
+     -1.7342,
+     0.3215,
+     0.4378,
+     0.586
+    ],
+    [
+     -0.0653,
+     -0.2166,
+     -0.0246,
+     -1.7384,
+     0.2899,
+     0.4232,
+     0.5743
+    ],
+    [
+     -0.0573,
+     -0.2224,
+     -0.042,
+     -1.7328,
+     0.2844,
+     0.4173,
+     0.5362
+    ],
+    [
+     -0.0633,
+     -0.2224,
+     -0.0508,
+     -1.7328,
+     0.2775,
+     0.4173,
+     0.5304
+    ],
+    [
+     -0.0753,
+     -0.2341,
+     -0.0595,
+     -1.7103,
+     0.305,
+     0.4144,
+     0.5333
+    ],
+    [
+     -0.0673,
+     -0.2341,
+     -0.0726,
+     -1.7174,
+     0.2666,
+     0.3881,
+     0.4864
+    ],
+    [
+     0.0769,
+     -0.1814,
+     0.2628,
+     -1.9772,
+     0.0141,
+     -0.0628,
+     0.914
+    ],
+    [
+     0.105,
+     -0.1873,
+     0.253,
+     -1.98,
+     -0.0243,
+     -0.0628,
+     0.8906
+    ],
+    [
+     0.0669,
+     -0.1873,
+     0.2595,
+     -1.9603,
+     0.036,
+     -0.0525,
+     0.873
+    ],
+    [
+     0.0709,
+     -0.1931,
+     0.2464,
+     -1.9575,
+     -0.0024,
+     -0.0496,
+     0.873
+    ],
+    [
+     0.0709,
+     -0.1873,
+     0.2563,
+     -1.9435,
+     -0.0216,
+     -0.0628,
+     0.8672
+    ],
+    [
+     0.0529,
+     -0.199,
+     0.253,
+     -1.921,
+     -0.0298,
+     -0.0452,
+     0.873
+    ],
+    [
+     0.0689,
+     -0.1814,
+     0.2377,
+     -1.9154,
+     -0.0134,
+     -0.0452,
+     0.8379
+    ],
+    [
+     0.0329,
+     -0.1755,
+     0.2431,
+     -1.8845,
+     0.0182,
+     -0.0481,
+     0.8438
+    ],
+    [
+     0.0188,
+     -0.2048,
+     0.2573,
+     -1.8592,
+     0.0305,
+     -0.0423,
+     0.832
+    ],
+    [
+     -0.0092,
+     -0.1755,
+     0.2595,
+     -1.8339,
+     0.0676,
+     -0.0394,
+     0.8789
+    ],
+    [
+     -0.0092,
+     -0.1755,
+     0.2235,
+     -1.8058,
+     0.0443,
+     -0.0247,
+     0.8379
+    ],
+    [
+     -0.0292,
+     -0.1697,
+     0.2158,
+     -1.7792,
+     0.036,
+     -0.0178,
+     0.8555
+    ],
+    [
+     -0.0442,
+     -0.1755,
+     0.2158,
+     -1.7525,
+     0.058,
+     -0.013,
+     0.832
+    ],
+    [
+     -0.0673,
+     -0.158,
+     0.1978,
+     -1.7342,
+     0.0827,
+     -0.0013,
+     0.832
+    ],
+    [
+     -0.0993,
+     -0.1521,
+     0.194,
+     -1.7047,
+     0.0717,
+     0.0163,
+     0.8203
+    ],
+    [
+     -0.0793,
+     -0.1521,
+     0.1765,
+     -1.6879,
+     0.0964,
+     0.0316,
+     0.8027
+    ],
+    [
+     0.0369,
+     -0.117,
+     0.3448,
+     -1.8311,
+     0.1842,
+     -0.1506,
+     0.7676
+    ],
+    [
+     0.0729,
+     -0.1052,
+     0.2923,
+     -1.8255,
+     0.1588,
+     -0.1477,
+     0.6768
+    ],
+    [
+     0.0729,
+     -0.1111,
+     0.3254,
+     -1.8395,
+     0.2007,
+     -0.1652,
+     0.6973
+    ],
+    [
+     0.0669,
+     -0.1345,
+     0.3032,
+     -1.8255,
+     0.1787,
+     -0.1652,
+     0.6739
+    ],
+    [
+     0.0649,
+     -0.1404,
+     0.3142,
+     -1.8086,
+     0.176,
+     -0.1594,
+     0.6709
+    ],
+    [
+     0.0609,
+     -0.1345,
+     0.3174,
+     -1.7862,
+     0.1647,
+     -0.166,
+     0.6036
+    ],
+    [
+     0.0589,
+     -0.1404,
+     0.3164,
+     -1.7946,
+     0.1733,
+     -0.1535,
+     0.6124
+    ],
+    [
+     0.0369,
+     -0.1404,
+     0.2901,
+     -1.7567,
+     0.1688,
+     -0.1623,
+     0.6036
+    ],
+    [
+     0.0489,
+     -0.1287,
+     0.3032,
+     -1.7356,
+     0.1348,
+     -0.163,
+     0.5743
+    ],
+    [
+     0.0489,
+     -0.1404,
+     0.2901,
+     -1.73,
+     0.1431,
+     -0.1521,
+     0.5626
+    ],
+    [
+     0.0349,
+     -0.1462,
+     0.2961,
+     -1.6935,
+     0.1458,
+     -0.1564,
+     0.5684
+    ],
+    [
+     0.0429,
+     -0.1404,
+     0.2901,
+     -1.6766,
+     0.1623,
+     -0.136,
+     0.5772
+    ],
+    [
+     0.0529,
+     -0.1404,
+     0.2819,
+     -1.6752,
+     0.1897,
+     -0.1184,
+     0.545
+    ],
+    [
+     0.0209,
+     -0.1638,
+     0.2836,
+     -1.6528,
+     0.1897,
+     -0.1301,
+     0.5391
+    ],
+    [
+     -0.0112,
+     -0.1638,
+     0.277,
+     -1.6149,
+     0.1842,
+     -0.1184,
+     0.504
+    ],
+    [
+     0.0048,
+     -0.1638,
+     0.2901,
+     -1.6064,
+     0.1952,
+     -0.1199,
+     0.5216
+    ],
+    [
+     -0.0312,
+     -0.0935,
+     0.2644,
+     -1.8086,
+     0.2364,
+     -0.0587,
+     0.8379
+    ],
+    [
+     0.0088,
+     -0.1052,
+     0.2792,
+     -1.8367,
+     0.2501,
+     -0.0708,
+     0.8379
+    ],
+    [
+     0.0048,
+     -0.1052,
+     0.2541,
+     -1.8199,
+     0.1925,
+     -0.0642,
+     0.8027
+    ],
+    [
+     -0.0072,
+     -0.117,
+     0.2552,
+     -1.8086,
+     0.2611,
+     -0.0657,
+     0.8789
+    ],
+    [
+     0.0008,
+     -0.1052,
+     0.2552,
+     -1.8199,
+     0.2144,
+     -0.0657,
+     0.8379
+    ],
+    [
+     0.0028,
+     -0.1228,
+     0.2563,
+     -1.8171,
+     0.2062,
+     -0.054,
+     0.832
+    ],
+    [
+     -0.0132,
+     -0.117,
+     0.2377,
+     -1.8115,
+     0.2117,
+     -0.0511,
+     0.8496
+    ],
+    [
+     0.0289,
+     -0.1228,
+     0.2421,
+     -1.8086,
+     0.1952,
+     -0.0313,
+     0.7559
+    ],
+    [
+     -0.0012,
+     -0.1404,
+     0.2497,
+     -1.8199,
+     0.2309,
+     -0.0298,
+     0.8203
+    ],
+    [
+     -0.0092,
+     -0.1287,
+     0.2246,
+     -1.803,
+     0.2034,
+     -0.0218,
+     0.8086
+    ],
+    [
+     -0.0072,
+     -0.1287,
+     0.2268,
+     -1.7946,
+     0.1952,
+     -0.0056,
+     0.8027
+    ],
+    [
+     0.0048,
+     -0.1287,
+     0.2142,
+     -1.7834,
+     0.1733,
+     0.0221,
+     0.791
+    ],
+    [
+     0.0128,
+     -0.1521,
+     0.2421,
+     -1.8002,
+     0.1993,
+     0.0265,
+     0.7969
+    ],
+    [
+     -0.0352,
+     -0.1521,
+     0.2344,
+     -1.7763,
+     0.2775,
+     0.0251,
+     0.832
+    ],
+    [
+     -0.0032,
+     -0.1521,
+     0.2202,
+     -1.7834,
+     0.2144,
+     0.0455,
+     0.7852
+    ],
+    [
+     -0.0012,
+     -0.1287,
+     0.2224,
+     -1.7763,
+     0.2007,
+     0.0412,
+     0.7793
+    ],
+    [
+     -0.0713,
+     -0.0642,
+     0.3032,
+     -1.6991,
+     0.2762,
+     -0.0225,
+     0.9785
+    ],
+    [
+     -0.0913,
+     -0.0584,
+     0.2989,
+     -1.6738,
+     0.2803,
+     -0.0247,
+     0.9902
+    ],
+    [
+     -0.0392,
+     -0.0349,
+     0.253,
+     -1.6865,
+     0.1897,
+     0.0046,
+     0.914
+    ],
+    [
+     -0.0713,
+     -0.0584,
+     0.2464,
+     -1.6514,
+     0.2227,
+     -0.0013,
+     0.8672
+    ],
+    [
+     -0.0473,
+     -0.0759,
+     0.2639,
+     -1.6738,
+     0.2254,
+     0.0214,
+     0.8848
+    ],
+    [
+     -0.1133,
+     -0.0935,
+     0.2705,
+     -1.6415,
+     0.2573,
+     0.0309,
+     0.914
+    ],
+    [
+     -0.1113,
+     -0.0701,
+     0.2552,
+     -1.6149,
+     0.2045,
+     0.0309,
+     0.8555
+    ],
+    [
+     -0.1294,
+     -0.0818,
+     0.2705,
+     -1.6177,
+     0.2673,
+     0.0324,
+     0.9258
+    ],
+    [
+     -0.1113,
+     -0.0877,
+     0.2508,
+     -1.6177,
+     0.2062,
+     0.0338,
+     0.8613
+    ],
+    [
+     -0.1384,
+     -0.0818,
+     0.2879,
+     -1.6092,
+     0.2467,
+     0.0192,
+     0.914
+    ],
+    [
+     -0.1314,
+     -0.0935,
+     0.2639,
+     -1.5868,
+     0.2666,
+     0.0397,
+     0.8789
+    ],
+    [
+     -0.1394,
+     -0.0759,
+     0.2716,
+     -1.5861,
+     0.2199,
+     0.0441,
+     0.9023
+    ],
+    [
+     -0.0993,
+     -0.0701,
+     0.2595,
+     -1.5952,
+     0.1678,
+     0.0485,
+     0.8555
+    ],
+    [
+     -0.0973,
+     -0.0759,
+     0.289,
+     -1.6036,
+     0.2666,
+     0.0529,
+     0.8789
+    ],
+    [
+     -0.1154,
+     -0.0818,
+     0.3076,
+     -1.6177,
+     0.2501,
+     0.0426,
+     0.9082
+    ],
+    [
+     -0.0953,
+     -0.0701,
+     0.3185,
+     -1.6359,
+     0.2638,
+     0.0412,
+     0.873
+    ],
+    [
+     -0.1214,
+     0.012,
+     0.2082,
+     -1.5081,
+     0.2378,
+     -0.0218,
+     0.9726
+    ],
+    [
+     -0.1474,
+     0.0002,
+     0.194,
+     -1.5053,
+     0.2583,
+     -0.0189,
+     0.9785
+    ],
+    [
+     -0.1614,
+     -0.0115,
+     0.2437,
+     -1.513,
+     0.283,
+     -0.0408,
+     1.0371
+    ],
+    [
+     -0.1714,
+     -0.0115,
+     0.2461,
+     -1.5081,
+     0.2872,
+     -0.0394,
+     1.0429
+    ],
+    [
+     -0.1364,
+     0.0002,
+     0.25,
+     -1.5095,
+     0.2858,
+     -0.0657,
+     1.0312
+    ],
+    [
+     -0.1294,
+     0.0002,
+     0.2339,
+     -1.4944,
+     0.2638,
+     -0.0818,
+     0.9961
+    ],
+    [
+     -0.1464,
+     0.0002,
+     0.2158,
+     -1.4807,
+     0.2583,
+     -0.1052,
+     1.0371
+    ],
+    [
+     -0.1434,
+     0.012,
+     0.2694,
+     -1.4407,
+     0.3763,
+     -0.1184,
+     1.0253
+    ],
+    [
+     -0.1875,
+     0.0002,
+     0.224,
+     -1.4337,
+     0.4285,
+     -0.1623,
+     1.0956
+    ],
+    [
+     -0.1554,
+     0.0237,
+     0.2366,
+     -1.4274,
+     0.3654,
+     -0.2209,
+     1.0546
+    ],
+    [
+     -0.1699,
+     0.012,
+     0.2552,
+     -1.4147,
+     0.3791,
+     -0.2326,
+     1.0429
+    ],
+    [
+     -0.1674,
+     0.0237,
+     0.2464,
+     -1.4084,
+     0.3873,
+     -0.275,
+     1.0312
+    ],
+    [
+     -0.1714,
+     0.0002,
+     0.2508,
+     -1.3979,
+     0.4038,
+     -0.2838,
+     1.0253
+    ],
+    [
+     -0.1674,
+     0.0237,
+     0.2257,
+     -1.4056,
+     0.3434,
+     -0.3014,
+     1.0195
+    ],
+    [
+     -0.184,
+     0.0002,
+     0.2355,
+     -1.3944,
+     0.3928,
+     -0.3248,
+     1.0078
+    ],
+    [
+     -0.1714,
+     0.0002,
+     0.2683,
+     -1.4056,
+     0.3818,
+     -0.3321,
+     0.9961
+    ],
+    [
+     -0.1875,
+     -0.0173,
+     0.2945,
+     -1.4351,
+     0.4395,
+     -0.0657,
+     0.9961
+    ],
+    [
+     -0.1835,
+     -0.0232,
+     0.2858,
+     -1.4632,
+     0.4806,
+     -0.0862,
+     1.0078
+    ],
+    [
+     -0.1895,
+     -0.0349,
+     0.2726,
+     -1.4407,
+     0.4751,
+     -0.0877,
+     0.9785
+    ],
+    [
+     -0.1594,
+     -0.0232,
+     0.2923,
+     -1.4604,
+     0.4203,
+     -0.1096,
+     0.8906
+    ],
+    [
+     -0.2075,
+     -0.0408,
+     0.2967,
+     -1.452,
+     0.4751,
+     -0.0891,
+     0.9492
+    ],
+    [
+     -0.1644,
+     -0.0349,
+     0.2716,
+     -1.459,
+     0.3956,
+     -0.0877,
+     0.8672
+    ],
+    [
+     -0.2185,
+     -0.0466,
+     0.3011,
+     -1.4379,
+     0.4889,
+     -0.1038,
+     0.9726
+    ],
+    [
+     -0.2253,
+     -0.0466,
+     0.3043,
+     -1.4211,
+     0.4971,
+     -0.0891,
+     0.9726
+    ],
+    [
+     -0.2173,
+     -0.0701,
+     0.3076,
+     -1.4604,
+     0.4916,
+     -0.0825,
+     0.9258
+    ],
+    [
+     -0.1794,
+     -0.0466,
+     0.2814,
+     -1.4365,
+     0.4203,
+     -0.0774,
+     0.8906
+    ],
+    [
+     -0.21,
+     -0.0584,
+     0.2901,
+     -1.4267,
+     0.4587,
+     -0.0855,
+     0.9258
+    ],
+    [
+     -0.1995,
+     -0.0642,
+     0.2661,
+     -1.4154,
+     0.4751,
+     -0.0759,
+     0.8906
+    ],
+    [
+     -0.212,
+     -0.0525,
+     0.2828,
+     -1.3986,
+     0.4779,
+     -0.0833,
+     0.9375
+    ],
+    [
+     -0.2105,
+     -0.0466,
+     0.2552,
+     -1.3986,
+     0.4312,
+     -0.0891,
+     0.914
+    ],
+    [
+     -0.2355,
+     -0.0642,
+     0.2705,
+     -1.3659,
+     0.4779,
+     -0.1221,
+     0.9375
+    ],
+    [
+     -0.2115,
+     -0.0408,
+     0.3011,
+     -1.3361,
+     0.5822,
+     -0.2091,
+     0.9258
+    ],
+    [
+     -0.2195,
+     -0.0115,
+     0.2789,
+     -1.3726,
+     0.4285,
+     0.0602,
+     0.8906
+    ],
+    [
+     -0.2355,
+     -0.0349,
+     0.312,
+     -1.3979,
+     0.4532,
+     0.0573,
+     0.914
+    ],
+    [
+     -0.2195,
+     -0.0115,
+     0.277,
+     -1.4042,
+     0.4203,
+     0.0368,
+     0.9023
+    ],
+    [
+     -0.2175,
+     -0.0291,
+     0.2683,
+     -1.4014,
+     0.4422,
+     0.0229,
+     0.914
+    ],
+    [
+     -0.2546,
+     -0.0232,
+     0.2453,
+     -1.3705,
+     0.4148,
+     0.0221,
+     0.8848
+    ],
+    [
+     -0.2636,
+     -0.0349,
+     0.2366,
+     -1.3972,
+     0.445,
+     0.0108,
+     0.914
+    ],
+    [
+     -0.2245,
+     -0.0291,
+     0.2246,
+     -1.393,
+     0.401,
+     0.0016,
+     0.8672
+    ],
+    [
+     -0.2516,
+     -0.0584,
+     0.2202,
+     -1.393,
+     0.4642,
+     -0.0028,
+     0.914
+    ],
+    [
+     -0.2816,
+     -0.0349,
+     0.2115,
+     -1.3698,
+     0.4559,
+     -0.0218,
+     0.9375
+    ],
+    [
+     -0.3016,
+     -0.0584,
+     0.2202,
+     -1.348,
+     0.5108,
+     -0.0101,
+     0.9961
+    ],
+    [
+     -0.2716,
+     -0.0466,
+     0.1727,
+     -1.3544,
+     0.4559,
+     -0.024,
+     0.9199
+    ],
+    [
+     -0.2826,
+     -0.0584,
+     0.1546,
+     -1.3537,
+     0.4861,
+     -0.0306,
+     0.914
+    ],
+    [
+     -0.2836,
+     -0.0349,
+     0.1284,
+     -1.3277,
+     0.4257,
+     -0.0364,
+     0.9023
+    ],
+    [
+     -0.3099,
+     -0.0466,
+     0.1568,
+     -1.3326,
+     0.5136,
+     -0.0511,
+     0.9492
+    ],
+    [
+     -0.3136,
+     -0.0584,
+     0.1568,
+     -1.3263,
+     0.5149,
+     -0.0511,
+     0.9668
+    ],
+    [
+     -0.3157,
+     -0.0291,
+     0.1481,
+     -1.2947,
+     0.5026,
+     -0.0759,
+     0.9433
+    ],
+    [
+     -0.3197,
+     -0.0115,
+     0.2268,
+     -1.2441,
+     0.4285,
+     -0.0159,
+     0.9492
+    ],
+    [
+     -0.3076,
+     0.0002,
+     0.2071,
+     -1.2273,
+     0.4175,
+     -0.0423,
+     0.9023
+    ],
+    [
+     -0.3237,
+     0.0002,
+     0.2071,
+     -1.2174,
+     0.3983,
+     -0.0251,
+     0.914
+    ],
+    [
+     -0.3076,
+     -0.0056,
+     0.2464,
+     -1.2146,
+     0.4093,
+     -0.0425,
+     0.9023
+    ],
+    [
+     -0.3237,
+     -0.0115,
+     0.2464,
+     -1.1922,
+     0.4326,
+     -0.0364,
+     0.9375
+    ],
+    [
+     -0.3197,
+     0.0002,
+     0.277,
+     -1.1936,
+     0.4203,
+     -0.0467,
+     0.9433
+    ],
+    [
+     -0.3557,
+     -0.0173,
+     0.2639,
+     -1.1599,
+     0.4642,
+     -0.0401,
+     0.9609
+    ],
+    [
+     -0.3677,
+     -0.0291,
+     0.277,
+     -1.1627,
+     0.4834,
+     -0.0357,
+     0.9785
+    ],
+    [
+     -0.3838,
+     -0.0701,
+     0.2858,
+     -1.15,
+     0.53,
+     -0.0291,
+     0.9843
+    ],
+    [
+     -0.4098,
+     -0.0466,
+     0.2989,
+     -1.1318,
+     0.5245,
+     -0.0335,
+     1.0253
+    ],
+    [
+     -0.4358,
+     -0.0584,
+     0.3131,
+     -1.1205,
+     0.5575,
+     -0.0298,
+     1.0781
+    ],
+    [
+     -0.4058,
+     -0.0584,
+     0.312,
+     -1.1093,
+     0.5685,
+     -0.0372,
+     1.0253
+    ],
+    [
+     -0.4198,
+     -0.0584,
+     0.3262,
+     -1.1037,
+     0.5822,
+     -0.0437,
+     1.0605
+    ],
+    [
+     -0.4118,
+     -0.0584,
+     0.3221,
+     -1.1065,
+     0.5492,
+     -0.0306,
+     1.0195
+    ],
+    [
+     -0.4759,
+     -0.0935,
+     0.3535,
+     -1.1023,
+     0.6563,
+     -0.0233,
+     1.1132
+    ],
+    [
+     -0.4479,
+     -0.0759,
+     0.3338,
+     -1.0868,
+     0.6343,
+     -0.0335,
+     1.0429
+    ],
+    [
+     -0.4118,
+     -0.0466,
+     0.1372,
+     -1.0981,
+     0.3763,
+     0.1099,
+     0.8906
+    ],
+    [
+     -0.4318,
+     -0.0584,
+     0.1546,
+     -1.1177,
+     0.3901,
+     0.126,
+     0.8906
+    ],
+    [
+     -0.4178,
+     -0.0818,
+     0.1415,
+     -1.1262,
+     0.4093,
+     0.1246,
+     0.8965
+    ],
+    [
+     -0.4158,
+     -0.0994,
+     0.159,
+     -1.1402,
+     0.3763,
+     0.1392,
+     0.8965
+    ],
+    [
+     -0.3978,
+     -0.0877,
+     0.1262,
+     -1.1318,
+     0.3571,
+     0.1626,
+     0.8379
+    ],
+    [
+     -0.4298,
+     -0.0994,
+     0.1634,
+     -1.1571,
+     0.3901,
+     0.1685,
+     0.8965
+    ],
+    [
+     -0.3878,
+     -0.0818,
+     0.1503,
+     -1.15,
+     0.3345,
+     0.1744,
+     0.8438
+    ],
+    [
+     -0.4138,
+     -0.0994,
+     0.1372,
+     -1.1458,
+     0.3489,
+     0.208,
+     0.8789
+    ],
+    [
+     -0.4458,
+     -0.1111,
+     0.1699,
+     -1.1444,
+     0.3942,
+     0.2153,
+     0.9492
+    ],
+    [
+     -0.4198,
+     -0.0935,
+     0.1678,
+     -1.1318,
+     0.3544,
+     0.2329,
+     0.9258
+    ],
+    [
+     -0.4398,
+     -0.1052,
+     0.1568,
+     -1.143,
+     0.3654,
+     0.2417,
+     0.914
+    ],
+    [
+     -0.4398,
+     -0.1287,
+     0.1656,
+     -1.1318,
+     0.3928,
+     0.2636,
+     0.9785
+    ],
+    [
+     -0.4579,
+     -0.1052,
+     0.1546,
+     -1.1346,
+     0.3873,
+     0.2636,
+     0.9609
+    ],
+    [
+     -0.4479,
+     -0.1052,
+     0.1514,
+     -1.1163,
+     0.3791,
+     0.2563,
+     0.9726
+    ],
+    [
+     -0.4418,
+     -0.0701,
+     0.1918,
+     -1.0897,
+     0.4655,
+     0.2153,
+     0.9843
+    ],
+    [
+     -0.4408,
+     -0.0642,
+     0.1721,
+     -1.0854,
+     0.4642,
+     0.1934,
+     0.9843
+    ],
+    [
+     -0.5039,
+     -0.1052,
+     0.1426,
+     -1.0166,
+     0.5026,
+     0.2036,
+     0.9902
+    ],
+    [
+     -0.4959,
+     -0.1052,
+     0.1317,
+     -1.0391,
+     0.4916,
+     0.1934,
+     0.9668
+    ],
+    [
+     -0.5079,
+     -0.0525,
+     0.1098,
+     -1.0279,
+     0.3983,
+     0.1744,
+     0.9316
+    ],
+    [
+     -0.546,
+     -0.0935,
+     0.1328,
+     -1.0391,
+     0.4806,
+     0.2139,
+     1.0195
+    ],
+    [
+     -0.536,
+     -0.0935,
+     0.135,
+     -1.0363,
+     0.4806,
+     0.2212,
+     0.9902
+    ],
+    [
+     -0.52,
+     -0.1228,
+     0.1109,
+     -1.0138,
+     0.434,
+     0.2461,
+     0.8789
+    ],
+    [
+     -0.578,
+     -0.117,
+     0.1437,
+     -1.0222,
+     0.4642,
+     0.2549,
+     0.9726
+    ],
+    [
+     -0.564,
+     -0.1228,
+     0.1306,
+     -1.0054,
+     0.4683,
+     0.2666,
+     0.9492
+    ],
+    [
+     -0.58,
+     -0.1287,
+     0.1415,
+     -0.9998,
+     0.4834,
+     0.2754,
+     0.9609
+    ],
+    [
+     -0.6081,
+     -0.1404,
+     0.1503,
+     -1.0138,
+     0.4806,
+     0.3032,
+     0.9843
+    ],
+    [
+     -0.6081,
+     -0.1287,
+     0.1612,
+     -1.0251,
+     0.4916,
+     0.3002,
+     0.9199
+    ],
+    [
+     -0.6161,
+     -0.1287,
+     0.1743,
+     -1.0166,
+     0.5191,
+     0.2973,
+     1.0195
+    ],
+    [
+     -0.6141,
+     -0.117,
+     0.1852,
+     -1.0026,
+     0.5136,
+     0.2827,
+     1.0019
+    ],
+    [
+     -0.6281,
+     -0.1345,
+     0.1874,
+     -1.0335,
+     0.5383,
+     0.2871,
+     1.0078
+    ],
+    [
+     -0.6301,
+     -0.1404,
+     0.1656,
+     -1.0251,
+     0.5396,
+     0.2768,
+     0.9843
+    ],
+    [
+     -0.6121,
+     -0.1404,
+     0.1962,
+     -1.0391,
+     0.5849,
+     0.2607,
+     1.0019
+    ],
+    [
+     -0.3677,
+     -0.0759,
+     0.4846,
+     -1.2104,
+     0.7057,
+     0.271,
+     0.5684
+    ],
+    [
+     -0.3702,
+     -0.0466,
+     0.5087,
+     -1.2525,
+     0.6865,
+     0.2885,
+     0.5831
+    ],
+    [
+     -0.3717,
+     -0.0584,
+     0.5524,
+     -1.2975,
+     0.7221,
+     0.271,
+     0.586
+    ],
+    [
+     -0.3677,
+     -0.0525,
+     0.5349,
+     -1.315,
+     0.6673,
+     0.2856,
+     0.5509
+    ],
+    [
+     -0.3858,
+     -0.0584,
+     0.5917,
+     -1.3789,
+     0.6947,
+     0.2622,
+     0.5391
+    ],
+    [
+     -0.3677,
+     -0.0408,
+     0.631,
+     -1.4154,
+     0.659,
+     0.2241,
+     0.545
+    ],
+    [
+     -0.4078,
+     -0.0349,
+     0.6092,
+     -1.4379,
+     0.6343,
+     0.2153,
+     0.5216
+    ],
+    [
+     -0.3898,
+     -0.0466,
+     0.6638,
+     -1.4435,
+     0.6673,
+     0.1978,
+     0.5245
+    ],
+    [
+     -0.3777,
+     -0.0115,
+     0.6791,
+     -1.4653,
+     0.6014,
+     0.1685,
+     0.5333
+    ],
+    [
+     -0.3727,
+     -0.0056,
+     0.7578,
+     -1.5022,
+     0.5822,
+     0.1363,
+     0.504
+    ],
+    [
+     -0.3838,
+     -0.0173,
+     0.7643,
+     -1.5109,
+     0.5849,
+     0.1378,
+     0.4747
+    ],
+    [
+     -0.3938,
+     -0.0232,
+     0.7818,
+     -1.492,
+     0.6069,
+     0.1187,
+     0.5186
+    ],
+    [
+     -0.3707,
+     -0.0232,
+     0.8015,
+     -1.4997,
+     0.5465,
+     0.1187,
+     0.5069
+    ],
+    [
+     -0.3537,
+     -0.0525,
+     0.8321,
+     -1.4674,
+     0.5767,
+     0.1129,
+     0.4806
+    ],
+    [
+     -0.3848,
+     -0.0466,
+     0.8277,
+     -1.4716,
+     0.5383,
+     0.1304,
+     0.504
+    ],
+    [
+     -0.3747,
+     -0.0642,
+     0.8255,
+     -1.4871,
+     0.4971,
+     0.1158,
+     0.4659
+    ],
+    [
+     -0.9206,
+     -0.0935,
+     0.2868,
+     -0.5616,
+     0.4697,
+     0.0115,
+     0.914
+    ],
+    [
+     -0.9326,
+     -0.0877,
+     0.3382,
+     -0.5673,
+     0.5245,
+     0.0046,
+     0.9668
+    ],
+    [
+     -0.9166,
+     -0.1111,
+     0.3273,
+     -0.6234,
+     0.53,
+     0.0251,
+     0.9609
+    ],
+    [
+     -0.9045,
+     -0.117,
+     0.3469,
+     -0.6347,
+     0.5383,
+     0.0215,
+     0.9433
+    ],
+    [
+     -0.9526,
+     -0.1052,
+     0.3901,
+     -0.6852,
+     0.5575,
+     0.0338,
+     0.9726
+    ],
+    [
+     -0.9446,
+     -0.0935,
+     0.3699,
+     -0.6908,
+     0.53,
+     0.0368,
+     0.9726
+    ],
+    [
+     -0.9686,
+     -0.1052,
+     0.2934,
+     -0.7077,
+     0.4971,
+     0.0024,
+     0.9375
+    ],
+    [
+     -0.9566,
+     -0.0818,
+     0.2661,
+     -0.7133,
+     0.4271,
+     -0.0218,
+     0.8789
+    ],
+    [
+     -0.9606,
+     -0.0759,
+     0.2748,
+     -0.7189,
+     0.4093,
+     -0.013,
+     0.8848
+    ],
+    [
+     -0.9806,
+     -0.0818,
+     0.2595,
+     -0.7358,
+     0.4148,
+     -0.0233,
+     0.8672
+    ],
+    [
+     -0.9766,
+     -0.0818,
+     0.2748,
+     -0.7245,
+     0.4148,
+     -0.0276,
+     0.8672
+    ],
+    [
+     -0.9806,
+     -0.0818,
+     0.2595,
+     -0.7554,
+     0.3585,
+     0.0046,
+     0.8438
+    ],
+    [
+     -0.9766,
+     -0.0935,
+     0.2333,
+     -0.7639,
+     0.3407,
+     0.0119,
+     0.8145
+    ],
+    [
+     -0.9887,
+     -0.0877,
+     0.2421,
+     -0.7779,
+     0.2885,
+     0.0177,
+     0.8027
+    ],
+    [
+     -0.9646,
+     -0.1052,
+     0.2355,
+     -0.7976,
+     0.2666,
+     0.0221,
+     0.7735
+    ],
+    [
+     -0.9806,
+     -0.1052,
+     0.2202,
+     -0.7976,
+     0.2775,
+     0.0207,
+     0.791
+    ],
+    [
+     -1.0568,
+     0.0002,
+     0.3491,
+     -0.337,
+     0.4889,
+     0.009,
+     0.6446
+    ],
+    [
+     -1.0728,
+     -0.0056,
+     0.3513,
+     -0.3257,
+     0.4697,
+     0.0016,
+     0.6622
+    ],
+    [
+     -1.0608,
+     -0.0115,
+     0.2945,
+     -0.3257,
+     0.4834,
+     0.0192,
+     0.586
+    ],
+    [
+     -1.0688,
+     -0.0232,
+     0.3295,
+     -0.3707,
+     0.4642,
+     0.0349,
+     0.586
+    ],
+    [
+     -1.0928,
+     -0.0232,
+     0.2858,
+     -0.3538,
+     0.4395,
+     0.0373,
+     0.5362
+    ],
+    [
+     -1.0888,
+     -0.0466,
+     0.3011,
+     -0.365,
+     0.4532,
+     0.0338,
+     0.4923
+    ],
+    [
+     -1.0768,
+     -0.0466,
+     0.2737,
+     -0.3594,
+     0.4257,
+     -0.0028,
+     0.4513
+    ],
+    [
+     -1.0848,
+     -0.0525,
+     0.3368,
+     -0.3707,
+     0.4751,
+     0.0133,
+     0.5069
+    ],
+    [
+     -1.1008,
+     -0.0466,
+     0.3164,
+     -0.365,
+     0.4532,
+     0.047,
+     0.4806
+    ],
+    [
+     -1.0928,
+     -0.0525,
+     0.2814,
+     -0.3594,
+     0.5218,
+     0.0543,
+     0.4337
+    ],
+    [
+     -1.1008,
+     -0.0584,
+     0.3382,
+     -0.3931,
+     0.4902,
+     0.0084,
+     0.4688
+    ],
+    [
+     -1.0768,
+     -0.0466,
+     0.3079,
+     -0.4268,
+     0.4834,
+     0.0046,
+     0.4308
+    ],
+    [
+     -1.0888,
+     -0.0525,
+     0.3316,
+     -0.4044,
+     0.541,
+     -0.0203,
+     0.4249
+    ],
+    [
+     -1.0688,
+     -0.0877,
+     0.2421,
+     -0.3875,
+     0.4985,
+     0.0115,
+     0.3605
+    ],
+    [
+     -1.1169,
+     -0.0584,
+     0.3185,
+     -0.4437,
+     0.5081,
+     -0.0569,
+     0.4454
+    ],
+    [
+     -1.1169,
+     -0.0525,
+     0.3164,
+     -0.4437,
+     0.5012,
+     -0.0774,
+     0.4513
+    ],
+    [
+     -1.4373,
+     -0.0642,
+     0.4016,
+     -0.5504,
+     0.659,
+     -0.0657,
+     0.9433
+    ],
+    [
+     -1.4293,
+     -0.0584,
+     0.4081,
+     -0.5729,
+     0.6508,
+     -0.114,
+     0.9316
+    ],
+    [
+     -1.4293,
+     -0.0584,
+     0.43,
+     -0.5729,
+     0.7112,
+     -0.2004,
+     0.9609
+    ],
+    [
+     -1.4373,
+     -0.0584,
+     0.4781,
+     -0.5729,
+     0.7386,
+     -0.2443,
+     0.9961
+    ],
+    [
+     -1.4373,
+     -0.0584,
+     0.4737,
+     -0.5729,
+     0.7551,
+     -0.357,
+     1.0195
+    ],
+    [
+     -1.4293,
+     -0.0466,
+     0.4955,
+     -0.5729,
+     0.788,
+     -0.4111,
+     1.0429
+    ],
+    [
+     -1.4213,
+     -0.0642,
+     0.5152,
+     -0.5448,
+     0.8429,
+     -0.4492,
+     1.0781
+    ],
+    [
+     -1.4133,
+     -0.0584,
+     0.5218,
+     -0.5392,
+     0.8319,
+     -0.4873,
+     1.0781
+    ],
+    [
+     -1.4293,
+     -0.0642,
+     0.5425,
+     -0.5223,
+     0.8649,
+     -0.5692,
+     1.0956
+    ],
+    [
+     -1.4053,
+     -0.0584,
+     0.5502,
+     -0.5167,
+     0.8594,
+     -0.6219,
+     1.0781
+    ],
+    [
+     -1.4373,
+     -0.0525,
+     0.5655,
+     -0.5055,
+     0.8841,
+     -0.6512,
+     1.1308
+    ],
+    [
+     -1.4133,
+     -0.0525,
+     0.5851,
+     -0.4886,
+     0.9033,
+     -0.6922,
+     1.1367
+    ],
+    [
+     -1.4373,
+     -0.0584,
+     0.5742,
+     -0.4605,
+     0.9252,
+     -0.7302,
+     1.1835
+    ],
+    [
+     -1.4373,
+     -0.0584,
+     0.6026,
+     -0.4549,
+     0.9088,
+     -0.7507,
+     1.1835
+    ],
+    [
+     -1.4373,
+     -0.0525,
+     0.6179,
+     -0.4212,
+     0.9143,
+     -0.7683,
+     1.1952
+    ],
+    [
+     -1.4534,
+     -0.0466,
+     0.6245,
+     -0.41,
+     0.9252,
+     -0.8034,
+     1.2187
+    ],
+    [
+     -1.6617,
+     -0.1287,
+     0.1306,
+     -0.41,
+     0.4257,
+     0.2549,
+     0.9843
+    ],
+    [
+     -1.6617,
+     -0.1111,
+     0.159,
+     -0.4212,
+     0.4532,
+     0.2329,
+     0.9843
+    ],
+    [
+     -1.6456,
+     -0.1052,
+     0.1634,
+     -0.4212,
+     0.434,
+     0.2241,
+     0.9375
+    ],
+    [
+     -1.6456,
+     -0.0935,
+     0.1634,
+     -0.4324,
+     0.4642,
+     0.2095,
+     0.9375
+    ],
+    [
+     -1.6296,
+     -0.0935,
+     0.1656,
+     -0.4437,
+     0.4367,
+     0.1802,
+     0.9082
+    ],
+    [
+     -1.5815,
+     -0.0877,
+     0.1896,
+     -0.4718,
+     0.4134,
+     0.1436,
+     0.8438
+    ],
+    [
+     -1.6056,
+     -0.0701,
+     0.2224,
+     -0.4605,
+     0.4285,
+     0.1158,
+     0.8555
+    ],
+    [
+     -1.5976,
+     -0.0584,
+     0.2213,
+     -0.4718,
+     0.4367,
+     0.0968,
+     0.8555
+    ],
+    [
+     -1.5976,
+     -0.0466,
+     0.2464,
+     -0.4942,
+     0.4532,
+     0.0602,
+     0.8438
+    ],
+    [
+     -1.5815,
+     -0.0466,
+     0.2879,
+     -0.4886,
+     0.4669,
+     0.0309,
+     0.8145
+    ],
+    [
+     -1.5575,
+     -0.0291,
+     0.3087,
+     -0.5055,
+     0.4203,
+     0.0133,
+     0.7852
+    ],
+    [
+     -1.5655,
+     -0.0232,
+     0.3251,
+     -0.5055,
+     0.4861,
+     -0.0207,
+     0.7969
+    ],
+    [
+     -1.5495,
+     -0.0232,
+     0.3754,
+     -0.5111,
+     0.5026,
+     -0.062,
+     0.7559
+    ],
+    [
+     -1.5255,
+     -0.0056,
+     0.3994,
+     -0.5279,
+     0.4587,
+     -0.1001,
+     0.7325
+    ],
+    [
+     -1.5335,
+     -0.0232,
+     0.4191,
+     -0.5279,
+     0.4861,
+     -0.1594,
+     0.7178
+    ],
+    [
+     -1.5255,
+     -0.0115,
+     0.4606,
+     -0.5616,
+     0.4559,
+     -0.1667,
+     0.6709
+    ],
+    [
+     -1.5896,
+     -0.117,
+     0.2721,
+     -0.4044,
+     0.552,
+     -0.013,
+     0.9375
+    ],
+    [
+     -1.5815,
+     -0.0935,
+     0.2803,
+     -0.4268,
+     0.5191,
+     -0.0364,
+     0.9023
+    ],
+    [
+     -1.6617,
+     -0.0877,
+     0.2945,
+     -0.4381,
+     0.5547,
+     -0.0858,
+     0.9609
+    ],
+    [
+     -1.6456,
+     -0.0935,
+     0.3295,
+     -0.4718,
+     0.5465,
+     -0.114,
+     0.9375
+    ],
+    [
+     -1.6537,
+     -0.0935,
+     0.3349,
+     -0.4718,
+     0.5794,
+     -0.1272,
+     0.9551
+    ],
+    [
+     -1.6937,
+     -0.0818,
+     0.3557,
+     -0.4774,
+     0.5904,
+     -0.193,
+     0.9843
+    ],
+    [
+     -1.6777,
+     -0.0994,
+     0.3557,
+     -0.4718,
+     0.6124,
+     -0.2135,
+     1.0078
+    ],
+    [
+     -1.6777,
+     -0.0759,
+     0.4169,
+     -0.483,
+     0.6014,
+     -0.2355,
+     0.9902
+    ],
+    [
+     -1.6937,
+     -0.0701,
+     0.4387,
+     -0.4718,
+     0.6124,
+     -0.2882,
+     1.0078
+    ],
+    [
+     -1.6857,
+     -0.0759,
+     0.4693,
+     -0.4605,
+     0.6288,
+     -0.297,
+     1.0195
+    ],
+    [
+     -1.6777,
+     -0.0818,
+     0.4955,
+     -0.4605,
+     0.648,
+     -0.3145,
+     1.0312
+    ],
+    [
+     -1.6937,
+     -0.0818,
+     0.5163,
+     -0.4493,
+     0.6426,
+     -0.3584,
+     1.0312
+    ],
+    [
+     -1.7017,
+     -0.0701,
+     0.5174,
+     -0.4661,
+     0.6316,
+     -0.3658,
+     1.0312
+    ],
+    [
+     -1.7017,
+     -0.0701,
+     0.5633,
+     -0.4324,
+     0.6782,
+     -0.3994,
+     1.0488
+    ],
+    [
+     -1.7258,
+     -0.0701,
+     0.6092,
+     -0.4381,
+     0.6453,
+     -0.4258,
+     1.0312
+    ],
+    [
+     -1.7017,
+     -0.0701,
+     0.6223,
+     -0.4437,
+     0.6618,
+     -0.4404,
+     1.0312
+    ],
+    [
+     -1.3812,
+     -0.1873,
+     0.2311,
+     -0.2976,
+     0.552,
+     -0.1711,
+     0.8203
+    ],
+    [
+     -1.4133,
+     -0.1638,
+     0.2546,
+     -0.337,
+     0.5767,
+     -0.1916,
+     0.8379
+    ],
+    [
+     -1.4213,
+     -0.1521,
+     0.2901,
+     -0.3201,
+     0.5959,
+     -0.2135,
+     0.8203
+    ],
+    [
+     -1.4453,
+     -0.1287,
+     0.2901,
+     -0.3426,
+     0.5739,
+     -0.2252,
+     0.7969
+    ],
+    [
+     -1.4694,
+     -0.1287,
+     0.3,
+     -0.3482,
+     0.5685,
+     -0.256,
+     0.8203
+    ],
+    [
+     -1.4534,
+     -0.117,
+     0.3349,
+     -0.3707,
+     0.5602,
+     -0.2472,
+     0.7617
+    ],
+    [
+     -1.4453,
+     -0.117,
+     0.336,
+     -0.3707,
+     0.5492,
+     -0.2779,
+     0.75
+    ],
+    [
+     -1.4213,
+     -0.1052,
+     0.3551,
+     -0.3987,
+     0.5218,
+     -0.2618,
+     0.7032
+    ],
+    [
+     -1.4213,
+     -0.1111,
+     0.3491,
+     -0.4044,
+     0.4998,
+     -0.2853,
+     0.6914
+    ],
+    [
+     -1.4213,
+     -0.0994,
+     0.3732,
+     -0.4044,
+     0.4971,
+     -0.3087,
+     0.6973
+    ],
+    [
+     -1.3973,
+     -0.0994,
+     0.3863,
+     -0.4324,
+     0.4944,
+     -0.3116,
+     0.6797
+    ],
+    [
+     -1.3812,
+     -0.0877,
+     0.3863,
+     -0.4381,
+     0.4916,
+     -0.3819,
+     0.6504
+    ],
+    [
+     -1.3412,
+     -0.0818,
+     0.4169,
+     -0.4718,
+     0.4587,
+     -0.417,
+     0.6358
+    ],
+    [
+     -1.3732,
+     -0.0818,
+     0.4256,
+     -0.483,
+     0.4614,
+     -0.4404,
+     0.6622
+    ],
+    [
+     -1.3732,
+     -0.0818,
+     0.4311,
+     -0.4942,
+     0.4642,
+     -0.4755,
+     0.668
+    ],
+    [
+     -1.3732,
+     -0.0818,
+     0.448,
+     -0.5055,
+     0.4683,
+     -0.5282,
+     0.6856
+    ],
+    [
+     -1.0047,
+     -0.2224,
+     0.2945,
+     -0.483,
+     0.5739,
+     0.0309,
+     0.8203
+    ],
+    [
+     -1.0207,
+     -0.2224,
+     0.3185,
+     -0.4942,
+     0.5986,
+     0.0309,
+     0.8379
+    ],
+    [
+     -1.0327,
+     -0.2107,
+     0.3469,
+     -0.483,
+     0.6206,
+     0.009,
+     0.8672
+    ],
+    [
+     -1.0568,
+     -0.1931,
+     0.3557,
+     -0.5167,
+     0.6371,
+     0.0016,
+     0.8496
+    ],
+    [
+     -1.0528,
+     -0.1873,
+     0.3808,
+     -0.5336,
+     0.6398,
+     -0.0203,
+     0.8262
+    ],
+    [
+     -1.0447,
+     -0.1638,
+     0.4234,
+     -0.5392,
+     0.6343,
+     -0.0291,
+     0.8203
+    ],
+    [
+     -1.0928,
+     -0.1404,
+     0.4453,
+     -0.5504,
+     0.6645,
+     -0.065,
+     0.8027
+    ],
+    [
+     -1.0768,
+     -0.1462,
+     0.4497,
+     -0.5729,
+     0.6947,
+     -0.0796,
+     0.7676
+    ],
+    [
+     -1.0768,
+     -0.1228,
+     0.5043,
+     -0.5953,
+     0.7386,
+     -0.1008,
+     0.7735
+    ],
+    [
+     -1.0768,
+     -0.1111,
+     0.5043,
+     -0.629,
+     0.7606,
+     -0.133,
+     0.7735
+    ],
+    [
+     -1.1088,
+     -0.0818,
+     0.4868,
+     -0.6178,
+     0.6727,
+     -0.1433,
+     0.7735
+    ],
+    [
+     -1.0968,
+     -0.0701,
+     0.4715,
+     -0.6178,
+     0.6508,
+     -0.1623,
+     0.7354
+    ],
+    [
+     -1.0888,
+     -0.0584,
+     0.4955,
+     -0.6178,
+     0.6398,
+     -0.1506,
+     0.7207
+    ],
+    [
+     -1.1088,
+     -0.0584,
+     0.4868,
+     -0.6066,
+     0.6233,
+     -0.1418,
+     0.709
+    ],
+    [
+     -1.0928,
+     -0.0642,
+     0.5043,
+     -0.629,
+     0.6316,
+     -0.1645,
+     0.7442
+    ],
+    [
+     -1.1128,
+     -0.0525,
+     0.4737,
+     -0.6178,
+     0.5904,
+     -0.1638,
+     0.7412
+    ],
+    [
+     -0.7884,
+     -0.2752,
+     0.2552,
+     -0.8397,
+     0.5191,
+     0.0887,
+     0.9023
+    ],
+    [
+     -0.8084,
+     -0.281,
+     0.2841,
+     -0.8622,
+     0.53,
+     0.1099,
+     0.8965
+    ],
+    [
+     -0.8284,
+     -0.2576,
+     0.3251,
+     -0.9239,
+     0.552,
+     0.0734,
+     0.8613
+    ],
+    [
+     -0.8525,
+     -0.2224,
+     0.3994,
+     -0.9914,
+     0.552,
+     0.069,
+     0.791
+    ],
+    [
+     -0.8685,
+     -0.2048,
+     0.4453,
+     -1.0503,
+     0.5986,
+     0.0346,
+     0.75
+    ],
+    [
+     -0.9166,
+     -0.1873,
+     0.4759,
+     -1.1065,
+     0.6261,
+     0.0031,
+     0.7032
+    ],
+    [
+     -0.9246,
+     -0.1521,
+     0.4802,
+     -1.1346,
+     0.6069,
+     -0.0481,
+     0.6241
+    ],
+    [
+     -0.8925,
+     -0.1638,
+     0.5305,
+     -1.1571,
+     0.6563,
+     -0.0862,
+     0.6124
+    ],
+    [
+     -0.9045,
+     -0.1462,
+     0.5403,
+     -1.195,
+     0.6673,
+     -0.1177,
+     0.5391
+    ],
+    [
+     -0.9326,
+     -0.0935,
+     0.583,
+     -1.2287,
+     0.6782,
+     -0.1682,
+     0.545
+    ],
+    [
+     -0.9125,
+     -0.0818,
+     0.5688,
+     -1.2483,
+     0.6618,
+     -0.215,
+     0.504
+    ],
+    [
+     -0.8845,
+     -0.0935,
+     0.5917,
+     -1.3059,
+     0.692,
+     -0.2589,
+     0.3868
+    ],
+    [
+     -0.9085,
+     -0.0759,
+     0.6136,
+     -1.2982,
+     0.7139,
+     -0.294,
+     0.4688
+    ],
+    [
+     -0.8925,
+     -0.0701,
+     0.6136,
+     -1.3221,
+     0.7057,
+     -0.335,
+     0.4308
+    ],
+    [
+     -0.8925,
+     -0.0584,
+     0.6179,
+     -1.3382,
+     0.6673,
+     -0.3555,
+     0.4571
+    ],
+    [
+     -0.8525,
+     -0.0701,
+     0.6267,
+     -1.3551,
+     0.6892,
+     -0.376,
+     0.4337
+    ],
+    [
+     -0.6982,
+     -0.3396,
+     0.0694,
+     -0.7077,
+     0.4642,
+     0.0609,
+     0.9023
+    ],
+    [
+     -0.6962,
+     -0.3455,
+     0.0934,
+     -0.7217,
+     0.4532,
+     0.0631,
+     0.8438
+    ],
+    [
+     -0.7002,
+     -0.3396,
+     0.0924,
+     -0.7414,
+     0.4354,
+     0.0514,
+     0.8555
+    ],
+    [
+     -0.7122,
+     -0.3396,
+     0.1284,
+     -0.7723,
+     0.4175,
+     0.0573,
+     0.7852
+    ],
+    [
+     -0.7002,
+     -0.3045,
+     0.1284,
+     -0.7976,
+     0.3983,
+     0.041,
+     0.7676
+    ],
+    [
+     -0.7183,
+     -0.2927,
+     0.1459,
+     -0.82,
+     0.4189,
+     0.0514,
+     0.7852
+    ],
+    [
+     -0.7383,
+     -0.281,
+     0.1372,
+     -0.8341,
+     0.4312,
+     0.0397,
+     0.7735
+    ],
+    [
+     -0.7303,
+     -0.2752,
+     0.1481,
+     -0.8397,
+     0.3983,
+     0.0455,
+     0.7735
+    ],
+    [
+     -0.7082,
+     -0.281,
+     0.1525,
+     -0.8537,
+     0.401,
+     0.0368,
+     0.7617
+    ],
+    [
+     -0.7203,
+     -0.2693,
+     0.1612,
+     -0.879,
+     0.4093,
+     0.0441,
+     0.7676
+    ],
+    [
+     -0.6962,
+     -0.2634,
+     0.1634,
+     -0.8734,
+     0.3846,
+     0.0353,
+     0.7969
+    ],
+    [
+     -0.7002,
+     -0.2576,
+     0.1372,
+     -0.879,
+     0.3516,
+     0.0338,
+     0.8086
+    ],
+    [
+     -0.7002,
+     -0.2459,
+     0.1372,
+     -0.8931,
+     0.3654,
+     0.0097,
+     0.8379
+    ],
+    [
+     -0.6862,
+     -0.24,
+     0.1339,
+     -0.9239,
+     0.2995,
+     0.0133,
+     0.7793
+    ],
+    [
+     -0.6922,
+     -0.2283,
+     0.135,
+     -0.9071,
+     0.3187,
+     0.0053,
+     0.8262
+    ],
+    [
+     -0.6802,
+     -0.2341,
+     0.124,
+     -0.9239,
+     0.305,
+     -0.0006,
+     0.7852
+    ],
+    [
+     -0.7443,
+     -0.4275,
+     0.1568,
+     -0.5953,
+     0.6069,
+     0.2505,
+     0.9316
+    ],
+    [
+     -0.7002,
+     -0.4451,
+     0.1415,
+     -0.6122,
+     0.5904,
+     0.2475,
+     0.9316
+    ],
+    [
+     -0.7283,
+     -0.4392,
+     0.1426,
+     -0.5953,
+     0.5959,
+     0.2358,
+     0.914
+    ],
+    [
+     -0.7483,
+     -0.4334,
+     0.1372,
+     -0.5953,
+     0.6343,
+     0.2241,
+     0.914
+    ],
+    [
+     -0.7082,
+     -0.4275,
+     0.1634,
+     -0.629,
+     0.6837,
+     0.2241,
+     0.8789
+    ],
+    [
+     -0.7323,
+     -0.4334,
+     0.1699,
+     -0.6459,
+     0.6618,
+     0.2168,
+     0.9082
+    ],
+    [
+     -0.7203,
+     -0.4451,
+     0.159,
+     -0.6234,
+     0.6508,
+     0.2124,
+     0.9023
+    ],
+    [
+     -0.7323,
+     -0.4275,
+     0.1798,
+     -0.6908,
+     0.692,
+     0.2109,
+     0.8965
+    ],
+    [
+     -0.7163,
+     -0.4217,
+     0.1896,
+     -0.7021,
+     0.7167,
+     0.1948,
+     0.9023
+    ],
+    [
+     -0.7223,
+     -0.4217,
+     0.2125,
+     -0.7442,
+     0.7112,
+     0.2124,
+     0.9023
+    ],
+    [
+     -0.7203,
+     -0.3982,
+     0.2683,
+     -0.8369,
+     0.7551,
+     0.2007,
+     0.914
+    ],
+    [
+     -0.7122,
+     -0.3396,
+     0.3188,
+     -0.9296,
+     0.7551,
+     0.1802,
+     0.8672
+    ],
+    [
+     -0.7243,
+     -0.3162,
+     0.3557,
+     -0.9773,
+     0.8209,
+     0.1334,
+     0.832
+    ],
+    [
+     -0.7002,
+     -0.3162,
+     0.3754,
+     -1.011,
+     0.8264,
+     0.126,
+     0.8613
+    ],
+    [
+     -0.6962,
+     -0.3162,
+     0.4147,
+     -1.0335,
+     0.8511,
+     0.1136,
+     0.8906
+    ],
+    [
+     -0.6962,
+     -0.281,
+     0.4606,
+     -1.1009,
+     0.8868,
+     0.0865,
+     0.8262
+    ]
+   ]
+  }
+ },
+ "work": {
+  "shards": 5,
+  "wall_s_max": 31.4,
+  "load_s_max": 52.8,
+  "policy_calls": 399,
+  "chunks": 6384,
+  "call_ms_median_of_shards": 391.79
+ }
+}

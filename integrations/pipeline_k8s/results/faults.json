@@ -1,0 +1,585 @@
+{
+ "date": "2026-12-22",
+ "kubernetes": "v1.37.4",
+ "machine": {
+  "cpu_model": "AMD EPYC 75F3 32-Core Processor",
+  "hardware_threads": 128,
+  "physical_cores": 64,
+  "kernel": "5.14.0-741.37.2.el9_9.x86_64",
+  "slurm_job": "26341483"
+ },
+ "nodes": 4,
+ "cpus_per_node": 16,
+ "runs": {
+  "none": [
+   {
+    "parallelism": 16,
+    "end": "Complete",
+    "wall_s": 38.86103701591492,
+    "succeeded": 50,
+    "pods_created": 50,
+    "nodes_used": [
+     "worker-1",
+     "worker-2",
+     "worker-3",
+     "worker-4"
+    ],
+    "failed_pods": [],
+    "merge_end": "Complete",
+    "merge_wall_s": 3.03466796875,
+    "table": [
+     {
+      "finger_friction": null,
+      "episodes": 50,
+      "successes": 46
+     },
+     {
+      "finger_friction": 0.2,
+      "episodes": 50,
+      "successes": 46
+     },
+     {
+      "finger_friction": 0.05,
+      "episodes": 50,
+      "successes": 46
+     },
+     {
+      "finger_friction": 0.02,
+      "episodes": 50,
+      "successes": 0
+     },
+     {
+      "finger_friction": 0.01,
+      "episodes": 50,
+      "successes": 0
+     }
+    ],
+    "work_seconds": 354.2201716899872,
+    "against_reference": {
+     "episodes": 250,
+     "identical_rows": 10,
+     "same_outcome": 250,
+     "lift_difference_max_m": 1.53417248142107e-05
+    }
+   },
+   {
+    "parallelism": 16,
+    "end": "Complete",
+    "wall_s": 37.65949892997742,
+    "succeeded": 50,
+    "pods_created": 50,
+    "nodes_used": [
+     "worker-1",
+     "worker-2",
+     "worker-3",
+     "worker-4"
+    ],
+    "failed_pods": [],
+    "merge_end": "Complete",
+    "merge_wall_s": 3.037108898162842,
+    "table": [
+     {
+      "finger_friction": null,
+      "episodes": 50,
+      "successes": 46
+     },
+     {
+      "finger_friction": 0.2,
+      "episodes": 50,
+      "successes": 46
+     },
+     {
+      "finger_friction": 0.05,
+      "episodes": 50,
+      "successes": 46
+     },
+     {
+      "finger_friction": 0.02,
+      "episodes": 50,
+      "successes": 0
+     },
+     {
+      "finger_friction": 0.01,
+      "episodes": 50,
+      "successes": 0
+     }
+    ],
+    "work_seconds": 354.9615740776062,
+    "against_reference": {
+     "episodes": 250,
+     "identical_rows": 10,
+     "same_outcome": 250,
+     "lift_difference_max_m": 1.53417248142107e-05
+    }
+   },
+   {
+    "parallelism": 16,
+    "end": "Complete",
+    "wall_s": 37.735129833221436,
+    "succeeded": 50,
+    "pods_created": 50,
+    "nodes_used": [
+     "worker-1",
+     "worker-2",
+     "worker-3",
+     "worker-4"
+    ],
+    "failed_pods": [],
+    "merge_end": "Complete",
+    "merge_wall_s": 2.8868088722229004,
+    "table": [
+     {
+      "finger_friction": null,
+      "episodes": 50,
+      "successes": 46
+     },
+     {
+      "finger_friction": 0.2,
+      "episodes": 50,
+      "successes": 46
+     },
+     {
+      "finger_friction": 0.05,
+      "episodes": 50,
+      "successes": 46
+     },
+     {
+      "finger_friction": 0.02,
+      "episodes": 50,
+      "successes": 0
+     },
+     {
+      "finger_friction": 0.01,
+      "episodes": 50,
+      "successes": 0
+     }
+    ],
+    "work_seconds": 354.34676122665405,
+    "against_reference": {
+     "episodes": 250,
+     "identical_rows": 10,
+     "same_outcome": 250,
+     "lift_difference_max_m": 1.53417248142107e-05
+    }
+   }
+  ],
+  "end_container": [
+   {
+    "parallelism": 16,
+    "end": "Complete",
+    "wall_s": 38.81072425842285,
+    "succeeded": 50,
+    "pods_created": 51,
+    "nodes_used": [
+     "worker-1",
+     "worker-2",
+     "worker-3",
+     "worker-4"
+    ],
+    "failed_pods": [
+     {
+      "index": 16,
+      "node": "worker-1",
+      "exit": 137,
+      "reason": "Error",
+      "message": ""
+     }
+    ],
+    "event": {
+     "what": "SIGKILL to the program of one pod",
+     "t": 1797911013.0281518,
+     "indexes": [
+      16
+     ],
+     "uids": [
+      "ea3a748b-34af-4d2a-812f-29a0e106b4d2"
+     ]
+    },
+    "retried_indexes": [
+     16
+    ],
+    "first_new_pod_after_s": 9.971848249435425,
+    "end_after_event_s": 26.942418336868286,
+    "merge_end": "Complete",
+    "merge_wall_s": 3.031686544418335,
+    "table": [
+     {
+      "finger_friction": null,
+      "episodes": 50,
+      "successes": 46
+     },
+     {
+      "finger_friction": 0.2,
+      "episodes": 50,
+      "successes": 46
+     },
+     {
+      "finger_friction": 0.05,
+      "episodes": 50,
+      "successes": 46
+     },
+     {
+      "finger_friction": 0.02,
+      "episodes": 50,
+      "successes": 0
+     },
+     {
+      "finger_friction": 0.01,
+      "episodes": 50,
+      "successes": 0
+     }
+    ],
+    "work_seconds": 353.84849858283997,
+    "against_reference": {
+     "episodes": 250,
+     "identical_rows": 10,
+     "same_outcome": 250,
+     "lift_difference_max_m": 1.53417248142107e-05
+    }
+   },
+   {
+    "parallelism": 16,
+    "end": "Complete",
+    "wall_s": 40.34092092514038,
+    "succeeded": 50,
+    "pods_created": 51,
+    "nodes_used": [
+     "worker-1",
+     "worker-2",
+     "worker-3",
+     "worker-4"
+    ],
+    "failed_pods": [
+     {
+      "index": 16,
+      "node": "worker-3",
+      "exit": 137,
+      "reason": "Error",
+      "message": ""
+     }
+    ],
+    "event": {
+     "what": "SIGKILL to the program of one pod",
+     "t": 1797911056.032607,
+     "indexes": [
+      16
+     ],
+     "uids": [
+      "ebf5a483-ae3a-4b45-865b-cc91522cce02"
+     ]
+    },
+    "retried_indexes": [
+     16
+    ],
+    "first_new_pod_after_s": 9.967392921447754,
+    "end_after_event_s": 27.335166692733765,
+    "merge_end": "Complete",
+    "merge_wall_s": 2.9196250438690186,
+    "table": [
+     {
+      "finger_friction": null,
+      "episodes": 50,
+      "successes": 46
+     },
+     {
+      "finger_friction": 0.2,
+      "episodes": 50,
+      "successes": 46
+     },
+     {
+      "finger_friction": 0.05,
+      "episodes": 50,
+      "successes": 46
+     },
+     {
+      "finger_friction": 0.02,
+      "episodes": 50,
+      "successes": 0
+     },
+     {
+      "finger_friction": 0.01,
+      "episodes": 50,
+      "successes": 0
+     }
+    ],
+    "work_seconds": 354.59398579597473,
+    "against_reference": {
+     "episodes": 250,
+     "identical_rows": 10,
+     "same_outcome": 250,
+     "lift_difference_max_m": 1.53417248142107e-05
+    }
+   },
+   {
+    "parallelism": 16,
+    "end": "Complete",
+    "wall_s": 37.848291635513306,
+    "succeeded": 50,
+    "pods_created": 51,
+    "nodes_used": [
+     "worker-1",
+     "worker-2",
+     "worker-3",
+     "worker-4"
+    ],
+    "failed_pods": [
+     {
+      "index": 16,
+      "node": "worker-2",
+      "exit": 137,
+      "reason": "Error",
+      "message": ""
+     }
+    ],
+    "event": {
+     "what": "SIGKILL to the program of one pod",
+     "t": 1797911099.0222945,
+     "indexes": [
+      16
+     ],
+     "uids": [
+      "563bd89e-0ebd-4a49-b6fa-dff99b62f3c3"
+     ]
+    },
+    "retried_indexes": [
+     16
+    ],
+    "first_new_pod_after_s": 9.977705478668213,
+    "end_after_event_s": 25.134621381759644,
+    "merge_end": "Complete",
+    "merge_wall_s": 3.043114185333252,
+    "table": [
+     {
+      "finger_friction": null,
+      "episodes": 50,
+      "successes": 46
+     },
+     {
+      "finger_friction": 0.2,
+      "episodes": 50,
+      "successes": 46
+     },
+     {
+      "finger_friction": 0.05,
+      "episodes": 50,
+      "successes": 46
+     },
+     {
+      "finger_friction": 0.02,
+      "episodes": 50,
+      "successes": 0
+     },
+     {
+      "finger_friction": 0.01,
+      "episodes": 50,
+      "successes": 0
+     }
+    ],
+    "work_seconds": 353.9166057109833,
+    "against_reference": {
+     "episodes": 250,
+     "identical_rows": 10,
+     "same_outcome": 250,
+     "lift_difference_max_m": 1.53417248142107e-05
+    }
+   }
+  ],
+  "delete_pod": [
+   {
+    "parallelism": 16,
+    "end": "Complete",
+    "wall_s": 37.944610834121704,
+    "succeeded": 50,
+    "pods_created": 50,
+    "nodes_used": [
+     "worker-1",
+     "worker-2",
+     "worker-3",
+     "worker-4"
+    ],
+    "failed_pods": [],
+    "event": {
+     "what": "kubectl delete pod",
+     "t": 1797911139.0268152,
+     "indexes": [
+      16
+     ],
+     "uids": [
+      "ec941bb1-6af4-45d0-a5c2-ab8a2b79127a"
+     ]
+    },
+    "retried_indexes": [
+     16
+    ],
+    "first_new_pod_after_s": 11.973184823989868,
+    "end_after_event_s": 26.145546197891235,
+    "merge_end": "Complete",
+    "merge_wall_s": 3.0356204509735107,
+    "table": [
+     {
+      "finger_friction": null,
+      "episodes": 50,
+      "successes": 46
+     },
+     {
+      "finger_friction": 0.2,
+      "episodes": 50,
+      "successes": 46
+     },
+     {
+      "finger_friction": 0.05,
+      "episodes": 50,
+      "successes": 46
+     },
+     {
+      "finger_friction": 0.02,
+      "episodes": 50,
+      "successes": 0
+     },
+     {
+      "finger_friction": 0.01,
+      "episodes": 50,
+      "successes": 0
+     }
+    ],
+    "work_seconds": 353.42610907554626,
+    "against_reference": {
+     "episodes": 250,
+     "identical_rows": 10,
+     "same_outcome": 250,
+     "lift_difference_max_m": 1.53417248142107e-05
+    }
+   },
+   {
+    "parallelism": 16,
+    "end": "Complete",
+    "wall_s": 38.25940752029419,
+    "succeeded": 50,
+    "pods_created": 50,
+    "nodes_used": [
+     "worker-1",
+     "worker-2",
+     "worker-3",
+     "worker-4"
+    ],
+    "failed_pods": [],
+    "event": {
+     "what": "kubectl delete pod",
+     "t": 1797911181.0328853,
+     "indexes": [
+      16
+     ],
+     "uids": [
+      "8e19dafb-78ba-4ace-8638-13cc9286649b"
+     ]
+    },
+    "retried_indexes": [
+     16
+    ],
+    "first_new_pod_after_s": 11.967114686965942,
+    "end_after_event_s": 25.46464991569519,
+    "merge_end": "Complete",
+    "merge_wall_s": 3.0452237129211426,
+    "table": [
+     {
+      "finger_friction": null,
+      "episodes": 50,
+      "successes": 46
+     },
+     {
+      "finger_friction": 0.2,
+      "episodes": 50,
+      "successes": 46
+     },
+     {
+      "finger_friction": 0.05,
+      "episodes": 50,
+      "successes": 46
+     },
+     {
+      "finger_friction": 0.02,
+      "episodes": 50,
+      "successes": 0
+     },
+     {
+      "finger_friction": 0.01,
+      "episodes": 50,
+      "successes": 0
+     }
+    ],
+    "work_seconds": 353.92221331596375,
+    "against_reference": {
+     "episodes": 250,
+     "identical_rows": 10,
+     "same_outcome": 250,
+     "lift_difference_max_m": 1.53417248142107e-05
+    }
+   },
+   {
+    "parallelism": 16,
+    "end": "Complete",
+    "wall_s": 37.83633637428284,
+    "succeeded": 50,
+    "pods_created": 50,
+    "nodes_used": [
+     "worker-1",
+     "worker-2",
+     "worker-3",
+     "worker-4"
+    ],
+    "failed_pods": [],
+    "event": {
+     "what": "kubectl delete pod",
+     "t": 1797911222.0155258,
+     "indexes": [
+      16
+     ],
+     "uids": [
+      "f9ed3a4e-2b1f-4d4e-bf23-a0fe25d08ac9"
+     ]
+    },
+    "retried_indexes": [
+     16
+    ],
+    "first_new_pod_after_s": 11.984474182128906,
+    "end_after_event_s": 25.38723349571228,
+    "merge_end": "Complete",
+    "merge_wall_s": 3.0306525230407715,
+    "table": [
+     {
+      "finger_friction": null,
+      "episodes": 50,
+      "successes": 46
+     },
+     {
+      "finger_friction": 0.2,
+      "episodes": 50,
+      "successes": 46
+     },
+     {
+      "finger_friction": 0.05,
+      "episodes": 50,
+      "successes": 46
+     },
+     {
+      "finger_friction": 0.02,
+      "episodes": 50,
+      "successes": 0
+     },
+     {
+      "finger_friction": 0.01,
+      "episodes": 50,
+      "successes": 0
+     }
+    ],
+    "work_seconds": 353.55410385131836,
+    "against_reference": {
+     "episodes": 250,
+     "identical_rows": 10,
+     "same_outcome": 250,
+     "lift_difference_max_m": 1.53417248142107e-05
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "upstream_check": "0.6 m within 0.06 m, 90 deg within 8 deg (isaac/04_hello_robot.py:143-144)",
+ "tuned": {
+  "drive_true_m": 0.595156,
+  "drive_odom_m": 0.600081,
+  "turn_true_deg": 89.768361,
+  "turn_odom_deg": 90.001118
+ },
+ "caster friction 1": {
+  "drive_true_m": 0.563338,
+  "drive_odom_m": 0.575085,
+  "turn_true_deg": 78.120387,
+  "turn_odom_deg": 82.375731
+ },
+ "tour": {
+  "driven_m": 15.878056,
+  "time_s": 128.4,
+  "position_error_end_m": 0.053257,
+  "position_error_max_m": 0.085234,
+  "yaw_error_end_deg": 1.944788,
+  "error_share_of_distance": 0.003354
+ }
+}

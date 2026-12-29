@@ -1,0 +1,693 @@
+{
+ "job": "26173682",
+ "node": "node-17a7",
+ "gpu": "NVIDIA L40S",
+ "torch": "2.8.0+cu128",
+ "python": "3.12.16",
+ "upstream_commit": "4eb34b7",
+ "checkpoint": "robbyant/lingbot-vla-4b-posttrain-robotwin@fb71a2c",
+ "dataset": "hxma/RoboTwin-LeRobot-v3.0, click_bell/aloha-agilex_clean_50",
+ "errors": {},
+ "data": {
+  "frames": 16,
+  "decode_s": 1.57403,
+  "video_codec": "libdav1d",
+  "camera_shape": [
+   480,
+   640,
+   3
+  ]
+ },
+ "load": {
+  "seconds": 43.61894,
+  "memory_after_load": {
+   "torch_allocated_mib": 8168.94482,
+   "torch_peak_allocated_mib": 8325.86816,
+   "torch_reserved_mib": 8400.0,
+   "nvidia_smi_used_mib": 8903.0,
+   "nvidia_smi_total_mib": 46068.0
+  }
+ },
+ "structure": {
+  "parameters": {
+   "action_in_proj": 58368,
+   "action_out_proj": 57675,
+   "action_time_mlp_in": 1180416,
+   "action_time_mlp_out": 590592,
+   "qwen_expert.model": 355812096,
+   "qwen_expert.model (AdaRMSNorm gamma and beta)": 85045248,
+   "qwenvl.model": 3085938688,
+   "qwenvl.visual": 668684288,
+   "state_proj": 58368
+  },
+  "parameters_total": 4197425739,
+  "vlm": {
+   "hidden_size": 2048,
+   "num_hidden_layers": 36,
+   "num_attention_heads": 16,
+   "num_key_value_heads": 2,
+   "intermediate_size": 11008
+  },
+  "vision": {
+   "depth": 32,
+   "hidden_size": 1280,
+   "patch_size": 14,
+   "spatial_merge_size": 2,
+   "out_hidden_size": 2048
+  },
+  "action_expert": {
+   "hidden_size": 768,
+   "num_hidden_layers": 36,
+   "num_attention_heads": 16,
+   "num_key_value_heads": 2,
+   "head_dim": 128,
+   "intermediate_size": 2752
+  },
+  "input_norm_class": "AdaRMSNorm",
+  "policy_config": {
+   "chunk_size": 50,
+   "n_action_steps": 50,
+   "max_action_dim": 75,
+   "max_state_dim": 75,
+   "tokenizer_max_length": 72,
+   "num_steps": 10,
+   "adanorm_time": true,
+   "separate_time_proj": false,
+   "final_norm_adanorm": false,
+   "loss_type": "L1_fm",
+   "attention_implementation": "eager",
+   "use_cache": true,
+   "norm_qkv": false
+  },
+  "dtype": "torch.bfloat16"
+ },
+ "stage_seconds": {
+  "structure": 0.00724,
+  "one_call": 15.68083,
+  "experiments": 260.03403
+ },
+ "one_call": {
+  "frame": {
+   "episode": 0,
+   "frame": 0,
+   "task": "Activate the small desk bell for tapping by pressing its top center."
+  },
+  "shapes": {
+   "images": [
+    3,
+    256,
+    1176
+   ],
+   "img_masks": [
+    3
+   ],
+   "lang_tokens": [
+    1,
+    72
+   ],
+   "state": [
+    1,
+    75
+   ],
+   "prefix_embeddings": [
+    1,
+    264,
+    2048
+   ],
+   "noise": [
+    1,
+    50,
+    75
+   ],
+   "raw_camera_image": [
+    480,
+    640,
+    3
+   ],
+   "chunk_robot_units": [
+    50,
+    14
+   ]
+  },
+  "tokens": {
+   "prefix": 264,
+   "prefix_real": 208,
+   "image": 192,
+   "text_slots": 72,
+   "text_real": 16,
+   "suffix": 51,
+   "prompt_token_strings": [
+    "<b",
+    "os",
+    ">",
+    "Activate",
+    "\u0120the",
+    "\u0120small",
+    "\u0120desk",
+    "\u0120bell",
+    "\u0120for",
+    "\u0120tapping",
+    "\u0120by",
+    "\u0120pressing",
+    "\u0120its",
+    "\u0120top",
+    "\u0120center",
+    ".\u010a"
+   ],
+   "real_numbers_in_joint_mask": 14
+  },
+  "mask": {
+   "allowed_entries": 56423,
+   "entries": 99225,
+   "ours_equals_upstream": true,
+   "prefix_reads_actions": 0,
+   "state_reads_actions": 0,
+   "actions_read_prefix_real": 208
+  },
+  "checks": {
+   "our_steps_vs_upstream_sampler_max_abs": 0.0,
+   "float_time_schedule_vs_bf16_schedule_max_abs_real_dims": 0.02344,
+   "time_embedding_max_abs": 5e-05,
+   "ada_rms_norm_max_abs": 0.0
+  },
+  "ada_rms_gamma": {
+   "time_1.0": {
+    "mean_abs_gamma_first_layer": 3.53996,
+    "mean_abs_gamma_last_layer": 3.56828,
+    "mean_abs_gamma_all_layers": 4.0448
+   },
+   "time_0.5": {
+    "mean_abs_gamma_first_layer": 3.06103,
+    "mean_abs_gamma_last_layer": 6.14314,
+    "mean_abs_gamma_all_layers": 4.85698
+   },
+   "time_0.0": {
+    "mean_abs_gamma_first_layer": 2.92178,
+    "mean_abs_gamma_last_layer": 4.07049,
+    "mean_abs_gamma_all_layers": 5.0274
+   }
+  },
+  "steps": [
+   {
+    "time": 1.0,
+    "velocity_rms": 0.5309,
+    "one_jump_error_real_dims": 0.01924,
+    "distance_to_final_real_dims": 0.9269
+   },
+   {
+    "time": 0.89844,
+    "velocity_rms": 0.53778,
+    "one_jump_error_real_dims": 0.01457,
+    "distance_to_final_real_dims": 0.83433
+   },
+   {
+    "time": 0.79688,
+    "velocity_rms": 0.5413,
+    "one_jump_error_real_dims": 0.01264,
+    "distance_to_final_real_dims": 0.74141
+   },
+   {
+    "time": 0.69531,
+    "velocity_rms": 0.54706,
+    "one_jump_error_real_dims": 0.01168,
+    "distance_to_final_real_dims": 0.64852
+   },
+   {
+    "time": 0.59375,
+    "velocity_rms": 0.55054,
+    "one_jump_error_real_dims": 0.01004,
+    "distance_to_final_real_dims": 0.55505
+   },
+   {
+    "time": 0.49414,
+    "velocity_rms": 0.55381,
+    "one_jump_error_real_dims": 0.00919,
+    "distance_to_final_real_dims": 0.4616
+   },
+   {
+    "time": 0.39453,
+    "velocity_rms": 0.55623,
+    "one_jump_error_real_dims": 0.00782,
+    "distance_to_final_real_dims": 0.36833
+   },
+   {
+    "time": 0.29492,
+    "velocity_rms": 0.56368,
+    "one_jump_error_real_dims": 0.00673,
+    "distance_to_final_real_dims": 0.27555
+   },
+   {
+    "time": 0.19531,
+    "velocity_rms": 0.57614,
+    "one_jump_error_real_dims": 0.00567,
+    "distance_to_final_real_dims": 0.18317
+   },
+   {
+    "time": 0.09521,
+    "velocity_rms": 0.62416,
+    "one_jump_error_real_dims": 0.00452,
+    "distance_to_final_real_dims": 0.09129
+   }
+  ],
+  "timing": {
+   "prefix_pass_s": 0.05949,
+   "image_encoder_s": 0.03241,
+   "one_suffix_step_s": 0.03623,
+   "joint_pass_without_cache_s": 0.07677,
+   "sample_actions_10_steps_s": 0.42359,
+   "sample_actions_5_steps_s": 0.24134,
+   "server_infer_s": 0.43831
+  },
+  "chunk_first_action": [
+   0.00151,
+   0.00472,
+   0.007,
+   -0.00428,
+   -0.00099,
+   0.01055,
+   0.9998,
+   -0.00298,
+   -0.00175,
+   -0.00238,
+   0.00344,
+   0.00708,
+   -0.01227,
+   0.99785
+  ],
+  "chunk_last_action": [
+   -0.57868,
+   2.26411,
+   2.07627,
+   -1.3785,
+   0.00717,
+   -0.58501,
+   0.00391,
+   -0.00298,
+   -0.0221,
+   -0.01215,
+   0.00933,
+   -8e-05,
+   -0.00306,
+   0.9998
+  ],
+  "recorded_first_action": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   1.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ],
+  "recorded_last_action": [
+   -0.57626,
+   2.26563,
+   2.07765,
+   -1.38275,
+   0.0037,
+   -0.56605,
+   0.0201,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ],
+  "state": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   1.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ]
+ },
+ "experiments": {
+  "frames": [
+   {
+    "episode": 0,
+    "frame": 0,
+    "task": "Activate the small desk bell for tapping by pressing its top center.",
+    "episode_length": 80
+   },
+   {
+    "episode": 3,
+    "frame": 10,
+    "task": "Press down the white bell's top center gently.",
+    "episode_length": 77
+   },
+   {
+    "episode": 7,
+    "frame": 20,
+    "task": "Push the center of the small blue and brown bell using the left arm.",
+    "episode_length": 78
+   },
+   {
+    "episode": 10,
+    "frame": 25,
+    "task": "Click the top center of the bell with black flat base on table.",
+    "episode_length": 75
+   },
+   {
+    "episode": 13,
+    "frame": 0,
+    "task": "Locate the white and black colored bell and click its top center.",
+    "episode_length": 77
+   },
+   {
+    "episode": 16,
+    "frame": 10,
+    "task": "Click using the right arm on the metal bell with plastic parts's center.",
+    "episode_length": 78
+   },
+   {
+    "episode": 20,
+    "frame": 20,
+    "task": "Use the right arm to press the smooth blue bell's top section.",
+    "episode_length": 80
+   },
+   {
+    "episode": 23,
+    "frame": 27,
+    "task": "Push the rounded bell with flat black part's <top center> on the table",
+    "episode_length": 77
+   },
+   {
+    "episode": 26,
+    "frame": 0,
+    "task": "Press the specified top area of the compact tabletop bell.",
+    "episode_length": 80
+   },
+   {
+    "episode": 29,
+    "frame": 10,
+    "task": "Press the center of the white bell with black bottom using the right arm.",
+    "episode_length": 79
+   },
+   {
+    "episode": 33,
+    "frame": 20,
+    "task": "Press the specified top area of the white bell with black bottom.",
+    "episode_length": 77
+   },
+   {
+    "episode": 36,
+    "frame": 25,
+    "task": "Use the left arm to press the bell with black flat base's top section.",
+    "episode_length": 75
+   },
+   {
+    "episode": 39,
+    "frame": 0,
+    "task": "Use the right arm to press the compact bell with round base's top section.",
+    "episode_length": 80
+   },
+   {
+    "episode": 42,
+    "frame": 10,
+    "task": "Click the designated center of the small blue and brown bell.",
+    "episode_length": 75
+   },
+   {
+    "episode": 46,
+    "frame": 20,
+    "task": "Click the top center of the white dome bell on table.",
+    "episode_length": 78
+   },
+   {
+    "episode": 49,
+    "frame": 29,
+    "task": "Direct the right arm to touch the compact tabletop bell's top.",
+    "episode_length": 79
+   }
+  ],
+  "baseline_hold_state": {
+   "mae": 0.20957,
+   "mae_arm_rad": 0.20681,
+   "mae_gripper": 0.22611
+  },
+  "model_10_steps": {
+   "mae": 0.00776,
+   "mae_arm_rad": 0.00758,
+   "mae_gripper": 0.00884
+  },
+  "model_10_steps_per_frame_mae": [
+   0.01883,
+   0.00422,
+   0.00645,
+   0.00746,
+   0.01118,
+   0.0046,
+   0.00625,
+   0.00722,
+   0.01291,
+   0.00421,
+   0.00406,
+   0.00556,
+   0.0145,
+   0.00578,
+   0.00559,
+   0.00538
+  ],
+  "mae_by_chunk_index": [
+   0.00514,
+   0.00391,
+   0.00513,
+   0.00619,
+   0.00586,
+   0.00719,
+   0.00842,
+   0.00872,
+   0.00854,
+   0.00878,
+   0.00859,
+   0.00904,
+   0.01042,
+   0.01058,
+   0.01099,
+   0.01103,
+   0.01108,
+   0.01175,
+   0.01129,
+   0.01047,
+   0.011,
+   0.01133,
+   0.00964,
+   0.00903,
+   0.00903,
+   0.00842,
+   0.00786,
+   0.00692,
+   0.00642,
+   0.00508,
+   0.00544,
+   0.00504,
+   0.00472,
+   0.00497,
+   0.00478,
+   0.00584,
+   0.00657,
+   0.00677,
+   0.00821,
+   0.00598,
+   0.00827,
+   0.00726,
+   0.00726,
+   0.00714,
+   0.00775,
+   0.00761,
+   0.00701,
+   0.00627,
+   0.00752,
+   0.00584
+  ],
+  "mae_first_25_vs_last_25": [
+   0.00893,
+   0.0066
+  ],
+  "steps": {
+   "noise_seeds": 4,
+   "1": {
+    "mae": 0.00629,
+    "mae_arm_rad": 0.00626,
+    "mae_gripper": 0.00649,
+    "mae_per_seed": [
+     0.00622,
+     0.00618,
+     0.00622,
+     0.00653
+    ],
+    "distance_to_10_steps": 0.00792
+   },
+   "2": {
+    "mae": 0.00557,
+    "mae_arm_rad": 0.00561,
+    "mae_gripper": 0.00527,
+    "mae_per_seed": [
+     0.00586,
+     0.00551,
+     0.00531,
+     0.00558
+    ],
+    "distance_to_10_steps": 0.00425
+   },
+   "3": {
+    "mae": 0.00662,
+    "mae_arm_rad": 0.00665,
+    "mae_gripper": 0.00648,
+    "mae_per_seed": [
+     0.00704,
+     0.00646,
+     0.00626,
+     0.00674
+    ],
+    "distance_to_10_steps": 0.00365
+   },
+   "5": {
+    "mae": 0.00641,
+    "mae_arm_rad": 0.00636,
+    "mae_gripper": 0.00673,
+    "mae_per_seed": [
+     0.00716,
+     0.00624,
+     0.00584,
+     0.00642
+    ],
+    "distance_to_10_steps": 0.00697
+   },
+   "10": {
+    "mae": 0.00706,
+    "mae_arm_rad": 0.00691,
+    "mae_gripper": 0.00795,
+    "mae_per_seed": [
+     0.00776,
+     0.00693,
+     0.00637,
+     0.00715
+    ],
+    "distance_to_10_steps": 0.0
+   },
+   "20": {
+    "mae": 0.01086,
+    "mae_arm_rad": 0.01087,
+    "mae_gripper": 0.01077,
+    "mae_per_seed": [
+     0.01121,
+     0.01105,
+     0.01001,
+     0.01114
+    ],
+    "distance_to_10_steps": 0.00537
+   }
+  },
+  "noise_seeds": {
+   "seeds": 8,
+   "mean_std_over_seeds": 0.0046,
+   "mae_mean": 0.00687,
+   "mae_min_over_seeds_mean": 0.00501,
+   "per_frame_std": [
+    0.00791,
+    0.00385,
+    0.00364,
+    0.00376,
+    0.00667,
+    0.00371,
+    0.00395,
+    0.00347,
+    0.00691,
+    0.00382,
+    0.00368,
+    0.0035,
+    0.00745,
+    0.00346,
+    0.00369,
+    0.00407
+   ]
+  },
+  "prompt": {
+   "empty": {
+    "text": "",
+    "mae": 0.04051,
+    "mae_arm_rad": 0.027,
+    "mae_gripper": 0.12162,
+    "change_vs_own_prompt": 0.04327
+   },
+   "other_task_microwave": {
+    "text": "Open the microwave door.",
+    "mae": 0.01819,
+    "mae_arm_rad": 0.01789,
+    "mae_gripper": 0.01998,
+    "change_vs_own_prompt": 0.01539
+   },
+   "other_task_stack": {
+    "text": "Stack the three blocks on top of each other.",
+    "mae": 0.04933,
+    "mae_arm_rad": 0.0358,
+    "mae_gripper": 0.13055,
+    "change_vs_own_prompt": 0.0487
+   }
+  },
+  "cameras": {
+   "top_only": {
+    "mae": 0.48984,
+    "mae_arm_rad": 0.4513,
+    "mae_gripper": 0.72108,
+    "change_vs_all_cameras": 0.49205
+   },
+   "wrists_only": {
+    "mae": 0.08783,
+    "mae_arm_rad": 0.09472,
+    "mae_gripper": 0.0465,
+    "change_vs_all_cameras": 0.08951
+   },
+   "no_left_wrist": {
+    "mae": 0.33137,
+    "mae_arm_rad": 0.34593,
+    "mae_gripper": 0.24401,
+    "change_vs_all_cameras": 0.33493
+   }
+  },
+  "state": {
+   "left_waist_plus_0.1": {
+    "mae": 0.0099,
+    "mae_arm_rad": 0.01004,
+    "mae_gripper": 0.00908,
+    "shift_of_that_joint_first_action": 0.0307,
+    "shift_of_that_joint_last_action": 0.02058,
+    "shift_of_other_joints": 0.00256
+   },
+   "right_waist_plus_0.1": {
+    "mae": 0.01046,
+    "mae_arm_rad": 0.01061,
+    "mae_gripper": 0.0096,
+    "shift_of_that_joint_first_action": 0.05805,
+    "shift_of_that_joint_last_action": 0.02702,
+    "shift_of_other_joints": 0.00293
+   }
+  }
+ },
+ "memory_inference": {
+  "torch_allocated_mib": 8177.96729,
+  "torch_peak_allocated_mib": 9721.26611,
+  "torch_reserved_mib": 9868.0,
+  "nvidia_smi_used_mib": 10391.0,
+  "nvidia_smi_total_mib": 46068.0
+ }
+}

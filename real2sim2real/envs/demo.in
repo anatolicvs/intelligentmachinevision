@@ -1,0 +1,47 @@
+# Packages of the environment `demo`: cameras, masks, 3D Gaussians and robots on one GPU. envs/demo.sh installs them.
+# Kaggle and Colab have most of them already. There, the first cell of the notebook installs the rest.
+# These PyTorch wheels run on cards from the V100 to the H200.
+--extra-index-url https://download.pytorch.org/whl/cu126
+torch==2.9.1+cu126
+torchvision==0.24.1+cu126
+transformers==5.24.1          # Qwen3-VL, Florence-2 and SAM 2
+accelerate>=1.16              # loads these networks straight onto the graphics card
+huggingface_hub>=2.8          # downloads the film, the robot and the networks
+safetensors>=0.8
+gsplat==1.5.3                 # draws the 3D Gaussians
+ninja>=1.13                   # compiles gsplat
+mujoco==4.2.0
+pycolmap==4.2.1               # corrects the cameras
+einops>=0.8                   # VGGT needs it. envs/demo.sh installs VGGT itself
+numpy>=2.3
+psutil>=7.2                   # how much memory is free
+scipy>=1.18
+scikit-image>=0.26
+opencv-python-headless>=5.1
+pillow>=12
+lpips==0.1.4                  # experiments/kitchen_methods.py compares pictures with it, nearly as a person would
+matplotlib>=3.11
+pandas>=3.1                   # the tables of the notebook
+imageio[ffmpeg]>=2.39         # writes the film of the live window
+ipykernel>=7.4
+ipywidgets>=8.1               # the form for the film
+anywidget==0.11.0             # the upload button and the live window
+# The notebook copies the code of 3DGRUT-ArtiFixer and ArtiFixer from GitHub. These packages are for 3DGRUT ...
+slangtorch==1.3.20            # compiles its programs for the graphics card. Versions 1.3.21 and 1.3.22 fail
+hydra-core>=1.3
+addict>=2.4
+torchmetrics>=1.9
+kornia>=0.9
+dataclasses-json>=0.6
+msgpack>=1.2
+polyscope>=2.7
+scikit-learn>=1.10
+tensorboard>=2.22
+# ... and these for ArtiFixer
+diffusers>=0.43
+h5py>=3.16
+ftfy>=6.3
+# Tools
+nbclient>=0.11                # runs a notebook without a browser
+nbformat>=5.11
+pip                           # the first cell of the notebook calls it

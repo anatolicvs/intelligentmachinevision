@@ -1,0 +1,554 @@
+{
+ "meta": {
+  "experiment": "upstream_manifests",
+  "reps": 1,
+  "date": "2026-12-16",
+  "kubernetes": "v1.37.4",
+  "ros_distro": "jazzy",
+  "rmw": "rmw_fastrtps_cpp",
+  "kernel": "5.14.0",
+  "host": "node-6ba5",
+  "camera_hz": 20,
+  "upstream_commit": "ce1f4c7"
+ },
+ "table": [
+  {
+   "file": "headlamp-admin.yaml",
+   "objects": 2,
+   "verdict": "passes",
+   "reason": null
+  },
+  {
+   "file": "kind-multiple-node.yaml",
+   "objects": 1,
+   "verdict": "fails",
+   "reason": "error: resource mapping not found for name: \"\" namespace: \"\" from \"STDIN\": no matches for kind \"Cluster\" in version \"kind.x-k8s.io/v1alpha4\" ensure CRDs are installed first"
+  },
+  {
+   "file": "ros1-daemonset.yaml",
+   "objects": 1,
+   "verdict": "passes",
+   "reason": null
+  },
+  {
+   "file": "ros1-multinode-hostnic.yaml",
+   "objects": 3,
+   "verdict": "passes",
+   "reason": null
+  },
+  {
+   "file": "ros1-multinode.yaml",
+   "objects": 6,
+   "verdict": "passes",
+   "reason": null
+  },
+  {
+   "file": "ros2-config.yaml",
+   "objects": 4,
+   "verdict": "passes",
+   "reason": null
+  },
+  {
+   "file": "ros2-data-sharing.yaml",
+   "objects": 1,
+   "verdict": "passes",
+   "reason": null
+  },
+  {
+   "file": "ros2-domain-configmap.yaml",
+   "objects": 4,
+   "verdict": "passes",
+   "reason": null
+  },
+  {
+   "file": "ros2-fastdds-discovery-server-apps.yaml",
+   "objects": 6,
+   "verdict": "passes",
+   "reason": null
+  },
+  {
+   "file": "ros2-fastdds-discovery-server.yaml",
+   "objects": 4,
+   "verdict": "passes",
+   "reason": null
+  },
+  {
+   "file": "ros2-gazebo-gui.yaml",
+   "objects": 1,
+   "verdict": "passes",
+   "reason": null
+  },
+  {
+   "file": "ros2-gazebo.yaml",
+   "objects": 2,
+   "verdict": "passes",
+   "reason": null
+  },
+  {
+   "file": "ros2-kruise-cloneset.yaml",
+   "objects": 1,
+   "verdict": "passes with the CRD",
+   "reason": "error: resource mapping not found for name: \"ros2-talker\" namespace: \"\" from \"STDIN\": no matches for kind \"CloneSet\" in version \"apps.kruise.io/v1alpha1\" ensure CRDs are installed first"
+  },
+  {
+   "file": "ros2-kruise-daemonset.yaml",
+   "objects": 1,
+   "verdict": "passes with the CRD",
+   "reason": "error: resource mapping not found for name: \"ros2-listener\" namespace: \"\" from \"STDIN\": no matches for kind \"DaemonSet\" in version \"apps.kruise.io/v1beta1\" ensure CRDs are installed first"
+  },
+  {
+   "file": "ros2-localhost.yaml",
+   "objects": 2,
+   "verdict": "passes",
+   "reason": null
+  },
+  {
+   "file": "ros2-microros-agent.yaml",
+   "objects": 2,
+   "verdict": "passes",
+   "reason": null
+  },
+  {
+   "file": "ros2-nvidia-gpu.yaml",
+   "objects": 1,
+   "verdict": "passes",
+   "reason": null
+  },
+  {
+   "file": "ros2-sample-hostnic.yaml",
+   "objects": 2,
+   "verdict": "passes",
+   "reason": null
+  },
+  {
+   "file": "ros2-sample.yaml",
+   "objects": 6,
+   "verdict": "passes",
+   "reason": null
+  },
+  {
+   "file": "ros2-security-config.yaml",
+   "objects": 1,
+   "verdict": "passes",
+   "reason": null
+  },
+  {
+   "file": "ros2-security-sample.yaml",
+   "objects": 2,
+   "verdict": "passes",
+   "reason": null
+  },
+  {
+   "file": "ros2-turtlesim.yaml",
+   "objects": 3,
+   "verdict": "passes",
+   "reason": null
+  },
+  {
+   "file": "ubuntu24-daemonset.yaml",
+   "objects": 1,
+   "verdict": "passes",
+   "reason": null
+  }
+ ],
+ "files": {
+  "headlamp-admin.yaml": [
+   {
+    "object": "ServiceAccount/headlamp-admin",
+    "api_version": "v1",
+    "ok": true,
+    "answer": "serviceaccount/headlamp-admin created (server dry run)"
+   },
+   {
+    "object": "ClusterRoleBinding/headlamp-admin",
+    "api_version": "rbac.authorization.k8s.io/v1",
+    "ok": true,
+    "answer": "clusterrolebinding.rbac.authorization.k8s.io/headlamp-admin created (server dry run)"
+   }
+  ],
+  "kind-multiple-node.yaml": [
+   {
+    "object": "Cluster/None",
+    "api_version": "kind.x-k8s.io/v1alpha4",
+    "ok": false,
+    "answer": "error: resource mapping not found for name: \"\" namespace: \"\" from \"STDIN\": no matches for kind \"Cluster\" in version \"kind.x-k8s.io/v1alpha4\" ensure CRDs are installed first",
+    "ok_with_crds": false,
+    "answer_with_crds": "error: resource mapping not found for name: \"\" namespace: \"\" from \"STDIN\": no matches for kind \"Cluster\" in version \"kind.x-k8s.io/v1alpha4\" ensure CRDs are installed first"
+   }
+  ],
+  "ros1-daemonset.yaml": [
+   {
+    "object": "DaemonSet/ros1-deamonset",
+    "api_version": "apps/v1",
+    "ok": true,
+    "answer": "daemonset.apps/ros1-deamonset created (server dry run)"
+   }
+  ],
+  "ros1-multinode-hostnic.yaml": [
+   {
+    "object": "Deployment/roscore-deployment",
+    "api_version": "apps/v1",
+    "ok": true,
+    "answer": "deployment.apps/roscore-deployment created (server dry run)"
+   },
+   {
+    "object": "Deployment/talker-deployment",
+    "api_version": "apps/v1",
+    "ok": true,
+    "answer": "deployment.apps/talker-deployment created (server dry run)"
+   },
+   {
+    "object": "Deployment/listener-deployment",
+    "api_version": "apps/v1",
+    "ok": true,
+    "answer": "deployment.apps/listener-deployment created (server dry run)"
+   }
+  ],
+  "ros1-multinode.yaml": [
+   {
+    "object": "Deployment/roscore-deployment",
+    "api_version": "apps/v1",
+    "ok": true,
+    "answer": "deployment.apps/roscore-deployment created (server dry run)"
+   },
+   {
+    "object": "Service/rosmaster",
+    "api_version": "v1",
+    "ok": true,
+    "answer": "service/rosmaster created (server dry run)"
+   },
+   {
+    "object": "Deployment/talker-deployment",
+    "api_version": "apps/v1",
+    "ok": true,
+    "answer": "deployment.apps/talker-deployment created (server dry run)"
+   },
+   {
+    "object": "Service/ros-talker",
+    "api_version": "v1",
+    "ok": true,
+    "answer": "service/ros-talker created (server dry run)"
+   },
+   {
+    "object": "Deployment/listener-deployment",
+    "api_version": "apps/v1",
+    "ok": true,
+    "answer": "deployment.apps/listener-deployment created (server dry run)"
+   },
+   {
+    "object": "Service/ros-listener",
+    "api_version": "v1",
+    "ok": true,
+    "answer": "service/ros-listener created (server dry run)"
+   }
+  ],
+  "ros2-config.yaml": [
+   {
+    "object": "ConfigMap/fastdds-config-domain-5",
+    "api_version": "v1",
+    "ok": true,
+    "answer": "configmap/fastdds-config-domain-5 created (server dry run)"
+   },
+   {
+    "object": "ConfigMap/fastdds-config-domain-10",
+    "api_version": "v1",
+    "ok": true,
+    "answer": "configmap/fastdds-config-domain-10 created (server dry run)"
+   },
+   {
+    "object": "ConfigMap/cyclonedds-config",
+    "api_version": "v1",
+    "ok": true,
+    "answer": "configmap/cyclonedds-config created (server dry run)"
+   },
+   {
+    "object": "ConfigMap/connext-config",
+    "api_version": "v1",
+    "ok": true,
+    "answer": "configmap/connext-config created (server dry run)"
+   }
+  ],
+  "ros2-data-sharing.yaml": [
+   {
+    "object": "DaemonSet/ros2-data-sharing",
+    "api_version": "apps/v1",
+    "ok": true,
+    "answer": "daemonset.apps/ros2-data-sharing created (server dry run)"
+   }
+  ],
+  "ros2-domain-configmap.yaml": [
+   {
+    "object": "Pod/ros2-fastdds-talker-id5",
+    "api_version": "v1",
+    "ok": true,
+    "answer": "pod/ros2-fastdds-talker-id5 created (server dry run)"
+   },
+   {
+    "object": "Pod/ros2-fastdds-listener-id5",
+    "api_version": "v1",
+    "ok": true,
+    "answer": "pod/ros2-fastdds-listener-id5 created (server dry run)"
+   },
+   {
+    "object": "Pod/ros2-fastdds-talker-id10",
+    "api_version": "v1",
+    "ok": true,
+    "answer": "pod/ros2-fastdds-talker-id10 created (server dry run)"
+   },
+   {
+    "object": "Pod/ros2-fastdds-listener-id10",
+    "api_version": "v1",
+    "ok": true,
+    "answer": "pod/ros2-fastdds-listener-id10 created (server dry run)"
+   }
+  ],
+  "ros2-fastdds-discovery-server-apps.yaml": [
+   {
+    "object": "Deployment/ros2-talker-1",
+    "api_version": "apps/v1",
+    "ok": true,
+    "answer": "deployment.apps/ros2-talker-1 created (server dry run)"
+   },
+   {
+    "object": "Deployment/ros2-talker-2",
+    "api_version": "apps/v1",
+    "ok": true,
+    "answer": "deployment.apps/ros2-talker-2 created (server dry run)"
+   },
+   {
+    "object": "Deployment/ros2-talker-3",
+    "api_version": "apps/v1",
+    "ok": true,
+    "answer": "deployment.apps/ros2-talker-3 created (server dry run)"
+   },
+   {
+    "object": "Deployment/ros2-listener-1",
+    "api_version": "apps/v1",
+    "ok": true,
+    "answer": "deployment.apps/ros2-listener-1 created (server dry run)"
+   },
+   {
+    "object": "Deployment/ros2-listener-2",
+    "api_version": "apps/v1",
+    "ok": true,
+    "answer": "deployment.apps/ros2-listener-2 created (server dry run)"
+   },
+   {
+    "object": "Deployment/ros2-listener-3",
+    "api_version": "apps/v1",
+    "ok": true,
+    "answer": "deployment.apps/ros2-listener-3 created (server dry run)"
+   }
+  ],
+  "ros2-fastdds-discovery-server.yaml": [
+   {
+    "object": "Deployment/discovery-server-primary",
+    "api_version": "apps/v1",
+    "ok": true,
+    "answer": "deployment.apps/discovery-server-primary created (server dry run)"
+   },
+   {
+    "object": "Service/primary-discovery-server",
+    "api_version": "v1",
+    "ok": true,
+    "answer": "service/primary-discovery-server created (server dry run)"
+   },
+   {
+    "object": "Deployment/discovery-server-secondary",
+    "api_version": "apps/v1",
+    "ok": true,
+    "answer": "deployment.apps/discovery-server-secondary created (server dry run)"
+   },
+   {
+    "object": "Service/secondary-discovery-server",
+    "api_version": "v1",
+    "ok": true,
+    "answer": "service/secondary-discovery-server created (server dry run)"
+   }
+  ],
+  "ros2-gazebo-gui.yaml": [
+   {
+    "object": "Deployment/gz-sim-gui",
+    "api_version": "apps/v1",
+    "ok": true,
+    "answer": "deployment.apps/gz-sim-gui created (server dry run)"
+   }
+  ],
+  "ros2-gazebo.yaml": [
+   {
+    "object": "Deployment/gz-sim-server",
+    "api_version": "apps/v1",
+    "ok": true,
+    "answer": "deployment.apps/gz-sim-server created (server dry run)"
+   },
+   {
+    "object": "Deployment/ros2-gz-teleop",
+    "api_version": "apps/v1",
+    "ok": true,
+    "answer": "deployment.apps/ros2-gz-teleop created (server dry run)"
+   }
+  ],
+  "ros2-kruise-cloneset.yaml": [
+   {
+    "object": "CloneSet/ros2-talker",
+    "api_version": "apps.kruise.io/v1alpha1",
+    "ok": false,
+    "answer": "error: resource mapping not found for name: \"ros2-talker\" namespace: \"\" from \"STDIN\": no matches for kind \"CloneSet\" in version \"apps.kruise.io/v1alpha1\" ensure CRDs are installed first",
+    "ok_with_crds": true,
+    "answer_with_crds": "cloneset.apps.kruise.io/ros2-talker created (server dry run)"
+   }
+  ],
+  "ros2-kruise-daemonset.yaml": [
+   {
+    "object": "DaemonSet/ros2-listener",
+    "api_version": "apps.kruise.io/v1beta1",
+    "ok": false,
+    "answer": "error: resource mapping not found for name: \"ros2-listener\" namespace: \"\" from \"STDIN\": no matches for kind \"DaemonSet\" in version \"apps.kruise.io/v1beta1\" ensure CRDs are installed first",
+    "ok_with_crds": true,
+    "answer_with_crds": "daemonset.apps.kruise.io/ros2-listener created (server dry run)"
+   }
+  ],
+  "ros2-localhost.yaml": [
+   {
+    "object": "DaemonSet/ros2-deamonset-1",
+    "api_version": "apps/v1",
+    "ok": true,
+    "answer": "daemonset.apps/ros2-deamonset-1 created (server dry run)"
+   },
+   {
+    "object": "DaemonSet/ros2-deamonset-2",
+    "api_version": "apps/v1",
+    "ok": true,
+    "answer": "daemonset.apps/ros2-deamonset-2 created (server dry run)"
+   }
+  ],
+  "ros2-microros-agent.yaml": [
+   {
+    "object": "Deployment/micro-ros-agent",
+    "api_version": "apps/v1",
+    "ok": true,
+    "answer": "deployment.apps/micro-ros-agent created (server dry run)"
+   },
+   {
+    "object": "Deployment/ros2-microros-listener",
+    "api_version": "apps/v1",
+    "ok": true,
+    "answer": "deployment.apps/ros2-microros-listener created (server dry run)"
+   }
+  ],
+  "ros2-nvidia-gpu.yaml": [
+   {
+    "object": "Deployment/ros2-gpu-talker",
+    "api_version": "apps/v1",
+    "ok": true,
+    "answer": "deployment.apps/ros2-gpu-talker created (server dry run)"
+   }
+  ],
+  "ros2-sample-hostnic.yaml": [
+   {
+    "object": "Deployment/ros2-talker-1",
+    "api_version": "apps/v1",
+    "ok": true,
+    "answer": "deployment.apps/ros2-talker-1 created (server dry run)"
+   },
+   {
+    "object": "Deployment/ros2-listener-1",
+    "api_version": "apps/v1",
+    "ok": true,
+    "answer": "deployment.apps/ros2-listener-1 created (server dry run)"
+   }
+  ],
+  "ros2-sample.yaml": [
+   {
+    "object": "Deployment/ros2-talker-1",
+    "api_version": "apps/v1",
+    "ok": true,
+    "answer": "deployment.apps/ros2-talker-1 created (server dry run)"
+   },
+   {
+    "object": "Deployment/ros2-talker-2",
+    "api_version": "apps/v1",
+    "ok": true,
+    "answer": "deployment.apps/ros2-talker-2 created (server dry run)"
+   },
+   {
+    "object": "Deployment/ros2-talker-3",
+    "api_version": "apps/v1",
+    "ok": true,
+    "answer": "deployment.apps/ros2-talker-3 created (server dry run)"
+   },
+   {
+    "object": "Deployment/ros2-listener-1",
+    "api_version": "apps/v1",
+    "ok": true,
+    "answer": "deployment.apps/ros2-listener-1 created (server dry run)"
+   },
+   {
+    "object": "Deployment/ros2-listener-2",
+    "api_version": "apps/v1",
+    "ok": true,
+    "answer": "deployment.apps/ros2-listener-2 created (server dry run)"
+   },
+   {
+    "object": "Deployment/ros2-listener-3",
+    "api_version": "apps/v1",
+    "ok": true,
+    "answer": "deployment.apps/ros2-listener-3 created (server dry run)"
+   }
+  ],
+  "ros2-security-config.yaml": [
+   {
+    "object": "ConfigMap/security-env-config",
+    "api_version": "v1",
+    "ok": true,
+    "answer": "configmap/security-env-config created (server dry run)"
+   }
+  ],
+  "ros2-security-sample.yaml": [
+   {
+    "object": "Deployment/ros2-secured-talker",
+    "api_version": "apps/v1",
+    "ok": true,
+    "answer": "deployment.apps/ros2-secured-talker created (server dry run)"
+   },
+   {
+    "object": "Deployment/ros2-secured-listener",
+    "api_version": "apps/v1",
+    "ok": true,
+    "answer": "deployment.apps/ros2-secured-listener created (server dry run)"
+   }
+  ],
+  "ros2-turtlesim.yaml": [
+   {
+    "object": "Deployment/ros2-turtlesim-gui",
+    "api_version": "apps/v1",
+    "ok": true,
+    "answer": "deployment.apps/ros2-turtlesim-gui created (server dry run)"
+   },
+   {
+    "object": "Deployment/rqt",
+    "api_version": "apps/v1",
+    "ok": true,
+    "answer": "deployment.apps/rqt created (server dry run)"
+   },
+   {
+    "object": "Deployment/ros2-teleop-key",
+    "api_version": "apps/v1",
+    "ok": true,
+    "answer": "deployment.apps/ros2-teleop-key created (server dry run)"
+   }
+  ],
+  "ubuntu24-daemonset.yaml": [
+   {
+    "object": "DaemonSet/ubuntu24-deamonset",
+    "api_version": "apps/v1",
+    "ok": true,
+    "answer": "daemonset.apps/ubuntu24-deamonset created (server dry run)"
+   }
+  ]
+ },
+ "crds": [
+  "clonesets.apps.kruise.io",
+  "daemonsets.apps.kruise.io"
+ ]
+}

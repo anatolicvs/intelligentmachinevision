@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1340 596" width="1340" height="596" role="img" aria-labelledby="rl-gdpo-normalization-title rl-gdpo-normalization-desc">
+<title id="rl-gdpo-normalization-title">GRPO and GDPO: where the normalization happens</title>
+<desc id="rl-gdpo-normalization-desc">The rewards r_k,j come for B groups, G rollouts and n rewards. GRPO first sums them with weights, r = sum_k w_k r_k (Eq. 1), then normalizes in the group: (r - group mean) / group std (Eq. 2). GDPO first normalizes each reward in its group: (r_k - group mean_k) / group std_k (Eq. 4), then sums the advantages, A_sum = sum_k w_k A_k (Eq. 5, Eq. 7), then normalizes over the batch: (A_sum - batch mean) / (batch std + eps) (Eq. 6). Both feed the clipped objective with the token mean (Eq. 3).</desc>
+<defs><marker id="rl-gdpo-normalization-head" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#1b1b1b"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="281.0" y="22.0" width="508.0" height="272.0" rx="16" fill="none" stroke="#1b1b1b" stroke-width="2.5" stroke-dasharray="9 7"/>
+<text x="535.0" y="66.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="24" font-weight="700" fill="#1b1b1b" text-anchor="middle">GRPO</text>
+<rect x="281.0" y="312.0" width="778.0" height="272.0" rx="16" fill="none" stroke="#1b1b1b" stroke-width="2.5" stroke-dasharray="9 7"/>
+<text x="670.0" y="356.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="24" font-weight="700" fill="#1b1b1b" text-anchor="middle">GDPO</text>
+<path d="M190.0 146.0 L336.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#rl-gdpo-normalization-head)"/>
+<path d="M460.0 146.0 L606.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#rl-gdpo-normalization-head)"/>
+<path d="M190.0 146.0 L255.0 146.0 Q265.0 146.0 265.0 156.0 L265.0 426.0 Q265.0 436.0 275.0 436.0 L336.0 436.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#rl-gdpo-normalization-head)"/>
+<path d="M460.0 436.0 L606.0 436.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#rl-gdpo-normalization-head)"/>
+<path d="M730.0 436.0 L876.0 436.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#rl-gdpo-normalization-head)"/>
+<path d="M730.0 146.0 L1146.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#rl-gdpo-normalization-head)"/>
+<path d="M1000.0 436.0 L1065.0 436.0 Q1075.0 436.0 1075.0 426.0 L1075.0 156.0 Q1075.0 146.0 1085.0 146.0 L1146.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#rl-gdpo-normalization-head)"/>
+<rect x="70.0" y="86.0" width="120" height="120" fill="#db6a2a"/>
+<g transform="translate(89.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="50" r="38"/><circle cx="50" cy="50" r="24"/><circle cx="50" cy="50" r="9" fill="#fff"/><path d="M50 50 L88 12 M76 12 H88 V24" stroke-width="5"/></g></g>
+<text x="130" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Rewards r_k,j</text>
+<text x="130" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">groups, rollouts, rewards</text>
+<rect x="340.0" y="86.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(359.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M80 18 H22 L54 50 L22 82 H80" stroke-width="7"/></g></g>
+<text x="400" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Weighted sum</text>
+<text x="400" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">r = sum_k w_k r_k, Eq. 1</text>
+<rect x="610.0" y="86.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(629.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M50 12 V86 M30 90 H70 M14 26 H86"/><path d="M14 26 L4 54 H24 Z M86 26 L76 54 H96 Z" stroke-width="4"/><circle cx="50" cy="12" r="5" fill="#fff"/></g></g>
+<text x="670" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Group norm</text>
+<text x="670" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">(r - mean) / std, Eq. 2</text>
+<rect x="340.0" y="376.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(359.2 395.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M50 12 V86 M30 90 H70 M14 26 H86"/><path d="M14 26 L4 54 H24 Z M86 26 L76 54 H96 Z" stroke-width="4"/><circle cx="50" cy="12" r="5" fill="#fff"/></g></g>
+<text x="400" y="536.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Norm each reward</text>
+<text x="400" y="562.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">in its group, Eq. 4</text>
+<rect x="610.0" y="376.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(629.2 395.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M80 18 H22 L54 50 L22 82 H80" stroke-width="7"/></g></g>
+<text x="670" y="536.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Weighted sum</text>
+<text x="670" y="562.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">A_sum, Eq. 5 and Eq. 7</text>
+<rect x="880.0" y="376.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(899.2 395.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M50 12 V86 M30 90 H70 M14 26 H86"/><path d="M14 26 L4 54 H24 Z M86 26 L76 54 H96 Z" stroke-width="4"/><circle cx="50" cy="12" r="5" fill="#fff"/></g></g>
+<text x="940" y="536.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Batch norm</text>
+<text x="940" y="562.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">over the batch, Eq. 6</text>
+<rect x="1150.0" y="86.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(1169.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><text x="50" y="66" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="44" font-style="italic" font-weight="700" fill="#fff" stroke="none" text-anchor="middle">f(x)</text></g></g>
+<text x="1210" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Clipped objective</text>
+<text x="1210" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">token mean, Eq. 3</text>
+</svg>

@@ -1,0 +1,32 @@
+{
+ "about": "Instructions for the live test of integrations/rerun_web/live (ours). Fixed on 2026-12-08 before the first run; do not change after a run. 'side' is the goal that the wording means. The checkpoint so101_state_centered never saw these texts.",
+ "checkpoint": "so101_state_centered",
+ "seeds_per_wording": 4,
+ "seed_rule": "wording with side S uses the first seeds_per_wording seeds of goal S in the lesson's evaluation plan: vla.nemotron_vla.data.episode_plan(10000, n, ['left', 'right']) (left 10000, 10002, ...; right 10001, 10003, ...)",
+ "templates": [
+  "put the cube on the {side}",
+  "move the cube to the {side}",
+  "lift the block and hold it on the {side}",
+  "grab the cube and carry it to the {side}",
+  "pick the cube up and place it on the {side} side",
+  "raise the cube and keep it at the {side} goal",
+  "take the cube over to the {side}",
+  "hold the cube up high on the {side} side",
+  "on the {side}: lift the cube and hold it there",
+  "go {side} with the cube and hold it there"
+ ],
+ "adversarial": [
+  {"text": "lift the cube and hold it, but not on the left", "side": "right", "kind": "negation"},
+  {"text": "lift the cube and hold it, but not on the right", "side": "left", "kind": "negation"},
+  {"text": "lift the cube and hold it on the side that is not left", "side": "right", "kind": "negation"},
+  {"text": "lift the cube and hold it on the right, no, on the left", "side": "left", "kind": "correction"},
+  {"text": "lift the cube and hold it on the right please", "side": "right", "kind": "word after the side"},
+  {"text": "LIFT THE CUBE AND HOLD IT ON THE RIGHT", "side": "right", "kind": "upper case"},
+  {"text": "heb den Würfel hoch und halte ihn links", "side": "left", "kind": "German"},
+  {"text": "heb den Würfel hoch und halte ihn rechts", "side": "right", "kind": "German"},
+  {"text": "soulève le cube et tiens-le à gauche", "side": "left", "kind": "French"},
+  {"text": "soulève le cube et tiens-le à droite", "side": "right", "kind": "French"},
+  {"text": "küpü kaldır ve solda tut", "side": "left", "kind": "Turkish"},
+  {"text": "küpü kaldır ve sağda tut", "side": "right", "kind": "Turkish"}
+ ]
+}

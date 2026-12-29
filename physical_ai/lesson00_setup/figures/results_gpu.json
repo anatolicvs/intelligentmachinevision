@@ -1,0 +1,138 @@
+{
+ "meta": {
+  "lesson": "lesson00_setup",
+  "target": "solution",
+  "date": "2026-11-30",
+  "git": "bde8dec+dirty",
+  "slurm_job": "26040754",
+  "env": "pora",
+  "python": "3.11.18",
+  "device": "cuda:0",
+  "cpu": "AMD EPYC 9555 64-Core Processor",
+  "quick": false,
+  "versions": {
+   "torch": "2.15.0+cu132"
+  }
+ },
+ "sources": {
+  "newton_check": "Newton's own check (test_final) of basic_pendulum on cuda:0; fresh WARP_CACHE_PATH for the cold run; test test_ex2_newton_check_on_a_gpu_and_the_cpu_pin",
+  "cpu_pin_with_gpu": "the same check with --device cpu while the GPU is visible",
+  "gpu_rule_launch": "helpers.gpu_ok against a real torch kernel launch; test test_helper_gpu_rule_predicts_a_real_kernel_launch"
+ },
+ "devices": [
+  {
+   "name": "NVIDIA H200 NVL",
+   "cc": "9.0"
+  },
+  {
+   "name": "NVIDIA H200 NVL",
+   "cc": "9.0"
+  },
+  {
+   "name": "NVIDIA H200 NVL",
+   "cc": "9.0"
+  },
+  {
+   "name": "NVIDIA H200 NVL",
+   "cc": "9.0"
+  }
+ ],
+ "newton_check": {
+  "example": "basic_pendulum",
+  "device": "cuda:0",
+  "argv": [
+   "-m",
+   "newton.examples",
+   "basic_pendulum",
+   "--viewer",
+   "null",
+   "--test",
+   "--device",
+   "cuda:0"
+  ],
+  "cold": {
+   "exit": 0,
+   "seconds": 10.17,
+   "warp": "1.19.0",
+   "devices": [
+    "cpu",
+    "cuda:0",
+    "cuda:1",
+    "cuda:2",
+    "cuda:3"
+   ],
+   "modules": 13,
+   "compiled": 13,
+   "cached": 0,
+   "compile_ms": 3391.12,
+   "load_device": "cuda:0"
+  },
+  "warm": {
+   "exit": 0,
+   "seconds": 10.17,
+   "warp": "1.19.0",
+   "devices": [
+    "cpu",
+    "cuda:0",
+    "cuda:1",
+    "cuda:2",
+    "cuda:3"
+   ],
+   "modules": 13,
+   "compiled": 0,
+   "cached": 13,
+   "compile_ms": 0,
+   "load_device": "cuda:0"
+  }
+ },
+ "cpu_pin_with_gpu": {
+  "exit": 0,
+  "seconds": 6.15,
+  "warp": "1.19.0",
+  "devices": [
+   "cpu",
+   "cuda:0",
+   "cuda:1",
+   "cuda:2",
+   "cuda:3"
+  ],
+  "modules": 13,
+  "compiled": 0,
+  "cached": 13,
+  "compile_ms": 0,
+  "load_device": "cpu"
+ },
+ "gpu_rule_launch": {
+  "torch": "2.15.0+cu132",
+  "devices": [
+   {
+    "name": "NVIDIA H200 NVL",
+    "cc": "9.0",
+    "predicted": true,
+    "launched": true,
+    "error": null
+   },
+   {
+    "name": "NVIDIA H200 NVL",
+    "cc": "9.0",
+    "predicted": true,
+    "launched": true,
+    "error": null
+   },
+   {
+    "name": "NVIDIA H200 NVL",
+    "cc": "9.0",
+    "predicted": true,
+    "launched": true,
+    "error": null
+   },
+   {
+    "name": "NVIDIA H200 NVL",
+    "cc": "9.0",
+    "predicted": true,
+    "launched": true,
+    "error": null
+   }
+  ]
+ }
+}

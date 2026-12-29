@@ -1,0 +1,244 @@
+{
+ "what": "pi0.5 with LoRA, one robot asks, 10 actions per answer, one GPU",
+ "rows": [
+  {
+   "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "cpu": "AMD EPYC 9255 24-Core Processor",
+   "p50_ms": 62.4,
+   "p95_ms": 64.1,
+   "answers_per_second": 15.9,
+   "start_to_first_answer_s": 136.8,
+   "answers": 100,
+   "nsight": {
+    "seconds": 2.06,
+    "ranges": 30,
+    "busy": 0.702,
+    "waiting": 0.298,
+    "copies": {
+     "seconds": 0.0006,
+     "megabytes": 13.6
+    },
+    "kernels": [
+     {
+      "name": "gemm_fusion_dot_193_0",
+      "seconds": 0.1397,
+      "share_of_busy": 0.097
+     },
+     {
+      "name": "gemm_fusion_dot_192_0",
+      "seconds": 0.1202,
+      "share_of_busy": 0.083
+     },
+     {
+      "name": "gemm_fusion_dot_106_0",
+      "seconds": 0.118,
+      "share_of_busy": 0.082
+     },
+     {
+      "name": "input_concatenate_fusion_6",
+      "seconds": 0.0677,
+      "share_of_busy": 0.047
+     },
+     {
+      "name": "input_reduce_fusion",
+      "seconds": 0.0628,
+      "share_of_busy": 0.043
+     }
+    ]
+   }
+  },
+  {
+   "gpu": "NVIDIA H100 NVL",
+   "cpu": "AMD EPYC 9654 96-Core Processor",
+   "p50_ms": 64.8,
+   "p95_ms": 65.5,
+   "answers_per_second": 15.4,
+   "start_to_first_answer_s": 59.1,
+   "answers": 100,
+   "nsight": {
+    "seconds": 2.448,
+    "ranges": 30,
+    "busy": 0.539,
+    "waiting": 0.461,
+    "copies": {
+     "seconds": 0.0028,
+     "megabytes": 13.6
+    },
+    "kernels": [
+     {
+      "name": "nvjet_tst_64x248_64x5_1x2_h_bz_NNT",
+      "seconds": 0.0763,
+      "share_of_busy": 0.058
+     },
+     {
+      "name": "nvjet_tst_128x248_64x4_2x1_v_badd_coopA_NNT",
+      "seconds": 0.0602,
+      "share_of_busy": 0.046
+     },
+     {
+      "name": "nvjet_tst_128x248_64x4_2x1_v_bz_coopA_NNT",
+      "seconds": 0.0585,
+      "share_of_busy": 0.044
+     },
+     {
+      "name": "input_concatenate_fusion_7",
+      "seconds": 0.056,
+      "share_of_busy": 0.042
+     },
+     {
+      "name": "input_reduce_fusion_6",
+      "seconds": 0.0457,
+      "share_of_busy": 0.035
+     }
+    ]
+   }
+  },
+  {
+   "gpu": "NVIDIA A100 80GB PCIe",
+   "cpu": "AMD EPYC 7543 32-Core Processor",
+   "p50_ms": 93.6,
+   "p95_ms": 94.6,
+   "answers_per_second": 10.7,
+   "start_to_first_answer_s": 118.0,
+   "answers": 100,
+   "nsight": {
+    "seconds": 3.3638,
+    "ranges": 30,
+    "busy": 0.691,
+    "waiting": 0.309,
+    "copies": {
+     "seconds": 0.0051,
+     "megabytes": 13.6
+    },
+    "kernels": [
+     {
+      "name": "ampere_bf16_s16816gemm_bf16_256x128_ldg8_f2f_stages_32x3_nn",
+      "seconds": 0.2945,
+      "share_of_busy": 0.127
+     },
+     {
+      "name": "ampere_bf16_s16816gemm_bf16_256x128_ldg8_f2f_stages_64x3_nn",
+      "seconds": 0.1543,
+      "share_of_busy": 0.066
+     },
+     {
+      "name": "input_reduce_fusion_6",
+      "seconds": 0.102,
+      "share_of_busy": 0.044
+     },
+     {
+      "name": "ampere_bf16_s16816gemm_bf16_128x128_ldg8_f2f_stages_64x3_nn",
+      "seconds": 0.0914,
+      "share_of_busy": 0.039
+     },
+     {
+      "name": "input_concatenate_fusion_6",
+      "seconds": 0.0786,
+      "share_of_busy": 0.034
+     }
+    ]
+   }
+  },
+  {
+   "gpu": "NVIDIA L40S",
+   "cpu": "Intel(R) Xeon(R) Gold 6442Y",
+   "p50_ms": 100.1,
+   "p95_ms": 100.8,
+   "answers_per_second": 10.0,
+   "start_to_first_answer_s": 90.4,
+   "answers": 100,
+   "nsight": {
+    "seconds": 3.063,
+    "ranges": 30,
+    "busy": 0.703,
+    "waiting": 0.297,
+    "copies": {
+     "seconds": 0.0025,
+     "megabytes": 13.6
+    },
+    "kernels": [
+     {
+      "name": "Kernel2",
+      "seconds": 0.5476,
+      "share_of_busy": 0.254
+     },
+     {
+      "name": "input_concatenate_fusion_6",
+      "seconds": 0.1311,
+      "share_of_busy": 0.061
+     },
+     {
+      "name": "input_reduce_fusion_6",
+      "seconds": 0.1098,
+      "share_of_busy": 0.051
+     },
+     {
+      "name": "input_concatenate_fusion_1",
+      "seconds": 0.0979,
+      "share_of_busy": 0.045
+     },
+     {
+      "name": "loop_slice_fusion",
+      "seconds": 0.087,
+      "share_of_busy": 0.04
+     }
+    ]
+   }
+  },
+  {
+   "gpu": "NVIDIA RTX A6000",
+   "cpu": "AMD EPYC 7543 32-Core Processor",
+   "p50_ms": 145.0,
+   "p95_ms": 145.7,
+   "answers_per_second": 6.9,
+   "start_to_first_answer_s": 118.7,
+   "answers": 100,
+   "nsight": {
+    "seconds": 4.7258,
+    "ranges": 30,
+    "busy": 0.777,
+    "waiting": 0.223,
+    "copies": {
+     "seconds": 0.0044,
+     "megabytes": 13.6
+    },
+    "kernels": [
+     {
+      "name": "gemm_fusion_dot_193_0",
+      "seconds": 0.3287,
+      "share_of_busy": 0.089
+     },
+     {
+      "name": "Kernel2",
+      "seconds": 0.2973,
+      "share_of_busy": 0.081
+     },
+     {
+      "name": "gemm_fusion_dot_106_0",
+      "seconds": 0.28,
+      "share_of_busy": 0.076
+     },
+     {
+      "name": "input_concatenate_fusion_6",
+      "seconds": 0.2654,
+      "share_of_busy": 0.072
+     },
+     {
+      "name": "gemm_fusion_dot_199_0",
+      "seconds": 0.1664,
+      "share_of_busy": 0.045
+     }
+    ]
+   }
+  },
+  {
+   "gpu": "Tesla V100-PCIE-32GB",
+   "cpu": "Intel(R) Xeon(R) Silver 4216 CPU @ 2.10GHz",
+   "p50_ms": 1090.3,
+   "p95_ms": 1096.5,
+   "answers_per_second": 0.9,
+   "start_to_first_answer_s": 112.4,
+   "answers": 100
+  }
+ ]
+}

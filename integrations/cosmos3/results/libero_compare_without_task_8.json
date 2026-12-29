@@ -1,0 +1,248 @@
+{
+  "suite": "libero_10",
+  "ours": "Cosmos3-Nano LIBERO-10 SFT",
+  "other": "pi05_libero, seeds 7 and 8",
+  "ours_total": {
+    "successes": 427,
+    "trials": 450,
+    "rate": 94.88888888888889,
+    "low": 92.44751437063996,
+    "high": 96.57035566921779
+  },
+  "other_total": {
+    "successes": 866,
+    "trials": 900,
+    "rate": 96.22222222222223,
+    "low": 94.76738009594963,
+    "high": 97.28416189522757
+  },
+  "difference": {
+    "difference": -1.3333333333333308,
+    "low": -3.9956679117546647,
+    "high": 0.8901540504237696,
+    "verdict": "not distinguishable"
+  },
+  "ours_mean_steps": 249.95111111111112,
+  "other_mean_steps": 254.67111111111112,
+  "tasks": [
+    {
+      "task_id": 0,
+      "task": "put both the alphabet soup and the tomato sauce in the basket",
+      "ours": {
+        "successes": 48,
+        "trials": 50,
+        "rate": 96.0,
+        "low": 86.53990931249298,
+        "high": 98.89611156723801
+      },
+      "other": {
+        "successes": 94,
+        "trials": 100,
+        "rate": 94.0,
+        "low": 87.52318455410406,
+        "high": 97.22138760368118
+      },
+      "difference": {
+        "difference": 2.0000000000000018,
+        "low": -7.993530602795378,
+        "high": 9.094829140302533,
+        "verdict": "not distinguishable"
+      }
+    },
+    {
+      "task_id": 1,
+      "task": "put both the cream cheese box and the butter in the basket",
+      "ours": {
+        "successes": 50,
+        "trials": 50,
+        "rate": 100.0,
+        "low": 92.86524008666413,
+        "high": 100.0
+      },
+      "other": {
+        "successes": 99,
+        "trials": 100,
+        "rate": 99.0,
+        "low": 94.55138038212947,
+        "high": 99.82325679358593
+      },
+      "difference": {
+        "difference": 1.0000000000000009,
+        "low": -6.182099328826478,
+        "high": 5.4486196178705315,
+        "verdict": "not distinguishable"
+      }
+    },
+    {
+      "task_id": 2,
+      "task": "turn on the stove and put the moka pot on it",
+      "ours": {
+        "successes": 47,
+        "trials": 50,
+        "rate": 94.0,
+        "low": 83.78290831116182,
+        "high": 97.9385029651026
+      },
+      "other": {
+        "successes": 97,
+        "trials": 100,
+        "rate": 97.0,
+        "low": 91.54806357094724,
+        "high": 98.97454759759611
+      },
+      "difference": {
+        "difference": -3.0000000000000027,
+        "low": -13.406142454978154,
+        "high": 3.7257279481521244,
+        "verdict": "not distinguishable"
+      }
+    },
+    {
+      "task_id": 3,
+      "task": "put the black bowl in the bottom drawer of the cabinet and close it",
+      "ours": {
+        "successes": 48,
+        "trials": 50,
+        "rate": 96.0,
+        "low": 86.53990931249298,
+        "high": 98.89611156723801
+      },
+      "other": {
+        "successes": 94,
+        "trials": 100,
+        "rate": 94.0,
+        "low": 87.52318455410406,
+        "high": 97.22138760368118
+      },
+      "difference": {
+        "difference": 2.0000000000000018,
+        "low": -7.993530602795378,
+        "high": 9.094829140302533,
+        "verdict": "not distinguishable"
+      }
+    },
+    {
+      "task_id": 4,
+      "task": "put the white mug on the left plate and put the yellow and white mug on the right plate",
+      "ours": {
+        "successes": 47,
+        "trials": 50,
+        "rate": 94.0,
+        "low": 83.78290831116182,
+        "high": 97.9385029651026
+      },
+      "other": {
+        "successes": 96,
+        "trials": 100,
+        "rate": 96.0,
+        "low": 90.16292856411208,
+        "high": 98.43366960084523
+      },
+      "difference": {
+        "difference": -2.0000000000000018,
+        "low": -12.502938174825385,
+        "high": 5.041534531178603,
+        "verdict": "not distinguishable"
+      }
+    },
+    {
+      "task_id": 5,
+      "task": "pick up the book and place it in the back compartment of the caddy",
+      "ours": {
+        "successes": 46,
+        "trials": 50,
+        "rate": 92.0,
+        "low": 81.16175308165717,
+        "high": 96.84504859114071
+      },
+      "other": {
+        "successes": 99,
+        "trials": 100,
+        "rate": 99.0,
+        "low": 94.55138038212947,
+        "high": 99.82325679358593
+      },
+      "difference": {
+        "difference": -6.999999999999995,
+        "low": -17.86946861677944,
+        "high": -0.4224083164871745,
+        "verdict": "distinguishable"
+      }
+    },
+    {
+      "task_id": 6,
+      "task": "put the white mug on the plate and put the chocolate pudding to the right of the plate",
+      "ours": {
+        "successes": 47,
+        "trials": 50,
+        "rate": 94.0,
+        "low": 83.78290831116182,
+        "high": 97.9385029651026
+      },
+      "other": {
+        "successes": 95,
+        "trials": 100,
+        "rate": 95.0,
+        "low": 88.82495307680807,
+        "high": 97.84563208456319
+      },
+      "difference": {
+        "difference": -1.0000000000000009,
+        "low": -11.605969288038771,
+        "high": 6.32413886472287,
+        "verdict": "not distinguishable"
+      }
+    },
+    {
+      "task_id": 7,
+      "task": "put both the alphabet soup and the cream cheese box in the basket",
+      "ours": {
+        "successes": 48,
+        "trials": 50,
+        "rate": 96.0,
+        "low": 86.53990931249298,
+        "high": 98.89611156723801
+      },
+      "other": {
+        "successes": 98,
+        "trials": 100,
+        "rate": 98.0,
+        "low": 92.9988209271456,
+        "high": 99.44980324498376
+      },
+      "difference": {
+        "difference": -2.0000000000000018,
+        "low": -11.570540489701846,
+        "high": 3.7792087978067204,
+        "verdict": "not distinguishable"
+      }
+    },
+    {
+      "task_id": 9,
+      "task": "put the yellow and white mug in the microwave and close it",
+      "ours": {
+        "successes": 46,
+        "trials": 50,
+        "rate": 92.0,
+        "low": 81.16175308165717,
+        "high": 96.84504859114071
+      },
+      "other": {
+        "successes": 94,
+        "trials": 100,
+        "rate": 94.0,
+        "low": 87.52318455410406,
+        "high": 97.22138760368118
+      },
+      "difference": {
+        "difference": -1.9999999999999907,
+        "low": -13.306853424190058,
+        "high": 6.088487755489945,
+        "verdict": "not distinguishable"
+      }
+    }
+  ],
+  "skipped_tasks": [
+    8
+  ]
+}

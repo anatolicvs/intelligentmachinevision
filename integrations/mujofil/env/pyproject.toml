@@ -1,0 +1,42 @@
+# uv project of the mujofil and Gaussian-splatting lessons (integrations/mujofil/, integrations/drone_mujoco/splat/).
+# install.sh syncs it into $IMV_DATA/mujofil/venv. Python 3.10, because gsplat ships its prebuilt CUDA wheel
+# (pt24cu124) only for CPython 3.10. torch 2.4.1+cu124 has kernels for sm_70 to sm_90 (V100, A100, L40S, H100, H200).
+# mujofil 0.2.6 reads MjModel at the struct offsets of mujoco 3.9 (its pyproject.toml): keep mujoco at 3.9.
+[project]
+name = "imv-mujofil-env"
+version = "0.1.0"
+requires-python = "==3.10.*"
+dependencies = [
+    "mujofil==0.2.6",
+    "mujoco==3.9.0",
+    "mujoco-warp==3.9.0.1",
+    "warp-lang==1.14.0",
+    "torch==2.4.1",
+    "gsplat==1.5.3+pt24cu124",
+    "numpy>=1.26,<2.3",
+    "opencv-python-headless==4.10.0.84",
+    "pillow>=10",
+    "scipy>=1.11",
+    "matplotlib>=3.8",
+    "pytest>=8",
+    "imageio>=2.34",
+    "pyyaml>=6",
+    "setuptools<75",
+]
+
+[tool.uv]
+package = false
+
+[[tool.uv.index]]
+name = "pytorch-cu124"
+url = "https://download.pytorch.org/whl/cu124"
+explicit = true
+
+[[tool.uv.index]]
+name = "gsplat-pt24cu124"
+url = "https://docs.gsplat.studio/whl/pt24cu124"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu124" }
+gsplat = { index = "gsplat-pt24cu124" }

@@ -1,0 +1,791 @@
+{
+ "source": "slurms/vabar_routine.sh: upstream code of third_party/VABAR, unchanged",
+ "job": "26172190",
+ "host": "node-5cf9",
+ "gpu": "NVIDIA A100 80GB PCIe",
+ "gpu_mib": 81920,
+ "driver": "595.91.07",
+ "upstream_commit": "64b594e",
+ "verify": {
+  "cable_insertion_L1": {
+   "instances": 30,
+   "compared": 30,
+   "matched": 30,
+   "nothing_recorded": 0,
+   "bad": 0,
+   "largest_difference": 0.0
+  },
+  "cable_insertion_L2": {
+   "instances": 30,
+   "compared": 30,
+   "matched": 30,
+   "nothing_recorded": 0,
+   "bad": 0,
+   "largest_difference": 0.0
+  },
+  "cable_routing_L1": {
+   "instances": 30,
+   "compared": 0,
+   "matched": 0,
+   "nothing_recorded": 30,
+   "bad": 0,
+   "largest_difference": null
+  },
+  "cable_routing_L2": {
+   "instances": 30,
+   "compared": 0,
+   "matched": 0,
+   "nothing_recorded": 30,
+   "bad": 0,
+   "largest_difference": null
+  },
+  "gear_meshing_L1": {
+   "instances": 30,
+   "compared": 0,
+   "matched": 0,
+   "nothing_recorded": 30,
+   "bad": 0,
+   "largest_difference": null
+  },
+  "gear_meshing_L2": {
+   "instances": 30,
+   "compared": 0,
+   "matched": 0,
+   "nothing_recorded": 30,
+   "bad": 0,
+   "largest_difference": null
+  },
+  "syringe_packing_L1": {
+   "instances": 30,
+   "compared": 0,
+   "matched": 0,
+   "nothing_recorded": 30,
+   "bad": 0,
+   "largest_difference": null
+  },
+  "syringe_packing_L2": {
+   "instances": 30,
+   "compared": 0,
+   "matched": 0,
+   "nothing_recorded": 30,
+   "bad": 0,
+   "largest_difference": null
+  },
+  "tool_hanging_L1": {
+   "instances": 30,
+   "compared": 30,
+   "matched": 30,
+   "nothing_recorded": 0,
+   "bad": 0,
+   "largest_difference": 4.7e-17
+  },
+  "tool_hanging_L2": {
+   "instances": 30,
+   "compared": 30,
+   "matched": 30,
+   "nothing_recorded": 0,
+   "bad": 0,
+   "largest_difference": 4.7e-17
+  },
+  "tool_sorting_L1": {
+   "instances": 30,
+   "compared": 0,
+   "matched": 0,
+   "nothing_recorded": 30,
+   "bad": 0,
+   "largest_difference": null
+  },
+  "tool_sorting_L2": {
+   "instances": 30,
+   "compared": 0,
+   "matched": 0,
+   "nothing_recorded": 30,
+   "bad": 0,
+   "largest_difference": null
+  }
+ },
+ "routine": {
+  "syringe_packing/L1": {
+   "episodes": [
+    {
+     "task": "syringe_packing/tray_pair_both_t00",
+     "episode": 0,
+     "success": false,
+     "reward": 0.0,
+     "total": 2,
+     "done": 0,
+     "steps": 2401,
+     "sim_s": 48.02,
+     "wall_s": 219.839,
+     "close_kind": "policy_request",
+     "reason": "routine finished: 2 goal(s) attempted",
+     "error": "",
+     "held_s": null,
+     "goal": {
+      "goal.0.fraction": 0.0,
+      "goal.0": false,
+      "goal.1.fraction": 0.0,
+      "goal.1": false,
+      "goal": false
+     }
+    },
+    {
+     "task": "syringe_packing/tray_pair_both_t01",
+     "episode": 0,
+     "success": false,
+     "reward": 0.0,
+     "total": 2,
+     "done": 0,
+     "steps": 2401,
+     "sim_s": 48.02,
+     "wall_s": 219.839,
+     "close_kind": "policy_request",
+     "reason": "routine finished: 2 goal(s) attempted",
+     "error": "",
+     "held_s": null,
+     "goal": {
+      "goal.0.fraction": 0.0,
+      "goal.0": false,
+      "goal.1.fraction": 0.0,
+      "goal.1": false,
+      "goal": false
+     }
+    },
+    {
+     "task": "syringe_packing/tray_pair_both_t02",
+     "episode": 0,
+     "success": false,
+     "reward": 0.0,
+     "total": 2,
+     "done": 0,
+     "steps": 2401,
+     "sim_s": 48.02,
+     "wall_s": 219.796,
+     "close_kind": "policy_request",
+     "reason": "routine finished: 2 goal(s) attempted",
+     "error": "",
+     "held_s": null,
+     "goal": {
+      "goal.0.fraction": 0.0,
+      "goal.0": false,
+      "goal.1.fraction": 0.0,
+      "goal.1": false,
+      "goal": false
+     }
+    },
+    {
+     "task": "syringe_packing/tray_pair_both_t03",
+     "episode": 0,
+     "success": false,
+     "reward": 0.0,
+     "total": 2,
+     "done": 0,
+     "steps": 2401,
+     "sim_s": 48.02,
+     "wall_s": 219.839,
+     "close_kind": "policy_request",
+     "reason": "routine finished: 2 goal(s) attempted",
+     "error": "",
+     "held_s": null,
+     "goal": {
+      "goal.0.fraction": 0.0,
+      "goal.0": false,
+      "goal.1.fraction": 0.0,
+      "goal.1": false,
+      "goal": false
+     }
+    },
+    {
+     "task": "syringe_packing/tray_pair_both_t04",
+     "episode": 0,
+     "success": false,
+     "reward": 0.0,
+     "total": 2,
+     "done": 0,
+     "steps": 2401,
+     "sim_s": 48.02,
+     "wall_s": 219.797,
+     "close_kind": "policy_request",
+     "reason": "routine finished: 2 goal(s) attempted",
+     "error": "",
+     "held_s": null,
+     "goal": {
+      "goal.0.fraction": 0.0,
+      "goal.0": false,
+      "goal.1.fraction": 0.0,
+      "goal.1": false,
+      "goal": false
+     }
+    },
+    {
+     "task": "syringe_packing/tray_pair_both_t05",
+     "episode": 0,
+     "success": false,
+     "reward": 0.5,
+     "total": 2,
+     "done": 1,
+     "steps": 2401,
+     "sim_s": 48.02,
+     "wall_s": 219.798,
+     "close_kind": "policy_request",
+     "reason": "routine finished: 2 goal(s) attempted",
+     "error": "",
+     "held_s": null,
+     "goal": {
+      "goal.0.fraction": 0.0,
+      "goal.0": false,
+      "goal.1.fraction": 1.0,
+      "goal.1": true,
+      "goal": false
+     }
+    },
+    {
+     "task": "syringe_packing/tray_pair_both_t06",
+     "episode": 0,
+     "success": false,
+     "reward": 0.0,
+     "total": 2,
+     "done": 0,
+     "steps": 2401,
+     "sim_s": 48.02,
+     "wall_s": 199.331,
+     "close_kind": "policy_request",
+     "reason": "routine finished: 2 goal(s) attempted",
+     "error": "",
+     "held_s": null,
+     "goal": {
+      "goal.0.fraction": 0.0,
+      "goal.0": false,
+      "goal.1.fraction": 0.0,
+      "goal.1": false,
+      "goal": false
+     }
+    },
+    {
+     "task": "syringe_packing/tray_pair_both_t07",
+     "episode": 0,
+     "success": false,
+     "reward": 0.0,
+     "total": 2,
+     "done": 0,
+     "steps": 2401,
+     "sim_s": 48.02,
+     "wall_s": 199.408,
+     "close_kind": "policy_request",
+     "reason": "routine finished: 2 goal(s) attempted",
+     "error": "",
+     "held_s": null,
+     "goal": {
+      "goal.0.fraction": 0.0,
+      "goal.0": false,
+      "goal.1.fraction": 0.0,
+      "goal.1": false,
+      "goal": false
+     }
+    },
+    {
+     "task": "syringe_packing/tray_pair_both_t08",
+     "episode": 0,
+     "success": false,
+     "reward": 0.0,
+     "total": 2,
+     "done": 0,
+     "steps": 2401,
+     "sim_s": 48.02,
+     "wall_s": 199.386,
+     "close_kind": "policy_request",
+     "reason": "routine finished: 2 goal(s) attempted",
+     "error": "",
+     "held_s": null,
+     "goal": {
+      "goal.0.fraction": 0.0,
+      "goal.0": false,
+      "goal.1.fraction": 0.0,
+      "goal.1": false,
+      "goal": false
+     }
+    },
+    {
+     "task": "syringe_packing/tray_pair_both_t09",
+     "episode": 0,
+     "success": false,
+     "reward": 0.0,
+     "total": 2,
+     "done": 0,
+     "steps": 2401,
+     "sim_s": 48.02,
+     "wall_s": 199.434,
+     "close_kind": "policy_request",
+     "reason": "routine finished: 2 goal(s) attempted",
+     "error": "",
+     "held_s": null,
+     "goal": {
+      "goal.0.fraction": 0.0,
+      "goal.0": false,
+      "goal.1.fraction": 0.0,
+      "goal.1": false,
+      "goal": false
+     }
+    },
+    {
+     "task": "syringe_packing/tray_pair_both_t10",
+     "episode": 0,
+     "success": false,
+     "reward": 0.5,
+     "total": 2,
+     "done": 1,
+     "steps": 2401,
+     "sim_s": 48.02,
+     "wall_s": 199.396,
+     "close_kind": "policy_request",
+     "reason": "routine finished: 2 goal(s) attempted",
+     "error": "",
+     "held_s": null,
+     "goal": {
+      "goal.0.fraction": 0.0,
+      "goal.0": false,
+      "goal.1.fraction": 1.0,
+      "goal.1": true,
+      "goal": false
+     }
+    },
+    {
+     "task": "syringe_packing/tray_pair_both_t11",
+     "episode": 0,
+     "success": false,
+     "reward": 0.5,
+     "total": 2,
+     "done": 1,
+     "steps": 2401,
+     "sim_s": 48.02,
+     "wall_s": 199.404,
+     "close_kind": "policy_request",
+     "reason": "routine finished: 2 goal(s) attempted",
+     "error": "",
+     "held_s": null,
+     "goal": {
+      "goal.0.fraction": 0.0,
+      "goal.0": false,
+      "goal.1.fraction": 1.0,
+      "goal.1": true,
+      "goal": false
+     }
+    },
+    {
+     "task": "syringe_packing/tray_pair_both_t12",
+     "episode": 0,
+     "success": false,
+     "reward": 0.0,
+     "total": 2,
+     "done": 0,
+     "steps": 2401,
+     "sim_s": 48.02,
+     "wall_s": 196.897,
+     "close_kind": "policy_request",
+     "reason": "routine finished: 2 goal(s) attempted",
+     "error": "",
+     "held_s": null,
+     "goal": {
+      "goal.0.fraction": 0.0,
+      "goal.0": false,
+      "goal.1.fraction": 0.0,
+      "goal.1": false,
+      "goal": false
+     }
+    },
+    {
+     "task": "syringe_packing/tray_pair_both_t13",
+     "episode": 0,
+     "success": false,
+     "reward": 0.5,
+     "total": 2,
+     "done": 1,
+     "steps": 2401,
+     "sim_s": 48.02,
+     "wall_s": 197.432,
+     "close_kind": "policy_request",
+     "reason": "routine finished: 2 goal(s) attempted",
+     "error": "",
+     "held_s": null,
+     "goal": {
+      "goal.0.fraction": 0.0,
+      "goal.0": false,
+      "goal.1.fraction": 1.0,
+      "goal.1": true,
+      "goal": false
+     }
+    },
+    {
+     "task": "syringe_packing/tray_pair_both_t14",
+     "episode": 0,
+     "success": false,
+     "reward": 0.0,
+     "total": 2,
+     "done": 0,
+     "steps": 2401,
+     "sim_s": 48.02,
+     "wall_s": 197.374,
+     "close_kind": "policy_request",
+     "reason": "routine finished: 2 goal(s) attempted",
+     "error": "",
+     "held_s": null,
+     "goal": {
+      "goal.0.fraction": 0.0,
+      "goal.0": false,
+      "goal.1.fraction": 0.0,
+      "goal.1": false,
+      "goal": false
+     }
+    },
+    {
+     "task": "syringe_packing/tray_pair_both_t15",
+     "episode": 0,
+     "success": false,
+     "reward": 0.5,
+     "total": 2,
+     "done": 1,
+     "steps": 2401,
+     "sim_s": 48.02,
+     "wall_s": 197.403,
+     "close_kind": "policy_request",
+     "reason": "routine finished: 2 goal(s) attempted",
+     "error": "",
+     "held_s": null,
+     "goal": {
+      "goal.0.fraction": 0.0,
+      "goal.0": false,
+      "goal.1.fraction": 1.0,
+      "goal.1": true,
+      "goal": false
+     }
+    },
+    {
+     "task": "syringe_packing/tray_pair_both_t16",
+     "episode": 0,
+     "success": false,
+     "reward": 0.0,
+     "total": 2,
+     "done": 0,
+     "steps": 2401,
+     "sim_s": 48.02,
+     "wall_s": 197.396,
+     "close_kind": "policy_request",
+     "reason": "routine finished: 2 goal(s) attempted",
+     "error": "",
+     "held_s": null,
+     "goal": {
+      "goal.0.fraction": 0.0,
+      "goal.0": false,
+      "goal.1.fraction": 0.0,
+      "goal.1": false,
+      "goal": false
+     }
+    },
+    {
+     "task": "syringe_packing/tray_pair_both_t17",
+     "episode": 0,
+     "success": true,
+     "reward": 1.0,
+     "total": 2,
+     "done": 2,
+     "steps": 2108,
+     "sim_s": 42.16,
+     "wall_s": 175.354,
+     "close_kind": "success",
+     "reason": "",
+     "error": "",
+     "held_s": null,
+     "goal": {
+      "goal.0.fraction": 1.0,
+      "goal.0": true,
+      "goal.1.fraction": 1.0,
+      "goal.1": true,
+      "goal": true
+     }
+    },
+    {
+     "task": "syringe_packing/tray_pair_both_t18",
+     "episode": 0,
+     "success": false,
+     "reward": 0.0,
+     "total": 2,
+     "done": 0,
+     "steps": 2401,
+     "sim_s": 48.02,
+     "wall_s": 181.905,
+     "close_kind": "policy_request",
+     "reason": "routine finished: 2 goal(s) attempted",
+     "error": "",
+     "held_s": null,
+     "goal": {
+      "goal.0.fraction": 0.0,
+      "goal.0": false,
+      "goal.1.fraction": 0.0,
+      "goal.1": false,
+      "goal": false
+     }
+    },
+    {
+     "task": "syringe_packing/tray_pair_both_t19",
+     "episode": 0,
+     "success": false,
+     "reward": 0.5,
+     "total": 2,
+     "done": 1,
+     "steps": 2401,
+     "sim_s": 48.02,
+     "wall_s": 196.083,
+     "close_kind": "policy_request",
+     "reason": "routine finished: 2 goal(s) attempted",
+     "error": "",
+     "held_s": null,
+     "goal": {
+      "goal.0.fraction": 0.0,
+      "goal.0": false,
+      "goal.1.fraction": 1.0,
+      "goal.1": true,
+      "goal": false
+     }
+    },
+    {
+     "task": "syringe_packing/tray_pair_both_t20",
+     "episode": 0,
+     "success": false,
+     "reward": 0.0,
+     "total": 2,
+     "done": 0,
+     "steps": 2401,
+     "sim_s": 48.02,
+     "wall_s": 196.844,
+     "close_kind": "policy_request",
+     "reason": "routine finished: 2 goal(s) attempted",
+     "error": "",
+     "held_s": null,
+     "goal": {
+      "goal.0.fraction": 0.0,
+      "goal.0": false,
+      "goal.1.fraction": 0.0,
+      "goal.1": false,
+      "goal": false
+     }
+    },
+    {
+     "task": "syringe_packing/tray_pair_both_t21",
+     "episode": 0,
+     "success": false,
+     "reward": 0.5,
+     "total": 2,
+     "done": 1,
+     "steps": 2401,
+     "sim_s": 48.02,
+     "wall_s": 196.861,
+     "close_kind": "policy_request",
+     "reason": "routine finished: 2 goal(s) attempted",
+     "error": "",
+     "held_s": null,
+     "goal": {
+      "goal.0.fraction": 1.0,
+      "goal.0": true,
+      "goal.1.fraction": 0.0,
+      "goal.1": false,
+      "goal": false
+     }
+    },
+    {
+     "task": "syringe_packing/tray_pair_both_t22",
+     "episode": 0,
+     "success": true,
+     "reward": 1.0,
+     "total": 2,
+     "done": 2,
+     "steps": 2111,
+     "sim_s": 42.22,
+     "wall_s": 174.929,
+     "close_kind": "success",
+     "reason": "",
+     "error": "",
+     "held_s": null,
+     "goal": {
+      "goal.0.fraction": 1.0,
+      "goal.0": true,
+      "goal.1.fraction": 1.0,
+      "goal.1": true,
+      "goal": true
+     }
+    },
+    {
+     "task": "syringe_packing/tray_pair_both_t23",
+     "episode": 0,
+     "success": false,
+     "reward": 0.0,
+     "total": 2,
+     "done": 0,
+     "steps": 2401,
+     "sim_s": 48.02,
+     "wall_s": 196.807,
+     "close_kind": "policy_request",
+     "reason": "routine finished: 2 goal(s) attempted",
+     "error": "",
+     "held_s": null,
+     "goal": {
+      "goal.0.fraction": 0.0,
+      "goal.0": false,
+      "goal.1.fraction": 0.0,
+      "goal.1": false,
+      "goal": false
+     }
+    },
+    {
+     "task": "syringe_packing/tray_pair_both_t24",
+     "episode": 0,
+     "success": false,
+     "reward": 0.0,
+     "total": 2,
+     "done": 0,
+     "steps": 2401,
+     "sim_s": 48.02,
+     "wall_s": 187.401,
+     "close_kind": "policy_request",
+     "reason": "routine finished: 2 goal(s) attempted",
+     "error": "",
+     "held_s": null,
+     "goal": {
+      "goal.0.fraction": 0.0,
+      "goal.0": false,
+      "goal.1.fraction": 0.0,
+      "goal.1": false,
+      "goal": false
+     }
+    },
+    {
+     "task": "syringe_packing/tray_pair_both_t25",
+     "episode": 0,
+     "success": true,
+     "reward": 1.0,
+     "total": 2,
+     "done": 2,
+     "steps": 2108,
+     "sim_s": 42.16,
+     "wall_s": 166.352,
+     "close_kind": "success",
+     "reason": "",
+     "error": "",
+     "held_s": null,
+     "goal": {
+      "goal.0.fraction": 1.0,
+      "goal.0": true,
+      "goal.1.fraction": 1.0,
+      "goal.1": true,
+      "goal": true
+     }
+    },
+    {
+     "task": "syringe_packing/tray_pair_both_t26",
+     "episode": 0,
+     "success": false,
+     "reward": 0.0,
+     "total": 2,
+     "done": 0,
+     "steps": 2401,
+     "sim_s": 48.02,
+     "wall_s": 182.862,
+     "close_kind": "policy_request",
+     "reason": "routine finished: 2 goal(s) attempted",
+     "error": "",
+     "held_s": null,
+     "goal": {
+      "goal.0.fraction": 0.0,
+      "goal.0": false,
+      "goal.1.fraction": 0.0,
+      "goal.1": false,
+      "goal": false
+     }
+    },
+    {
+     "task": "syringe_packing/tray_pair_both_t27",
+     "episode": 0,
+     "success": false,
+     "reward": 0.5,
+     "total": 2,
+     "done": 1,
+     "steps": 2401,
+     "sim_s": 48.02,
+     "wall_s": 182.565,
+     "close_kind": "policy_request",
+     "reason": "routine finished: 2 goal(s) attempted",
+     "error": "",
+     "held_s": null,
+     "goal": {
+      "goal.0.fraction": 0.0,
+      "goal.0": false,
+      "goal.1.fraction": 1.0,
+      "goal.1": true,
+      "goal": false
+     }
+    },
+    {
+     "task": "syringe_packing/tray_pair_both_t28",
+     "episode": 0,
+     "success": false,
+     "reward": 0.5,
+     "total": 2,
+     "done": 1,
+     "steps": 2401,
+     "sim_s": 48.02,
+     "wall_s": 182.396,
+     "close_kind": "policy_request",
+     "reason": "routine finished: 2 goal(s) attempted",
+     "error": "",
+     "held_s": null,
+     "goal": {
+      "goal.0.fraction": 0.0,
+      "goal.0": false,
+      "goal.1.fraction": 1.0,
+      "goal.1": true,
+      "goal": false
+     }
+    },
+    {
+     "task": "syringe_packing/tray_pair_both_t29",
+     "episode": 0,
+     "success": false,
+     "reward": 0.5,
+     "total": 2,
+     "done": 1,
+     "steps": 2401,
+     "sim_s": 48.02,
+     "wall_s": 182.265,
+     "close_kind": "policy_request",
+     "reason": "routine finished: 2 goal(s) attempted",
+     "error": "",
+     "held_s": null,
+     "goal": {
+      "goal.0.fraction": 0.0,
+      "goal.0": false,
+      "goal.1.fraction": 1.0,
+      "goal.1": true,
+      "goal": false
+     }
+    }
+   ],
+   "instances": 30,
+   "solved": 3,
+   "instance_rate": 0.1,
+   "instance_interval": [
+    0.03459925995971615,
+    0.25621441315266624
+   ],
+   "objects": 60,
+   "objects_done": 16,
+   "object_rate": 0.26666666666666666,
+   "object_interval": [
+    0.17132496487078852,
+    0.3900895360189135
+   ],
+   "median_cycle_s": 42.16,
+   "wall_s_sum": 5904.392999999998,
+   "exit_code": 1,
+   "job_seconds": 1128
+  }
+ }
+}

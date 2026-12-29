@@ -1,0 +1,39 @@
+# uv project of the mask environment (step 0). Upstream README: Python 3.12, torch 2.10.0 and torchvision 0.25.0
+# with CUDA 12.8 wheels, SAM3 and SAM2 from git, preprocess/requirements.txt, setuptools<81, opencv-python<4.12,
+# scipy and matplotlib.
+# Changes: no SAM3 (gated weights) and none of its packages (einops, ftfy, timm, decord, pycocotools, triton);
+# Grounding DINO through transformers takes the place of the SAM3 text prompts. SAM2 comes as source from the
+# pinned commit on PYTHONPATH (install.sh), so its CUDA extension stays off, as upstream SAM2_BUILD_CUDA=0 does.
+[project]
+name = "vlsplat-lesson-masks"
+version = "0.1.0"
+requires-python = "==3.12.*"
+dependencies = [
+  "torch==2.10.0",
+  "torchvision==0.25.0",
+  "transformers",
+  "huggingface_hub",
+  "hydra-core>=1.3.2",
+  "omegaconf",
+  "iopath>=0.1.10",
+  "psutil",
+  "numpy",
+  "pillow",
+  "tqdm",
+  "scipy",
+  "matplotlib",
+  "opencv-python-headless<4.12",
+  "setuptools<81",
+]
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu128" }
+torchvision = { index = "pytorch-cu128" }
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true

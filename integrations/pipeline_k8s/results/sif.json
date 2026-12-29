@@ -1,0 +1,80 @@
+{
+ "date": "2026-12-22",
+ "kubernetes": "v1.37.4",
+ "machine": {
+  "cpu_model": "AMD EPYC 75F3 32-Core Processor",
+  "hardware_threads": 128,
+  "physical_cores": 64,
+  "kernel": "5.14.0-741.37.2.el9_9.x86_64",
+  "slurm_job": "26341483"
+ },
+ "tool": "apptainer version 1.6.1-1.el9",
+ "runs": [
+  {
+   "parallelism": 16,
+   "wall_s": 32.183533668518066,
+   "work_seconds": 406.42873764038086,
+   "against_reference": {
+    "episodes": 250,
+    "identical_rows": 10,
+    "same_outcome": 250,
+    "lift_difference_max_m": 1.53417248142107e-05
+   }
+  },
+  {
+   "parallelism": 16,
+   "wall_s": 32.18237495422363,
+   "work_seconds": 408.0158236026764,
+   "against_reference": {
+    "episodes": 250,
+    "identical_rows": 10,
+    "same_outcome": 250,
+    "lift_difference_max_m": 1.53417248142107e-05
+   }
+  },
+  {
+   "parallelism": 16,
+   "wall_s": 32.46396088600159,
+   "work_seconds": 407.9379081726074,
+   "against_reference": {
+    "episodes": 250,
+    "identical_rows": 10,
+    "same_outcome": 250,
+    "lift_difference_max_m": 1.53417248142107e-05
+   }
+  },
+  {
+   "parallelism": 64,
+   "wall_s": 10.624572992324829,
+   "work_seconds": 405.90003275871277,
+   "against_reference": {
+    "episodes": 250,
+    "identical_rows": 10,
+    "same_outcome": 250,
+    "lift_difference_max_m": 1.53417248142107e-05
+   }
+  },
+  {
+   "parallelism": 64,
+   "wall_s": 10.614958047866821,
+   "work_seconds": 405.12507247924805,
+   "against_reference": {
+    "episodes": 250,
+    "identical_rows": 10,
+    "same_outcome": 250,
+    "lift_difference_max_m": 1.53417248142107e-05
+   }
+  },
+  {
+   "parallelism": 64,
+   "wall_s": 10.859336853027344,
+   "work_seconds": 406.5034875869751,
+   "against_reference": {
+    "episodes": 250,
+    "identical_rows": 10,
+    "same_outcome": 250,
+    "lift_difference_max_m": 1.53417248142107e-05
+   }
+  }
+ ]
+}

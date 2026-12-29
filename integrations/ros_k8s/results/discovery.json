@@ -1,0 +1,1389 @@
+{
+ "meta": {
+  "experiment": "discovery",
+  "reps": 5,
+  "date": "2026-12-16",
+  "kubernetes": "v1.37.4",
+  "ros_distro": "jazzy",
+  "rmw": "rmw_fastrtps_cpp",
+  "kernel": "5.14.0",
+  "host": "node-4377",
+  "camera_hz": 20,
+  "wall_s": 408.6
+ },
+ "wait_s": 15.0,
+ "cells": [
+  {
+   "network": "routed",
+   "pods": "pods",
+   "same_node": true,
+   "method": "multicast",
+   "rep": 0,
+   "received": true,
+   "first_message_s": 0.030143260955810547
+  },
+  {
+   "network": "routed",
+   "pods": "pods",
+   "same_node": false,
+   "method": "multicast",
+   "rep": 0,
+   "received": false,
+   "waited_s": 15.0
+  },
+  {
+   "network": "routed",
+   "pods": "pods",
+   "same_node": true,
+   "method": "localhost",
+   "rep": 0,
+   "received": false,
+   "waited_s": 15.0
+  },
+  {
+   "network": "routed",
+   "pods": "pods",
+   "same_node": false,
+   "method": "localhost",
+   "rep": 0,
+   "received": false,
+   "waited_s": 15.0
+  },
+  {
+   "network": "routed",
+   "pods": "pods",
+   "same_node": true,
+   "method": "static_peer",
+   "rep": 0,
+   "received": true,
+   "first_message_s": 0.017722606658935547
+  },
+  {
+   "network": "routed",
+   "pods": "pods",
+   "same_node": false,
+   "method": "static_peer",
+   "rep": 0,
+   "received": true,
+   "first_message_s": 0.07892847061157227
+  },
+  {
+   "network": "routed",
+   "pods": "pods",
+   "same_node": true,
+   "method": "discovery_server",
+   "rep": 0,
+   "received": true,
+   "first_message_s": 0.5905134677886963
+  },
+  {
+   "network": "routed",
+   "pods": "pods",
+   "same_node": false,
+   "method": "discovery_server",
+   "rep": 0,
+   "received": true,
+   "first_message_s": 0.8544998168945312
+  },
+  {
+   "network": "routed",
+   "pods": "pods",
+   "same_node": true,
+   "method": "wrong_domain",
+   "rep": 0,
+   "received": false,
+   "waited_s": 15.0
+  },
+  {
+   "network": "routed",
+   "pods": "pods",
+   "same_node": false,
+   "method": "wrong_domain",
+   "rep": 0,
+   "received": false,
+   "waited_s": 15.0
+  },
+  {
+   "network": "routed",
+   "pods": "host_network",
+   "same_node": true,
+   "method": "multicast",
+   "rep": 0,
+   "received": false,
+   "waited_s": 15.0
+  },
+  {
+   "network": "routed",
+   "pods": "host_network_host_ipc",
+   "same_node": true,
+   "method": "multicast",
+   "rep": 0,
+   "received": true,
+   "first_message_s": 0.013088703155517578
+  },
+  {
+   "network": "routed",
+   "pods": "pods",
+   "same_node": true,
+   "method": "multicast",
+   "rep": 1,
+   "received": true,
+   "first_message_s": 0.12068486213684082
+  },
+  {
+   "network": "routed",
+   "pods": "pods",
+   "same_node": false,
+   "method": "multicast",
+   "rep": 1,
+   "received": false,
+   "waited_s": 15.0
+  },
+  {
+   "network": "routed",
+   "pods": "pods",
+   "same_node": true,
+   "method": "localhost",
+   "rep": 1,
+   "received": false,
+   "waited_s": 15.0
+  },
+  {
+   "network": "routed",
+   "pods": "pods",
+   "same_node": false,
+   "method": "localhost",
+   "rep": 1,
+   "received": false,
+   "waited_s": 15.0
+  },
+  {
+   "network": "routed",
+   "pods": "pods",
+   "same_node": true,
+   "method": "static_peer",
+   "rep": 1,
+   "received": true,
+   "first_message_s": 0.08444690704345703
+  },
+  {
+   "network": "routed",
+   "pods": "pods",
+   "same_node": false,
+   "method": "static_peer",
+   "rep": 1,
+   "received": true,
+   "first_message_s": 0.02516627311706543
+  },
+  {
+   "network": "routed",
+   "pods": "pods",
+   "same_node": true,
+   "method": "discovery_server",
+   "rep": 1,
+   "received": true,
+   "first_message_s": 0.4999980926513672
+  },
+  {
+   "network": "routed",
+   "pods": "pods",
+   "same_node": false,
+   "method": "discovery_server",
+   "rep": 1,
+   "received": true,
+   "first_message_s": 0.5281744003295898
+  },
+  {
+   "network": "routed",
+   "pods": "pods",
+   "same_node": true,
+   "method": "wrong_domain",
+   "rep": 1,
+   "received": false,
+   "waited_s": 15.0
+  },
+  {
+   "network": "routed",
+   "pods": "pods",
+   "same_node": false,
+   "method": "wrong_domain",
+   "rep": 1,
+   "received": false,
+   "waited_s": 15.0
+  },
+  {
+   "network": "routed",
+   "pods": "host_network",
+   "same_node": true,
+   "method": "multicast",
+   "rep": 1,
+   "received": false,
+   "waited_s": 15.0
+  },
+  {
+   "network": "routed",
+   "pods": "host_network_host_ipc",
+   "same_node": true,
+   "method": "multicast",
+   "rep": 1,
+   "received": true,
+   "first_message_s": 0.24137163162231445
+  },
+  {
+   "network": "routed",
+   "pods": "pods",
+   "same_node": true,
+   "method": "multicast",
+   "rep": 2,
+   "received": true,
+   "first_message_s": 0.028285503387451172
+  },
+  {
+   "network": "routed",
+   "pods": "pods",
+   "same_node": false,
+   "method": "multicast",
+   "rep": 2,
+   "received": false,
+   "waited_s": 15.0
+  },
+  {
+   "network": "routed",
+   "pods": "pods",
+   "same_node": true,
+   "method": "localhost",
+   "rep": 2,
+   "received": false,
+   "waited_s": 15.0
+  },
+  {
+   "network": "routed",
+   "pods": "pods",
+   "same_node": false,
+   "method": "localhost",
+   "rep": 2,
+   "received": false,
+   "waited_s": 15.0
+  },
+  {
+   "network": "routed",
+   "pods": "pods",
+   "same_node": true,
+   "method": "static_peer",
+   "rep": 2,
+   "received": true,
+   "first_message_s": 0.014865398406982422
+  },
+  {
+   "network": "routed",
+   "pods": "pods",
+   "same_node": false,
+   "method": "static_peer",
+   "rep": 2,
+   "received": true,
+   "first_message_s": 0.3132176399230957
+  },
+  {
+   "network": "routed",
+   "pods": "pods",
+   "same_node": true,
+   "method": "discovery_server",
+   "rep": 2,
+   "received": true,
+   "first_message_s": 0.9420766830444336
+  },
+  {
+   "network": "routed",
+   "pods": "pods",
+   "same_node": false,
+   "method": "discovery_server",
+   "rep": 2,
+   "received": true,
+   "first_message_s": 0.5408148765563965
+  },
+  {
+   "network": "routed",
+   "pods": "pods",
+   "same_node": true,
+   "method": "wrong_domain",
+   "rep": 2,
+   "received": false,
+   "waited_s": 15.0
+  },
+  {
+   "network": "routed",
+   "pods": "pods",
+   "same_node": false,
+   "method": "wrong_domain",
+   "rep": 2,
+   "received": false,
+   "waited_s": 15.0
+  },
+  {
+   "network": "routed",
+   "pods": "host_network",
+   "same_node": true,
+   "method": "multicast",
+   "rep": 2,
+   "received": false,
+   "waited_s": 15.0
+  },
+  {
+   "network": "routed",
+   "pods": "host_network_host_ipc",
+   "same_node": true,
+   "method": "multicast",
+   "rep": 2,
+   "received": true,
+   "first_message_s": 0.10216712951660156
+  },
+  {
+   "network": "routed",
+   "pods": "pods",
+   "same_node": true,
+   "method": "multicast",
+   "rep": 3,
+   "received": true,
+   "first_message_s": 0.1394510269165039
+  },
+  {
+   "network": "routed",
+   "pods": "pods",
+   "same_node": false,
+   "method": "multicast",
+   "rep": 3,
+   "received": false,
+   "waited_s": 15.0
+  },
+  {
+   "network": "routed",
+   "pods": "pods",
+   "same_node": true,
+   "method": "localhost",
+   "rep": 3,
+   "received": false,
+   "waited_s": 15.0
+  },
+  {
+   "network": "routed",
+   "pods": "pods",
+   "same_node": false,
+   "method": "localhost",
+   "rep": 3,
+   "received": false,
+   "waited_s": 15.0
+  },
+  {
+   "network": "routed",
+   "pods": "pods",
+   "same_node": true,
+   "method": "static_peer",
+   "rep": 3,
+   "received": true,
+   "first_message_s": 0.06099224090576172
+  },
+  {
+   "network": "routed",
+   "pods": "pods",
+   "same_node": false,
+   "method": "static_peer",
+   "rep": 3,
+   "received": true,
+   "first_message_s": 0.03165864944458008
+  },
+  {
+   "network": "routed",
+   "pods": "pods",
+   "same_node": true,
+   "method": "discovery_server",
+   "rep": 3,
+   "received": true,
+   "first_message_s": 0.8408560752868652
+  },
+  {
+   "network": "routed",
+   "pods": "pods",
+   "same_node": false,
+   "method": "discovery_server",
+   "rep": 3,
+   "received": true,
+   "first_message_s": 0.8672106266021729
+  },
+  {
+   "network": "routed",
+   "pods": "pods",
+   "same_node": true,
+   "method": "wrong_domain",
+   "rep": 3,
+   "received": false,
+   "waited_s": 15.0
+  },
+  {
+   "network": "routed",
+   "pods": "pods",
+   "same_node": false,
+   "method": "wrong_domain",
+   "rep": 3,
+   "received": false,
+   "waited_s": 15.0
+  },
+  {
+   "network": "routed",
+   "pods": "host_network",
+   "same_node": true,
+   "method": "multicast",
+   "rep": 3,
+   "received": false,
+   "waited_s": 15.0
+  },
+  {
+   "network": "routed",
+   "pods": "host_network_host_ipc",
+   "same_node": true,
+   "method": "multicast",
+   "rep": 3,
+   "received": true,
+   "first_message_s": 0.20156168937683105
+  },
+  {
+   "network": "routed",
+   "pods": "pods",
+   "same_node": true,
+   "method": "multicast",
+   "rep": 4,
+   "received": true,
+   "first_message_s": 0.016532182693481445
+  },
+  {
+   "network": "routed",
+   "pods": "pods",
+   "same_node": false,
+   "method": "multicast",
+   "rep": 4,
+   "received": false,
+   "waited_s": 15.0
+  },
+  {
+   "network": "routed",
+   "pods": "pods",
+   "same_node": true,
+   "method": "localhost",
+   "rep": 4,
+   "received": false,
+   "waited_s": 15.0
+  },
+  {
+   "network": "routed",
+   "pods": "pods",
+   "same_node": false,
+   "method": "localhost",
+   "rep": 4,
+   "received": false,
+   "waited_s": 15.0
+  },
+  {
+   "network": "routed",
+   "pods": "pods",
+   "same_node": true,
+   "method": "static_peer",
+   "rep": 4,
+   "received": true,
+   "first_message_s": 0.15385818481445312
+  },
+  {
+   "network": "routed",
+   "pods": "pods",
+   "same_node": false,
+   "method": "static_peer",
+   "rep": 4,
+   "received": true,
+   "first_message_s": 0.2810022830963135
+  },
+  {
+   "network": "routed",
+   "pods": "pods",
+   "same_node": true,
+   "method": "discovery_server",
+   "rep": 4,
+   "received": true,
+   "first_message_s": 0.4689967632293701
+  },
+  {
+   "network": "routed",
+   "pods": "pods",
+   "same_node": false,
+   "method": "discovery_server",
+   "rep": 4,
+   "received": true,
+   "first_message_s": 0.8945803642272949
+  },
+  {
+   "network": "routed",
+   "pods": "pods",
+   "same_node": true,
+   "method": "wrong_domain",
+   "rep": 4,
+   "received": false,
+   "waited_s": 15.0
+  },
+  {
+   "network": "routed",
+   "pods": "pods",
+   "same_node": false,
+   "method": "wrong_domain",
+   "rep": 4,
+   "received": false,
+   "waited_s": 15.0
+  },
+  {
+   "network": "routed",
+   "pods": "host_network",
+   "same_node": true,
+   "method": "multicast",
+   "rep": 4,
+   "received": false,
+   "waited_s": 15.0
+  },
+  {
+   "network": "routed",
+   "pods": "host_network_host_ipc",
+   "same_node": true,
+   "method": "multicast",
+   "rep": 4,
+   "received": true,
+   "first_message_s": 0.0746314525604248
+  },
+  {
+   "network": "flat",
+   "pods": "pods",
+   "same_node": true,
+   "method": "multicast",
+   "rep": 0,
+   "received": true,
+   "first_message_s": 0.26322126388549805
+  },
+  {
+   "network": "flat",
+   "pods": "pods",
+   "same_node": false,
+   "method": "multicast",
+   "rep": 0,
+   "received": true,
+   "first_message_s": 0.05202126502990723
+  },
+  {
+   "network": "flat",
+   "pods": "pods",
+   "same_node": true,
+   "method": "localhost",
+   "rep": 0,
+   "received": false,
+   "waited_s": 15.0
+  },
+  {
+   "network": "flat",
+   "pods": "pods",
+   "same_node": false,
+   "method": "localhost",
+   "rep": 0,
+   "received": false,
+   "waited_s": 15.0
+  },
+  {
+   "network": "flat",
+   "pods": "pods",
+   "same_node": true,
+   "method": "static_peer",
+   "rep": 0,
+   "received": true,
+   "first_message_s": 0.0995638370513916
+  },
+  {
+   "network": "flat",
+   "pods": "pods",
+   "same_node": false,
+   "method": "static_peer",
+   "rep": 0,
+   "received": true,
+   "first_message_s": 0.09107756614685059
+  },
+  {
+   "network": "flat",
+   "pods": "pods",
+   "same_node": true,
+   "method": "discovery_server",
+   "rep": 0,
+   "received": true,
+   "first_message_s": 0.5230922698974609
+  },
+  {
+   "network": "flat",
+   "pods": "pods",
+   "same_node": false,
+   "method": "discovery_server",
+   "rep": 0,
+   "received": true,
+   "first_message_s": 0.893230676651001
+  },
+  {
+   "network": "flat",
+   "pods": "pods",
+   "same_node": true,
+   "method": "wrong_domain",
+   "rep": 0,
+   "received": false,
+   "waited_s": 15.0
+  },
+  {
+   "network": "flat",
+   "pods": "pods",
+   "same_node": false,
+   "method": "wrong_domain",
+   "rep": 0,
+   "received": false,
+   "waited_s": 15.0
+  },
+  {
+   "network": "flat",
+   "pods": "pods",
+   "same_node": true,
+   "method": "multicast",
+   "rep": 1,
+   "received": true,
+   "first_message_s": 0.022078752517700195
+  },
+  {
+   "network": "flat",
+   "pods": "pods",
+   "same_node": false,
+   "method": "multicast",
+   "rep": 1,
+   "received": true,
+   "first_message_s": 0.1728651523590088
+  },
+  {
+   "network": "flat",
+   "pods": "pods",
+   "same_node": true,
+   "method": "localhost",
+   "rep": 1,
+   "received": false,
+   "waited_s": 15.0
+  },
+  {
+   "network": "flat",
+   "pods": "pods",
+   "same_node": false,
+   "method": "localhost",
+   "rep": 1,
+   "received": false,
+   "waited_s": 15.0
+  },
+  {
+   "network": "flat",
+   "pods": "pods",
+   "same_node": true,
+   "method": "static_peer",
+   "rep": 1,
+   "received": true,
+   "first_message_s": 0.11342787742614746
+  },
+  {
+   "network": "flat",
+   "pods": "pods",
+   "same_node": false,
+   "method": "static_peer",
+   "rep": 1,
+   "received": true,
+   "first_message_s": 0.19211268424987793
+  },
+  {
+   "network": "flat",
+   "pods": "pods",
+   "same_node": true,
+   "method": "discovery_server",
+   "rep": 1,
+   "received": true,
+   "first_message_s": 0.8948349952697754
+  },
+  {
+   "network": "flat",
+   "pods": "pods",
+   "same_node": false,
+   "method": "discovery_server",
+   "rep": 1,
+   "received": true,
+   "first_message_s": 0.7835023403167725
+  },
+  {
+   "network": "flat",
+   "pods": "pods",
+   "same_node": true,
+   "method": "wrong_domain",
+   "rep": 1,
+   "received": false,
+   "waited_s": 15.0
+  },
+  {
+   "network": "flat",
+   "pods": "pods",
+   "same_node": false,
+   "method": "wrong_domain",
+   "rep": 1,
+   "received": false,
+   "waited_s": 15.0
+  },
+  {
+   "network": "flat",
+   "pods": "pods",
+   "same_node": true,
+   "method": "multicast",
+   "rep": 2,
+   "received": true,
+   "first_message_s": 0.013374567031860352
+  },
+  {
+   "network": "flat",
+   "pods": "pods",
+   "same_node": false,
+   "method": "multicast",
+   "rep": 2,
+   "received": true,
+   "first_message_s": 0.03146481513977051
+  },
+  {
+   "network": "flat",
+   "pods": "pods",
+   "same_node": true,
+   "method": "localhost",
+   "rep": 2,
+   "received": false,
+   "waited_s": 15.0
+  },
+  {
+   "network": "flat",
+   "pods": "pods",
+   "same_node": false,
+   "method": "localhost",
+   "rep": 2,
+   "received": false,
+   "waited_s": 15.0
+  },
+  {
+   "network": "flat",
+   "pods": "pods",
+   "same_node": true,
+   "method": "static_peer",
+   "rep": 2,
+   "received": true,
+   "first_message_s": 0.16457271575927734
+  },
+  {
+   "network": "flat",
+   "pods": "pods",
+   "same_node": false,
+   "method": "static_peer",
+   "rep": 2,
+   "received": true,
+   "first_message_s": 0.03933358192443848
+  },
+  {
+   "network": "flat",
+   "pods": "pods",
+   "same_node": true,
+   "method": "discovery_server",
+   "rep": 2,
+   "received": true,
+   "first_message_s": 0.8963580131530762
+  },
+  {
+   "network": "flat",
+   "pods": "pods",
+   "same_node": false,
+   "method": "discovery_server",
+   "rep": 2,
+   "received": true,
+   "first_message_s": 0.8807246685028076
+  },
+  {
+   "network": "flat",
+   "pods": "pods",
+   "same_node": true,
+   "method": "wrong_domain",
+   "rep": 2,
+   "received": false,
+   "waited_s": 15.0
+  },
+  {
+   "network": "flat",
+   "pods": "pods",
+   "same_node": false,
+   "method": "wrong_domain",
+   "rep": 2,
+   "received": false,
+   "waited_s": 15.0
+  },
+  {
+   "network": "flat",
+   "pods": "pods",
+   "same_node": true,
+   "method": "multicast",
+   "rep": 3,
+   "received": true,
+   "first_message_s": 0.04412436485290527
+  },
+  {
+   "network": "flat",
+   "pods": "pods",
+   "same_node": false,
+   "method": "multicast",
+   "rep": 3,
+   "received": true,
+   "first_message_s": 0.18454265594482422
+  },
+  {
+   "network": "flat",
+   "pods": "pods",
+   "same_node": true,
+   "method": "localhost",
+   "rep": 3,
+   "received": false,
+   "waited_s": 15.0
+  },
+  {
+   "network": "flat",
+   "pods": "pods",
+   "same_node": false,
+   "method": "localhost",
+   "rep": 3,
+   "received": false,
+   "waited_s": 15.0
+  },
+  {
+   "network": "flat",
+   "pods": "pods",
+   "same_node": true,
+   "method": "static_peer",
+   "rep": 3,
+   "received": true,
+   "first_message_s": 0.10764074325561523
+  },
+  {
+   "network": "flat",
+   "pods": "pods",
+   "same_node": false,
+   "method": "static_peer",
+   "rep": 3,
+   "received": true,
+   "first_message_s": 0.07965922355651855
+  },
+  {
+   "network": "flat",
+   "pods": "pods",
+   "same_node": true,
+   "method": "discovery_server",
+   "rep": 3,
+   "received": true,
+   "first_message_s": 0.592296838760376
+  },
+  {
+   "network": "flat",
+   "pods": "pods",
+   "same_node": false,
+   "method": "discovery_server",
+   "rep": 3,
+   "received": true,
+   "first_message_s": 0.9490594863891602
+  },
+  {
+   "network": "flat",
+   "pods": "pods",
+   "same_node": true,
+   "method": "wrong_domain",
+   "rep": 3,
+   "received": false,
+   "waited_s": 15.0
+  },
+  {
+   "network": "flat",
+   "pods": "pods",
+   "same_node": false,
+   "method": "wrong_domain",
+   "rep": 3,
+   "received": false,
+   "waited_s": 15.0
+  },
+  {
+   "network": "flat",
+   "pods": "pods",
+   "same_node": true,
+   "method": "multicast",
+   "rep": 4,
+   "received": true,
+   "first_message_s": 0.031105518341064453
+  },
+  {
+   "network": "flat",
+   "pods": "pods",
+   "same_node": false,
+   "method": "multicast",
+   "rep": 4,
+   "received": true,
+   "first_message_s": 0.013404130935668945
+  },
+  {
+   "network": "flat",
+   "pods": "pods",
+   "same_node": true,
+   "method": "localhost",
+   "rep": 4,
+   "received": false,
+   "waited_s": 15.0
+  },
+  {
+   "network": "flat",
+   "pods": "pods",
+   "same_node": false,
+   "method": "localhost",
+   "rep": 4,
+   "received": false,
+   "waited_s": 15.0
+  },
+  {
+   "network": "flat",
+   "pods": "pods",
+   "same_node": true,
+   "method": "static_peer",
+   "rep": 4,
+   "received": true,
+   "first_message_s": 0.10410714149475098
+  },
+  {
+   "network": "flat",
+   "pods": "pods",
+   "same_node": false,
+   "method": "static_peer",
+   "rep": 4,
+   "received": true,
+   "first_message_s": 0.04900693893432617
+  },
+  {
+   "network": "flat",
+   "pods": "pods",
+   "same_node": true,
+   "method": "discovery_server",
+   "rep": 4,
+   "received": true,
+   "first_message_s": 0.4929366111755371
+  },
+  {
+   "network": "flat",
+   "pods": "pods",
+   "same_node": false,
+   "method": "discovery_server",
+   "rep": 4,
+   "received": true,
+   "first_message_s": 0.8808574676513672
+  },
+  {
+   "network": "flat",
+   "pods": "pods",
+   "same_node": true,
+   "method": "wrong_domain",
+   "rep": 4,
+   "received": false,
+   "waited_s": 15.0
+  },
+  {
+   "network": "flat",
+   "pods": "pods",
+   "same_node": false,
+   "method": "wrong_domain",
+   "rep": 4,
+   "received": false,
+   "waited_s": 15.0
+  }
+ ],
+ "table": [
+  {
+   "network": "flat",
+   "pods": "pods",
+   "method": "discovery_server",
+   "same_node": false,
+   "runs": 5,
+   "received": 5,
+   "first_message_s": {
+    "n": 5,
+    "mean": 0.8774749279022217,
+    "min": 0.7835023403167725,
+    "max": 0.9490594863891602,
+    "values": [
+     0.893230676651001,
+     0.7835023403167725,
+     0.8807246685028076,
+     0.9490594863891602,
+     0.8808574676513672
+    ],
+    "ci95": [
+     0.8034280108005404,
+     0.951521845003903
+    ]
+   }
+  },
+  {
+   "network": "flat",
+   "pods": "pods",
+   "method": "discovery_server",
+   "same_node": true,
+   "runs": 5,
+   "received": 5,
+   "first_message_s": {
+    "n": 5,
+    "mean": 0.6799037456512451,
+    "min": 0.4929366111755371,
+    "max": 0.8963580131530762,
+    "values": [
+     0.5230922698974609,
+     0.8948349952697754,
+     0.8963580131530762,
+     0.592296838760376,
+     0.4929366111755371
+    ],
+    "ci95": [
+     0.4313619606850359,
+     0.9284455306174544
+    ]
+   }
+  },
+  {
+   "network": "flat",
+   "pods": "pods",
+   "method": "localhost",
+   "same_node": false,
+   "runs": 5,
+   "received": 0
+  },
+  {
+   "network": "flat",
+   "pods": "pods",
+   "method": "localhost",
+   "same_node": true,
+   "runs": 5,
+   "received": 0
+  },
+  {
+   "network": "flat",
+   "pods": "pods",
+   "method": "multicast",
+   "same_node": false,
+   "runs": 5,
+   "received": 5,
+   "first_message_s": {
+    "n": 5,
+    "mean": 0.09085960388183593,
+    "min": 0.013404130935668945,
+    "max": 0.18454265594482422,
+    "values": [
+     0.05202126502990723,
+     0.1728651523590088,
+     0.03146481513977051,
+     0.18454265594482422,
+     0.013404130935668945
+    ],
+    "ci95": [
+     -0.010274923486722182,
+     0.19199413125039405
+    ]
+   }
+  },
+  {
+   "network": "flat",
+   "pods": "pods",
+   "method": "multicast",
+   "same_node": true,
+   "runs": 5,
+   "received": 5,
+   "first_message_s": {
+    "n": 5,
+    "mean": 0.07478089332580566,
+    "min": 0.013374567031860352,
+    "max": 0.26322126388549805,
+    "values": [
+     0.26322126388549805,
+     0.022078752517700195,
+     0.013374567031860352,
+     0.04412436485290527,
+     0.031105518341064453
+    ],
+    "ci95": [
+     -0.05677894005720545,
+     0.20634072670881676
+    ]
+   }
+  },
+  {
+   "network": "flat",
+   "pods": "pods",
+   "method": "static_peer",
+   "same_node": false,
+   "runs": 5,
+   "received": 5,
+   "first_message_s": {
+    "n": 5,
+    "mean": 0.09023799896240234,
+    "min": 0.03933358192443848,
+    "max": 0.19211268424987793,
+    "values": [
+     0.09107756614685059,
+     0.19211268424987793,
+     0.03933358192443848,
+     0.07965922355651855,
+     0.04900693893432617
+    ],
+    "ci95": [
+     0.014755634875550247,
+     0.16572036304925442
+    ]
+   }
+  },
+  {
+   "network": "flat",
+   "pods": "pods",
+   "method": "static_peer",
+   "same_node": true,
+   "runs": 5,
+   "received": 5,
+   "first_message_s": {
+    "n": 5,
+    "mean": 0.11786246299743652,
+    "min": 0.0995638370513916,
+    "max": 0.16457271575927734,
+    "values": [
+     0.0995638370513916,
+     0.11342787742614746,
+     0.16457271575927734,
+     0.10764074325561523,
+     0.10410714149475098
+    ],
+    "ci95": [
+     0.08483533614603941,
+     0.15088958984883363
+    ]
+   }
+  },
+  {
+   "network": "flat",
+   "pods": "pods",
+   "method": "wrong_domain",
+   "same_node": false,
+   "runs": 5,
+   "received": 0
+  },
+  {
+   "network": "flat",
+   "pods": "pods",
+   "method": "wrong_domain",
+   "same_node": true,
+   "runs": 5,
+   "received": 0
+  },
+  {
+   "network": "routed",
+   "pods": "host_network",
+   "method": "multicast",
+   "same_node": true,
+   "runs": 5,
+   "received": 0
+  },
+  {
+   "network": "routed",
+   "pods": "host_network_host_ipc",
+   "method": "multicast",
+   "same_node": true,
+   "runs": 5,
+   "received": 5,
+   "first_message_s": {
+    "n": 5,
+    "mean": 0.1265641212463379,
+    "min": 0.013088703155517578,
+    "max": 0.24137163162231445,
+    "values": [
+     0.013088703155517578,
+     0.24137163162231445,
+     0.10216712951660156,
+     0.20156168937683105,
+     0.0746314525604248
+    ],
+    "ci95": [
+     0.010459763999567481,
+     0.2426684784931083
+    ]
+   }
+  },
+  {
+   "network": "routed",
+   "pods": "pods",
+   "method": "discovery_server",
+   "same_node": false,
+   "runs": 5,
+   "received": 5,
+   "first_message_s": {
+    "n": 5,
+    "mean": 0.7370560169219971,
+    "min": 0.5281744003295898,
+    "max": 0.8945803642272949,
+    "values": [
+     0.8544998168945312,
+     0.5281744003295898,
+     0.5408148765563965,
+     0.8672106266021729,
+     0.8945803642272949
+    ],
+    "ci95": [
+     0.5066869332320049,
+     0.9674251006119893
+    ]
+   }
+  },
+  {
+   "network": "routed",
+   "pods": "pods",
+   "method": "discovery_server",
+   "same_node": true,
+   "runs": 5,
+   "received": 5,
+   "first_message_s": {
+    "n": 5,
+    "mean": 0.6684882164001464,
+    "min": 0.4689967632293701,
+    "max": 0.9420766830444336,
+    "values": [
+     0.5905134677886963,
+     0.4999980926513672,
+     0.9420766830444336,
+     0.8408560752868652,
+     0.4689967632293701
+    ],
+    "ci95": [
+     0.4059510327170436,
+     0.9310254000832493
+    ]
+   }
+  },
+  {
+   "network": "routed",
+   "pods": "pods",
+   "method": "localhost",
+   "same_node": false,
+   "runs": 5,
+   "received": 0
+  },
+  {
+   "network": "routed",
+   "pods": "pods",
+   "method": "localhost",
+   "same_node": true,
+   "runs": 5,
+   "received": 0
+  },
+  {
+   "network": "routed",
+   "pods": "pods",
+   "method": "multicast",
+   "same_node": false,
+   "runs": 5,
+   "received": 0
+  },
+  {
+   "network": "routed",
+   "pods": "pods",
+   "method": "multicast",
+   "same_node": true,
+   "runs": 5,
+   "received": 5,
+   "first_message_s": {
+    "n": 5,
+    "mean": 0.06701936721801757,
+    "min": 0.016532182693481445,
+    "max": 0.1394510269165039,
+    "values": [
+     0.030143260955810547,
+     0.12068486213684082,
+     0.028285503387451172,
+     0.1394510269165039,
+     0.016532182693481445
+    ],
+    "ci95": [
+     -0.005209429010256644,
+     0.1392481634462918
+    ]
+   }
+  },
+  {
+   "network": "routed",
+   "pods": "pods",
+   "method": "static_peer",
+   "same_node": false,
+   "runs": 5,
+   "received": 5,
+   "first_message_s": {
+    "n": 5,
+    "mean": 0.1459946632385254,
+    "min": 0.02516627311706543,
+    "max": 0.3132176399230957,
+    "values": [
+     0.07892847061157227,
+     0.02516627311706543,
+     0.3132176399230957,
+     0.03165864944458008,
+     0.2810022830963135
+    ],
+    "ci95": [
+     -0.027794699162238395,
+     0.3197840256392892
+    ]
+   }
+  },
+  {
+   "network": "routed",
+   "pods": "pods",
+   "method": "static_peer",
+   "same_node": true,
+   "runs": 5,
+   "received": 5,
+   "first_message_s": {
+    "n": 5,
+    "mean": 0.06637706756591796,
+    "min": 0.014865398406982422,
+    "max": 0.15385818481445312,
+    "values": [
+     0.017722606658935547,
+     0.08444690704345703,
+     0.014865398406982422,
+     0.06099224090576172,
+     0.15385818481445312
+    ],
+    "ci95": [
+     -0.004488042822446844,
+     0.13724217795428278
+    ]
+   }
+  },
+  {
+   "network": "routed",
+   "pods": "pods",
+   "method": "wrong_domain",
+   "same_node": false,
+   "runs": 5,
+   "received": 0
+  },
+  {
+   "network": "routed",
+   "pods": "pods",
+   "method": "wrong_domain",
+   "same_node": true,
+   "runs": 5,
+   "received": 0
+  }
+ ]
+}

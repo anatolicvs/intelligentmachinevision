@@ -1,0 +1,851 @@
+{
+ "cpu": "AMD EPYC 75F3 32-Core Processor",
+ "cpu_has_avx512": false,
+ "avx512": "off",
+ "recova_commit": "062e9e4f5fd0b0a7d1e61a6cd6b2bab56ee5b449",
+ "fresh_seeds_per_mode": 10,
+ "seed_offset": 5000,
+ "seconds": 1284.8,
+ "total": {
+  "frozen": {
+   "episodes": 120,
+   "successes": 119,
+   "identical": 120
+  },
+  "fresh": {
+   "episodes": 272,
+   "successes": 266
+  }
+ },
+ "rows": [
+  {
+   "suite": "pencil_box_task",
+   "seeds": "frozen",
+   "episodes": 25,
+   "seconds": 33.4,
+   "successes": 24,
+   "groups": {
+    "nominal": {
+     "episodes": 1,
+     "successes": 1,
+     "first_attempt_successes": 1,
+     "episodes_with_failures": 0,
+     "recovered_episodes": 0
+    },
+    "online_pose": {
+     "episodes": 12,
+     "successes": 12,
+     "first_attempt_successes": 12,
+     "episodes_with_failures": 0,
+     "recovered_episodes": 0
+    },
+    "cached_pose": {
+     "episodes": 12,
+     "successes": 11,
+     "first_attempt_successes": 4,
+     "episodes_with_failures": 8,
+     "recovered_episodes": 7
+    }
+   },
+   "recovery_skills": {
+    "funnel_rim": {
+     "attempts": 8,
+     "successes": 7
+    },
+    "reacquire_pickup": {
+     "attempts": 1,
+     "successes": 1
+    }
+   },
+   "failed": [
+    {
+     "case_id": "cached_pose_106",
+     "failures": [
+      "misplaced_pen"
+     ],
+     "error": null
+    }
+   ],
+   "identical": 25,
+   "compared": 25
+  },
+  {
+   "suite": "pencil_box_recoveries",
+   "seeds": "frozen",
+   "episodes": 18,
+   "seconds": 37.9,
+   "successes": 18,
+   "groups": {
+    "grasp_rebalance": {
+     "episodes": 6,
+     "successes": 6,
+     "first_attempt_successes": 0,
+     "episodes_with_failures": 6,
+     "recovered_episodes": 6
+    },
+    "clear_sleeve": {
+     "episodes": 6,
+     "successes": 6,
+     "first_attempt_successes": 0,
+     "episodes_with_failures": 6,
+     "recovered_episodes": 6
+    },
+    "relocate_tray": {
+     "episodes": 6,
+     "successes": 6,
+     "first_attempt_successes": 0,
+     "episodes_with_failures": 6,
+     "recovered_episodes": 6
+    }
+   },
+   "recovery_skills": {
+    "grasp_rebalance": {
+     "attempts": 6,
+     "successes": 6
+    },
+    "clear_sleeve": {
+     "attempts": 6,
+     "successes": 6
+    },
+    "relocate_tray": {
+     "attempts": 6,
+     "successes": 6
+    }
+   },
+   "failed": [],
+   "identical": 18,
+   "compared": 18
+  },
+  {
+   "suite": "pencil_box_more_recoveries",
+   "seeds": "frozen",
+   "episodes": 6,
+   "seconds": 17.8,
+   "successes": 6,
+   "groups": {
+    "rock_tray": {
+     "episodes": 6,
+     "successes": 6,
+     "first_attempt_successes": 0,
+     "episodes_with_failures": 6,
+     "recovered_episodes": 6
+    }
+   },
+   "recovery_skills": {
+    "rock_tray": {
+     "attempts": 6,
+     "successes": 6
+    }
+   },
+   "failed": [],
+   "identical": 6,
+   "compared": 6
+  },
+  {
+   "suite": "rings_task",
+   "seeds": "frozen",
+   "episodes": 17,
+   "seconds": 420.2,
+   "successes": 17,
+   "groups": {
+    "nominal": {
+     "episodes": 1,
+     "successes": 1,
+     "first_attempt_successes": 1,
+     "episodes_with_failures": 0,
+     "recovered_episodes": 0
+    },
+    "cached_pick": {
+     "episodes": 4,
+     "successes": 4,
+     "first_attempt_successes": 0,
+     "episodes_with_failures": 4,
+     "recovered_episodes": 4
+    },
+    "cached_peg": {
+     "episodes": 4,
+     "successes": 4,
+     "first_attempt_successes": 1,
+     "episodes_with_failures": 3,
+     "recovered_episodes": 3
+    },
+    "idle_blockage": {
+     "episodes": 4,
+     "successes": 4,
+     "first_attempt_successes": 0,
+     "episodes_with_failures": 4,
+     "recovered_episodes": 4
+    },
+    "online_pose": {
+     "episodes": 4,
+     "successes": 4,
+     "first_attempt_successes": 4,
+     "episodes_with_failures": 0,
+     "recovered_episodes": 0
+    }
+   },
+   "recovery_skills": {
+    "reacquire_ring": {
+     "attempts": 4,
+     "successes": 4
+    },
+    "recenter_ring": {
+     "attempts": 3,
+     "successes": 3
+    },
+    "yield_workspace": {
+     "attempts": 4,
+     "successes": 4
+    }
+   },
+   "failed": [],
+   "identical": 17,
+   "compared": 17
+  },
+  {
+   "suite": "rings_recoveries",
+   "seeds": "frozen",
+   "episodes": 12,
+   "seconds": 542.0,
+   "successes": 12,
+   "groups": {
+    "level_released_ring": {
+     "episodes": 4,
+     "successes": 4,
+     "first_attempt_successes": 0,
+     "episodes_with_failures": 4,
+     "recovered_episodes": 4
+    },
+    "relay_unreachable_ring": {
+     "episodes": 4,
+     "successes": 4,
+     "first_attempt_successes": 0,
+     "episodes_with_failures": 4,
+     "recovered_episodes": 4
+    },
+    "clear_neighbor_ring": {
+     "episodes": 4,
+     "successes": 4,
+     "first_attempt_successes": 0,
+     "episodes_with_failures": 4,
+     "recovered_episodes": 4
+    }
+   },
+   "recovery_skills": {
+    "level_released_ring": {
+     "attempts": 4,
+     "successes": 4
+    },
+    "relay_unreachable_ring": {
+     "attempts": 4,
+     "successes": 4
+    },
+    "clear_neighbor_ring": {
+     "attempts": 4,
+     "successes": 4
+    }
+   },
+   "failed": [],
+   "identical": 12,
+   "compared": 12
+  },
+  {
+   "suite": "mahjong_draw",
+   "seeds": "frozen",
+   "episodes": 21,
+   "seconds": 211.3,
+   "successes": 21,
+   "groups": {
+    "nominal": {
+     "episodes": 3,
+     "successes": 3,
+     "first_attempt_successes": 3,
+     "episodes_with_failures": 0,
+     "recovered_episodes": 0
+    },
+    "high_grasp": {
+     "episodes": 3,
+     "successes": 3,
+     "first_attempt_successes": 0,
+     "episodes_with_failures": 3,
+     "recovered_episodes": 3
+    },
+    "wrong_tile": {
+     "episodes": 3,
+     "successes": 3,
+     "first_attempt_successes": 0,
+     "episodes_with_failures": 3,
+     "recovered_episodes": 3
+    },
+    "early_release": {
+     "episodes": 3,
+     "successes": 3,
+     "first_attempt_successes": 0,
+     "episodes_with_failures": 3,
+     "recovered_episodes": 3
+    },
+    "short_pivot": {
+     "episodes": 3,
+     "successes": 3,
+     "first_attempt_successes": 0,
+     "episodes_with_failures": 3,
+     "recovered_episodes": 3
+    },
+    "yaw_error": {
+     "episodes": 3,
+     "successes": 3,
+     "first_attempt_successes": 0,
+     "episodes_with_failures": 3,
+     "recovered_episodes": 3
+    },
+    "row_gap": {
+     "episodes": 3,
+     "successes": 3,
+     "first_attempt_successes": 0,
+     "episodes_with_failures": 3,
+     "recovered_episodes": 3
+    }
+   },
+   "recovery_skills": {
+    "lower_wall_regrasp": {
+     "attempts": 3,
+     "successes": 3
+    },
+    "restore_wrong_wall_pick": {
+     "attempts": 3,
+     "successes": 3
+    },
+    "retrieve_table_spill": {
+     "attempts": 3,
+     "successes": 3
+    },
+    "complete_supported_pivot": {
+     "attempts": 3,
+     "successes": 3
+    },
+    "regrasp_and_square": {
+     "attempts": 3,
+     "successes": 3
+    },
+    "slide_end_to_contact": {
+     "attempts": 3,
+     "successes": 3
+    }
+   },
+   "failed": [],
+   "identical": 21,
+   "compared": 21
+  },
+  {
+   "suite": "mahjong_discard",
+   "seeds": "frozen",
+   "episodes": 21,
+   "seconds": 303.8,
+   "successes": 21,
+   "groups": {
+    "nominal": {
+     "episodes": 3,
+     "successes": 3,
+     "first_attempt_successes": 3,
+     "episodes_with_failures": 0,
+     "recovered_episodes": 0
+    },
+    "high_grasp": {
+     "episodes": 3,
+     "successes": 3,
+     "first_attempt_successes": 0,
+     "episodes_with_failures": 3,
+     "recovered_episodes": 3
+    },
+    "wrong_tile": {
+     "episodes": 3,
+     "successes": 3,
+     "first_attempt_successes": 0,
+     "episodes_with_failures": 3,
+     "recovered_episodes": 3
+    },
+    "early_release": {
+     "episodes": 3,
+     "successes": 3,
+     "first_attempt_successes": 0,
+     "episodes_with_failures": 3,
+     "recovered_episodes": 3
+    },
+    "short_tip": {
+     "episodes": 3,
+     "successes": 3,
+     "first_attempt_successes": 0,
+     "episodes_with_failures": 3,
+     "recovered_episodes": 3
+    },
+    "split_row": {
+     "episodes": 3,
+     "successes": 3,
+     "first_attempt_successes": 0,
+     "episodes_with_failures": 3,
+     "recovered_episodes": 3
+    },
+    "fallen_neighbor": {
+     "episodes": 3,
+     "successes": 3,
+     "first_attempt_successes": 0,
+     "episodes_with_failures": 3,
+     "recovered_episodes": 3
+    }
+   },
+   "recovery_skills": {
+    "lower_regrasp": {
+     "attempts": 3,
+     "successes": 3
+    },
+    "return_wrong_tile": {
+     "attempts": 3,
+     "successes": 3
+    },
+    "retrieve_early_release": {
+     "attempts": 3,
+     "successes": 3
+    },
+    "lever_top_edge": {
+     "attempts": 3,
+     "successes": 3
+    },
+    "repack_two_tiles": {
+     "attempts": 3,
+     "successes": 3
+    },
+    "restore_toppled_neighbor": {
+     "attempts": 3,
+     "successes": 3
+    }
+   },
+   "failed": [],
+   "identical": 21,
+   "compared": 21
+  },
+  {
+   "suite": "pencil_box_task",
+   "seeds": "fresh",
+   "episodes": 21,
+   "seconds": 25.5,
+   "successes": 16,
+   "groups": {
+    "nominal": {
+     "episodes": 1,
+     "successes": 1,
+     "first_attempt_successes": 1,
+     "episodes_with_failures": 0,
+     "recovered_episodes": 0
+    },
+    "online_pose": {
+     "episodes": 10,
+     "successes": 10,
+     "first_attempt_successes": 10,
+     "episodes_with_failures": 0,
+     "recovered_episodes": 0
+    },
+    "cached_pose": {
+     "episodes": 10,
+     "successes": 5,
+     "first_attempt_successes": 1,
+     "episodes_with_failures": 9,
+     "recovered_episodes": 4
+    }
+   },
+   "recovery_skills": {
+    "funnel_rim": {
+     "attempts": 7,
+     "successes": 4
+    }
+   },
+   "failed": [
+    {
+     "case_id": "cached_pose_5100",
+     "failures": [
+      "misplaced_pen",
+      "execution_error"
+     ],
+     "error": "Unreachable left grasp pose: [0.36, -0.1077, 0.7989]"
+    },
+    {
+     "case_id": "cached_pose_5101",
+     "failures": [
+      "execution_error"
+     ],
+     "error": "Unreachable left grasp pose: [0.3222, -0.0271, 0.7938]"
+    },
+    {
+     "case_id": "cached_pose_5102",
+     "failures": [
+      "misplaced_pen"
+     ],
+     "error": null
+    },
+    {
+     "case_id": "cached_pose_5106",
+     "failures": [
+      "misplaced_pen"
+     ],
+     "error": null
+    },
+    {
+     "case_id": "cached_pose_5108",
+     "failures": [
+      "execution_error"
+     ],
+     "error": "Unreachable left grasp pose: [0.3235, -0.0461, 0.7905]"
+    }
+   ]
+  },
+  {
+   "suite": "pencil_box_recoveries",
+   "seeds": "fresh",
+   "episodes": 30,
+   "seconds": 60.7,
+   "successes": 30,
+   "groups": {
+    "grasp_rebalance": {
+     "episodes": 10,
+     "successes": 10,
+     "first_attempt_successes": 0,
+     "episodes_with_failures": 10,
+     "recovered_episodes": 10
+    },
+    "clear_sleeve": {
+     "episodes": 10,
+     "successes": 10,
+     "first_attempt_successes": 0,
+     "episodes_with_failures": 10,
+     "recovered_episodes": 10
+    },
+    "relocate_tray": {
+     "episodes": 10,
+     "successes": 10,
+     "first_attempt_successes": 0,
+     "episodes_with_failures": 10,
+     "recovered_episodes": 10
+    }
+   },
+   "recovery_skills": {
+    "grasp_rebalance": {
+     "attempts": 10,
+     "successes": 10
+    },
+    "clear_sleeve": {
+     "attempts": 10,
+     "successes": 10
+    },
+    "relocate_tray": {
+     "attempts": 10,
+     "successes": 10
+    }
+   },
+   "failed": []
+  },
+  {
+   "suite": "pencil_box_more_recoveries",
+   "seeds": "fresh",
+   "episodes": 10,
+   "seconds": 29.5,
+   "successes": 10,
+   "groups": {
+    "rock_tray": {
+     "episodes": 10,
+     "successes": 10,
+     "first_attempt_successes": 0,
+     "episodes_with_failures": 10,
+     "recovered_episodes": 10
+    }
+   },
+   "recovery_skills": {
+    "rock_tray": {
+     "attempts": 10,
+     "successes": 10
+    }
+   },
+   "failed": []
+  },
+  {
+   "suite": "rings_task",
+   "seeds": "fresh",
+   "episodes": 41,
+   "seconds": 907.0,
+   "successes": 41,
+   "groups": {
+    "nominal": {
+     "episodes": 1,
+     "successes": 1,
+     "first_attempt_successes": 1,
+     "episodes_with_failures": 0,
+     "recovered_episodes": 0
+    },
+    "cached_pick": {
+     "episodes": 10,
+     "successes": 10,
+     "first_attempt_successes": 1,
+     "episodes_with_failures": 9,
+     "recovered_episodes": 9
+    },
+    "cached_peg": {
+     "episodes": 10,
+     "successes": 10,
+     "first_attempt_successes": 0,
+     "episodes_with_failures": 10,
+     "recovered_episodes": 10
+    },
+    "idle_blockage": {
+     "episodes": 10,
+     "successes": 10,
+     "first_attempt_successes": 0,
+     "episodes_with_failures": 10,
+     "recovered_episodes": 10
+    },
+    "online_pose": {
+     "episodes": 10,
+     "successes": 10,
+     "first_attempt_successes": 10,
+     "episodes_with_failures": 0,
+     "recovered_episodes": 0
+    }
+   },
+   "recovery_skills": {
+    "reacquire_ring": {
+     "attempts": 9,
+     "successes": 9
+    },
+    "recenter_ring": {
+     "attempts": 10,
+     "successes": 10
+    },
+    "yield_workspace": {
+     "attempts": 10,
+     "successes": 10
+    }
+   },
+   "failed": []
+  },
+  {
+   "suite": "rings_recoveries",
+   "seeds": "fresh",
+   "episodes": 30,
+   "seconds": 1217.4,
+   "successes": 29,
+   "groups": {
+    "level_released_ring": {
+     "episodes": 10,
+     "successes": 9,
+     "first_attempt_successes": 0,
+     "episodes_with_failures": 10,
+     "recovered_episodes": 9
+    },
+    "relay_unreachable_ring": {
+     "episodes": 10,
+     "successes": 10,
+     "first_attempt_successes": 0,
+     "episodes_with_failures": 10,
+     "recovered_episodes": 10
+    },
+    "clear_neighbor_ring": {
+     "episodes": 10,
+     "successes": 10,
+     "first_attempt_successes": 0,
+     "episodes_with_failures": 10,
+     "recovered_episodes": 10
+    }
+   },
+   "recovery_skills": {
+    "level_released_ring": {
+     "attempts": 10,
+     "successes": 9
+    },
+    "relay_unreachable_ring": {
+     "attempts": 10,
+     "successes": 10
+    },
+    "clear_neighbor_ring": {
+     "attempts": 10,
+     "successes": 10
+    }
+   },
+   "failed": [
+    {
+     "case_id": "level_released_ring_6008",
+     "failures": [
+      "released_ring_on_peg_tip"
+     ],
+     "error": null
+    }
+   ]
+  },
+  {
+   "suite": "mahjong_draw",
+   "seeds": "fresh",
+   "episodes": 70,
+   "seconds": 554.5,
+   "successes": 70,
+   "groups": {
+    "nominal": {
+     "episodes": 10,
+     "successes": 10,
+     "first_attempt_successes": 10,
+     "episodes_with_failures": 0,
+     "recovered_episodes": 0
+    },
+    "high_grasp": {
+     "episodes": 10,
+     "successes": 10,
+     "first_attempt_successes": 0,
+     "episodes_with_failures": 10,
+     "recovered_episodes": 10
+    },
+    "wrong_tile": {
+     "episodes": 10,
+     "successes": 10,
+     "first_attempt_successes": 0,
+     "episodes_with_failures": 10,
+     "recovered_episodes": 10
+    },
+    "early_release": {
+     "episodes": 10,
+     "successes": 10,
+     "first_attempt_successes": 0,
+     "episodes_with_failures": 10,
+     "recovered_episodes": 10
+    },
+    "short_pivot": {
+     "episodes": 10,
+     "successes": 10,
+     "first_attempt_successes": 0,
+     "episodes_with_failures": 10,
+     "recovered_episodes": 10
+    },
+    "yaw_error": {
+     "episodes": 10,
+     "successes": 10,
+     "first_attempt_successes": 0,
+     "episodes_with_failures": 10,
+     "recovered_episodes": 10
+    },
+    "row_gap": {
+     "episodes": 10,
+     "successes": 10,
+     "first_attempt_successes": 0,
+     "episodes_with_failures": 10,
+     "recovered_episodes": 10
+    }
+   },
+   "recovery_skills": {
+    "lower_wall_regrasp": {
+     "attempts": 10,
+     "successes": 10
+    },
+    "restore_wrong_wall_pick": {
+     "attempts": 10,
+     "successes": 10
+    },
+    "retrieve_table_spill": {
+     "attempts": 10,
+     "successes": 10
+    },
+    "complete_supported_pivot": {
+     "attempts": 10,
+     "successes": 10
+    },
+    "regrasp_and_square": {
+     "attempts": 10,
+     "successes": 10
+    },
+    "slide_end_to_contact": {
+     "attempts": 10,
+     "successes": 10
+    }
+   },
+   "failed": []
+  },
+  {
+   "suite": "mahjong_discard",
+   "seeds": "fresh",
+   "episodes": 70,
+   "seconds": 726.8,
+   "successes": 70,
+   "groups": {
+    "nominal": {
+     "episodes": 10,
+     "successes": 10,
+     "first_attempt_successes": 10,
+     "episodes_with_failures": 0,
+     "recovered_episodes": 0
+    },
+    "high_grasp": {
+     "episodes": 10,
+     "successes": 10,
+     "first_attempt_successes": 0,
+     "episodes_with_failures": 10,
+     "recovered_episodes": 10
+    },
+    "wrong_tile": {
+     "episodes": 10,
+     "successes": 10,
+     "first_attempt_successes": 0,
+     "episodes_with_failures": 10,
+     "recovered_episodes": 10
+    },
+    "early_release": {
+     "episodes": 10,
+     "successes": 10,
+     "first_attempt_successes": 0,
+     "episodes_with_failures": 10,
+     "recovered_episodes": 10
+    },
+    "short_tip": {
+     "episodes": 10,
+     "successes": 10,
+     "first_attempt_successes": 0,
+     "episodes_with_failures": 10,
+     "recovered_episodes": 10
+    },
+    "split_row": {
+     "episodes": 10,
+     "successes": 10,
+     "first_attempt_successes": 0,
+     "episodes_with_failures": 10,
+     "recovered_episodes": 10
+    },
+    "fallen_neighbor": {
+     "episodes": 10,
+     "successes": 10,
+     "first_attempt_successes": 0,
+     "episodes_with_failures": 10,
+     "recovered_episodes": 10
+    }
+   },
+   "recovery_skills": {
+    "lower_regrasp": {
+     "attempts": 10,
+     "successes": 10
+    },
+    "return_wrong_tile": {
+     "attempts": 10,
+     "successes": 10
+    },
+    "retrieve_early_release": {
+     "attempts": 10,
+     "successes": 10
+    },
+    "lever_top_edge": {
+     "attempts": 10,
+     "successes": 10
+    },
+    "repack_two_tiles": {
+     "attempts": 10,
+     "successes": 10
+    },
+    "restore_toppled_neighbor": {
+     "attempts": 10,
+     "successes": 10
+    }
+   },
+   "failed": []
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "run": "multinode_26185258",
+ "nodes": 2,
+ "cpus": 192.0,
+ "env_runners": 182,
+ "env_runners_per_node": [
+  91,
+  91
+ ],
+ "sampled_per_s": 56489.92240143984,
+ "trained_per_s": 27878.01135442079,
+ "env_steps": 26822720.0,
+ "return_last": 1611.4423824950147,
+ "wall_s": 483.69,
+ "policy_lag_mean": 18.723295454545454,
+ "utilization_head_node": {
+  "gpu_util_mean_percent": {},
+  "gpu_samples": 0,
+  "cpu_busy_mean_percent": 46.2,
+  "cpu_samples": 19
+ }
+}

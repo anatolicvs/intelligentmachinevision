@@ -1,0 +1,4 @@
+timm==1.0.31
+einops==0.8.2
+huggingface-hub
+safetensors==0.8.0

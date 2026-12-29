@@ -1,0 +1,191 @@
+{
+ "what": "lift a tin in the kitchen scene, 4 seeds per learner, the same time and GPU type, tested in MuJoCo C on 200 new places per seed. Slippery: finger friction 0.05 instead of 1.0",
+ "scripted_pick": {
+  "1.0": "182 of 200",
+  "0.05": "188 of 200"
+ },
+ "rows": [
+  {
+   "learner": "PPO",
+   "robots that can do it at the end": "4 of 4",
+   "tins lifted": "800 of 800",
+   "with slippery fingers": "604 of 800",
+   "practice in one hour": "164 million steps"
+  },
+  {
+   "learner": "PPO that stops early",
+   "robots that can do it at the end": "4 of 4",
+   "tins lifted": "800 of 800",
+   "with slippery fingers": "331 of 800",
+   "practice in one hour": "150 million steps"
+  },
+  {
+   "learner": "TD3",
+   "robots that can do it at the end": "2 of 4",
+   "tins lifted": "400 of 800",
+   "with slippery fingers": "72 of 800",
+   "practice in one hour": "48 million steps"
+  },
+  {
+   "learner": "SAC",
+   "robots that can do it at the end": "1 of 4",
+   "tins lifted": "200 of 800",
+   "with slippery fingers": "0 of 800",
+   "practice in one hour": "41 million steps"
+  }
+ ],
+ "training": {
+  "PPO": [
+   {
+    "seed": 0,
+    "minutes": 60.0,
+    "gpu": "NVIDIA H200 NVL",
+    "worlds": 8192,
+    "steps": 159834112,
+    "best_success_in_training": 1.0,
+    "last_success_in_training": 0.73
+   },
+   {
+    "seed": 1,
+    "minutes": 60.0,
+    "gpu": "NVIDIA H200 NVL",
+    "worlds": 8192,
+    "steps": 164782080,
+    "best_success_in_training": 0.97,
+    "last_success_in_training": 0.88
+   },
+   {
+    "seed": 2,
+    "minutes": 60.0,
+    "gpu": "NVIDIA H200 NVL",
+    "worlds": 8192,
+    "steps": 164331520,
+    "best_success_in_training": 1.0,
+    "last_success_in_training": 0.79
+   },
+   {
+    "seed": 3,
+    "minutes": 60.0,
+    "gpu": "NVIDIA H200 NVL",
+    "worlds": 8192,
+    "steps": 167141376,
+    "best_success_in_training": 0.99,
+    "last_success_in_training": 0.83
+   }
+  ],
+  "PPO that stops early": [
+   {
+    "seed": 0,
+    "minutes": 60.0,
+    "gpu": "NVIDIA H200 NVL",
+    "worlds": 8192,
+    "steps": 146333696,
+    "best_success_in_training": 1.0,
+    "last_success_in_training": 0.81
+   },
+   {
+    "seed": 1,
+    "minutes": 60.0,
+    "gpu": "NVIDIA H200 NVL",
+    "worlds": 8192,
+    "steps": 153894912,
+    "best_success_in_training": 0.99,
+    "last_success_in_training": 0.67
+   },
+   {
+    "seed": 2,
+    "minutes": 60.0,
+    "gpu": "NVIDIA H200 NVL",
+    "worlds": 8192,
+    "steps": 134963200,
+    "best_success_in_training": 1.0,
+    "last_success_in_training": 0.63
+   },
+   {
+    "seed": 3,
+    "minutes": 60.0,
+    "gpu": "NVIDIA H200 NVL",
+    "worlds": 8192,
+    "steps": 165797888,
+    "best_success_in_training": 1.0,
+    "last_success_in_training": 0.79
+   }
+  ],
+  "TD3": [
+   {
+    "seed": 0,
+    "minutes": 60.0,
+    "gpu": "NVIDIA H200 NVL",
+    "worlds": 1024,
+    "steps": 45697024,
+    "best_success_in_training": 0.94,
+    "last_success_in_training": 0.0
+   },
+   {
+    "seed": 1,
+    "minutes": 60.0,
+    "gpu": "NVIDIA H200 NVL",
+    "worlds": 1024,
+    "steps": 48934912,
+    "best_success_in_training": 0.99,
+    "last_success_in_training": 0.61
+   },
+   {
+    "seed": 2,
+    "minutes": 60.0,
+    "gpu": "NVIDIA H200 NVL",
+    "worlds": 1024,
+    "steps": 47968256,
+    "best_success_in_training": 0.98,
+    "last_success_in_training": 0.65
+   },
+   {
+    "seed": 3,
+    "minutes": 60.0,
+    "gpu": "NVIDIA H200 NVL",
+    "worlds": 1024,
+    "steps": 49546240,
+    "best_success_in_training": 0.99,
+    "last_success_in_training": 0.0
+   }
+  ],
+  "SAC": [
+   {
+    "seed": 0,
+    "minutes": 60.0,
+    "gpu": "NVIDIA H200 NVL",
+    "worlds": 1024,
+    "steps": 38474752,
+    "best_success_in_training": 0.98,
+    "last_success_in_training": 0.51
+   },
+   {
+    "seed": 1,
+    "minutes": 60.0,
+    "gpu": "NVIDIA H200 NVL",
+    "worlds": 1024,
+    "steps": 41782272,
+    "best_success_in_training": 1.0,
+    "last_success_in_training": 0.0
+   },
+   {
+    "seed": 2,
+    "minutes": 60.0,
+    "gpu": "NVIDIA H200 NVL",
+    "worlds": 1024,
+    "steps": 42732544,
+    "best_success_in_training": 0.99,
+    "last_success_in_training": 0.0
+   },
+   {
+    "seed": 3,
+    "minutes": 60.0,
+    "gpu": "NVIDIA H200 NVL",
+    "worlds": 1024,
+    "steps": 42191872,
+    "best_success_in_training": 1.0,
+    "last_success_in_training": 0.0
+   }
+  ]
+ }
+}

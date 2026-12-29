@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1070 640" width="1070" height="640" role="img" aria-labelledby="rl-experiments-parser-title rl-experiments-parser-desc">
+<title id="rl-experiments-parser-title">The six passes of the parser</title>
+<desc id="rl-experiments-parser-desc">The tokens after ALGO go through six passes. 1. --key starts a key; each later token is a value, through eval(). 2. A key without values gets True. 3. --key[sh] keeps the shorthand sh. 4. The shortcuts env, hid, act, cpu, dt become env_name, ac_kwargs:..., num_cpu, datestamp. 5. The config flags num_cpu, data_dir, datestamp, exp_name (ours: backend, sbatch_args) take one value each. 6. Check: each key is an argument of the thunk, each env_name is in the Gymnasium registry. Then ExperimentGrid.add(key, values, shorthand).</desc>
+<defs><marker id="rl-experiments-parser-head" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#1b1b1b"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<path d="M190.0 146.0 L336.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#rl-experiments-parser-head)"/>
+<path d="M460.0 146.0 L606.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#rl-experiments-parser-head)"/>
+<path d="M730.0 146.0 L876.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#rl-experiments-parser-head)"/>
+<path d="M880.0 480.0 L734.0 480.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#rl-experiments-parser-head)"/>
+<path d="M610.0 480.0 L464.0 480.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#rl-experiments-parser-head)"/>
+<path d="M340.0 480.0 L194.0 480.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#rl-experiments-parser-head)"/>
+<path d="M940.0 286.0 L940.0 416.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#rl-experiments-parser-head)"/>
+<rect x="70.0" y="86.0" width="120" height="120" fill="#db6a2a"/>
+<g transform="translate(89.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="14" width="84" height="72" rx="6"/><path d="M8 30 H92" stroke-width="4"/><path d="M22 46 L36 56 L22 66 M44 68 H66"/></g></g>
+<text x="130" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Tokens</text>
+<text x="130" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">after ALGO</text>
+<rect x="340.0" y="86.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(359.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="24" r="6" fill="#fff"/><path d="M32 24 H86"/><circle cx="18" cy="50" r="6" fill="#fff"/><path d="M32 50 H72"/><circle cx="18" cy="76" r="6" fill="#fff"/><path d="M32 76 H80"/></g></g>
+<text x="400" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">1. Keys, values</text>
+<text x="400" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">values through eval()</text>
+<rect x="610.0" y="86.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(629.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 92 V8"/><path d="M20 12 H80 L66 30 L80 48 H20" fill="#fff"/></g></g>
+<text x="670" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">2. Bare key</text>
+<text x="670" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">no values: True</text>
+<rect x="880.0" y="86.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(899.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="72" r="13"/><circle cx="76" cy="72" r="13"/><path d="M33 62 L74 10 M67 62 L26 10"/></g></g>
+<text x="940" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">3. Shorthand</text>
+<text x="940" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">--key[sh] keeps sh</text>
+<rect x="880.0" y="420.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(899.2 439.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M58 6 L22 56 H48 L40 94 L78 42 H52 Z" fill="#fff"/></g></g>
+<text x="940" y="580.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">4. Shortcuts</text>
+<text x="940" y="606.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">env, hid, act, cpu, dt</text>
+<rect x="610.0" y="420.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(629.2 439.2) scale(0.8160)"><g stroke="none"><rect x="44" y="6" width="12" height="18" rx="2" fill="#fff" transform="rotate(0 50 50)"/><rect x="44" y="6" width="12" height="18" rx="2" fill="#fff" transform="rotate(45 50 50)"/><rect x="44" y="6" width="12" height="18" rx="2" fill="#fff" transform="rotate(90 50 50)"/><rect x="44" y="6" width="12" height="18" rx="2" fill="#fff" transform="rotate(135 50 50)"/><rect x="44" y="6" width="12" height="18" rx="2" fill="#fff" transform="rotate(180 50 50)"/><rect x="44" y="6" width="12" height="18" rx="2" fill="#fff" transform="rotate(225 50 50)"/><rect x="44" y="6" width="12" height="18" rx="2" fill="#fff" transform="rotate(270 50 50)"/><rect x="44" y="6" width="12" height="18" rx="2" fill="#fff" transform="rotate(315 50 50)"/><circle cx="50" cy="50" r="28" fill="#fff"/><circle cx="50" cy="50" r="12" fill="#f2b200"/></g></g>
+<text x="670" y="580.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">5. Config flags</text>
+<text x="670" y="606.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">one value each</text>
+<rect x="340.0" y="420.0" width="120" height="120" fill="#3f3f3f"/>
+<g transform="translate(359.2 439.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M50 8 L86 20 V48 C86 70 70 86 50 94 C30 86 14 70 14 48 V20 Z" fill="#fff"/><path d="M34 50 L46 62 L68 38" stroke="#3f3f3f" stroke-width="8"/></g></g>
+<text x="400" y="580.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">6. Check</text>
+<text x="400" y="606.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">thunk args, Gymnasium</text>
+<rect x="70.0" y="420.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(89.2 439.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="14" width="84" height="72" rx="4"/><path d="M8 34 H92 M8 52 H92 M8 70 H92 M38 14 V86 M64 14 V86" stroke-width="3.5"/></g></g>
+<text x="130" y="580.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">ExperimentGrid.add</text>
+<text x="130" y="606.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">key, values, shorthand</text>
+</svg>

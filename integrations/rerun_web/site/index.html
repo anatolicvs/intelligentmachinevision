@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SO-101 episodes in the Rerun web viewer</title>
+<style>
+  :root { --bg:#f6f7f9; --panel:#ffffff; --text:#1b1f24; --muted:#5b6470; --line:#d9dde3; --accent:#1f6feb;
+          --ok:#1a7f37; --bad:#cf222e; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0d1117; --panel:#161b22; --text:#e6edf3; --muted:#8b949e; --line:#30363d; --accent:#58a6ff;
+            --ok:#3fb950; --bad:#f85149; }
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { background: var(--bg); color: var(--text); font: 14px/1.4 system-ui, sans-serif; display: flex; }
+  nav { width: 320px; min-width: 320px; background: var(--panel); border-right: 1px solid var(--line);
+        overflow-y: auto; padding: 14px; }
+  nav h1 { font-size: 16px; margin: 0 0 6px; }
+  nav p { color: var(--muted); margin: 0 0 10px; font-size: 12px; }
+  nav h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 14px 0 4px; }
+  nav button { display: block; width: 100%; text-align: left; padding: 7px 9px; margin: 3px 0;
+               border: 1px solid var(--line); border-radius: 7px; background: none; color: var(--text);
+               cursor: pointer; font: inherit; }
+  nav button:hover { border-color: var(--accent); }
+  nav button.active { border-color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
+  nav button small { display: block; color: var(--muted); }
+  .ok { color: var(--ok); font-weight: 600; }
+  .bad { color: var(--bad); font-weight: 600; }
+  main { flex: 1; min-width: 0; position: relative; }
+  /* WebViewer.start sets `position: relative` on the parent; keep it absolute so the canvas fills the page. */
+  #viewer { position: absolute !important; inset: 0; }
+  #status { position: absolute; left: 12px; bottom: 10px; color: var(--muted); font-size: 12px; pointer-events: none; }
+  footer { margin-top: 16px; font-size: 11px; color: var(--muted); }
+  @media (max-width: 760px) {
+    body { flex-direction: column; }
+    nav { width: 100%; min-width: 0; max-height: 38%; border-right: 0; border-bottom: 1px solid var(--line); }
+  }
+</style>
+<!-- index.js of @rerun-io/web-viewer 0.37.1 loads its glue code with import("./re_viewer"): a bundler adds ".js",
+     a static server does not. This import map sends that one import to the real file. -->
+<script type="importmap">{"imports": {"./viewer/re_viewer": "./viewer/re_viewer.js"}}</script>
+</head>
+<body>
+<nav>
+  <h1>SO-101 arm: pick the cube, hold it at a goal</h1>
+  <p>Each episode ran in MuJoCo. Pick one: the 3D scene, both cameras and the joint plots play in the Rerun web
+     viewer. Drag to turn the view. Space bar: play or pause.</p>
+  <div id="list"></div>
+  <footer id="credits">
+    Robot model: MuJoCo Menagerie robotstudio_so101 (Apache-2.0). Viewer: Rerun web viewer
+    <span id="version"></span> (MIT or Apache-2.0). Simulation: MuJoCo Playground SO101PickCube (Apache-2.0).
+  </footer>
+</nav>
+<main>
+  <div id="viewer"></div>
+  <div id="status">Loading the viewer…</div>
+</main>
+<script type="module">
+// episodes.json (written by build_site.py): {"viewer_version", "episodes": [{rrd, url, policy_label, ...}]}.
+// The viewer package version must read the .rrd files: here both are 0.37.1.
+const status = document.getElementById("status");
+const list = document.getElementById("list");
+let viewer = null, current = null, episodes = [];
+
+function show(text) { status.textContent = text; }
+
+function verdict(e) {
+  if (e.success) return ["success", "ok"];
+  return [e.nearest !== e.goal ? "wrong side" : "missed", "bad"];
+}
+
+function render() {
+  list.replaceChildren();
+  let group = null;
+  for (const e of episodes) {
+    if (e.policy_label !== group) {
+      group = e.policy_label;
+      const h = document.createElement("h2");
+      h.textContent = group;
+      list.append(h);
+    }
+    const b = document.createElement("button");
+    const [word, cls] = verdict(e);
+    b.innerHTML = `goal <b></b>, seed ${e.seed}: <span class="${cls}">${word}</span><small></small>`;
+    b.querySelector("b").textContent = e.goal;
+    b.querySelector("small").textContent =
+        (e.instruction ? `“${e.instruction}”` : "the expert sees the goal position") +
+        ` · ${(e.bytes / 1e6).toFixed(1)} MB`;
+    if (e.rrd === current) b.classList.add("active");
+    b.addEventListener("click", () => openEpisode(e.rrd));
+    list.append(b);
+  }
+}
+
+function urlOf(rrd) { return new URL(episodes.find(e => e.rrd === rrd).url, location.href).href; }
+
+function openEpisode(rrd) {
+  try {
+    if (current) viewer.close(urlOf(current));
+    viewer.open(urlOf(rrd));
+    current = rrd;
+    history.replaceState(null, "", "?episode=" + encodeURIComponent(rrd));
+    show("");
+  } catch (err) { show("Cannot open " + rrd + ": " + err); }
+  render();
+}
+
+try {
+  const data = await (await fetch("episodes.json")).json();
+  episodes = data.episodes;
+  document.getElementById("version").textContent = data.viewer_version;
+  render();
+  const { WebViewer } = await import("./viewer/index.js");
+  viewer = new WebViewer();
+  window._viewer = viewer;      // for the browser check (check_browser.py)
+  await viewer.start(null, document.getElementById("viewer"),
+                     { width: "100%", height: "100%", hide_welcome_screen: true });
+  const wanted = new URLSearchParams(location.search).get("episode");
+  const first = episodes.find(e => e.rrd === wanted) || episodes[0];
+  if (first) openEpisode(first.rrd);
+} catch (err) {
+  show("The viewer did not start: " + err);
+}
+</script>
+</body>
+</html>

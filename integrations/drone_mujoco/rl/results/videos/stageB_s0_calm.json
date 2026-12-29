@@ -1,0 +1,16 @@
+{
+ "policy": "AB_s0/final.pt",
+ "scenario": "fixed_track_calm",
+ "success": false,
+ "gates": 2,
+ "crash": "contact",
+ "time_s": 1.76,
+ "mean_wind_ms": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "w20_ms": 0.0,
+ "frames": 71,
+ "fps": 25
+}

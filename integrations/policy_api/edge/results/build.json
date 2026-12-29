@@ -1,0 +1,614 @@
+{
+ "fp16": {
+  "onnx": "vision_fp16.onnx",
+  "engine": "vision_fp16.engine",
+  "engine_bytes": 846342532,
+  "onnx_bytes": 728985748,
+  "parse_s": 0.5,
+  "build_s": 139.9,
+  "profiles": [
+   [
+    1,
+    1,
+    1
+   ],
+   [
+    1,
+    16,
+    32
+   ]
+  ],
+  "workspace_gib": 16.0,
+  "strongly_typed": true,
+  "tensorrt": "11.5.0.63",
+  "builder_flags_available": [
+   "CPU_ONLY",
+   "DEBUG",
+   "DIRECT_IO",
+   "DISABLE_COMPILATION_CACHE",
+   "DISABLE_TIMING_CACHE",
+   "DISTRIBUTIVE_INDEPENDENCE",
+   "EDITABLE_TIMING_CACHE",
+   "ERROR_ON_TIMING_CACHE_MISS",
+   "EXCLUDE_LEAN_RUNTIME",
+   "GPU_FALLBACK",
+   "INDEPENDENT_WEIGHT_LAYOUTS",
+   "MONITOR_MEMORY",
+   "REFIT",
+   "REFIT_IDENTICAL",
+   "REFIT_INDIVIDUAL",
+   "SAFETY_SCOPE",
+   "SPARSE_WEIGHTS",
+   "STRICT_NANS",
+   "STRIP_PLAN",
+   "TF32",
+   "VERSION_COMPATIBLE",
+   "WEIGHT_STREAMING"
+  ],
+  "layers": 1235,
+  "layer_types": {
+   "kgen": 597,
+   "gemm": 131,
+   "fusion": 115,
+   "CaskConvolution": 104,
+   "wait": 100,
+   "signal": 76,
+   "shape_call": 49,
+   "reshape": 24,
+   "cast": 24,
+   "Reformat": 15
+  },
+  "layer_output_dtypes": {
+   "Format": 119,
+   "(Linear)": 906,
+   "(Arbitrary)": 48,
+   "(Transposed)": 4
+  },
+  "device_memory_bytes_profile0": 226492416,
+  "device_memory_bytes_profile1": 7851737088,
+  "gpu": {
+   "gpu": "NVIDIA H200 NVL",
+   "gpu_memory_gib": 139.8,
+   "compute_capability": "9.0",
+   "sm_count": 132,
+   "cuda_of_torch": "13.2",
+   "visible_devices": "1",
+   "driver": "595.91.07",
+   "max_sm_clock": "1785 MHz",
+   "max_mem_clock": "3201 MHz",
+   "power_limit": "600.00 W"
+  },
+  "host": {
+   "node": "node-6be1",
+   "python": "3.12.16",
+   "cpu": "AMD EPYC 9555 64-Core Processor",
+   "cpus_for_this_process": 128,
+   "slurm_job": "26245150",
+   "host_job_note": "dedicated 4-GPU job 26245150 on node-6be1"
+  }
+ },
+ "int8_entropy": {
+  "onnx": "vision_int8_entropy.onnx",
+  "engine": "vision_int8_entropy.engine",
+  "engine_bytes": 410645684,
+  "onnx_bytes": 731173635,
+  "parse_s": 0.5,
+  "build_s": 72.7,
+  "profiles": [
+   [
+    1,
+    1,
+    1
+   ],
+   [
+    1,
+    16,
+    32
+   ]
+  ],
+  "workspace_gib": 16.0,
+  "strongly_typed": true,
+  "tensorrt": "11.5.0.63",
+  "builder_flags_available": [
+   "CPU_ONLY",
+   "DEBUG",
+   "DIRECT_IO",
+   "DISABLE_COMPILATION_CACHE",
+   "DISABLE_TIMING_CACHE",
+   "DISTRIBUTIVE_INDEPENDENCE",
+   "EDITABLE_TIMING_CACHE",
+   "ERROR_ON_TIMING_CACHE_MISS",
+   "EXCLUDE_LEAN_RUNTIME",
+   "GPU_FALLBACK",
+   "INDEPENDENT_WEIGHT_LAYOUTS",
+   "MONITOR_MEMORY",
+   "REFIT",
+   "REFIT_IDENTICAL",
+   "REFIT_INDIVIDUAL",
+   "SAFETY_SCOPE",
+   "SPARSE_WEIGHTS",
+   "STRICT_NANS",
+   "STRIP_PLAN",
+   "TF32",
+   "VERSION_COMPATIBLE",
+   "WEIGHT_STREAMING"
+  ],
+  "layers": 1172,
+  "layer_types": {
+   "kgen": 521,
+   "gemm": 242,
+   "CaskConvolution": 104,
+   "wait": 104,
+   "signal": 80,
+   "shape_call": 49,
+   "Reformat": 24,
+   "reshape": 24,
+   "cast": 24
+  },
+  "layer_output_dtypes": {
+   "Format": 128,
+   "(Linear)": 807,
+   "(Arbitrary)": 60,
+   "(Transposed)": 52
+  },
+  "device_memory_bytes_profile0": 198199808,
+  "device_memory_bytes_profile1": 6341806592,
+  "gpu": {
+   "gpu": "NVIDIA H200 NVL",
+   "gpu_memory_gib": 139.8,
+   "compute_capability": "9.0",
+   "sm_count": 132,
+   "cuda_of_torch": "13.2",
+   "visible_devices": "2",
+   "driver": "595.91.07",
+   "max_sm_clock": "1785 MHz",
+   "max_mem_clock": "3201 MHz",
+   "power_limit": "600.00 W"
+  },
+  "host": {
+   "node": "node-6be1",
+   "python": "3.12.16",
+   "cpu": "AMD EPYC 9555 64-Core Processor",
+   "cpus_for_this_process": 128,
+   "slurm_job": "26245150",
+   "host_job_note": "dedicated 4-GPU job 26245150 on node-6be1"
+  }
+ },
+ "int8_max": {
+  "onnx": "vision_int8_max.onnx",
+  "engine": "vision_int8_max.engine",
+  "engine_bytes": 409760684,
+  "onnx_bytes": 731173635,
+  "parse_s": 0.6,
+  "build_s": 72.9,
+  "profiles": [
+   [
+    1,
+    1,
+    1
+   ],
+   [
+    1,
+    16,
+    32
+   ]
+  ],
+  "workspace_gib": 16.0,
+  "strongly_typed": true,
+  "tensorrt": "11.5.0.63",
+  "builder_flags_available": [
+   "CPU_ONLY",
+   "DEBUG",
+   "DIRECT_IO",
+   "DISABLE_COMPILATION_CACHE",
+   "DISABLE_TIMING_CACHE",
+   "DISTRIBUTIVE_INDEPENDENCE",
+   "EDITABLE_TIMING_CACHE",
+   "ERROR_ON_TIMING_CACHE_MISS",
+   "EXCLUDE_LEAN_RUNTIME",
+   "GPU_FALLBACK",
+   "INDEPENDENT_WEIGHT_LAYOUTS",
+   "MONITOR_MEMORY",
+   "REFIT",
+   "REFIT_IDENTICAL",
+   "REFIT_INDIVIDUAL",
+   "SAFETY_SCOPE",
+   "SPARSE_WEIGHTS",
+   "STRICT_NANS",
+   "STRIP_PLAN",
+   "TF32",
+   "VERSION_COMPATIBLE",
+   "WEIGHT_STREAMING"
+  ],
+  "layers": 1172,
+  "layer_types": {
+   "kgen": 521,
+   "gemm": 242,
+   "CaskConvolution": 104,
+   "wait": 104,
+   "signal": 80,
+   "shape_call": 49,
+   "Reformat": 24,
+   "reshape": 24,
+   "cast": 24
+  },
+  "layer_output_dtypes": {
+   "Format": 128,
+   "(Linear)": 807,
+   "(Arbitrary)": 60,
+   "(Transposed)": 52
+  },
+  "device_memory_bytes_profile0": 198199808,
+  "device_memory_bytes_profile1": 6341806592,
+  "gpu": {
+   "gpu": "NVIDIA H200 NVL",
+   "gpu_memory_gib": 139.8,
+   "compute_capability": "9.0",
+   "sm_count": 132,
+   "cuda_of_torch": "13.2",
+   "visible_devices": "3",
+   "driver": "595.91.07",
+   "max_sm_clock": "1785 MHz",
+   "max_mem_clock": "3201 MHz",
+   "power_limit": "600.00 W"
+  },
+  "host": {
+   "node": "node-6be1",
+   "python": "3.12.16",
+   "cpu": "AMD EPYC 9555 64-Core Processor",
+   "cpus_for_this_process": 128,
+   "slurm_job": "26245150",
+   "host_job_note": "dedicated 4-GPU job 26245150 on node-6be1"
+  }
+ },
+ "int8_max_fp16_nomha": {
+  "onnx": "vision_int8_max_fp16_nomha.onnx",
+  "engine": "vision_int8_max_fp16_nomha.engine",
+  "engine_bytes": 409528436,
+  "onnx_bytes": 730976325,
+  "parse_s": 0.3,
+  "build_s": 99.3,
+  "profiles": [
+   [
+    1,
+    1,
+    1
+   ],
+   [
+    1,
+    16,
+    32
+   ]
+  ],
+  "workspace_gib": 16.0,
+  "strongly_typed": true,
+  "tensorrt": "11.5.0.63",
+  "builder_flags_available": [
+   "CPU_ONLY",
+   "DEBUG",
+   "DIRECT_IO",
+   "DISABLE_COMPILATION_CACHE",
+   "DISABLE_TIMING_CACHE",
+   "DISTRIBUTIVE_INDEPENDENCE",
+   "EDITABLE_TIMING_CACHE",
+   "ERROR_ON_TIMING_CACHE_MISS",
+   "EXCLUDE_LEAN_RUNTIME",
+   "GPU_FALLBACK",
+   "INDEPENDENT_WEIGHT_LAYOUTS",
+   "MONITOR_MEMORY",
+   "REFIT",
+   "REFIT_IDENTICAL",
+   "REFIT_INDIVIDUAL",
+   "SAFETY_SCOPE",
+   "SPARSE_WEIGHTS",
+   "STRICT_NANS",
+   "STRIP_PLAN",
+   "TF32",
+   "VERSION_COMPATIBLE",
+   "WEIGHT_STREAMING"
+  ],
+  "layers": 1208,
+  "layer_types": {
+   "kgen": 557,
+   "gemm": 232,
+   "CaskConvolution": 104,
+   "wait": 104,
+   "signal": 80,
+   "shape_call": 49,
+   "Reformat": 24,
+   "reshape": 24,
+   "cast": 24,
+   "fusion": 10
+  },
+  "layer_output_dtypes": {
+   "Format": 128,
+   "(Linear)": 903,
+   "(Arbitrary)": 48,
+   "(Transposed)": 4
+  },
+  "device_memory_bytes_profile0": 198199808,
+  "device_memory_bytes_profile1": 6341806592,
+  "gpu": {
+   "gpu": "NVIDIA H200 NVL",
+   "gpu_memory_gib": 139.8,
+   "compute_capability": "9.0",
+   "sm_count": 132,
+   "cuda_of_torch": "13.2",
+   "visible_devices": "1",
+   "driver": "595.91.07",
+   "max_sm_clock": "1785 MHz",
+   "max_mem_clock": "3201 MHz",
+   "power_limit": "600.00 W"
+  },
+  "host": {
+   "node": "node-6be1",
+   "python": "3.12.16",
+   "cpu": "AMD EPYC 9555 64-Core Processor",
+   "cpus_for_this_process": 128,
+   "slurm_job": "26245150",
+   "host_job_note": "dedicated 4-GPU job 26245150 on node-6be1"
+  }
+ },
+ "fp32": {
+  "onnx": "vision_fp32.onnx",
+  "engine": "vision_fp32.engine",
+  "engine_bytes": 1474843036,
+  "onnx_bytes": 1456325803,
+  "parse_s": 0.5,
+  "build_s": 118.7,
+  "profiles": [
+   [
+    1,
+    1,
+    1
+   ],
+   [
+    1,
+    16,
+    32
+   ]
+  ],
+  "workspace_gib": 32.0,
+  "strongly_typed": true,
+  "tensorrt": "11.5.0.63",
+  "builder_flags_available": [
+   "CPU_ONLY",
+   "DEBUG",
+   "DIRECT_IO",
+   "DISABLE_COMPILATION_CACHE",
+   "DISABLE_TIMING_CACHE",
+   "DISTRIBUTIVE_INDEPENDENCE",
+   "EDITABLE_TIMING_CACHE",
+   "ERROR_ON_TIMING_CACHE_MISS",
+   "EXCLUDE_LEAN_RUNTIME",
+   "GPU_FALLBACK",
+   "INDEPENDENT_WEIGHT_LAYOUTS",
+   "MONITOR_MEMORY",
+   "REFIT",
+   "REFIT_IDENTICAL",
+   "REFIT_INDIVIDUAL",
+   "SAFETY_SCOPE",
+   "SPARSE_WEIGHTS",
+   "STRICT_NANS",
+   "STRIP_PLAN",
+   "TF32",
+   "VERSION_COMPATIBLE",
+   "WEIGHT_STREAMING"
+  ],
+  "layers": 1306,
+  "layer_types": {
+   "kgen": 628,
+   "gemm": 290,
+   "CaskConvolution": 104,
+   "wait": 96,
+   "signal": 72,
+   "shape_call": 49,
+   "reshape": 24,
+   "cast": 24,
+   "Reformat": 15,
+   "NoOp": 4
+  },
+  "layer_output_dtypes": {
+   "Format": 123,
+   "(Linear)": 972,
+   "(Arbitrary)": 24,
+   "(Transposed)": 4
+  },
+  "device_memory_bytes_profile0": 641875968,
+  "device_memory_bytes_profile1": 20540030976,
+  "gpu": {
+   "gpu": "NVIDIA H200 NVL",
+   "gpu_memory_gib": 139.8,
+   "compute_capability": "9.0",
+   "sm_count": 132,
+   "cuda_of_torch": "13.2",
+   "visible_devices": "0",
+   "driver": "595.112.07",
+   "max_sm_clock": "1785 MHz",
+   "max_mem_clock": "3201 MHz",
+   "power_limit": "600.00 W"
+  },
+  "host": {
+   "node": "node-2982",
+   "python": "3.12.16",
+   "cpu": "AMD EPYC 9555 64-Core Processor",
+   "cpus_for_this_process": 128,
+   "slurm_job": "26245390",
+   "host_job_note": "dedicated 4-GPU job 26245390 on node-2982"
+  }
+ },
+ "int8_max_fp32hp": {
+  "onnx": "vision_int8_max_fp32hp.onnx",
+  "engine": "vision_int8_max_fp32hp.engine",
+  "engine_bytes": 418901764,
+  "onnx_bytes": 1458142720,
+  "parse_s": 0.4,
+  "build_s": 99.8,
+  "profiles": [
+   [
+    1,
+    1,
+    1
+   ],
+   [
+    1,
+    16,
+    32
+   ]
+  ],
+  "workspace_gib": 32.0,
+  "strongly_typed": true,
+  "tensorrt": "11.5.0.63",
+  "builder_flags_available": [
+   "CPU_ONLY",
+   "DEBUG",
+   "DIRECT_IO",
+   "DISABLE_COMPILATION_CACHE",
+   "DISABLE_TIMING_CACHE",
+   "DISTRIBUTIVE_INDEPENDENCE",
+   "EDITABLE_TIMING_CACHE",
+   "ERROR_ON_TIMING_CACHE_MISS",
+   "EXCLUDE_LEAN_RUNTIME",
+   "GPU_FALLBACK",
+   "INDEPENDENT_WEIGHT_LAYOUTS",
+   "MONITOR_MEMORY",
+   "REFIT",
+   "REFIT_IDENTICAL",
+   "REFIT_INDIVIDUAL",
+   "SAFETY_SCOPE",
+   "SPARSE_WEIGHTS",
+   "STRICT_NANS",
+   "STRIP_PLAN",
+   "TF32",
+   "VERSION_COMPATIBLE",
+   "WEIGHT_STREAMING"
+  ],
+  "layers": 1172,
+  "layer_types": {
+   "kgen": 521,
+   "gemm": 242,
+   "CaskConvolution": 104,
+   "wait": 104,
+   "signal": 80,
+   "shape_call": 49,
+   "Reformat": 24,
+   "reshape": 24,
+   "cast": 24
+  },
+  "layer_output_dtypes": {
+   "Format": 128,
+   "(Linear)": 807,
+   "(Arbitrary)": 60,
+   "(Transposed)": 52
+  },
+  "device_memory_bytes_profile0": 311427072,
+  "device_memory_bytes_profile1": 9965666304,
+  "gpu": {
+   "gpu": "NVIDIA H200 NVL",
+   "gpu_memory_gib": 139.8,
+   "compute_capability": "9.0",
+   "sm_count": 132,
+   "cuda_of_torch": "13.2",
+   "visible_devices": "1",
+   "driver": "595.112.07",
+   "max_sm_clock": "1785 MHz",
+   "max_mem_clock": "3201 MHz",
+   "power_limit": "600.00 W"
+  },
+  "host": {
+   "node": "node-2982",
+   "python": "3.12.16",
+   "cpu": "AMD EPYC 9555 64-Core Processor",
+   "cpus_for_this_process": 128,
+   "slurm_job": "26245390",
+   "host_job_note": "dedicated 4-GPU job 26245390 on node-2982"
+  }
+ },
+ "int8_max_fp32hp_nomha": {
+  "onnx": "vision_int8_max_fp32hp_nomha.onnx",
+  "engine": "vision_int8_max_fp32hp_nomha.engine",
+  "engine_bytes": 418942484,
+  "onnx_bytes": 1458032368,
+  "parse_s": 0.4,
+  "build_s": 102.6,
+  "profiles": [
+   [
+    1,
+    1,
+    1
+   ],
+   [
+    1,
+    16,
+    32
+   ]
+  ],
+  "workspace_gib": 32.0,
+  "strongly_typed": true,
+  "tensorrt": "11.5.0.63",
+  "builder_flags_available": [
+   "CPU_ONLY",
+   "DEBUG",
+   "DIRECT_IO",
+   "DISABLE_COMPILATION_CACHE",
+   "DISABLE_TIMING_CACHE",
+   "DISTRIBUTIVE_INDEPENDENCE",
+   "EDITABLE_TIMING_CACHE",
+   "ERROR_ON_TIMING_CACHE_MISS",
+   "EXCLUDE_LEAN_RUNTIME",
+   "GPU_FALLBACK",
+   "INDEPENDENT_WEIGHT_LAYOUTS",
+   "MONITOR_MEMORY",
+   "REFIT",
+   "REFIT_IDENTICAL",
+   "REFIT_INDIVIDUAL",
+   "SAFETY_SCOPE",
+   "SPARSE_WEIGHTS",
+   "STRICT_NANS",
+   "STRIP_PLAN",
+   "TF32",
+   "VERSION_COMPATIBLE",
+   "WEIGHT_STREAMING"
+  ],
+  "layers": 1256,
+  "layer_types": {
+   "kgen": 557,
+   "gemm": 290,
+   "CaskConvolution": 104,
+   "wait": 104,
+   "signal": 80,
+   "shape_call": 49,
+   "Reformat": 24,
+   "reshape": 24,
+   "cast": 24
+  },
+  "layer_output_dtypes": {
+   "Format": 128,
+   "(Linear)": 975,
+   "(Arbitrary)": 24,
+   "(Transposed)": 4
+  },
+  "device_memory_bytes_profile0": 575668224,
+  "device_memory_bytes_profile1": 18421383168,
+  "gpu": {
+   "gpu": "NVIDIA H200 NVL",
+   "gpu_memory_gib": 139.8,
+   "compute_capability": "9.0",
+   "sm_count": 132,
+   "cuda_of_torch": "13.2",
+   "visible_devices": "2",
+   "driver": "595.112.07",
+   "max_sm_clock": "1785 MHz",
+   "max_mem_clock": "3201 MHz",
+   "power_limit": "600.00 W"
+  },
+  "host": {
+   "node": "node-2982",
+   "python": "3.12.16",
+   "cpu": "AMD EPYC 9555 64-Core Processor",
+   "cpus_for_this_process": 128,
+   "slurm_job": "26245390",
+   "host_job_note": "dedicated 4-GPU job 26245390 on node-2982"
+  }
+ }
+}

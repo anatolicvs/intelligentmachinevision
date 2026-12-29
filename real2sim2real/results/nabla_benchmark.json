@@ -1,0 +1,763 @@
+{
+ "control_step_s": 0.02,
+ "not_supported": {
+  "openarm": "T9    error no disabled actuator groups; noslip (opt.noslip_iterations > 0) only where forest_engine.noslip takes it (pyramidal cone, no equality constraints or tendons, at most 31 bodies and 64 dofs, islands on) [{'noslip_iterations': 3, 'disableactuator': 0, 'noslip': ['elliptic cone (the noslip pass is implemented for the pyramidal cone)', \"equality constraints (the...]",
+  "tidybot": "the converter stops: equality rows: efc_pos [ 0.05794166 -0.00727096  0.03463709 -0.03488448  0.03752732 -0.04108975\n  0.06895849] -> [ 0.00727096  0.05794166  0.03463709 -0.0375273"
+ },
+ "build_s": {
+  "kitchen": 82.39375162124634,
+  "tabletop": 84.25928902626038,
+  "g1_counter": 101.59384393692017
+ },
+ "table": [
+  {
+   "scene": "kitchen",
+   "worlds": 1,
+   "mujoco_steps_per_s": 24181.881478823463,
+   "mujoco_warp_steps_per_s": 296.0296745125805,
+   "nabla_steps_per_s": 689.9078360104521,
+   "nabla_with_gradient_steps_per_s": 380.14313575188436,
+   "mujoco_gradients_per_s": 2015.1567899019553,
+   "nabla_over_mujoco": 0.028529948615231514,
+   "nabla_over_mujoco_warp": 2.3305360759741425
+  },
+  {
+   "scene": "kitchen",
+   "worlds": 64,
+   "mujoco_steps_per_s": 135798.3005584899,
+   "mujoco_warp_steps_per_s": 2996.2743878574374,
+   "nabla_steps_per_s": 9859.493399798235,
+   "nabla_with_gradient_steps_per_s": 3411.9963413791747,
+   "mujoco_gradients_per_s": 11316.525046540824,
+   "nabla_over_mujoco": 0.07260395276855204,
+   "nabla_over_mujoco_warp": 3.2905842801828697
+  },
+  {
+   "scene": "kitchen",
+   "worlds": 1024,
+   "mujoco_steps_per_s": 166248.74618272955,
+   "mujoco_warp_steps_per_s": 42485.59071767852,
+   "nabla_steps_per_s": 138498.7295608556,
+   "nabla_with_gradient_steps_per_s": 35528.08513062645,
+   "mujoco_gradients_per_s": 13854.062181894129,
+   "nabla_over_mujoco": 0.8330813479256379,
+   "nabla_over_mujoco_warp": 3.259898879156349
+  },
+  {
+   "scene": "kitchen",
+   "worlds": 4096,
+   "mujoco_steps_per_s": 481277.54750414373,
+   "mujoco_warp_steps_per_s": 153703.23686707136,
+   "nabla_steps_per_s": 514447.24354307685,
+   "nabla_with_gradient_steps_per_s": 55810.96559005311,
+   "mujoco_gradients_per_s": 40106.46229201198,
+   "nabla_over_mujoco": 1.0689200986228171,
+   "nabla_over_mujoco_warp": 3.3470163285369923
+  },
+  {
+   "scene": "kitchen",
+   "worlds": 16384,
+   "mujoco_steps_per_s": 1221417.0529401377,
+   "mujoco_warp_steps_per_s": 452272.890637561,
+   "nabla_steps_per_s": 1313089.5220368418,
+   "nabla_with_gradient_steps_per_s": 66030.95177413081,
+   "mujoco_gradients_per_s": 101784.75441167814,
+   "nabla_over_mujoco": 1.0750541912576335,
+   "nabla_over_mujoco_warp": 2.9033124673597017
+  },
+  {
+   "scene": "tabletop",
+   "worlds": 1,
+   "mujoco_steps_per_s": 6215.380706073508,
+   "mujoco_warp_steps_per_s": 162.03234031453826,
+   "nabla_steps_per_s": 297.6829341390388,
+   "nabla_with_gradient_steps_per_s": 119.10039371172321,
+   "mujoco_gradients_per_s": 129.48709804319807,
+   "nabla_over_mujoco": 0.04789456160716765,
+   "nabla_over_mujoco_warp": 1.837182216594383
+  },
+  {
+   "scene": "tabletop",
+   "worlds": 64,
+   "mujoco_steps_per_s": 116605.49645439225,
+   "mujoco_warp_steps_per_s": 4045.6404347012644,
+   "nabla_steps_per_s": 10262.83851049451,
+   "nabla_with_gradient_steps_per_s": 3710.6842323257,
+   "mujoco_gradients_per_s": 2429.281176133172,
+   "nabla_over_mujoco": 0.08801333404132111,
+   "nabla_over_mujoco_warp": 2.536764864832169
+  },
+  {
+   "scene": "tabletop",
+   "worlds": 1024,
+   "mujoco_steps_per_s": 160103.60454100984,
+   "mujoco_warp_steps_per_s": 45713.300179142614,
+   "nabla_steps_per_s": 130787.06600908747,
+   "nabla_with_gradient_steps_per_s": 31473.256475614293,
+   "mujoco_gradients_per_s": 3335.4917612710383,
+   "nabla_over_mujoco": 0.816890202965961,
+   "nabla_over_mujoco_warp": 2.8610287486695407
+  },
+  {
+   "scene": "tabletop",
+   "worlds": 4096,
+   "mujoco_steps_per_s": 370087.83226608386,
+   "mujoco_warp_steps_per_s": 129236.88516560818,
+   "nabla_steps_per_s": 399649.66325604904,
+   "nabla_with_gradient_steps_per_s": 44688.83091200969,
+   "mujoco_gradients_per_s": 7710.16317221008,
+   "nabla_over_mujoco": 1.0798778787428789,
+   "nabla_over_mujoco_warp": 3.0923808071041443
+  },
+  {
+   "scene": "tabletop",
+   "worlds": 16384,
+   "mujoco_steps_per_s": 461311.45582616783,
+   "mujoco_warp_steps_per_s": 211440.8975685138,
+   "nabla_steps_per_s": 634790.1752624074,
+   "nabla_with_gradient_steps_per_s": 49631.65219563372,
+   "mujoco_gradients_per_s": 9610.65532971183,
+   "nabla_over_mujoco": 1.3760555200727773,
+   "nabla_over_mujoco_warp": 3.002210937251222
+  },
+  {
+   "scene": "g1_counter",
+   "worlds": 1,
+   "mujoco_steps_per_s": 1524.736560719511,
+   "mujoco_warp_steps_per_s": 75.9791969666529,
+   "nabla_steps_per_s": 107.36486393930706,
+   "nabla_with_gradient_steps_per_s": 58.019132489797755,
+   "mujoco_gradients_per_s": 11.378631050145605,
+   "nabla_over_mujoco": 0.07041535351434244,
+   "nabla_over_mujoco_warp": 1.4130823728820041
+  },
+  {
+   "scene": "g1_counter",
+   "worlds": 64,
+   "mujoco_steps_per_s": 12922.203337748208,
+   "mujoco_warp_steps_per_s": 1414.6260262540357,
+   "nabla_steps_per_s": 2098.615850344663,
+   "nabla_with_gradient_steps_per_s": 1102.7738877871197,
+   "mujoco_gradients_per_s": 96.43435326677766,
+   "nabla_over_mujoco": 0.16240387149877206,
+   "nabla_over_mujoco_warp": 1.4835128234575532
+  },
+  {
+   "scene": "g1_counter",
+   "worlds": 1024,
+   "mujoco_steps_per_s": 40708.59295790768,
+   "mujoco_warp_steps_per_s": 14752.998109878274,
+   "nabla_steps_per_s": 23443.855449679788,
+   "nabla_with_gradient_steps_per_s": 10698.659763502303,
+   "mujoco_gradients_per_s": 303.79546983513194,
+   "nabla_over_mujoco": 0.5758945162737638,
+   "nabla_over_mujoco_warp": 1.5890909274896683
+  },
+  {
+   "scene": "g1_counter",
+   "worlds": 4096,
+   "mujoco_steps_per_s": 44346.08661247773,
+   "mujoco_warp_steps_per_s": 30105.381385274017,
+   "nabla_steps_per_s": 33933.30716247494,
+   "nabla_with_gradient_steps_per_s": 14148.926118101788,
+   "mujoco_gradients_per_s": 330.9409448692368,
+   "nabla_over_mujoco": 0.765192822063516,
+   "nabla_over_mujoco_warp": 1.1271508813727684
+  },
+  {
+   "scene": "g1_counter",
+   "worlds": 16384,
+   "mujoco_steps_per_s": 45811.11205093641,
+   "mujoco_warp_steps_per_s": 34206.77042582146,
+   "nabla_steps_per_s": 36064.08315656995,
+   "nabla_with_gradient_steps_per_s": 15271.750244133293,
+   "mujoco_gradients_per_s": 341.8739705293762,
+   "nabla_over_mujoco": 0.7872343966780604,
+   "nabla_over_mujoco_warp": 1.0542966409172168
+  }
+ ],
+ "records": [
+  {
+   "scene": "kitchen",
+   "engine": "mujoco",
+   "nv": 6,
+   "nu": 0,
+   "contact_pairs": 3,
+   "timestep": 0.002,
+   "substeps": 10,
+   "solver_iterations": 100,
+   "states": 1024,
+   "most_contacts": 4,
+   "most_rows": 16,
+   "cores": 128,
+   "forward_s": {
+    "1": 4.135327521457415e-05,
+    "64": 0.0004712871938514022,
+    "1024": 0.006159444949283933,
+    "4096": 0.008510681666413566,
+    "16384": 0.013413927667508168
+   },
+   "qvel_error": {
+    "median": 7.774194124604211e-16,
+    "p90": 1.0828961728442425e-06,
+    "max": 4.008419524061222e-05,
+    "n": 1024
+   },
+   "float32_input_error": {
+    "median": 3.2458319265900045e-06,
+    "p90": 1.861667943847392e-05,
+    "max": 0.0014640248989033998,
+    "n": 1024
+   }
+  },
+  {
+   "scene": "kitchen",
+   "engine": "mujoco_warp",
+   "nv": 6,
+   "nu": 0,
+   "contact_pairs": 3,
+   "timestep": 0.002,
+   "substeps": 10,
+   "solver_iterations": 100,
+   "states": 1024,
+   "most_contacts": 4,
+   "most_rows": 16,
+   "device": "NVIDIA H200 NVL",
+   "forward_s": {
+    "1": 0.003378039724046322,
+    "64": 0.02135985951732706,
+    "1024": 0.02410228933392015,
+    "4096": 0.026648755637738344,
+    "16384": 0.03622591656312579
+   },
+   "capacity_per_world": [
+    14,
+    56
+   ],
+   "qvel_error": {
+    "median": 9.617710259819353e-05,
+    "p90": 0.11868595547780579,
+    "max": 5.40907370919217,
+    "n": 1024
+   }
+  },
+  {
+   "scene": "kitchen",
+   "engine": "nabla",
+   "nv": 6,
+   "nu": 0,
+   "contact_pairs": 3,
+   "timestep": 0.002,
+   "substeps": 10,
+   "solver_iterations": 100,
+   "states": 1024,
+   "most_contacts": 4,
+   "most_rows": 16,
+   "device": "NVIDIA H200 NVL",
+   "build_s": 1.8702831268310547,
+   "forward_s": {
+    "1": 0.0014494689693375943,
+    "64": 0.006491205724759621,
+    "1024": 0.007393569625128294,
+    "4096": 0.007961943720001727,
+    "16384": 0.012477443255038257
+   },
+   "forward_backward_s": {
+    "1": 0.0026305880757838806,
+    "64": 0.018757347194027277,
+    "1024": 0.028822268248768525,
+    "4096": 0.0733905954984948,
+    "16384": 0.2481260614877101
+   },
+   "capacity_per_world": [
+    14,
+    148
+   ],
+   "tape_kb_per_world": 5.12,
+   "qvel_error": {
+    "median": 9.669334531105283e-05,
+    "p90": 0.08597709941895912,
+    "max": 4.729903730801109,
+    "n": 1024
+   },
+   "finite_difference_s_per_state": 0.0012081954628229141,
+   "qvel_gradient_error": {
+    "median": 2.6652085073983043e-05,
+    "p90": 0.2210652181915784,
+    "max": 3.417558905518434,
+    "n": 128
+   },
+   "qvel_gradient_error_same_step": {
+    "median": 9.292211898001306e-06,
+    "p90": 0.00020212251417556947,
+    "max": 0.0035552411045985193,
+    "n": 107
+   },
+   "diagnostics": {
+    "fwd_calls": 5752,
+    "fwd_worlds": 7608986,
+    "fwd_unsupported_worlds": 0,
+    "fwd_iteration_limit_worlds": 0,
+    "tape_records": 5725320,
+    "refact_records": 0,
+    "nonconv_records": 0,
+    "singular_records": 0,
+    "bwd_calls": 1643,
+    "bwd_rows": 572532,
+    "nonfinite_rows": 0,
+    "nonfinite_qpos_rows": 0,
+    "nonfinite_qvel_rows": 0,
+    "nonfinite_ctrl_rows": 0,
+    "nonfinite_cotangent_rows": 0,
+    "replay_mismatch_worlds": 0,
+    "fwd_contact_overflow_worlds": 0,
+    "fwd_row_overflow_worlds": 0
+   }
+  },
+  {
+   "scene": "tabletop",
+   "engine": "mujoco",
+   "nv": 24,
+   "nu": 0,
+   "contact_pairs": 50,
+   "timestep": 0.002,
+   "substeps": 10,
+   "solver_iterations": 100,
+   "states": 1024,
+   "most_contacts": 16,
+   "most_rows": 64,
+   "cores": 128,
+   "forward_s": {
+    "1": 0.0001608911903051773,
+    "64": 0.0005488592042917311,
+    "1024": 0.006395858500098334,
+    "4096": 0.01106764298334207,
+    "16384": 0.03551613512536278
+   },
+   "qvel_error": {
+    "median": 1.684168773095557e-07,
+    "p90": 1.1291244860851918e-06,
+    "max": 0.0006680782715280241,
+    "n": 1024
+   },
+   "float32_input_error": {
+    "median": 2.191088609065029e-06,
+    "p90": 7.657924266919717e-06,
+    "max": 0.044187848252219754,
+    "n": 1024
+   }
+  },
+  {
+   "scene": "tabletop",
+   "engine": "mujoco_warp",
+   "nv": 24,
+   "nu": 0,
+   "contact_pairs": 50,
+   "timestep": 0.002,
+   "substeps": 10,
+   "solver_iterations": 100,
+   "states": 1024,
+   "most_contacts": 16,
+   "most_rows": 64,
+   "device": "NVIDIA H200 NVL",
+   "forward_s": {
+    "1": 0.006171607458478927,
+    "64": 0.01581949781078996,
+    "1024": 0.022400482922631245,
+    "4096": 0.03169373816732938,
+    "16384": 0.07748737443138712
+   },
+   "capacity_per_world": [
+    32,
+    128
+   ],
+   "qvel_error": {
+    "median": 0.002279240460149392,
+    "p90": 0.05863930212829762,
+    "max": 0.8835949436354987,
+    "n": 1024
+   }
+  },
+  {
+   "scene": "tabletop",
+   "engine": "nabla",
+   "nv": 24,
+   "nu": 0,
+   "contact_pairs": 50,
+   "timestep": 0.002,
+   "substeps": 10,
+   "solver_iterations": 100,
+   "states": 1024,
+   "most_contacts": 16,
+   "most_rows": 64,
+   "device": "NVIDIA H200 NVL",
+   "build_s": 2.008256196975708,
+   "forward_s": {
+    "1": 0.003359278901533972,
+    "64": 0.006236091499886243,
+    "1024": 0.007829520389492103,
+    "4096": 0.010248976482624381,
+    "16384": 0.02581010330417801
+   },
+   "forward_backward_s": {
+    "1": 0.00839627786974787,
+    "64": 0.017247492913156748,
+    "1024": 0.03253555922290414,
+    "4096": 0.091656011500163,
+    "16384": 0.3301119200186804
+   },
+   "capacity_per_world": [
+    32,
+    256
+   ],
+   "tape_kb_per_world": 32.0,
+   "qvel_error": {
+    "median": 0.002100426189947448,
+    "p90": 0.0574197738521075,
+    "max": 0.932004027854112,
+    "n": 1024
+   },
+   "finite_difference_s_per_state": 0.003254411742091179,
+   "qvel_gradient_error": {
+    "median": 0.004766699001757992,
+    "p90": 0.20380571684785465,
+    "max": 1.0357196202604095,
+    "n": 128
+   },
+   "qvel_gradient_error_same_step": {
+    "median": 0.0003618857263810475,
+    "p90": 0.0027485536228385645,
+    "max": 0.025600130616309297,
+    "n": 52
+   },
+   "diagnostics": {
+    "fwd_calls": 3352,
+    "fwd_worlds": 4654640,
+    "fwd_unsupported_worlds": 0,
+    "fwd_iteration_limit_worlds": 0,
+    "tape_records": 4130880,
+    "refact_records": 780,
+    "nonconv_records": 0,
+    "singular_records": 0,
+    "bwd_calls": 779,
+    "bwd_rows": 413088,
+    "nonfinite_rows": 0,
+    "nonfinite_qpos_rows": 0,
+    "nonfinite_qvel_rows": 0,
+    "nonfinite_ctrl_rows": 0,
+    "nonfinite_cotangent_rows": 0,
+    "replay_mismatch_worlds": 0,
+    "fwd_contact_overflow_worlds": 0,
+    "fwd_row_overflow_worlds": 0
+   }
+  },
+  {
+   "scene": "g1_counter",
+   "engine": "mujoco",
+   "nv": 67,
+   "nu": 43,
+   "contact_pairs": 187,
+   "timestep": 0.002,
+   "substeps": 10,
+   "solver_iterations": 30,
+   "states": 1024,
+   "most_contacts": 68,
+   "most_rows": 273,
+   "cores": 128,
+   "forward_s": {
+    "1": 0.000655851001256314,
+    "64": 0.0049527157503429665,
+    "1024": 0.025154394332882173,
+    "4096": 0.09236440716388945,
+    "16384": 0.357642485992983
+   },
+   "qvel_error": {
+    "median": 5.149167086973895e-08,
+    "p90": 1.6648448667294498e-07,
+    "max": 0.007370278110198119,
+    "n": 1024
+   },
+   "float32_input_error": {
+    "median": 2.761265380520978e-07,
+    "p90": 7.173296218184433e-07,
+    "max": 0.007477936432647219,
+    "n": 1024
+   }
+  },
+  {
+   "scene": "g1_counter",
+   "engine": "mujoco_warp",
+   "nv": 67,
+   "nu": 43,
+   "contact_pairs": 187,
+   "timestep": 0.002,
+   "substeps": 10,
+   "solver_iterations": 30,
+   "states": 1024,
+   "most_contacts": 68,
+   "most_rows": 273,
+   "device": "NVIDIA H200 NVL",
+   "forward_s": {
+    "1": 0.013161497356163131,
+    "64": 0.04524163900014873,
+    "1024": 0.06940962049702648,
+    "4096": 0.1360554097482236,
+    "16384": 0.4789695079671219
+   },
+   "capacity_per_world": [
+    110,
+    441
+   ],
+   "qvel_error": {
+    "median": 0.0004748226830547087,
+    "p90": 0.01578126794475782,
+    "max": 0.19735800590893024,
+    "n": 1024
+   }
+  },
+  {
+   "scene": "g1_counter",
+   "engine": "nabla",
+   "nv": 67,
+   "nu": 43,
+   "contact_pairs": 187,
+   "timestep": 0.002,
+   "substeps": 10,
+   "solver_iterations": 30,
+   "states": 1024,
+   "most_contacts": 68,
+   "most_rows": 273,
+   "device": "NVIDIA H200 NVL",
+   "build_s": 4.45588755607605,
+   "forward_s": {
+    "1": 0.009314034063930787,
+    "64": 0.030496291157568953,
+    "1024": 0.043678822461515665,
+    "4096": 0.12070736224995926,
+    "16384": 0.4543024129816331
+   },
+   "forward_backward_s": {
+    "1": 0.017235693763188252,
+    "64": 0.05803546920069493,
+    "1024": 0.09571292317317177,
+    "4096": 0.28949193499283865,
+    "16384": 1.0728305359953083
+   },
+   "capacity_per_world": [
+    110,
+    794
+   ],
+   "tape_kb_per_world": 136.96,
+   "qvel_error": {
+    "median": 0.000422450180461519,
+    "p90": 0.01617471409851834,
+    "max": 0.19732359750089856,
+    "n": 1024
+   },
+   "finite_difference_s_per_state": 0.011376217007637024,
+   "qvel_gradient_error": {
+    "median": 0.004447243971582044,
+    "p90": 0.41086078950272015,
+    "max": 2.1930167070249564,
+    "n": 128
+   },
+   "qvel_gradient_error_same_step": {
+    "median": 0.00011799942874071798,
+    "p90": 0.009613092237628528,
+    "max": 0.9999302905221716,
+    "n": 68
+   },
+   "diagnostics": {
+    "fwd_calls": 940,
+    "fwd_worlds": 559946,
+    "fwd_unsupported_worlds": 0,
+    "fwd_iteration_limit_worlds": 0,
+    "tape_records": 2316300,
+    "refact_records": 67849,
+    "nonconv_records": 0,
+    "singular_records": 0,
+    "bwd_calls": 329,
+    "bwd_rows": 231630,
+    "nonfinite_rows": 0,
+    "nonfinite_qpos_rows": 0,
+    "nonfinite_qvel_rows": 0,
+    "nonfinite_ctrl_rows": 0,
+    "nonfinite_cotangent_rows": 0,
+    "replay_mismatch_worlds": 0,
+    "fwd_contact_overflow_worlds": 0,
+    "fwd_row_overflow_worlds": 0
+   }
+  }
+ ],
+ "calibration": {
+  "kitchen": {
+   "scene": "kitchen_vggt",
+   "body": "lego_bulldozer",
+   "trials": 64,
+   "unknowns": 4,
+   "noise": [
+    0.001,
+    0.001,
+    0.008726646259971648
+   ],
+   "speed_m_s": [
+    0.8,
+    1.5
+   ],
+   "slide_s": 0.4,
+   "mu_range": [
+    0.15,
+    0.8
+   ],
+   "gpu": "NVIDIA H200 NVL",
+   "cores": 128,
+   "build_s": 58.03995871543884,
+   "worlds": {
+    "cone_of_the_engine": {
+     "engines_agree_m": {
+      "median": 0.0009075947620103275,
+      "max": 0.007198212665791778
+     },
+     "default_guess": {
+      "median_rel_error": 0.34880583734915666,
+      "p90_rel_error": 1.0752951884771227,
+      "max_rel_error": 1.6353928964535052
+     },
+     "least_squares": {
+      "step_0.03": {
+       "median_rel_error": 0.023517433567286916,
+       "p90_rel_error": 0.19265082162990044,
+       "max_rel_error": 0.4359938704786186,
+       "seconds": 1.8448987007141113,
+       "rollouts_per_trial": 112.265625
+      },
+      "step_0.001": {
+       "median_rel_error": 0.34677417428853197,
+       "p90_rel_error": 0.8277405137032922,
+       "max_rel_error": 1.2228284066611552,
+       "seconds": 1.540714979171753,
+       "rollouts_per_trial": 94.3125
+      }
+     },
+     "gradient": {
+      "samples_1": {
+       "median_rel_error": 0.2477807024352785,
+       "p90_rel_error": 0.5840656543067452,
+       "max_rel_error": 1.389573018089044,
+       "seconds": 27.90082097053528,
+       "iterations": 100,
+       "median_rel_error_by_iteration": [
+        0.37493357683557305,
+        0.36545208452867867,
+        0.3337723963237029,
+        0.33517732926455285,
+        0.30777192330238834,
+        0.28306086010510684,
+        0.26112517661116236,
+        0.2561482983772353,
+        0.24960911229121086,
+        0.2492489942827812
+       ]
+      },
+      "samples_32": {
+       "median_rel_error": 0.17695976250601408,
+       "p90_rel_error": 0.5342343153925415,
+       "max_rel_error": 1.5925612877267996,
+       "seconds": 76.07302498817444,
+       "iterations": 100,
+       "median_rel_error_by_iteration": [
+        0.36159023590219325,
+        0.3494356323701547,
+        0.30483205217938836,
+        0.2587305278695606,
+        0.23579449028992083,
+        0.1987728368479183,
+        0.2006846151202923,
+        0.1918379044104186,
+        0.18792509096198262,
+        0.17891330389499543
+       ]
+      }
+     }
+    },
+    "cone_of_the_scene": {
+     "engines_agree_m": {
+      "median": 0.027131285441193007,
+      "max": 0.08352912147181325
+     },
+     "default_guess": {
+      "median_rel_error": 0.34880583734915666,
+      "p90_rel_error": 1.0752951884771227,
+      "max_rel_error": 1.6353928964535052
+     },
+     "least_squares": {
+      "step_0.03": {
+       "median_rel_error": 0.05907740620325325,
+       "p90_rel_error": 0.34060202947657225,
+       "max_rel_error": 0.596022823810543,
+       "seconds": 2.265258312225342,
+       "rollouts_per_trial": 136.90625
+      },
+      "step_0.001": {
+       "median_rel_error": 0.3975141960135059,
+       "p90_rel_error": 0.6207277805173899,
+       "max_rel_error": 0.9292891227097371,
+       "seconds": 1.6559298038482666,
+       "rollouts_per_trial": 101.84375
+      }
+     },
+     "gradient": {
+      "samples_1": {
+       "median_rel_error": 0.24146713150280996,
+       "p90_rel_error": 0.6676258630090667,
+       "max_rel_error": 1.8125796442416378,
+       "seconds": 28.12156057357788,
+       "iterations": 100,
+       "median_rel_error_by_iteration": [
+        0.3756615430711843,
+        0.369570246580131,
+        0.3404226873685181,
+        0.31676326332643295,
+        0.26599749791226024,
+        0.24855339621997546,
+        0.24514586240120956,
+        0.24439262284402408,
+        0.242721797327685,
+        0.24197633340068964
+       ]
+      },
+      "samples_32": {
+       "median_rel_error": 0.19395290452953368,
+       "p90_rel_error": 0.5717212116526734,
+       "max_rel_error": 1.247580297214336,
+       "seconds": 81.17087864875793,
+       "iterations": 100,
+       "median_rel_error_by_iteration": [
+        0.375476652011145,
+        0.37060171665950875,
+        0.33144279132055676,
+        0.2962276155240421,
+        0.25864600078505046,
+        0.23063278130240933,
+        0.21667626529900252,
+        0.21157832688817624,
+        0.20342993751238952,
+        0.1946445686683626
+       ]
+      }
+     }
+    }
+   },
+   "diagnostics": {
+    "fwd_calls": 8040,
+    "fwd_worlds": 8450560,
+    "fwd_iteration_limit_worlds": 19,
+    "tape_records": 84480000,
+    "refact_records": 10109,
+    "nonconv_records": 156,
+    "bwd_calls": 8000,
+    "bwd_rows": 8448000
+   }
+  }
+ }
+}

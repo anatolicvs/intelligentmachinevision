@@ -1,0 +1,22 @@
+{
+ "seed": 3,
+ "frames": 169,
+ "recorded as usual": {
+  "same_state_and_actions": true,
+  "target_pose_difference": 0.0,
+  "largest_pixel_difference": 148,
+  "share_of_changed_values": [
+   0.0039104954111822245,
+   0.039433069363100266
+  ]
+ },
+ "body poses updated before the picture": {
+  "same_state_and_actions": true,
+  "target_pose_difference": 0.0006945524891556981,
+  "largest_pixel_difference": 1,
+  "share_of_changed_values": [
+   6.682591675723544e-06,
+   6.368116773336554e-06
+  ]
+ }
+}

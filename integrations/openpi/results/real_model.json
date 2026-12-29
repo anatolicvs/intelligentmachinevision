@@ -1,0 +1,1738 @@
+{
+ "meta": {
+  "config": "pi05_libero",
+  "checkpoint": "pi05_libero",
+  "dataset": "physical-intelligence/libero",
+  "openpi_commit": "215abfb",
+  "jax": "0.5.3",
+  "gpu": "NVIDIA H200 NVL",
+  "node": "node-cf22",
+  "slurm_job": "26172379",
+  "date": "2026-12-08",
+  "seed": 0,
+  "model_load_s": 6.215827465057373,
+  "gpu_memory_after_load_mib": 8765.0,
+  "jax_memory_after_load": {
+   "in_use_mib": 6638.0048828125,
+   "peak_mib": 6638.005126953125
+  },
+  "frames": [
+   {
+    "episode": 4,
+    "frame": 110,
+    "prompt": "put the white mug on the plate and put the chocolate pudding to the right of the plate"
+   },
+   {
+    "episode": 27,
+    "frame": 197,
+    "prompt": "pick up the book and place it in the back compartment of the caddy"
+   },
+   {
+    "episode": 56,
+    "frame": 49,
+    "prompt": "put both the cream cheese box and the butter in the basket"
+   },
+   {
+    "episode": 68,
+    "frame": 165,
+    "prompt": "put the white mug on the plate and put the chocolate pudding to the right of the plate"
+   },
+   {
+    "episode": 125,
+    "frame": 170,
+    "prompt": "put the white mug on the left plate and put the yellow and white mug on the right plate"
+   },
+   {
+    "episode": 292,
+    "frame": 256,
+    "prompt": "turn on the stove and put the moka pot on it"
+   },
+   {
+    "episode": 297,
+    "frame": 123,
+    "prompt": "put both the alphabet soup and the cream cheese box in the basket"
+   },
+   {
+    "episode": 449,
+    "frame": 95,
+    "prompt": "open the top drawer and put the bowl inside"
+   },
+   {
+    "episode": 466,
+    "frame": 32,
+    "prompt": "put the bowl on the plate"
+   },
+   {
+    "episode": 512,
+    "frame": 44,
+    "prompt": "put the wine bottle on top of the cabinet"
+   },
+   {
+    "episode": 664,
+    "frame": 67,
+    "prompt": "open the middle drawer of the cabinet"
+   },
+   {
+    "episode": 843,
+    "frame": 92,
+    "prompt": "pick up the bbq sauce and place it in the basket"
+   },
+   {
+    "episode": 850,
+    "frame": 127,
+    "prompt": "pick up the alphabet soup and place it in the basket"
+   },
+   {
+    "episode": 912,
+    "frame": 18,
+    "prompt": "pick up the milk and place it in the basket"
+   },
+   {
+    "episode": 935,
+    "frame": 120,
+    "prompt": "pick up the cream cheese and place it in the basket"
+   },
+   {
+    "episode": 940,
+    "frame": 74,
+    "prompt": "pick up the ketchup and place it in the basket"
+   },
+   {
+    "episode": 1016,
+    "frame": 52,
+    "prompt": "pick up the cream cheese and place it in the basket"
+   },
+   {
+    "episode": 1059,
+    "frame": 104,
+    "prompt": "pick up the butter and place it in the basket"
+   },
+   {
+    "episode": 1060,
+    "frame": 87,
+    "prompt": "pick up the tomato sauce and place it in the basket"
+   },
+   {
+    "episode": 1085,
+    "frame": 38,
+    "prompt": "pick up the milk and place it in the basket"
+   },
+   {
+    "episode": 1129,
+    "frame": 48,
+    "prompt": "pick up the bbq sauce and place it in the basket"
+   },
+   {
+    "episode": 1223,
+    "frame": 114,
+    "prompt": "pick up the tomato sauce and place it in the basket"
+   },
+   {
+    "episode": 1233,
+    "frame": 84,
+    "prompt": "pick up the alphabet soup and place it in the basket"
+   },
+   {
+    "episode": 1292,
+    "frame": 79,
+    "prompt": "pick up the black bowl next to the cookie box and place it on the plate"
+   },
+   {
+    "episode": 1358,
+    "frame": 38,
+    "prompt": "pick up the black bowl from table center and place it on the plate"
+   },
+   {
+    "episode": 1373,
+    "frame": 113,
+    "prompt": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate"
+   },
+   {
+    "episode": 1413,
+    "frame": 40,
+    "prompt": "pick up the black bowl next to the plate and place it on the plate"
+   },
+   {
+    "episode": 1432,
+    "frame": 46,
+    "prompt": "pick up the black bowl from table center and place it on the plate"
+   },
+   {
+    "episode": 1446,
+    "frame": 86,
+    "prompt": "pick up the black bowl next to the cookie box and place it on the plate"
+   },
+   {
+    "episode": 1527,
+    "frame": 40,
+    "prompt": "pick up the black bowl between the plate and the ramekin and place it on the plate"
+   },
+   {
+    "episode": 1571,
+    "frame": 35,
+    "prompt": "pick up the black bowl on the stove and place it on the plate"
+   },
+   {
+    "episode": 1626,
+    "frame": 75,
+    "prompt": "pick up the black bowl on the ramekin and place it on the plate"
+   }
+  ],
+  "gpu_memory_at_end_mib": 8847.0,
+  "jax_memory_at_end": {
+   "in_use_mib": 6638.0048828125,
+   "peak_mib": 6876.10107421875
+  },
+  "wall_s": 85.26663184165955
+ },
+ "structure": {
+  "prompt": "put the white mug on the plate and put the chocolate pudding to the right of the plate",
+  "prompt_token_ids": [
+   2,
+   1065,
+   573,
+   2674,
+   24464,
+   611,
+   573,
+   8811,
+   578,
+   2507,
+   573,
+   13171,
+   69814,
+   577,
+   573,
+   1833,
+   576,
+   573,
+   8811,
+   108
+  ],
+  "prompt_pieces": [
+   "<bos>",
+   "put",
+   "\u2581the",
+   "\u2581white",
+   "\u2581mug",
+   "\u2581on",
+   "\u2581the",
+   "\u2581plate",
+   "\u2581and",
+   "\u2581put",
+   "\u2581the",
+   "\u2581chocolate",
+   "\u2581pudding",
+   "\u2581to",
+   "\u2581the",
+   "\u2581right",
+   "\u2581of",
+   "\u2581the",
+   "\u2581plate",
+   "\n"
+  ],
+  "prompt_slots": 200,
+  "prompt_tokens_used": 20,
+  "image_tokens_each": 256,
+  "image_used": {
+   "base_0_rgb": true,
+   "left_wrist_0_rgb": true,
+   "right_wrist_0_rgb": false
+  },
+  "prefix_tokens": 968,
+  "prefix_tokens_real": 532,
+  "prefix_width": 2048,
+  "suffix_tokens": 10,
+  "state_token_in_suffix": false,
+  "state_in_prompt": false,
+  "action_horizon": 10,
+  "action_dim_model": 32,
+  "parts": [
+   {
+    "name": "base_0_rgb",
+    "expert": "VLM",
+    "start": 0,
+    "end": 256,
+    "valid": 256
+   },
+   {
+    "name": "left_wrist_0_rgb",
+    "expert": "VLM",
+    "start": 256,
+    "end": 512,
+    "valid": 256
+   },
+   {
+    "name": "right_wrist_0_rgb",
+    "expert": "VLM",
+    "start": 512,
+    "end": 768,
+    "valid": 0
+   },
+   {
+    "name": "prompt",
+    "expert": "VLM",
+    "start": 768,
+    "end": 968,
+    "valid": 20
+   },
+   {
+    "name": "noisy actions",
+    "expert": "action expert",
+    "start": 968,
+    "end": 978,
+    "valid": 10
+   }
+  ],
+  "block_table": [
+   [
+    1.0,
+    1.0,
+    null,
+    1.0,
+    0.0
+   ],
+   [
+    1.0,
+    1.0,
+    null,
+    1.0,
+    0.0
+   ],
+   [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    1.0,
+    1.0,
+    null,
+    1.0,
+    0.0
+   ],
+   [
+    1.0,
+    1.0,
+    null,
+    1.0,
+    1.0
+   ]
+  ],
+  "real_tokens": 542,
+  "allowed_pairs": 288444
+ },
+ "one_call": {
+  "episode": 4,
+  "frame": 110,
+  "prompt": "put the white mug on the plate and put the chocolate pudding to the right of the plate",
+  "num_steps": 10,
+  "steps": [
+   {
+    "step": 0,
+    "time": 1.0,
+    "velocity_rms": 0.9423189759254456,
+    "distance_to_final_rms": 0.937134671600995,
+    "one_jump_error_rms": 0.018250469813876145,
+    "cosine_to_previous_velocity": null
+   },
+   {
+    "step": 1,
+    "time": 0.8999999761581421,
+    "velocity_rms": 0.9396369457244873,
+    "distance_to_final_rms": 0.8429209484783183,
+    "one_jump_error_rms": 0.019139938695599414,
+    "cosine_to_previous_velocity": 0.999978889517195
+   },
+   {
+    "step": 2,
+    "time": 0.7999999523162842,
+    "velocity_rms": 0.9414610862731934,
+    "distance_to_final_rms": 0.7489838731473848,
+    "one_jump_error_rms": 0.019162370090449642,
+    "cosine_to_previous_velocity": 0.9999816424036166
+   },
+   {
+    "step": 3,
+    "time": 0.6999999284744263,
+    "velocity_rms": 0.9421097636222839,
+    "distance_to_final_rms": 0.6548711385797149,
+    "one_jump_error_rms": 0.01851267441571532,
+    "cosine_to_previous_velocity": 0.9999841482270859
+   },
+   {
+    "step": 4,
+    "time": 0.5999999046325684,
+    "velocity_rms": 0.9409762620925903,
+    "distance_to_final_rms": 0.5607011173051853,
+    "one_jump_error_rms": 0.017438614538401072,
+    "cosine_to_previous_velocity": 0.9999743659112932
+   },
+   {
+    "step": 5,
+    "time": 0.49999991059303284,
+    "velocity_rms": 0.9404106140136719,
+    "distance_to_final_rms": 0.4666551042503152,
+    "one_jump_error_rms": 0.016884834684578694,
+    "cosine_to_previous_velocity": 0.9999739500932893
+   },
+   {
+    "step": 6,
+    "time": 0.3999999165534973,
+    "velocity_rms": 0.9384871125221252,
+    "distance_to_final_rms": 0.3726871644004344,
+    "one_jump_error_rms": 0.013255904596113843,
+    "cosine_to_previous_velocity": 0.9999066384737748
+   },
+   {
+    "step": 7,
+    "time": 0.2999999225139618,
+    "velocity_rms": 0.9365527629852295,
+    "distance_to_final_rms": 0.27891392146622357,
+    "one_jump_error_rms": 0.009850395434717276,
+    "cosine_to_previous_velocity": 0.9998624809027786
+   },
+   {
+    "step": 8,
+    "time": 0.19999992847442627,
+    "velocity_rms": 0.9350161552429199,
+    "distance_to_final_rms": 0.18534212920006649,
+    "one_jump_error_rms": 0.005667524144191464,
+    "cosine_to_previous_velocity": 0.9996115506249191
+   },
+   {
+    "step": 9,
+    "time": 0.09999992698431015,
+    "velocity_rms": 0.9192039966583252,
+    "distance_to_final_rms": 0.09192040210746114,
+    "one_jump_error_rms": 6.92199780966717e-08,
+    "cosine_to_previous_velocity": 0.9982768125044773
+   }
+  ],
+  "straightness": 0.9994851370457717,
+  "padded_dims_final_rms": 0.0011218914296478033,
+  "steps_against_upstream_sampler_max_abs": 0.001953229308128357,
+  "steps_against_policy_infer_max_abs": 0.000976606046795947,
+  "state_robot_units": [
+   0.134688138961792,
+   0.05659288913011551,
+   0.5599647164344788,
+   3.0504069328308105,
+   0.3141098618507385,
+   0.07687985897064209,
+   0.0028849635273218155,
+   -0.0028356437105685472
+  ],
+  "chunk_model_units_first_action": [
+   -0.11730644106864929,
+   0.004039973020553589,
+   -0.40745359659194946,
+   0.11793665587902069,
+   -0.4696441888809204,
+   -0.2641723155975342,
+   1.002109408378601
+  ],
+  "chunk_robot_units": [
+   [
+    -0.00393,
+    0.03503,
+    -0.3821,
+    0.02731,
+    -0.07649,
+    -0.00832,
+    1.00171
+   ],
+   [
+    -0.00396,
+    0.02441,
+    -0.37015,
+    0.02854,
+    -0.06875,
+    -0.0086,
+    0.99871
+   ],
+   [
+    -0.00385,
+    0.01653,
+    -0.36014,
+    0.03098,
+    -0.05819,
+    -0.00827,
+    0.99983
+   ],
+   [
+    0.00081,
+    0.00949,
+    -0.3348,
+    0.03381,
+    -0.04121,
+    -0.00811,
+    1.00213
+   ],
+   [
+    0.00267,
+    0.00487,
+    -0.30869,
+    0.03586,
+    -0.02362,
+    -0.00746,
+    0.99963
+   ],
+   [
+    0.00107,
+    0.00126,
+    -0.28198,
+    0.0385,
+    -0.00923,
+    -0.00671,
+    0.99708
+   ],
+   [
+    0.00246,
+    0.00036,
+    -0.25804,
+    0.04148,
+    -0.00182,
+    -0.00628,
+    1.00211
+   ],
+   [
+    0.00412,
+    0.00101,
+    -0.23748,
+    0.04595,
+    0.00287,
+    -0.00462,
+    1.00103
+   ],
+   [
+    0.0046,
+    0.00221,
+    -0.22415,
+    0.05119,
+    0.00929,
+    -0.00487,
+    0.99865
+   ],
+   [
+    0.0048,
+    -0.00406,
+    -0.21166,
+    0.05675,
+    0.02602,
+    -0.00353,
+    0.99868
+   ]
+  ],
+  "demonstration_chunk": [
+   [
+    -0.01071,
+    0.0,
+    -0.37768,
+    0.02893,
+    -0.07607,
+    -0.01393,
+    1.0
+   ],
+   [
+    0.0,
+    0.0,
+    -0.37768,
+    0.03107,
+    -0.06,
+    -0.01179,
+    1.0
+   ],
+   [
+    0.0,
+    0.0,
+    -0.36429,
+    0.03214,
+    -0.05357,
+    -0.01179,
+    1.0
+   ],
+   [
+    0.0,
+    0.0,
+    -0.3375,
+    0.03321,
+    -0.04286,
+    -0.01071,
+    1.0
+   ],
+   [
+    0.0,
+    0.00268,
+    -0.28661,
+    0.03429,
+    -0.02036,
+    -0.01071,
+    1.0
+   ],
+   [
+    0.0,
+    0.00804,
+    -0.25179,
+    0.03321,
+    -0.00321,
+    -0.00964,
+    1.0
+   ],
+   [
+    0.0,
+    0.01607,
+    -0.21696,
+    0.03536,
+    0.0,
+    -0.0075,
+    1.0
+   ],
+   [
+    0.0,
+    0.00804,
+    -0.21161,
+    0.03857,
+    0.0,
+    -0.00643,
+    1.0
+   ],
+   [
+    0.0,
+    0.0,
+    -0.20357,
+    0.04286,
+    0.0,
+    -0.00536,
+    1.0
+   ],
+   [
+    0.0,
+    0.0,
+    -0.19821,
+    0.05036,
+    0.01607,
+    -0.0,
+    1.0
+   ]
+  ],
+  "open_loop_mae": 0.006611956147883201
+ },
+ "timing": {
+  "repeats": 20,
+  "image_and_prompt_embedding_ms": 8.275973843410611,
+  "prefix_pass_ms": 18.628087360411882,
+  "prefix_pass_min_ms": 18.558737356215715,
+  "prefix_pass_max_ms": 18.71268916875124,
+  "one_suffix_step_ms": 2.1690719295293093,
+  "one_suffix_step_min_ms": 2.162742894142866,
+  "one_suffix_step_max_ms": 2.1872571669518948,
+  "one_joint_pass_ms": 20.977441454306245,
+  "upstream_sampler_ms": {
+   "1": 20.686272298917174,
+   "2": 22.763323038816452,
+   "3": 24.838926969096065,
+   "5": 28.999988455325365,
+   "10": 39.40309095196426,
+   "20": 60.18298747949302,
+   "50": 122.52687499858439
+  },
+  "policy_infer_ms": 50.29464443214238,
+  "ten_steps_with_cache_ms": 40.318806655704975,
+  "ten_steps_without_cache_ms": 209.77441454306245,
+  "gpu_memory_mib": 8847.0
+ },
+ "experiments": {
+  "frames": 32,
+  "noise_seeds_each": 8,
+  "units": "rms: model units (normalized actions, 7 real dimensions). mae: robot units of the dataset.",
+  "steps": {
+   "1": {
+    "to_10_steps_rms": {
+     "mean": 0.06043130038656206,
+     "median": 0.030131041664070636,
+     "p10": 0.013547199602164392,
+     "p90": 0.18599311627362147,
+     "max": 0.21907044428803482,
+     "n": 32
+    },
+    "to_50_steps_rms": {
+     "mean": 0.06956382748608254,
+     "median": 0.03914233629341256,
+     "p10": 0.021873288934009187,
+     "p90": 0.1928257046677714,
+     "max": 0.2224570749440948,
+     "n": 32
+    },
+    "open_loop_mae": {
+     "mean": 0.017757810091012308,
+     "median": 0.013643970645982943,
+     "p10": 0.007587401562669105,
+     "p90": 0.03374377623020969,
+     "max": 0.055693370275166985,
+     "n": 32
+    }
+   },
+   "2": {
+    "to_10_steps_rms": {
+     "mean": 0.03645058548551105,
+     "median": 0.02214826446857423,
+     "p10": 0.009303919406208925,
+     "p90": 0.08505684557923907,
+     "max": 0.15238525591203317,
+     "n": 32
+    },
+    "to_50_steps_rms": {
+     "mean": 0.046755028739309555,
+     "median": 0.03322174792513834,
+     "p10": 0.018820264834269372,
+     "p90": 0.08957170375462153,
+     "max": 0.1541786040833806,
+     "n": 32
+    },
+    "open_loop_mae": {
+     "mean": 0.018528406573177617,
+     "median": 0.013487276294597166,
+     "p10": 0.0068180907448737536,
+     "p90": 0.03791048411275536,
+     "max": 0.0730097553212231,
+     "n": 32
+    }
+   },
+   "3": {
+    "to_10_steps_rms": {
+     "mean": 0.024658856351911194,
+     "median": 0.014798794074141683,
+     "p10": 0.008489893425087937,
+     "p90": 0.02847497242296892,
+     "max": 0.12519457873870282,
+     "n": 32
+    },
+    "to_50_steps_rms": {
+     "mean": 0.03664899650418645,
+     "median": 0.026042324306500948,
+     "p10": 0.017115456144974207,
+     "p90": 0.04774293113722601,
+     "max": 0.17266167870529264,
+     "n": 32
+    },
+    "open_loop_mae": {
+     "mean": 0.018816662493862664,
+     "median": 0.013001377968988913,
+     "p10": 0.00650101252560816,
+     "p90": 0.04559579275349201,
+     "max": 0.08119161022284657,
+     "n": 32
+    }
+   },
+   "5": {
+    "to_10_steps_rms": {
+     "mean": 0.014348006144327984,
+     "median": 0.008676860131700551,
+     "p10": 0.00533537876515528,
+     "p90": 0.013313466014362507,
+     "max": 0.17971383176034156,
+     "n": 32
+    },
+    "to_50_steps_rms": {
+     "mean": 0.027498987744090927,
+     "median": 0.02119589005994976,
+     "p10": 0.01433050792523903,
+     "p90": 0.03047696716182648,
+     "max": 0.2278976046429053,
+     "n": 32
+    },
+    "open_loop_mae": {
+     "mean": 0.020589255039863023,
+     "median": 0.013817420658371011,
+     "p10": 0.006703087540067783,
+     "p90": 0.04510046642127915,
+     "max": 0.09953233598406967,
+     "n": 32
+    }
+   },
+   "10": {
+    "to_10_steps_rms": {
+     "mean": 0.0,
+     "median": 0.0,
+     "p10": 0.0,
+     "p90": 0.0,
+     "max": 0.0,
+     "n": 32
+    },
+    "to_50_steps_rms": {
+     "mean": 0.014322726179993027,
+     "median": 0.013325909467874321,
+     "p10": 0.009112067279147444,
+     "p90": 0.01845692010574469,
+     "max": 0.04917806268838174,
+     "n": 32
+    },
+    "open_loop_mae": {
+     "mean": 0.02122897092265752,
+     "median": 0.014674163743566426,
+     "p10": 0.006668261805687115,
+     "p90": 0.048802818837427445,
+     "max": 0.10194428771901386,
+     "n": 32
+    }
+   },
+   "20": {
+    "to_10_steps_rms": {
+     "mean": 0.00862822878472045,
+     "median": 0.007453793744747934,
+     "p10": 0.005267021675616131,
+     "p90": 0.010189517175472949,
+     "max": 0.04901220003311534,
+     "n": 32
+    },
+    "to_50_steps_rms": {
+     "mean": 0.00635277692637484,
+     "median": 0.006271657347699985,
+     "p10": 0.004531867296173709,
+     "p90": 0.008264923945514724,
+     "max": 0.010017790098353515,
+     "n": 32
+    },
+    "open_loop_mae": {
+     "mean": 0.02240356169696022,
+     "median": 0.0155607632031446,
+     "p10": 0.007736571757872582,
+     "p90": 0.050044147444299865,
+     "max": 0.10388974979770396,
+     "n": 32
+    }
+   },
+   "50": {
+    "to_10_steps_rms": {
+     "mean": 0.014322726179993027,
+     "median": 0.013325909467874321,
+     "p10": 0.009112067279147444,
+     "p90": 0.01845692010574469,
+     "max": 0.04917806268838174,
+     "n": 32
+    },
+    "to_50_steps_rms": {
+     "mean": 0.0,
+     "median": 0.0,
+     "p10": 0.0,
+     "p90": 0.0,
+     "max": 0.0,
+     "n": 32
+    },
+    "open_loop_mae": {
+     "mean": 0.023911434307410433,
+     "median": 0.016928519048357807,
+     "p10": 0.008388157301353274,
+     "p90": 0.05156350533935908,
+     "max": 0.10580225698018786,
+     "n": 32
+    }
+   }
+  },
+  "variants": {
+   "reference": {
+    "to_reference_rms": {
+     "mean": 0.0,
+     "median": 0.0,
+     "p10": 0.0,
+     "p90": 0.0,
+     "max": 0.0,
+     "n": 32
+    },
+    "open_loop_mae": {
+     "mean": 0.02122897092265752,
+     "median": 0.014674163743566426,
+     "p10": 0.006668261805687115,
+     "p90": 0.048802818837427445,
+     "max": 0.10194428771901386,
+     "n": 32
+    }
+   },
+   "wrong prompt": {
+    "to_reference_rms": {
+     "mean": 0.09267024816105371,
+     "median": 0.07236648274655083,
+     "p10": 0.03366803777432423,
+     "p90": 0.19469086622076653,
+     "max": 0.29900352018106485,
+     "n": 32
+    },
+    "open_loop_mae": {
+     "mean": 0.041198032847446144,
+     "median": 0.03276917319493536,
+     "p10": 0.017067319283547894,
+     "p90": 0.07683108111709537,
+     "max": 0.14631233463337662,
+     "n": 32
+    }
+   },
+   "empty prompt": {
+    "to_reference_rms": {
+     "mean": 0.06175071581914751,
+     "median": 0.04033872640953534,
+     "p10": 0.02356029248362476,
+     "p90": 0.08773905901253705,
+     "max": 0.26137324765724673,
+     "n": 32
+    },
+    "open_loop_mae": {
+     "mean": 0.03106100463507541,
+     "median": 0.023207806036954284,
+     "p10": 0.012793267283204228,
+     "p90": 0.05985008751494529,
+     "max": 0.11682733848671588,
+     "n": 32
+    }
+   },
+   "base camera black": {
+    "to_reference_rms": {
+     "mean": 0.1810978497232246,
+     "median": 0.1519061195732032,
+     "p10": 0.07066493246513916,
+     "p90": 0.30605848789424744,
+     "max": 0.610797012325485,
+     "n": 32
+    },
+    "open_loop_mae": {
+     "mean": 0.07494954657620648,
+     "median": 0.054357831593543696,
+     "p10": 0.025361229763053668,
+     "p90": 0.137384848942058,
+     "max": 0.3028858616001082,
+     "n": 32
+    }
+   },
+   "wrist camera black": {
+    "to_reference_rms": {
+     "mean": 0.441457975609701,
+     "median": 0.4285090974217349,
+     "p10": 0.09061275544351162,
+     "p90": 0.8387238199837036,
+     "max": 0.9895760288689796,
+     "n": 32
+    },
+    "open_loop_mae": {
+     "mean": 0.21281821794587025,
+     "median": 0.13903969229883062,
+     "p10": 0.038034316511143015,
+     "p90": 0.44695338139954444,
+     "max": 0.6161448104025639,
+     "n": 32
+    }
+   },
+   "both cameras black": {
+    "to_reference_rms": {
+     "mean": 0.5846583954522344,
+     "median": 0.5858079824602093,
+     "p10": 0.33967955422172924,
+     "p90": 0.7861196742330323,
+     "max": 0.8744111188757957,
+     "n": 32
+    },
+    "open_loop_mae": {
+     "mean": 0.27386308805790194,
+     "median": 0.2672362296165341,
+     "p10": 0.14016201922063687,
+     "p90": 0.4034786102035261,
+     "max": 0.49832892385415284,
+     "n": 32
+    }
+   },
+   "random state": {
+    "to_reference_rms": {
+     "mean": 0.0,
+     "median": 0.0,
+     "p10": 0.0,
+     "p90": 0.0,
+     "max": 0.0,
+     "n": 32
+    },
+    "open_loop_mae": {
+     "mean": 0.02122897092265752,
+     "median": 0.014674163743566426,
+     "p10": 0.006668261805687115,
+     "p90": 0.048802818837427445,
+     "max": 0.10194428771901386,
+     "n": 32
+    }
+   }
+  },
+  "noise_seed": {
+   "pairwise_rms": {
+    "mean": 0.06623933903415798,
+    "median": 0.040882879080736664,
+    "p10": 0.012061776120950288,
+    "p90": 0.14971663534360402,
+    "max": 0.220226280123016,
+    "n": 32
+   },
+   "open_loop_mae": {
+    "mean": 0.018676005222795153,
+    "median": 0.013807822979929883,
+    "p10": 0.006969030568024829,
+    "p90": 0.0456749468403127,
+    "max": 0.0957703062047685,
+    "n": 256
+   },
+   "open_loop_mae_of_mean_chunk": {
+    "mean": 0.015575383233821457,
+    "median": 0.012352572812789437,
+    "p10": 0.006310030186550954,
+    "p90": 0.030987487086809047,
+    "max": 0.04879828151332433,
+    "n": 32
+   }
+  },
+  "zero_action_open_loop_mae": {
+   "mean": 0.2663365750720654,
+   "median": 0.2693954083220368,
+   "p10": 0.21019489829677954,
+   "p90": 0.30930050923755126,
+   "max": 0.3359668360224792,
+   "n": 32
+  },
+  "per_frame": [
+   {
+    "episode": 4,
+    "frame": 110,
+    "prompt": "put the white mug on the plate and put the chocolate pudding to the right of the plate",
+    "wrong_prompt": "pick up the cream cheese and place it in the basket",
+    "reference": 0.0,
+    "wrong prompt": 0.05045235536020329,
+    "empty prompt": 0.03761499529556506,
+    "base camera black": 0.11825357178519642,
+    "wrist camera black": 0.10860807720886155,
+    "both cameras black": 0.21848293294457935,
+    "random state": 0.0,
+    "noise seed spread": 0.04051995940752036
+   },
+   {
+    "episode": 27,
+    "frame": 197,
+    "prompt": "pick up the book and place it in the back compartment of the caddy",
+    "wrong_prompt": "pick up the butter and place it in the basket",
+    "reference": 0.0,
+    "wrong prompt": 0.046470278400999154,
+    "empty prompt": 0.03859602500342747,
+    "base camera black": 0.08792966978604734,
+    "wrist camera black": 0.07473673967700746,
+    "both cameras black": 0.2680197186289543,
+    "random state": 0.0,
+    "noise seed spread": 0.04124579875395298
+   },
+   {
+    "episode": 56,
+    "frame": 49,
+    "prompt": "put both the cream cheese box and the butter in the basket",
+    "wrong_prompt": "pick up the tomato sauce and place it in the basket",
+    "reference": 0.0,
+    "wrong prompt": 0.033485274126925355,
+    "empty prompt": 0.03860994329952981,
+    "base camera black": 0.07036616120870216,
+    "wrist camera black": 0.9895760288689796,
+    "both cameras black": 0.5522182853236858,
+    "random state": 0.0,
+    "noise seed spread": 0.03992761367169816
+   },
+   {
+    "episode": 68,
+    "frame": 165,
+    "prompt": "put the white mug on the plate and put the chocolate pudding to the right of the plate",
+    "wrong_prompt": "pick up the milk and place it in the basket",
+    "reference": 0.0,
+    "wrong prompt": 0.07690366424813103,
+    "empty prompt": 0.060032045923019334,
+    "base camera black": 0.11698085841742262,
+    "wrist camera black": 0.7654925079894399,
+    "both cameras black": 0.7878355872463618,
+    "random state": 0.0,
+    "noise seed spread": 0.020966550755654456
+   },
+   {
+    "episode": 125,
+    "frame": 170,
+    "prompt": "put the white mug on the left plate and put the yellow and white mug on the right plate",
+    "wrong_prompt": "pick up the bbq sauce and place it in the basket",
+    "reference": 0.0,
+    "wrong prompt": 0.055458369191577594,
+    "empty prompt": 0.03940826264674057,
+    "base camera black": 0.06432719593245245,
+    "wrist camera black": 0.8165546114794952,
+    "both cameras black": 0.7706764571130663,
+    "random state": 0.0,
+    "noise seed spread": 0.04679368372395504
+   },
+   {
+    "episode": 292,
+    "frame": 256,
+    "prompt": "turn on the stove and put the moka pot on it",
+    "wrong_prompt": "pick up the tomato sauce and place it in the basket",
+    "reference": 0.0,
+    "wrong prompt": 0.06030158855666452,
+    "empty prompt": 0.023332312873675376,
+    "base camera black": 0.07834878045485545,
+    "wrist camera black": 0.16342646740968958,
+    "both cameras black": 0.36729824039986386,
+    "random state": 0.0,
+    "noise seed spread": 0.026029423591439314
+   },
+   {
+    "episode": 297,
+    "frame": 123,
+    "prompt": "put both the alphabet soup and the cream cheese box in the basket",
+    "wrong_prompt": "pick up the alphabet soup and place it in the basket",
+    "reference": 0.0,
+    "wrong prompt": 0.0232881663017919,
+    "empty prompt": 0.03609405259841812,
+    "base camera black": 0.30848220395088005,
+    "wrist camera black": 0.7810235964178676,
+    "both cameras black": 0.6156208104909581,
+    "random state": 0.0,
+    "noise seed spread": 0.03676022293935854
+   },
+   {
+    "episode": 449,
+    "frame": 95,
+    "prompt": "open the top drawer and put the bowl inside",
+    "wrong_prompt": "pick up the black bowl next to the cookie box and place it on the plate",
+    "reference": 0.0,
+    "wrong prompt": 0.0648742743486728,
+    "empty prompt": 0.031727279348008085,
+    "base camera black": 0.1599161184508813,
+    "wrist camera black": 0.8500526916261636,
+    "both cameras black": 0.8744111188757957,
+    "random state": 0.0,
+    "noise seed spread": 0.05783351872359196
+   },
+   {
+    "episode": 466,
+    "frame": 32,
+    "prompt": "put the bowl on the plate",
+    "wrong_prompt": "pick up the black bowl from table center and place it on the plate",
+    "reference": 0.0,
+    "wrong prompt": 0.2568533717666778,
+    "empty prompt": 0.2454416003040979,
+    "base camera black": 0.28954619658411235,
+    "wrist camera black": 0.6266749279024657,
+    "both cameras black": 0.7241669840508045,
+    "random state": 0.0,
+    "noise seed spread": 0.1326679804338428
+   },
+   {
+    "episode": 512,
+    "frame": 44,
+    "prompt": "put the wine bottle on top of the cabinet",
+    "wrong_prompt": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+    "reference": 0.0,
+    "wrong prompt": 0.05506222973908332,
+    "empty prompt": 0.04442268536746687,
+    "base camera black": 0.02855790831195574,
+    "wrist camera black": 0.16490267551980375,
+    "both cameras black": 0.6844088950081982,
+    "random state": 0.0,
+    "noise seed spread": 0.025578920137987987
+   },
+   {
+    "episode": 664,
+    "frame": 67,
+    "prompt": "open the middle drawer of the cabinet",
+    "wrong_prompt": "pick up the black bowl next to the plate and place it on the plate",
+    "reference": 0.0,
+    "wrong prompt": 0.06895792516815068,
+    "empty prompt": 0.026059141697374447,
+    "base camera black": 0.07919018235475958,
+    "wrist camera black": 0.858332110967594,
+    "both cameras black": 0.6407811599987188,
+    "random state": 0.0,
+    "noise seed spread": 0.034582232102566134
+   },
+   {
+    "episode": 843,
+    "frame": 92,
+    "prompt": "pick up the bbq sauce and place it in the basket",
+    "wrong_prompt": "pick up the black bowl from table center and place it on the plate",
+    "reference": 0.0,
+    "wrong prompt": 0.09600124809822819,
+    "empty prompt": 0.06648991473031275,
+    "base camera black": 0.13636042792534944,
+    "wrist camera black": 0.10749092619805119,
+    "both cameras black": 0.3366108113130476,
+    "random state": 0.0,
+    "noise seed spread": 0.0168723708561959
+   },
+   {
+    "episode": 850,
+    "frame": 127,
+    "prompt": "pick up the alphabet soup and place it in the basket",
+    "wrong_prompt": "pick up the black bowl next to the cookie box and place it on the plate",
+    "reference": 0.0,
+    "wrong prompt": 0.08314214203196377,
+    "empty prompt": 0.03122592341844172,
+    "base camera black": 0.25255337011693063,
+    "wrist camera black": 0.4648263094499584,
+    "both cameras black": 0.6107943303382067,
+    "random state": 0.0,
+    "noise seed spread": 0.15131922019464936
+   },
+   {
+    "episode": 912,
+    "frame": 18,
+    "prompt": "pick up the milk and place it in the basket",
+    "wrong_prompt": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+    "reference": 0.0,
+    "wrong prompt": 0.201783600079562,
+    "empty prompt": 0.07544321875856043,
+    "base camera black": 0.13890330616747407,
+    "wrist camera black": 0.8025128714745359,
+    "both cameras black": 0.5187614410011088,
+    "random state": 0.0,
+    "noise seed spread": 0.03743293584138145
+   },
+   {
+    "episode": 935,
+    "frame": 120,
+    "prompt": "pick up the cream cheese and place it in the basket",
+    "wrong_prompt": "pick up the black bowl on the stove and place it on the plate",
+    "reference": 0.0,
+    "wrong prompt": 0.12998531383712014,
+    "empty prompt": 0.06989451544796706,
+    "base camera black": 0.041060748562828375,
+    "wrist camera black": 0.47180023257144676,
+    "both cameras black": 0.4821677737433736,
+    "random state": 0.0,
+    "noise seed spread": 0.0584507563602319
+   },
+   {
+    "episode": 940,
+    "frame": 74,
+    "prompt": "pick up the ketchup and place it in the basket",
+    "wrong_prompt": "pick up the black bowl on the ramekin and place it on the plate",
+    "reference": 0.0,
+    "wrong prompt": 0.05258161879436812,
+    "empty prompt": 0.051537513880170055,
+    "base camera black": 0.24554506870880288,
+    "wrist camera black": 0.13567485204074245,
+    "both cameras black": 0.8708147657631627,
+    "random state": 0.0,
+    "noise seed spread": 0.010841457666077222
+   },
+   {
+    "episode": 1016,
+    "frame": 52,
+    "prompt": "pick up the cream cheese and place it in the basket",
+    "wrong_prompt": "put the white mug on the plate and put the chocolate pudding to the right of the plate",
+    "reference": 0.0,
+    "wrong prompt": 0.075775040324951,
+    "empty prompt": 0.029722569749281336,
+    "base camera black": 0.157896737564923,
+    "wrist camera black": 0.5522257801776473,
+    "both cameras black": 0.5910902018817819,
+    "random state": 0.0,
+    "noise seed spread": 0.13529337168419578
+   },
+   {
+    "episode": 1059,
+    "frame": 104,
+    "prompt": "pick up the butter and place it in the basket",
+    "wrong_prompt": "pick up the book and place it in the back compartment of the caddy",
+    "reference": 0.0,
+    "wrong prompt": 0.035312910600914085,
+    "empty prompt": 0.02901567672568375,
+    "base camera black": 0.3078931869287069,
+    "wrist camera black": 0.048454784160984234,
+    "both cameras black": 0.7220861757729112,
+    "random state": 0.0,
+    "noise seed spread": 0.010795465308188467
+   },
+   {
+    "episode": 1060,
+    "frame": 87,
+    "prompt": "pick up the tomato sauce and place it in the basket",
+    "wrong_prompt": "put both the cream cheese box and the butter in the basket",
+    "reference": 0.0,
+    "wrong prompt": 0.025655851328777308,
+    "empty prompt": 0.020385502548910868,
+    "base camera black": 0.47979199538676004,
+    "wrist camera black": 0.20136711425386186,
+    "both cameras black": 0.4922556245147107,
+    "random state": 0.0,
+    "noise seed spread": 0.03177342299895252
+   },
+   {
+    "episode": 1085,
+    "frame": 38,
+    "prompt": "pick up the milk and place it in the basket",
+    "wrong_prompt": "put the white mug on the plate and put the chocolate pudding to the right of the plate",
+    "reference": 0.0,
+    "wrong prompt": 0.09615064854927127,
+    "empty prompt": 0.057230527493454184,
+    "base camera black": 0.2537757277769766,
+    "wrist camera black": 0.7554675641460084,
+    "both cameras black": 0.5805257630386367,
+    "random state": 0.0,
+    "noise seed spread": 0.15317532607309442
+   },
+   {
+    "episode": 1129,
+    "frame": 48,
+    "prompt": "pick up the bbq sauce and place it in the basket",
+    "wrong_prompt": "put the white mug on the left plate and put the yellow and white mug on the right plate",
+    "reference": 0.0,
+    "wrong prompt": 0.06752903904032093,
+    "empty prompt": 0.04126919017233012,
+    "base camera black": 0.1481355710161642,
+    "wrist camera black": 0.7091076684623212,
+    "both cameras black": 0.6561463765977891,
+    "random state": 0.0,
+    "noise seed spread": 0.0739725083727413
+   },
+   {
+    "episode": 1223,
+    "frame": 114,
+    "prompt": "pick up the tomato sauce and place it in the basket",
+    "wrong_prompt": "turn on the stove and put the moka pot on it",
+    "reference": 0.0,
+    "wrong prompt": 0.0420369044941671,
+    "empty prompt": 0.010614797405275331,
+    "base camera black": 0.15567666813024222,
+    "wrist camera black": 0.08873740313745167,
+    "both cameras black": 0.8322203981851751,
+    "random state": 0.0,
+    "noise seed spread": 0.011527265594811886
+   },
+   {
+    "episode": 1233,
+    "frame": 84,
+    "prompt": "pick up the alphabet soup and place it in the basket",
+    "wrong_prompt": "put both the alphabet soup and the cream cheese box in the basket",
+    "reference": 0.0,
+    "wrong prompt": 0.02945863007553744,
+    "empty prompt": 0.013371899446088003,
+    "base camera black": 0.19989369900471515,
+    "wrist camera black": 0.05550014923758077,
+    "both cameras black": 0.5595303878878015,
+    "random state": 0.0,
+    "noise seed spread": 0.008366208064678742
+   },
+   {
+    "episode": 1292,
+    "frame": 79,
+    "prompt": "pick up the black bowl next to the cookie box and place it on the plate",
+    "wrong_prompt": "open the top drawer and put the bowl inside",
+    "reference": 0.0,
+    "wrong prompt": 0.09027706995217807,
+    "empty prompt": 0.0333843702445372,
+    "base camera black": 0.610797012325485,
+    "wrist camera black": 0.84118706537306,
+    "both cameras black": 0.6353620349684923,
+    "random state": 0.0,
+    "noise seed spread": 0.08119038800363751
+   },
+   {
+    "episode": 1358,
+    "frame": 38,
+    "prompt": "pick up the black bowl from table center and place it on the plate",
+    "wrong_prompt": "put the bowl on the plate",
+    "reference": 0.0,
+    "wrong prompt": 0.06094840636451447,
+    "empty prompt": 0.0555018754642595,
+    "base camera black": 0.2485117058362227,
+    "wrist camera black": 0.3811325517630493,
+    "both cameras black": 0.46298745506173544,
+    "random state": 0.0,
+    "noise seed spread": 0.1262058390662071
+   },
+   {
+    "episode": 1373,
+    "frame": 113,
+    "prompt": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+    "wrong_prompt": "put the wine bottle on top of the cabinet",
+    "reference": 0.0,
+    "wrong prompt": 0.12345829607262931,
+    "empty prompt": 0.08223667662275927,
+    "base camera black": 0.1425143353413182,
+    "wrist camera black": 0.11461409335285587,
+    "both cameras black": 0.531507167485219,
+    "random state": 0.0,
+    "noise seed spread": 0.04021189678722068
+   },
+   {
+    "episode": 1413,
+    "frame": 40,
+    "prompt": "pick up the black bowl next to the plate and place it on the plate",
+    "wrong_prompt": "open the middle drawer of the cabinet",
+    "reference": 0.0,
+    "wrong prompt": 0.12118699099130735,
+    "empty prompt": 0.0513587009894926,
+    "base camera black": 0.07335387377307212,
+    "wrist camera black": 0.5958239420353348,
+    "both cameras black": 0.5244029258318796,
+    "random state": 0.0,
+    "noise seed spread": 0.18748559163979833
+   },
+   {
+    "episode": 1432,
+    "frame": 46,
+    "prompt": "pick up the black bowl from table center and place it on the plate",
+    "wrong_prompt": "pick up the bbq sauce and place it in the basket",
+    "reference": 0.0,
+    "wrong prompt": 0.10418593540065908,
+    "empty prompt": 0.057597211679366225,
+    "base camera black": 0.12556479853080446,
+    "wrist camera black": 0.18682810396211777,
+    "both cameras black": 0.542898396646061,
+    "random state": 0.0,
+    "noise seed spread": 0.03631833203894713
+   },
+   {
+    "episode": 1446,
+    "frame": 86,
+    "prompt": "pick up the black bowl next to the cookie box and place it on the plate",
+    "wrong_prompt": "pick up the alphabet soup and place it in the basket",
+    "reference": 0.0,
+    "wrong prompt": 0.29900352018106485,
+    "empty prompt": 0.26137324765724673,
+    "base camera black": 0.0844311753513148,
+    "wrist camera black": 0.43394832657966326,
+    "both cameras black": 0.7060891310807716,
+    "random state": 0.0,
+    "noise seed spread": 0.220226280123016
+   },
+   {
+    "episode": 1527,
+    "frame": 40,
+    "prompt": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+    "wrong_prompt": "pick up the milk and place it in the basket",
+    "reference": 0.0,
+    "wrong prompt": 0.13085626149160573,
+    "empty prompt": 0.08835043483362345,
+    "base camera black": 0.1574996643504813,
+    "wrist camera black": 0.24437236331294315,
+    "both cameras black": 0.28878067118641687,
+    "random state": 0.0,
+    "noise seed spread": 0.0662072261067801
+   },
+   {
+    "episode": 1571,
+    "frame": 35,
+    "prompt": "pick up the black bowl on the stove and place it on the plate",
+    "wrong_prompt": "pick up the cream cheese and place it in the basket",
+    "reference": 0.0,
+    "wrong prompt": 0.22359691742584845,
+    "empty prompt": 0.2030686856144676,
+    "base camera black": 0.2587551351272917,
+    "wrist camera black": 0.4230698682638065,
+    "both cameras black": 0.48989111980467015,
+    "random state": 0.0,
+    "noise seed spread": 0.11620859243157736
+   },
+   {
+    "episode": 1626,
+    "frame": 75,
+    "prompt": "pick up the black bowl on the ramekin and place it on the plate",
+    "wrong_prompt": "pick up the ketchup and place it in the basket",
+    "reference": 0.0,
+    "wrong prompt": 0.0844140988098525,
+    "empty prompt": 0.025612108973169213,
+    "base camera black": 0.17431813598005721,
+    "wrist camera black": 0.31313281448964303,
+    "both cameras black": 0.7702255122875602,
+    "random state": 0.0,
+    "noise seed spread": 0.04287848963910431
+   }
+  ]
+ },
+ "loss": {
+  "frames": 16,
+  "noise_draws_each": 2,
+  "against_upstream_compute_loss": {
+   "time": 0.7669551968574524,
+   "ours_mean": 0.00023640527797397226,
+   "upstream_mean": 0.00023640527797397226,
+   "max_abs_difference": 0.0
+  },
+  "by_time": {
+   "0.02": {
+    "all_dims": {
+     "mean": 0.08730330131947994,
+     "median": 0.09385975077748299,
+     "p10": 0.047672509029507634,
+     "p90": 0.11922270208597183,
+     "max": 0.14266438782215118,
+     "n": 32
+    },
+    "real_dims": {
+     "mean": 0.3966020355001092,
+     "median": 0.4265444129705429,
+     "p10": 0.21601021885871888,
+     "p90": 0.5425720989704133,
+     "max": 0.6502242684364319,
+     "n": 32
+    }
+   },
+   "0.05": {
+    "all_dims": {
+     "mean": 0.04071237551397644,
+     "median": 0.039236223325133324,
+     "p10": 0.01820497792214155,
+     "p90": 0.06733222417533401,
+     "max": 0.08143166452646255,
+     "n": 32
+    },
+    "real_dims": {
+     "mean": 0.18503745214547962,
+     "median": 0.17807510495185852,
+     "p10": 0.08256491795182228,
+     "p90": 0.3067991077899935,
+     "max": 0.3713464140892029,
+     "n": 32
+    }
+   },
+   "0.1": {
+    "all_dims": {
+     "mean": 0.016766989705502056,
+     "median": 0.014938786625862122,
+     "p10": 0.007830571196973325,
+     "p90": 0.028943092748522765,
+     "max": 0.03910500928759575,
+     "n": 32
+    },
+    "real_dims": {
+     "mean": 0.07624582853168249,
+     "median": 0.06788527965545654,
+     "p10": 0.035567639768123625,
+     "p90": 0.13188526183366778,
+     "max": 0.17847101390361786,
+     "n": 32
+    }
+   },
+   "0.2": {
+    "all_dims": {
+     "mean": 0.005468321789521724,
+     "median": 0.004532945342361927,
+     "p10": 0.0026479756226763127,
+     "p90": 0.008328718226402998,
+     "max": 0.018542271107435226,
+     "n": 32
+    },
+    "real_dims": {
+     "mean": 0.024779580271570012,
+     "median": 0.020519349724054337,
+     "p10": 0.011913365311920643,
+     "p90": 0.037860479205846786,
+     "max": 0.08457786589860916,
+     "n": 32
+    }
+   },
+   "0.3": {
+    "all_dims": {
+     "mean": 0.002487000252585858,
+     "median": 0.0020461329258978367,
+     "p10": 0.0012477236101403832,
+     "p90": 0.004293980123475196,
+     "max": 0.009061098098754883,
+     "n": 32
+    },
+    "real_dims": {
+     "mean": 0.011198412685189396,
+     "median": 0.00918964622542262,
+     "p10": 0.00556321619078517,
+     "p90": 0.019449010491371165,
+     "max": 0.04124622046947479,
+     "n": 32
+    }
+   },
+   "0.4": {
+    "all_dims": {
+     "mean": 0.0015577967451463337,
+     "median": 0.0012596534215845168,
+     "p10": 0.0006536899134516716,
+     "p90": 0.0024803717387840156,
+     "max": 0.006559453438967466,
+     "n": 32
+    },
+    "real_dims": {
+     "mean": 0.006976362856221385,
+     "median": 0.0056165894493460655,
+     "p10": 0.0028443946735933422,
+     "p90": 0.011157125979661944,
+     "max": 0.029855111613869667,
+     "n": 32
+    }
+   },
+   "0.5": {
+    "all_dims": {
+     "mean": 0.0017433474595236476,
+     "median": 0.0007819036254659295,
+     "p10": 0.00043578927870839833,
+     "p90": 0.0022596789756789823,
+     "max": 0.02121184766292572,
+     "n": 32
+    },
+    "real_dims": {
+     "mean": 0.00783747522655176,
+     "median": 0.0034453453263267875,
+     "p10": 0.001881169539410621,
+     "p90": 0.010160840023309001,
+     "max": 0.09685167670249939,
+     "n": 32
+    }
+   },
+   "0.6": {
+    "all_dims": {
+     "mean": 0.0014951374964766728,
+     "median": 0.0005502846324816346,
+     "p10": 0.00030354504415299746,
+     "p90": 0.0017249982221983376,
+     "max": 0.021461939439177513,
+     "n": 32
+    },
+    "real_dims": {
+     "mean": 0.00671139030418999,
+     "median": 0.002408479806035757,
+     "p10": 0.001266938028857112,
+     "p90": 0.007755262870341541,
+     "max": 0.09801443666219711,
+     "n": 32
+    }
+   },
+   "0.7": {
+    "all_dims": {
+     "mean": 0.0011861696052619664,
+     "median": 0.0004137973010074347,
+     "p10": 0.00022014882997609675,
+     "p90": 0.0017051472095772628,
+     "max": 0.017675582319498062,
+     "n": 32
+    },
+    "real_dims": {
+     "mean": 0.005310026735060092,
+     "median": 0.0017775357700884342,
+     "p10": 0.0009084731573238969,
+     "p90": 0.007668833620846274,
+     "max": 0.08070061355829239,
+     "n": 32
+    }
+   },
+   "0.8": {
+    "all_dims": {
+     "mean": 0.0010223608308024268,
+     "median": 0.00031531571585219353,
+     "p10": 0.0001664835523115471,
+     "p90": 0.0014453774900175635,
+     "max": 0.01360340416431427,
+     "n": 32
+    },
+    "real_dims": {
+     "mean": 0.004565135110169649,
+     "median": 0.0013235348160378635,
+     "p10": 0.0006639379833359271,
+     "p90": 0.006490372074767949,
+     "max": 0.06209274008870125,
+     "n": 32
+    }
+   },
+   "0.9": {
+    "all_dims": {
+     "mean": 0.0008880934367425652,
+     "median": 0.00025825650664046407,
+     "p10": 0.00015562122425762936,
+     "p90": 0.0011004745610989632,
+     "max": 0.010189162567257881,
+     "n": 32
+    },
+    "real_dims": {
+     "mean": 0.0039464427154598525,
+     "median": 0.001067818549927324,
+     "p10": 0.0005666366196237504,
+     "p90": 0.004901989782229067,
+     "max": 0.04648846387863159,
+     "n": 32
+    }
+   },
+   "0.95": {
+    "all_dims": {
+     "mean": 0.0008346603042355127,
+     "median": 0.00023413250892190263,
+     "p10": 0.0001374738698359579,
+     "p90": 0.0009827276342548432,
+     "max": 0.009167848154902458,
+     "n": 32
+    },
+    "real_dims": {
+     "mean": 0.0037061128659843234,
+     "median": 0.000920820195460692,
+     "p10": 0.0005140108696650714,
+     "p90": 0.004402144066989423,
+     "max": 0.04182019829750061,
+     "n": 32
+    }
+   },
+   "0.999": {
+    "all_dims": {
+     "mean": 0.0007739977613709925,
+     "median": 0.00021305801055859774,
+     "p10": 0.00012758320663124322,
+     "p90": 0.0008053543569985778,
+     "max": 0.008294755592942238,
+     "n": 32
+    },
+    "real_dims": {
+     "mean": 0.003432063470427238,
+     "median": 0.0008693775744177401,
+     "p10": 0.0004802205599844456,
+     "p90": 0.003584399493411184,
+     "max": 0.03783879801630974,
+     "n": 32
+    }
+   }
+  },
+  "training_time_distribution": "time = Beta(1.5, 1) * 0.999 + 0.001 (pi0.py:197)"
+ },
+ "parameters": {
+  "total": 3353433872,
+  "groups": {
+   "image encoder (SigLIP So400m/14)": 414803696,
+   "VLM token embedding (Gemma 2B)": 526647296,
+   "VLM transformer (Gemma 2B)": 1981884416,
+   "action expert (Gemma layout, width 1024)": 427932672,
+   "action and time projections": 2165792
+  },
+  "lora": 0
+ },
+ "lora": {
+  "config": "pi0_libero_low_mem_finetune",
+  "paligemma_variant": "gemma_2b_lora",
+  "action_expert_variant": "gemma_300m_lora",
+  "action_horizon": 50,
+  "max_token_len": 48,
+  "pi05": false,
+  "batch_size": 32,
+  "num_train_steps": 30000,
+  "ema_decay": null,
+  "all": {
+   "total": 3288036112,
+   "groups": {
+    "image encoder (SigLIP So400m/14)": 414803696,
+    "VLM token embedding (Gemma 2B)": 526647296,
+    "VLM transformer (Gemma 2B)": 2009753600,
+    "action expert (Gemma layout, width 1024)": 333583360,
+    "action and time projections": 3248160
+   },
+   "lora": 49987584
+  },
+  "trainable": {
+   "total": 468039440,
+   "groups": {
+    "image encoder (SigLIP So400m/14)": 414803696,
+    "VLM transformer (Gemma 2B)": 27869184,
+    "action expert (Gemma layout, width 1024)": 22118400,
+    "action and time projections": 3248160
+   },
+   "lora": 49987584
+  }
+ }
+}

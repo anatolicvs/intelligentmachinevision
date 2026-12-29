@@ -1,0 +1,1 @@
+{"gpu": "NVIDIA A100-PCIE-40GB", "driver": "595.112.13", "memory": "40960 MiB", "cuda": "12.4", "torch": "2.4.1+cu124", "gsplat": "1.5.3+pt24cu124", "commit": "2eb79697fec40d1bb75c6751f511909b7471ae8e"}

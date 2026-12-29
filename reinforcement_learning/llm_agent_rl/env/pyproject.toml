@@ -1,0 +1,17 @@
+# Environment of the LLM agent RL lesson (ours). The lock file uv.lock next to this file fixes every package.
+# install_env.sh installs it with `uv sync --frozen` into $IMV_DATA/llm_agent_rl/venv.
+# The training loop is plain PyTorch and Hugging Face transformers: rollouts use model.generate in the same
+# process, so no inference server is needed.
+[project]
+name = "llm-agent-rl-env"
+version = "0.1.0"
+requires-python = "==3.12.*"
+dependencies = [
+  "torch==2.9.1",
+  "transformers==4.57.3",
+  "huggingface_hub",
+  "numpy",
+  "matplotlib",
+  "pytest",
+  "tensorboard",
+]

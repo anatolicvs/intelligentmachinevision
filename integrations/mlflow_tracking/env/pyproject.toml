@@ -1,0 +1,15 @@
+[project]
+name = "imv-mlflow-tracking"
+version = "0.1.0"
+description = "MLflow server and the TensorBoard to MLflow bridge of this repository"
+requires-python = "==3.12.*"
+dependencies = [
+  "mlflow==3.19.0",
+  "tensorboard==2.20.0",
+  "psutil>=6",
+  "nvidia-ml-py>=12",
+  "pytest>=8",
+]
+
+[tool.uv]
+package = false

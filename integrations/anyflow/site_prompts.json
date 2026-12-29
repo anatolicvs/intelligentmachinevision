@@ -1,0 +1,22 @@
+{
+  "format": "anyflow-site-prompts/1",
+  "camera": "Static wide shot from a camera on a pole at the edge of the site, realistic video, natural motion.",
+  "scenes": [
+    {
+      "id": "wheel_loader",
+      "text": "At a construction site, a yellow wheel loader drives into a gravel stockpile, scoops gravel with its front bucket, turns and dumps the gravel into the open bed of an articulated dump truck."
+    },
+    {
+      "id": "mini_excavator",
+      "text": "At a construction site, a compact mini excavator on rubber tracks digs soil from one pile with its bucket, swings its arm and drops the soil onto a second pile next to it."
+    }
+  ],
+  "conditions": [
+    {"id": "dust", "text": "Thick dust rises from the bucket and drifts across the scene."},
+    {"id": "low_sun", "text": "Low evening sun gives warm backlight and long shadows."},
+    {"id": "overcast", "text": "Flat, even light under a grey overcast sky."},
+    {"id": "night_work_lights", "text": "Night: bright work lights on masts and on the machine light the work area, the background is dark."},
+    {"id": "rain", "text": "Steady rain falls, the ground is wet with puddles and reflections."}
+  ],
+  "seeds": [1, 2]
+}

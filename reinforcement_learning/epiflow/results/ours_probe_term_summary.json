@@ -1,0 +1,52 @@
+{
+ "term": {
+  "seeds": 5,
+  "episodes": 2500,
+  "safety_random": {
+   "k": 2133,
+   "p": 0.8532,
+   "wilson95": [
+    0.838785292874204,
+    0.8665309298186817
+   ]
+  },
+  "safety_eta0": {
+   "k": 2173,
+   "p": 0.8692,
+   "wilson95": [
+    0.8554142936921846,
+    0.8818528337659507
+   ]
+  },
+  "failed_episodes": 367,
+  "failed_with_proven_safe_plan": 347,
+  "failed_where_v_s_says_safe": 337,
+  "decision_check_eta0": {
+   "grid": {
+    "n": 307,
+    "true_safe_action_exists": 307,
+    "q_s_of_policy_action_negative": 302,
+    "q_s_says_some_heading_safe": 22,
+    "actor_ignores_q_s": 17,
+    "best_q_hat_heading_is_q_s_unsafe": 299
+   },
+   "learned": {
+    "n": 297,
+    "true_safe_action_exists": 293,
+    "q_s_of_policy_action_negative": 206,
+    "q_s_says_some_heading_safe": 241,
+    "actor_ignores_q_s": 150,
+    "best_q_hat_heading_is_q_s_unsafe": 224
+   }
+  },
+  "v_s_sign_agrees_with_grid_v0": [
+   0.9841095220633175,
+   0.9853318665199853,
+   0.9898545410096565,
+   0.9831316464979831,
+   0.9878987898789879
+  ],
+  "starts_failed_by_every_seed": 24,
+  "starts_failed_by_any_seed": 133
+ }
+}

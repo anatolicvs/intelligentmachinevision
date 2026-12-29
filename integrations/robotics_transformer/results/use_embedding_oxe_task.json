@@ -1,0 +1,19 @@
+{
+ "handle": "https://tfhub.dev/google/universal-sentence-encoder-large/5",
+ "text": "Pick up a white plate, and then place it on the red plate.",
+ "shape": [
+  1,
+  512
+ ],
+ "dtype": "float32",
+ "l2_norm": 1.0,
+ "versions": {
+  "tensorflow": "2.11.1",
+  "tensorflow_hub": "0.12.0"
+ },
+ "timing_s": {
+  "import": 3.01,
+  "load": 5.84,
+  "embed": 2.271
+ }
+}

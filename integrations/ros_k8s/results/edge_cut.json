@@ -1,0 +1,935 @@
+{
+ "meta": {
+  "experiment": "edge_cut",
+  "reps": 5,
+  "date": "2026-12-16",
+  "kubernetes": "v1.37.4",
+  "ros_distro": "jazzy",
+  "rmw": "rmw_fastrtps_cpp",
+  "kernel": "5.14.0",
+  "host": "node-2076",
+  "camera_hz": 20,
+  "wall_s": 1027.3,
+  "variants_in_parallel_processes": 5
+ },
+ "cut_s": 90.0,
+ "crash_at_s": 30,
+ "recover_wait_s": 90.0,
+ "variants": {
+  "tolerate_5s": {
+   "rows": [
+    {
+     "lost_in_cut": 0,
+     "gap_in_cut_s": 0.05956244468688965,
+     "node_ready_after_s": 0.8726556301116943,
+     "stream_at_reconnect": true,
+     "stream_after_reconnect": true,
+     "gap_after_reconnect_s": 2.6505913734436035,
+     "lost_after_reconnect": 52,
+     "stopped_after_reconnect_s": 0.9498286247253418,
+     "pods_replaced": 2
+    },
+    {
+     "lost_in_cut": 0,
+     "gap_in_cut_s": 0.060090065002441406,
+     "node_ready_after_s": 1.0579769611358643,
+     "stream_at_reconnect": true,
+     "stream_after_reconnect": true,
+     "gap_after_reconnect_s": 2.5014660358428955,
+     "lost_after_reconnect": 49,
+     "stopped_after_reconnect_s": 0.9499127864837646,
+     "pods_replaced": 2
+    },
+    {
+     "lost_in_cut": 0,
+     "gap_in_cut_s": 0.060729265213012695,
+     "node_ready_after_s": 0.8672661781311035,
+     "stream_at_reconnect": true,
+     "stream_after_reconnect": true,
+     "gap_after_reconnect_s": 6.800015687942505,
+     "lost_after_reconnect": 135,
+     "stopped_after_reconnect_s": 0.599980354309082,
+     "pods_replaced": 2
+    },
+    {
+     "lost_in_cut": 0,
+     "gap_in_cut_s": 0.06018233299255371,
+     "node_ready_after_s": 1.290818691253662,
+     "stream_at_reconnect": true,
+     "stream_after_reconnect": true,
+     "gap_after_reconnect_s": 3.3000752925872803,
+     "lost_after_reconnect": 65,
+     "stopped_after_reconnect_s": 1.2004129886627197,
+     "pods_replaced": 2
+    },
+    {
+     "lost_in_cut": 0,
+     "gap_in_cut_s": 0.06971526145935059,
+     "node_ready_after_s": 0.5414199829101562,
+     "stream_at_reconnect": true,
+     "stream_after_reconnect": true,
+     "gap_after_reconnect_s": 2.15055251121521,
+     "lost_after_reconnect": 42,
+     "stopped_after_reconnect_s": 0.9999802112579346,
+     "pods_replaced": 2
+    }
+   ],
+   "stream_at_reconnect": 5,
+   "stream_after_reconnect": 5,
+   "runs": 5,
+   "summary": {
+    "lost_in_cut": {
+     "n": 5,
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "values": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "gap_in_cut_s": {
+     "n": 5,
+     "mean": 0.06205587387084961,
+     "min": 0.05956244468688965,
+     "max": 0.06971526145935059,
+     "values": [
+      0.05956244468688965,
+      0.060090065002441406,
+      0.060729265213012695,
+      0.06018233299255371,
+      0.06971526145935059
+     ],
+     "ci95": [
+      0.056714630716743625,
+      0.0673971170249556
+     ]
+    },
+    "node_ready_after_s": {
+     "n": 5,
+     "mean": 0.926027488708496,
+     "min": 0.5414199829101562,
+     "max": 1.290818691253662,
+     "values": [
+      0.8726556301116943,
+      1.0579769611358643,
+      0.8672661781311035,
+      1.290818691253662,
+      0.5414199829101562
+     ],
+     "ci95": [
+      0.5833261641182386,
+      1.2687288132987535
+     ]
+    },
+    "gap_after_reconnect_s": {
+     "n": 5,
+     "mean": 3.4805401802062987,
+     "min": 2.15055251121521,
+     "max": 6.800015687942505,
+     "values": [
+      2.6505913734436035,
+      2.5014660358428955,
+      6.800015687942505,
+      3.3000752925872803,
+      2.15055251121521
+     ],
+     "ci95": [
+      1.1191125222332987,
+      5.841967838179299
+     ]
+    },
+    "lost_after_reconnect": {
+     "n": 5,
+     "mean": 68.6,
+     "min": 42.0,
+     "max": 135.0,
+     "values": [
+      52.0,
+      49.0,
+      135.0,
+      65.0,
+      42.0
+     ],
+     "ci95": [
+      21.362884478163366,
+      115.83711552183662
+     ]
+    },
+    "stopped_after_reconnect_s": {
+     "n": 5,
+     "mean": 0.9400229930877686,
+     "min": 0.599980354309082,
+     "max": 1.2004129886627197,
+     "values": [
+      0.9498286247253418,
+      0.9499127864837646,
+      0.599980354309082,
+      1.2004129886627197,
+      0.9999802112579346
+     ],
+     "ci95": [
+      0.6713950975997987,
+      1.2086508885757385
+     ]
+    },
+    "pods_replaced": {
+     "n": 5,
+     "mean": 2.0,
+     "min": 2.0,
+     "max": 2.0,
+     "values": [
+      2.0,
+      2.0,
+      2.0,
+      2.0,
+      2.0
+     ],
+     "ci95": [
+      2.0,
+      2.0
+     ]
+    }
+   }
+  },
+  "tolerate_forever": {
+   "rows": [
+    {
+     "lost_in_cut": 0,
+     "gap_in_cut_s": 0.05634641647338867,
+     "node_ready_after_s": 0.45308995246887207,
+     "stream_at_reconnect": true,
+     "stream_after_reconnect": true,
+     "gap_after_reconnect_s": 0.05474448204040527,
+     "lost_after_reconnect": 0,
+     "stopped_after_reconnect_s": 0.0,
+     "pods_replaced": 0
+    },
+    {
+     "lost_in_cut": 0,
+     "gap_in_cut_s": 0.054169416427612305,
+     "node_ready_after_s": 1.0463817119598389,
+     "stream_at_reconnect": true,
+     "stream_after_reconnect": true,
+     "gap_after_reconnect_s": 0.05782651901245117,
+     "lost_after_reconnect": 0,
+     "stopped_after_reconnect_s": 0.0,
+     "pods_replaced": 0
+    },
+    {
+     "lost_in_cut": 0,
+     "gap_in_cut_s": 0.06326484680175781,
+     "node_ready_after_s": 0.8287613391876221,
+     "stream_at_reconnect": true,
+     "stream_after_reconnect": true,
+     "gap_after_reconnect_s": 0.057396650314331055,
+     "lost_after_reconnect": 0,
+     "stopped_after_reconnect_s": 0.0,
+     "pods_replaced": 0
+    },
+    {
+     "lost_in_cut": 0,
+     "gap_in_cut_s": 0.06184840202331543,
+     "node_ready_after_s": 1.0412564277648926,
+     "stream_at_reconnect": true,
+     "stream_after_reconnect": true,
+     "gap_after_reconnect_s": 0.05845022201538086,
+     "lost_after_reconnect": 0,
+     "stopped_after_reconnect_s": 0.0,
+     "pods_replaced": 0
+    },
+    {
+     "lost_in_cut": 0,
+     "gap_in_cut_s": 0.06313824653625488,
+     "node_ready_after_s": 0.579906702041626,
+     "stream_at_reconnect": true,
+     "stream_after_reconnect": true,
+     "gap_after_reconnect_s": 0.056105613708496094,
+     "lost_after_reconnect": 0,
+     "stopped_after_reconnect_s": 0.0,
+     "pods_replaced": 0
+    }
+   ],
+   "stream_at_reconnect": 5,
+   "stream_after_reconnect": 5,
+   "runs": 5,
+   "summary": {
+    "lost_in_cut": {
+     "n": 5,
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "values": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "gap_in_cut_s": {
+     "n": 5,
+     "mean": 0.05975346565246582,
+     "min": 0.054169416427612305,
+     "max": 0.06326484680175781,
+     "values": [
+      0.05634641647338867,
+      0.054169416427612305,
+      0.06326484680175781,
+      0.06184840202331543,
+      0.06313824653625488
+     ],
+     "ci95": [
+      0.0545235359360356,
+      0.06498339536889604
+     ]
+    },
+    "node_ready_after_s": {
+     "n": 5,
+     "mean": 0.7898792266845703,
+     "min": 0.45308995246887207,
+     "max": 1.0463817119598389,
+     "values": [
+      0.45308995246887207,
+      1.0463817119598389,
+      0.8287613391876221,
+      1.0412564277648926,
+      0.579906702041626
+     ],
+     "ci95": [
+      0.45669926797341454,
+      1.1230591853957261
+     ]
+    },
+    "gap_after_reconnect_s": {
+     "n": 5,
+     "mean": 0.05690469741821289,
+     "min": 0.05474448204040527,
+     "max": 0.05845022201538086,
+     "values": [
+      0.05474448204040527,
+      0.05782651901245117,
+      0.057396650314331055,
+      0.05845022201538086,
+      0.056105613708496094
+     ],
+     "ci95": [
+      0.05506453165908187,
+      0.05874486317734391
+     ]
+    },
+    "lost_after_reconnect": {
+     "n": 5,
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "values": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "stopped_after_reconnect_s": {
+     "n": 5,
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "values": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "pods_replaced": {
+     "n": 5,
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "values": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  "crash_no_name_check": {
+   "rows": [
+    {
+     "lost_in_cut": 1190,
+     "gap_in_cut_s": 60.03797006607056,
+     "node_ready_after_s": 0.1796424388885498,
+     "stream_at_reconnect": false,
+     "stream_after_reconnect": false,
+     "gap_after_reconnect_s": 100.21061730384827,
+     "lost_after_reconnect": 1995,
+     "stopped_after_reconnect_s": 0.0,
+     "pods_replaced": 0
+    },
+    {
+     "lost_in_cut": 1190,
+     "gap_in_cut_s": 59.990331172943115,
+     "node_ready_after_s": 1.7702252864837646,
+     "stream_at_reconnect": false,
+     "stream_after_reconnect": false,
+     "gap_after_reconnect_s": 101.82530450820923,
+     "lost_after_reconnect": 2026,
+     "stopped_after_reconnect_s": 0.0,
+     "pods_replaced": 0
+    },
+    {
+     "lost_in_cut": 1190,
+     "gap_in_cut_s": 59.99596571922302,
+     "node_ready_after_s": 1.4114253520965576,
+     "stream_at_reconnect": false,
+     "stream_after_reconnect": false,
+     "gap_after_reconnect_s": 101.50665020942688,
+     "lost_after_reconnect": 2020,
+     "stopped_after_reconnect_s": 0.0,
+     "pods_replaced": 0
+    },
+    {
+     "lost_in_cut": 1190,
+     "gap_in_cut_s": 59.994168519973755,
+     "node_ready_after_s": 0.17028164863586426,
+     "stream_at_reconnect": false,
+     "stream_after_reconnect": false,
+     "gap_after_reconnect_s": 100.23005509376526,
+     "lost_after_reconnect": 1994,
+     "stopped_after_reconnect_s": 0.0,
+     "pods_replaced": 0
+    },
+    {
+     "lost_in_cut": 1190,
+     "gap_in_cut_s": 59.99756860733032,
+     "node_ready_after_s": 0.34176087379455566,
+     "stream_at_reconnect": false,
+     "stream_after_reconnect": false,
+     "gap_after_reconnect_s": 100.36665797233582,
+     "lost_after_reconnect": 1997,
+     "stopped_after_reconnect_s": 0.0,
+     "pods_replaced": 0
+    }
+   ],
+   "stream_at_reconnect": 0,
+   "stream_after_reconnect": 0,
+   "runs": 5,
+   "summary": {
+    "lost_in_cut": {
+     "n": 5,
+     "mean": 1190.0,
+     "min": 1190.0,
+     "max": 1190.0,
+     "values": [
+      1190.0,
+      1190.0,
+      1190.0,
+      1190.0,
+      1190.0
+     ],
+     "ci95": [
+      1190.0,
+      1190.0
+     ]
+    },
+    "gap_in_cut_s": {
+     "n": 5,
+     "mean": 60.00320081710815,
+     "min": 59.990331172943115,
+     "max": 60.03797006607056,
+     "values": [
+      60.03797006607056,
+      59.990331172943115,
+      59.99596571922302,
+      59.994168519973755,
+      59.99756860733032
+     ],
+     "ci95": [
+      59.97883619246109,
+      60.027565441755215
+     ]
+    },
+    "node_ready_after_s": {
+     "n": 5,
+     "mean": 0.7746671199798584,
+     "min": 0.17028164863586426,
+     "max": 1.7702252864837646,
+     "values": [
+      0.1796424388885498,
+      1.7702252864837646,
+      1.4114253520965576,
+      0.17028164863586426,
+      0.34176087379455566
+     ],
+     "ci95": [
+      -0.16755483908954916,
+      1.716889079049266
+     ]
+    },
+    "gap_after_reconnect_s": {
+     "n": 5,
+     "mean": 100.82785701751709,
+     "min": 100.21061730384827,
+     "max": 101.82530450820923,
+     "values": [
+      100.21061730384827,
+      101.82530450820923,
+      101.50665020942688,
+      100.23005509376526,
+      100.36665797233582
+     ],
+     "ci95": [
+      99.86472300576881,
+      101.79099102926537
+     ]
+    },
+    "lost_after_reconnect": {
+     "n": 5,
+     "mean": 2006.4,
+     "min": 1994.0,
+     "max": 2026.0,
+     "values": [
+      1995.0,
+      2026.0,
+      2020.0,
+      1994.0,
+      1997.0
+     ],
+     "ci95": [
+      1987.3535056325936,
+      2025.4464943674066
+     ]
+    },
+    "stopped_after_reconnect_s": {
+     "n": 5,
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "values": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "pods_replaced": {
+     "n": 5,
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "values": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  "crash_name_check": {
+   "rows": [
+    {
+     "lost_in_cut": 1190,
+     "gap_in_cut_s": 60.00260639190674,
+     "node_ready_after_s": 0.19135236740112305,
+     "stream_at_reconnect": false,
+     "stream_after_reconnect": true,
+     "gap_after_reconnect_s": 27.848294258117676,
+     "lost_after_reconnect": 556,
+     "stopped_after_reconnect_s": 0.0,
+     "pods_replaced": 0
+    },
+    {
+     "lost_in_cut": 1190,
+     "gap_in_cut_s": 59.996466875076294,
+     "node_ready_after_s": 1.1431877613067627,
+     "stream_at_reconnect": false,
+     "stream_after_reconnect": true,
+     "gap_after_reconnect_s": 28.304118394851685,
+     "lost_after_reconnect": 565,
+     "stopped_after_reconnect_s": 0.0,
+     "pods_replaced": 0
+    },
+    {
+     "lost_in_cut": 1190,
+     "gap_in_cut_s": 60.00275659561157,
+     "node_ready_after_s": 0.486539363861084,
+     "stream_at_reconnect": false,
+     "stream_after_reconnect": true,
+     "gap_after_reconnect_s": 28.19826054573059,
+     "lost_after_reconnect": 563,
+     "stopped_after_reconnect_s": 0.0,
+     "pods_replaced": 0
+    },
+    {
+     "lost_in_cut": 1190,
+     "gap_in_cut_s": 60.02172374725342,
+     "node_ready_after_s": 1.7723195552825928,
+     "stream_at_reconnect": false,
+     "stream_after_reconnect": true,
+     "gap_after_reconnect_s": 28.12872004508972,
+     "lost_after_reconnect": 562,
+     "stopped_after_reconnect_s": 0.0,
+     "pods_replaced": 0
+    },
+    {
+     "lost_in_cut": 1190,
+     "gap_in_cut_s": 59.99497103691101,
+     "node_ready_after_s": 0.4927792549133301,
+     "stream_at_reconnect": false,
+     "stream_after_reconnect": true,
+     "gap_after_reconnect_s": 28.1556339263916,
+     "lost_after_reconnect": 562,
+     "stopped_after_reconnect_s": 0.0,
+     "pods_replaced": 0
+    }
+   ],
+   "stream_at_reconnect": 0,
+   "stream_after_reconnect": 5,
+   "runs": 5,
+   "summary": {
+    "lost_in_cut": {
+     "n": 5,
+     "mean": 1190.0,
+     "min": 1190.0,
+     "max": 1190.0,
+     "values": [
+      1190.0,
+      1190.0,
+      1190.0,
+      1190.0,
+      1190.0
+     ],
+     "ci95": [
+      1190.0,
+      1190.0
+     ]
+    },
+    "gap_in_cut_s": {
+     "n": 5,
+     "mean": 60.003704929351805,
+     "min": 59.99497103691101,
+     "max": 60.02172374725342,
+     "values": [
+      60.00260639190674,
+      59.996466875076294,
+      60.00275659561157,
+      60.02172374725342,
+      59.99497103691101
+     ],
+     "ci95": [
+      59.99045552172049,
+      60.01695433698312
+     ]
+    },
+    "node_ready_after_s": {
+     "n": 5,
+     "mean": 0.8172356605529785,
+     "min": 0.19135236740112305,
+     "max": 1.7723195552825928,
+     "values": [
+      0.19135236740112305,
+      1.1431877613067627,
+      0.486539363861084,
+      1.7723195552825928,
+      0.4927792549133301
+     ],
+     "ci95": [
+      0.025877713647928346,
+      1.6085936074580287
+     ]
+    },
+    "gap_after_reconnect_s": {
+     "n": 5,
+     "mean": 28.127005434036256,
+     "min": 27.848294258117676,
+     "max": 28.304118394851685,
+     "values": [
+      27.848294258117676,
+      28.304118394851685,
+      28.19826054573059,
+      28.12872004508972,
+      28.1556339263916
+     ],
+     "ci95": [
+      27.916517985150666,
+      28.337492882921847
+     ]
+    },
+    "lost_after_reconnect": {
+     "n": 5,
+     "mean": 561.6,
+     "min": 556.0,
+     "max": 565.0,
+     "values": [
+      556.0,
+      565.0,
+      563.0,
+      562.0,
+      562.0
+     ],
+     "ci95": [
+      557.4260877855279,
+      565.7739122144721
+     ]
+    },
+    "stopped_after_reconnect_s": {
+     "n": 5,
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "values": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "pods_replaced": {
+     "n": 5,
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "values": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  "crash_dns_on_robot": {
+   "rows": [
+    {
+     "lost_in_cut": 51,
+     "gap_in_cut_s": 2.600304365158081,
+     "node_ready_after_s": 0.9206070899963379,
+     "stream_at_reconnect": true,
+     "stream_after_reconnect": true,
+     "gap_after_reconnect_s": 0.05983614921569824,
+     "lost_after_reconnect": 0,
+     "stopped_after_reconnect_s": 0.0,
+     "pods_replaced": 0
+    },
+    {
+     "lost_in_cut": 35,
+     "gap_in_cut_s": 1.8005409240722656,
+     "node_ready_after_s": 0.14726662635803223,
+     "stream_at_reconnect": true,
+     "stream_after_reconnect": true,
+     "gap_after_reconnect_s": 0.05088615417480469,
+     "lost_after_reconnect": 0,
+     "stopped_after_reconnect_s": 0.0,
+     "pods_replaced": 0
+    },
+    {
+     "lost_in_cut": 50,
+     "gap_in_cut_s": 2.5508315563201904,
+     "node_ready_after_s": 0.6691024303436279,
+     "stream_at_reconnect": true,
+     "stream_after_reconnect": true,
+     "gap_after_reconnect_s": 0.05834698677062988,
+     "lost_after_reconnect": 0,
+     "stopped_after_reconnect_s": 0.0,
+     "pods_replaced": 0
+    },
+    {
+     "lost_in_cut": 47,
+     "gap_in_cut_s": 2.3946738243103027,
+     "node_ready_after_s": 0.28594350814819336,
+     "stream_at_reconnect": true,
+     "stream_after_reconnect": true,
+     "gap_after_reconnect_s": 0.05309152603149414,
+     "lost_after_reconnect": 0,
+     "stopped_after_reconnect_s": 0.0,
+     "pods_replaced": 0
+    },
+    {
+     "lost_in_cut": 49,
+     "gap_in_cut_s": 2.502401351928711,
+     "node_ready_after_s": 1.5649473667144775,
+     "stream_at_reconnect": true,
+     "stream_after_reconnect": true,
+     "gap_after_reconnect_s": 0.05600142478942871,
+     "lost_after_reconnect": 0,
+     "stopped_after_reconnect_s": 0.0,
+     "pods_replaced": 0
+    }
+   ],
+   "stream_at_reconnect": 5,
+   "stream_after_reconnect": 5,
+   "runs": 5,
+   "summary": {
+    "lost_in_cut": {
+     "n": 5,
+     "mean": 46.4,
+     "min": 35.0,
+     "max": 51.0,
+     "values": [
+      51.0,
+      35.0,
+      50.0,
+      47.0,
+      49.0
+     ],
+     "ci95": [
+      38.2768219314215,
+      54.523178068578495
+     ]
+    },
+    "gap_in_cut_s": {
+     "n": 5,
+     "mean": 2.36975040435791,
+     "min": 1.8005409240722656,
+     "max": 2.600304365158081,
+     "values": [
+      2.600304365158081,
+      1.8005409240722656,
+      2.5508315563201904,
+      2.3946738243103027,
+      2.502401351928711
+     ],
+     "ci95": [
+      1.9635144539914926,
+      2.7759863547243273
+     ]
+    },
+    "node_ready_after_s": {
+     "n": 5,
+     "mean": 0.7175734043121338,
+     "min": 0.14726662635803223,
+     "max": 1.5649473667144775,
+     "values": [
+      0.9206070899963379,
+      0.14726662635803223,
+      0.6691024303436279,
+      0.28594350814819336,
+      1.5649473667144775
+     ],
+     "ci95": [
+      0.017058935681449228,
+      1.4180878729428184
+     ]
+    },
+    "gap_after_reconnect_s": {
+     "n": 5,
+     "mean": 0.05563244819641113,
+     "min": 0.05088615417480469,
+     "max": 0.05983614921569824,
+     "values": [
+      0.05983614921569824,
+      0.05088615417480469,
+      0.05834698677062988,
+      0.05309152603149414,
+      0.05600142478942871
+     ],
+     "ci95": [
+      0.05106354823304458,
+      0.060201348159777686
+     ]
+    },
+    "lost_after_reconnect": {
+     "n": 5,
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "values": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "stopped_after_reconnect_s": {
+     "n": 5,
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "values": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "pods_replaced": {
+     "n": 5,
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "values": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    }
+   }
+  }
+ }
+}

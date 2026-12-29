@@ -1,0 +1,16 @@
+# Lesson metadata, read by physical_ai/course.py (lesson_meta) and physical_ai/check.py.
+id = "lesson15_catheter_twin"
+title = "Catheter twin: a CT label volume becomes a closed mesh in metres"
+env = "pai"                       # scikit-image, trimesh, pxr, Newton and Warp in one interpreter
+tier = 2
+markers = ["gpu"]
+budget_tests_s = 150              # measured on a warm Warp kernel cache; a cold cache adds the Newton compiles
+
+[forbid]                          # the tests use these packages as the oracles of Ex 1 to Ex 4
+group_labels = ["trimesh"]
+mesh_volume = ["trimesh"]
+mesh_topology = ["trimesh", "scipy"]
+mask_to_mesh = ["trimesh", "newton"]
+write_usd = ["trimesh", "newton", "pxr.UsdGeom.Boundable", "pxr.UsdGeom.BBoxCache"]
+hu_to_mu = ["warp"]
+drr = ["warp", "newton"]

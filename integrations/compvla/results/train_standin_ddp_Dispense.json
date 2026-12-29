@@ -1,0 +1,33 @@
+{
+ "run": "standin_ddp",
+ "task": "Dispense",
+ "jobs": [
+  "26041757",
+  "26041850"
+ ],
+ "last_step": 60,
+ "log_lines": 6,
+ "log_freq": 10,
+ "loss_first_10_lines": 0.9195000000000001,
+ "loss_last_10_lines": 0.9195000000000001,
+ "lowest_logged_loss": 0.75,
+ "learning_rate_last": 2.9e-06,
+ "seconds_per_step_wall": 1.1736,
+ "update_seconds_mean": 1.1097,
+ "data_seconds_mean": 0.0298,
+ "train_hours_logged": 0.02,
+ "gpu": {
+  "gpu_count_of_the_task": [
+   4
+  ],
+  "memory_peak_mib_one_gpu": 44727,
+  "load_mean_percent": 31.4
+ },
+ "checkpoints": [
+  "000030",
+  "000060"
+ ],
+ "checkpoint_model_gigabytes": 8.17,
+ "checkpoint_training_state_gigabytes": 13.82,
+ "run_folder_gigabytes": 43.99
+}

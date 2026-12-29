@@ -1,0 +1,49 @@
+# Comparison ROS 2 parameters: reliable QoS with depth 50.
+# Demonstrates FIFO queue buildup and stale decision age when perception is slower than the camera rate.
+camera:
+  ros__parameters:
+    source: video
+    seconds: 20.0
+    width: 1280
+    height: 720
+    fps: 30.0
+    duration: 0.0
+    wait_sub_s: 3.0
+    qos_reliability: reliable
+    qos_depth: 50
+
+perception:
+  ros__parameters:
+    backend: stub
+    service_ms: 100.0
+    stub_work: sleep
+    stub_pixel: [640.0, 520.0]
+    vision: trt_fp16
+    beams: 1
+    machine: wheel_loader
+    target_object: pile
+    qos_reliability: reliable
+    qos_depth: 50
+    executor: single
+    callback_group: auto
+
+geometry:
+  ros__parameters:
+    cam_height: 2.0
+    pitch_deg: 30.0
+    qos_reliability: reliable
+    qos_depth: 50
+    executor: single
+
+decision:
+  ros__parameters:
+    control_hz: 20.0
+    max_age_s: 0.5
+    stop_dist_m: 1.5
+    k_v: 0.5
+    k_yaw: 1.2
+    max_speed: 2.0
+    max_omega: 1.0
+    qos_reliability: reliable
+    qos_depth: 50
+    executor: single

@@ -1,0 +1,37 @@
+{
+ "seconds": 2.3384,
+ "ranges": 30,
+ "busy": 0.562,
+ "waiting": 0.438,
+ "copies": {
+  "seconds": 0.0028,
+  "megabytes": 13.6
+ },
+ "kernels": [
+  {
+   "name": "nvjet_tst_64x248_64x5_1x2_h_bz_NNT",
+   "seconds": 0.0764,
+   "share_of_busy": 0.058
+  },
+  {
+   "name": "nvjet_tst_128x248_64x4_2x1_v_badd_coopA_NNT",
+   "seconds": 0.0603,
+   "share_of_busy": 0.046
+  },
+  {
+   "name": "nvjet_tst_128x248_64x4_2x1_v_bz_coopA_NNT",
+   "seconds": 0.0586,
+   "share_of_busy": 0.045
+  },
+  {
+   "name": "input_concatenate_fusion_6",
+   "seconds": 0.056,
+   "share_of_busy": 0.043
+  },
+  {
+   "name": "input_reduce_fusion_6",
+   "seconds": 0.0459,
+   "share_of_busy": 0.035
+  }
+ ]
+}

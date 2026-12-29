@@ -1,0 +1,519 @@
+{
+ "scene": "video",
+ "engine": "MuJoCo C, 1 ms, options of the scene file, GuardedSim",
+ "jitter_m": 0.03,
+ "seeds": [
+  1000,
+  1199
+ ],
+ "seconds": 79.0,
+ "training": [
+  {
+   "checkpoint": "openarm_lift_2026-12-23_02-55-54/nn/last_openarm_lift_ep_1000_rew_836.5241.pth",
+   "seed": 0,
+   "num_envs": 8192,
+   "control_steps": 196608000,
+   "updates": 1000,
+   "build_s": 11.6,
+   "train_s": 8581.2,
+   "curriculum": {
+    "level": 20,
+    "levels": 20,
+    "success_rate": 0.9774888648128085,
+    "friction_low": 0.04000000000000001,
+    "jitter_m": 0.04,
+    "mass_share": 0.3
+   },
+   "slurm_job_id": "26348373",
+   "overrides": [
+    "algo_cfg.num_updates=1000",
+    "algo_cfg.gamma=0.99",
+    "algo_cfg.entropy_coef=0.004"
+   ]
+  },
+  {
+   "checkpoint": "openarm_lift_2026-12-23_02-55-54/nn/last_openarm_lift_ep_1000_rew_837.6864.pth",
+   "seed": 1,
+   "num_envs": 8192,
+   "control_steps": 196608000,
+   "updates": 1000,
+   "build_s": 11.6,
+   "train_s": 8743.0,
+   "curriculum": {
+    "level": 20,
+    "levels": 20,
+    "success_rate": 0.9778393351800554,
+    "friction_low": 0.04000000000000001,
+    "jitter_m": 0.04,
+    "mass_share": 0.3
+   },
+   "slurm_job_id": "26348373",
+   "overrides": [
+    "algo_cfg.num_updates=1000",
+    "algo_cfg.gamma=0.99",
+    "algo_cfg.entropy_coef=0.004"
+   ]
+  },
+  {
+   "checkpoint": "openarm_lift_2026-12-23_02-55-54/nn/last_openarm_lift_ep_1000_rew_488.5290.pth",
+   "seed": 2,
+   "num_envs": 8192,
+   "control_steps": 196608000,
+   "updates": 1000,
+   "build_s": 11.6,
+   "train_s": 8642.9,
+   "curriculum": {
+    "level": 20,
+    "levels": 20,
+    "success_rate": 0.8861188430352173,
+    "friction_low": 0.04000000000000001,
+    "jitter_m": 0.04,
+    "mass_share": 0.3
+   },
+   "slurm_job_id": "26348373",
+   "overrides": [
+    "algo_cfg.num_updates=1000",
+    "algo_cfg.gamma=0.99",
+    "algo_cfg.entropy_coef=0.004"
+   ]
+  },
+  {
+   "checkpoint": "openarm_lift_2026-12-23_02-55-54/nn/last_openarm_lift_ep_1000_rew_231.0715.pth",
+   "seed": 3,
+   "num_envs": 8192,
+   "control_steps": 196608000,
+   "updates": 1000,
+   "build_s": 11.6,
+   "train_s": 8227.6,
+   "curriculum": {
+    "level": 0,
+    "levels": 20,
+    "success_rate": 0.0,
+    "friction_low": 0.8,
+    "jitter_m": 0.01,
+    "mass_share": 0.0
+   },
+   "slurm_job_id": "26348373",
+   "overrides": [
+    "algo_cfg.num_updates=1000",
+    "algo_cfg.gamma=0.99",
+    "algo_cfg.entropy_coef=0.004"
+   ]
+  }
+ ],
+ "table": [
+  {
+   "finger_friction": "upstream 1.0",
+   "who": "script",
+   "episodes": 200,
+   "successes": 157,
+   "wilson95": [
+    0.7229757022632792,
+    0.836282074363278
+   ],
+   "failure_modes": {
+    "success": 157,
+    "unreachable": 43
+   }
+  },
+  {
+   "finger_friction": "upstream 1.0",
+   "who": "seed0",
+   "episodes": 200,
+   "successes": 200,
+   "wilson95": [
+    0.9811539940816791,
+    1.0
+   ],
+   "failure_modes": {
+    "success": 200
+   }
+  },
+  {
+   "finger_friction": "upstream 1.0",
+   "who": "seed1",
+   "episodes": 200,
+   "successes": 200,
+   "wilson95": [
+    0.9811539940816791,
+    1.0
+   ],
+   "failure_modes": {
+    "success": 200
+   }
+  },
+  {
+   "finger_friction": "upstream 1.0",
+   "who": "seed2",
+   "episodes": 200,
+   "successes": 200,
+   "wilson95": [
+    0.9811539940816791,
+    1.0
+   ],
+   "failure_modes": {
+    "success": 200
+   }
+  },
+  {
+   "finger_friction": "upstream 1.0",
+   "who": "seed3",
+   "episodes": 200,
+   "successes": 0,
+   "wilson95": [
+    0.0,
+    0.018846005918320894
+   ],
+   "failure_modes": {
+    "not_lifted": 200
+   }
+  },
+  {
+   "finger_friction": "upstream 1.0",
+   "who": "all policies",
+   "episodes": 800,
+   "successes": 600,
+   "wilson95": [
+    0.7188469409042083,
+    0.7787635335972357
+   ],
+   "failure_modes": {
+    "not_lifted": 200,
+    "success": 600
+   }
+  },
+  {
+   "finger_friction": 0.2,
+   "who": "script",
+   "episodes": 200,
+   "successes": 88,
+   "wilson95": [
+    0.3729770042058236,
+    0.509284516504375
+   ],
+   "failure_modes": {
+    "not_lifted": 69,
+    "success": 88,
+    "unreachable": 43
+   }
+  },
+  {
+   "finger_friction": 0.2,
+   "who": "seed0",
+   "episodes": 200,
+   "successes": 200,
+   "wilson95": [
+    0.9811539940816791,
+    1.0
+   ],
+   "failure_modes": {
+    "success": 200
+   }
+  },
+  {
+   "finger_friction": 0.2,
+   "who": "seed1",
+   "episodes": 200,
+   "successes": 200,
+   "wilson95": [
+    0.9811539940816791,
+    1.0
+   ],
+   "failure_modes": {
+    "success": 200
+   }
+  },
+  {
+   "finger_friction": 0.2,
+   "who": "seed2",
+   "episodes": 200,
+   "successes": 147,
+   "wilson95": [
+    0.6698229773344888,
+    0.7913193998839003
+   ],
+   "failure_modes": {
+    "not_lifted": 53,
+    "success": 147
+   }
+  },
+  {
+   "finger_friction": 0.2,
+   "who": "seed3",
+   "episodes": 200,
+   "successes": 3,
+   "wilson95": [
+    0.005114145184492387,
+    0.043166480556278884
+   ],
+   "failure_modes": {
+    "not_lifted": 196,
+    "slipped": 1,
+    "success": 3
+   }
+  },
+  {
+   "finger_friction": 0.2,
+   "who": "all policies",
+   "episodes": 800,
+   "successes": 550,
+   "wilson95": [
+    0.6545484731323306,
+    0.7186593827437524
+   ],
+   "failure_modes": {
+    "not_lifted": 249,
+    "slipped": 1,
+    "success": 550
+   }
+  },
+  {
+   "finger_friction": 0.1,
+   "who": "script",
+   "episodes": 200,
+   "successes": 32,
+   "wilson95": [
+    0.11567342208544587,
+    0.2171418619390124
+   ],
+   "failure_modes": {
+    "not_lifted": 125,
+    "success": 32,
+    "unreachable": 43
+   }
+  },
+  {
+   "finger_friction": 0.1,
+   "who": "seed0",
+   "episodes": 200,
+   "successes": 200,
+   "wilson95": [
+    0.9811539940816791,
+    1.0
+   ],
+   "failure_modes": {
+    "success": 200
+   }
+  },
+  {
+   "finger_friction": 0.1,
+   "who": "seed1",
+   "episodes": 200,
+   "successes": 200,
+   "wilson95": [
+    0.9811539940816791,
+    1.0
+   ],
+   "failure_modes": {
+    "success": 200
+   }
+  },
+  {
+   "finger_friction": 0.1,
+   "who": "seed2",
+   "episodes": 200,
+   "successes": 200,
+   "wilson95": [
+    0.9811539940816791,
+    1.0
+   ],
+   "failure_modes": {
+    "success": 200
+   }
+  },
+  {
+   "finger_friction": 0.1,
+   "who": "seed3",
+   "episodes": 200,
+   "successes": 17,
+   "wilson95": [
+    0.05374529946985246,
+    0.13189688544235392
+   ],
+   "failure_modes": {
+    "not_lifted": 148,
+    "slipped": 35,
+    "success": 17
+   }
+  },
+  {
+   "finger_friction": 0.1,
+   "who": "all policies",
+   "episodes": 800,
+   "successes": 617,
+   "wilson95": [
+    0.7408879458157672,
+    0.7990194190182996
+   ],
+   "failure_modes": {
+    "not_lifted": 148,
+    "slipped": 35,
+    "success": 617
+   }
+  },
+  {
+   "finger_friction": 0.05,
+   "who": "script",
+   "episodes": 200,
+   "successes": 0,
+   "wilson95": [
+    0.0,
+    0.018846005918320894
+   ],
+   "failure_modes": {
+    "not_lifted": 157,
+    "unreachable": 43
+   }
+  },
+  {
+   "finger_friction": 0.05,
+   "who": "seed0",
+   "episodes": 200,
+   "successes": 200,
+   "wilson95": [
+    0.9811539940816791,
+    1.0
+   ],
+   "failure_modes": {
+    "success": 200
+   }
+  },
+  {
+   "finger_friction": 0.05,
+   "who": "seed1",
+   "episodes": 200,
+   "successes": 200,
+   "wilson95": [
+    0.9811539940816791,
+    1.0
+   ],
+   "failure_modes": {
+    "success": 200
+   }
+  },
+  {
+   "finger_friction": 0.05,
+   "who": "seed2",
+   "episodes": 200,
+   "successes": 0,
+   "wilson95": [
+    0.0,
+    0.018846005918320894
+   ],
+   "failure_modes": {
+    "not_lifted": 200
+   }
+  },
+  {
+   "finger_friction": 0.05,
+   "who": "seed3",
+   "episodes": 200,
+   "successes": 10,
+   "wilson95": [
+    0.027382349028644986,
+    0.08957905629784384
+   ],
+   "failure_modes": {
+    "not_lifted": 186,
+    "slipped": 4,
+    "success": 10
+   }
+  },
+  {
+   "finger_friction": 0.05,
+   "who": "all policies",
+   "episodes": 800,
+   "successes": 410,
+   "wilson95": [
+    0.47788567329307496,
+    0.5469948504319972
+   ],
+   "failure_modes": {
+    "not_lifted": 386,
+    "slipped": 4,
+    "success": 410
+   }
+  },
+  {
+   "finger_friction": 0.02,
+   "who": "script",
+   "episodes": 200,
+   "successes": 0,
+   "wilson95": [
+    0.0,
+    0.018846005918320894
+   ],
+   "failure_modes": {
+    "not_lifted": 157,
+    "unreachable": 43
+   }
+  },
+  {
+   "finger_friction": 0.02,
+   "who": "seed0",
+   "episodes": 200,
+   "successes": 146,
+   "wilson95": [
+    0.664564384587978,
+    0.7867664526895944
+   ],
+   "failure_modes": {
+    "not_lifted": 54,
+    "success": 146
+   }
+  },
+  {
+   "finger_friction": 0.02,
+   "who": "seed1",
+   "episodes": 200,
+   "successes": 0,
+   "wilson95": [
+    0.0,
+    0.018846005918320894
+   ],
+   "failure_modes": {
+    "not_lifted": 200
+   }
+  },
+  {
+   "finger_friction": 0.02,
+   "who": "seed2",
+   "episodes": 200,
+   "successes": 0,
+   "wilson95": [
+    0.0,
+    0.018846005918320894
+   ],
+   "failure_modes": {
+    "not_lifted": 200
+   }
+  },
+  {
+   "finger_friction": 0.02,
+   "who": "seed3",
+   "episodes": 200,
+   "successes": 0,
+   "wilson95": [
+    0.0,
+    0.018846005918320894
+   ],
+   "failure_modes": {
+    "not_lifted": 200
+   }
+  },
+  {
+   "finger_friction": 0.02,
+   "who": "all policies",
+   "episodes": 800,
+   "successes": 146,
+   "wilson95": [
+    0.15727212693605802,
+    0.210762570447108
+   ],
+   "failure_modes": {
+    "not_lifted": 654,
+    "success": 146
+   }
+  }
+ ]
+}

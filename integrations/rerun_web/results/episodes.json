@@ -1,0 +1,321 @@
+{
+ "vla_job": {
+  "job": 26184465,
+  "gpus": "4 x NVIDIA L40S",
+  "episodes_seconds": 48,
+  "job_seconds": 58,
+  "mean_gpu_util_percent": [
+   6.9,
+   13.0,
+   6.5,
+   9.3
+  ],
+  "server_ms_per_action": [
+   32.3,
+   30.6,
+   31.8,
+   28.9
+  ]
+ },
+ "repeat_job": {
+  "job": 26184673,
+  "gpus": "4 x NVIDIA L40S, same node type",
+  "episodes_seconds": 56,
+  "job_seconds": 88,
+  "mean_gpu_util_percent": [
+   6.4,
+   9.9,
+   5.4,
+   6.9
+  ],
+  "server_ms_per_action": [
+   32.4,
+   32.5,
+   29.7,
+   32.7
+  ],
+  "identical_episodes": 8,
+  "episodes": 9,
+  "different": {
+   "so101_state_train_right_10001": {
+    "max_abs_action_diff": 1.31,
+    "max_abs_body_pos_diff_m": 0.00459,
+    "same_outcome": true
+   }
+  }
+ },
+ "reference": "vla/nemotron_vla evaluation (deploy.json of each checkpoint, expert_eval.json), main run on an H200",
+ "rerun_sdk": "0.37.1",
+ "summary": {
+  "episodes": 11,
+  "with_reference": 11,
+  "same_outcome": 10,
+  "total_bytes": 47755780
+ },
+ "episodes": [
+  {
+   "rrd": "expert_left_10000.rrd",
+   "bytes": 4246440,
+   "states": 301,
+   "triangles": 120972,
+   "jpeg_bytes": 2337434,
+   "policy": "expert",
+   "policy_label": "PPO expert (state, sees the goal)",
+   "goal": "left",
+   "seed": 10000,
+   "success": true,
+   "nearest": "left",
+   "dist_to_goal": 0.0059,
+   "instruction": null,
+   "reduction": 0.8,
+   "instruction_set": null,
+   "write_seconds": 9.55,
+   "reference": {
+    "success": true,
+    "nearest": "left",
+    "dist_to_goal": 0.0059
+   },
+   "same_outcome": true
+  },
+  {
+   "rrd": "expert_right_10001.rrd",
+   "bytes": 4489978,
+   "states": 301,
+   "triangles": 120972,
+   "jpeg_bytes": 2438443,
+   "policy": "expert",
+   "policy_label": "PPO expert (state, sees the goal)",
+   "goal": "right",
+   "seed": 10001,
+   "success": true,
+   "nearest": "right",
+   "dist_to_goal": 0.003,
+   "instruction": null,
+   "reduction": 0.8,
+   "instruction_set": null,
+   "write_seconds": 7.51,
+   "reference": {
+    "success": true,
+    "nearest": "right",
+    "dist_to_goal": 0.003
+   },
+   "same_outcome": true
+  },
+  {
+   "rrd": "so101_state_centered_paraphrase_left_10000.rrd",
+   "bytes": 4206078,
+   "states": 301,
+   "triangles": 120972,
+   "jpeg_bytes": 2309512,
+   "policy": "so101_state_centered",
+   "policy_label": "VLA, state + centered text (new wording)",
+   "goal": "left",
+   "seed": 10000,
+   "success": true,
+   "nearest": "left",
+   "dist_to_goal": 0.009,
+   "instruction": "pick up the block and move it to the left side",
+   "reduction": 0.8,
+   "instruction_set": "paraphrase",
+   "write_seconds": 7.76,
+   "reference": {
+    "success": true,
+    "nearest": "left",
+    "dist_to_goal": 0.0095
+   },
+   "same_outcome": true
+  },
+  {
+   "rrd": "so101_state_centered_paraphrase_right_10001.rrd",
+   "bytes": 4377039,
+   "states": 301,
+   "triangles": 120972,
+   "jpeg_bytes": 2420665,
+   "policy": "so101_state_centered",
+   "policy_label": "VLA, state + centered text (new wording)",
+   "goal": "right",
+   "seed": 10001,
+   "success": false,
+   "nearest": "left",
+   "dist_to_goal": 0.171,
+   "instruction": "pick up the block and move it to the right side",
+   "reduction": 0.8,
+   "instruction_set": "paraphrase",
+   "write_seconds": 7.42,
+   "reference": {
+    "success": false,
+    "nearest": "left",
+    "dist_to_goal": 0.1693
+   },
+   "same_outcome": true
+  },
+  {
+   "rrd": "so101_state_centered_train_left_10000.rrd",
+   "bytes": 4193302,
+   "states": 301,
+   "triangles": 120972,
+   "jpeg_bytes": 2291622,
+   "policy": "so101_state_centered",
+   "policy_label": "VLA, state + centered text (training instructions)",
+   "goal": "left",
+   "seed": 10000,
+   "success": true,
+   "nearest": "left",
+   "dist_to_goal": 0.0086,
+   "instruction": "lift the cube and hold it on the left",
+   "reduction": 0.8,
+   "instruction_set": "train",
+   "write_seconds": 9.27,
+   "reference": {
+    "success": true,
+    "nearest": "left",
+    "dist_to_goal": 0.0079
+   },
+   "same_outcome": true
+  },
+  {
+   "rrd": "so101_state_centered_train_right_10001.rrd",
+   "bytes": 4517422,
+   "states": 301,
+   "triangles": 120972,
+   "jpeg_bytes": 2532003,
+   "policy": "so101_state_centered",
+   "policy_label": "VLA, state + centered text (training instructions)",
+   "goal": "right",
+   "seed": 10001,
+   "success": true,
+   "nearest": "right",
+   "dist_to_goal": 0.0074,
+   "instruction": "lift the cube and hold it on the right",
+   "reduction": 0.8,
+   "instruction_set": "train",
+   "write_seconds": 10.56,
+   "reference": {
+    "success": true,
+    "nearest": "right",
+    "dist_to_goal": 0.0065
+   },
+   "same_outcome": true
+  },
+  {
+   "rrd": "so101_state_train_left_10000.rrd",
+   "bytes": 4195050,
+   "states": 301,
+   "triangles": 120972,
+   "jpeg_bytes": 2291772,
+   "policy": "so101_state",
+   "policy_label": "VLA, state (picks the side at chance)",
+   "goal": "left",
+   "seed": 10000,
+   "success": true,
+   "nearest": "left",
+   "dist_to_goal": 0.0069,
+   "instruction": "lift the cube and hold it on the left",
+   "reduction": 0.8,
+   "instruction_set": "train",
+   "write_seconds": 7.51,
+   "reference": {
+    "success": true,
+    "nearest": "left",
+    "dist_to_goal": 0.0068
+   },
+   "same_outcome": true
+  },
+  {
+   "rrd": "so101_state_train_right_10001.rrd",
+   "bytes": 4464566,
+   "states": 301,
+   "triangles": 120972,
+   "jpeg_bytes": 2526116,
+   "policy": "so101_state",
+   "policy_label": "VLA, state (picks the side at chance)",
+   "goal": "right",
+   "seed": 10001,
+   "success": false,
+   "nearest": "left",
+   "dist_to_goal": 0.171,
+   "instruction": "lift the cube and hold it on the right",
+   "reduction": 0.8,
+   "instruction_set": "train",
+   "write_seconds": 9.76,
+   "reference": {
+    "success": false,
+    "nearest": "left",
+    "dist_to_goal": 0.1701
+   },
+   "same_outcome": true
+  },
+  {
+   "rrd": "so101_state_train_right_10003.rrd",
+   "bytes": 4314041,
+   "states": 301,
+   "triangles": 120972,
+   "jpeg_bytes": 2405269,
+   "policy": "so101_state",
+   "policy_label": "VLA, state (picks the side at chance)",
+   "goal": "right",
+   "seed": 10003,
+   "success": false,
+   "nearest": "left",
+   "dist_to_goal": 0.1698,
+   "instruction": "lift the cube and hold it on the right",
+   "reduction": 0.8,
+   "instruction_set": "train",
+   "write_seconds": 7.05,
+   "reference": {
+    "success": false,
+    "nearest": "left",
+    "dist_to_goal": 0.1677
+   },
+   "same_outcome": true
+  },
+  {
+   "rrd": "so101_vision_train_left_10000.rrd",
+   "bytes": 4359817,
+   "states": 301,
+   "triangles": 120972,
+   "jpeg_bytes": 2359132,
+   "policy": "so101_vision",
+   "policy_label": "VLA, vision (cube from the cameras)",
+   "goal": "left",
+   "seed": 10000,
+   "success": false,
+   "nearest": "left",
+   "dist_to_goal": 0.1415,
+   "instruction": "lift the cube and hold it on the left",
+   "reduction": 0.8,
+   "instruction_set": "train",
+   "write_seconds": 8.36,
+   "reference": {
+    "success": false,
+    "nearest": "left",
+    "dist_to_goal": 0.1474
+   },
+   "same_outcome": true
+  },
+  {
+   "rrd": "so101_vision_train_right_10011.rrd",
+   "bytes": 4392047,
+   "states": 301,
+   "triangles": 120972,
+   "jpeg_bytes": 2382169,
+   "policy": "so101_vision",
+   "policy_label": "VLA, vision (cube from the cameras)",
+   "goal": "right",
+   "seed": 10011,
+   "success": false,
+   "nearest": "left",
+   "dist_to_goal": 0.1721,
+   "instruction": "lift the cube and hold it on the right",
+   "reduction": 0.8,
+   "instruction_set": "train",
+   "write_seconds": 8.44,
+   "reference": {
+    "success": true,
+    "nearest": "right",
+    "dist_to_goal": 0.0057
+   },
+   "same_outcome": false
+  }
+ ]
+}

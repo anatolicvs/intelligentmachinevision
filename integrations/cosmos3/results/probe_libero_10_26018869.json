@@ -1,0 +1,178 @@
+{
+  "url": "http://127.0.0.1:58027",
+  "health": {
+    "status": "ok"
+  },
+  "info": {
+    "run_name": "",
+    "checkpoint": "$IMV_DATA/cosmos/checkpoints/cosmos3-nano-libero10-sft-exports/iter2000",
+    "config_file": "$IMV_DATA/cosmos/checkpoints/cosmos3-nano-libero10-sft-exports/iter2000/config.json",
+    "config_file_type": "json",
+    "guidance": 1.0,
+    "num_steps": 30,
+    "fps": 20,
+    "seed": 0,
+    "action_chunk_size": 16,
+    "max_action_dim": 64,
+    "raw_action_dim": 10,
+    "action_stats_path": "third_party/cosmos-framework/cosmos_framework/data/generator/action/normalizer_stats/libero_native_frame_wise_relative_rot6d.json"
+  },
+  "predict": {
+    "keys": [
+      "action",
+      "video"
+    ],
+    "action_steps": 16,
+    "action_numbers": 10,
+    "video_frames": 17,
+    "first_s": 22.276,
+    "median_later_s": 3.245,
+    "min_later_s": 3.245,
+    "max_later_s": 3.459,
+    "calls": 4,
+    "request_bytes": 466704,
+    "answer_bytes": 1135067
+  },
+  "first_action": [
+    -0.1365,
+    0.0207,
+    -0.2019,
+    0.9991,
+    0.0067,
+    -0.0214,
+    -0.0061,
+    0.9991,
+    0.0017,
+    0.0089
+  ],
+  "predict_batch": [
+    {
+      "requested_batch": 1,
+      "keys": [
+        "actions"
+      ],
+      "batch_size": 1,
+      "action_steps": 16,
+      "action_numbers": 10,
+      "first_s": 1.602,
+      "median_later_s": 1.603,
+      "min_later_s": 1.601,
+      "max_later_s": 1.612,
+      "calls": 4,
+      "request_bytes": 466717,
+      "answer_bytes": 3527
+    },
+    {
+      "requested_batch": 2,
+      "keys": [
+        "actions"
+      ],
+      "batch_size": 2,
+      "action_steps": 16,
+      "action_numbers": 10,
+      "first_s": 18.108,
+      "median_later_s": 2.944,
+      "min_later_s": 2.939,
+      "max_later_s": 3.18,
+      "calls": 4,
+      "request_bytes": 933431,
+      "answer_bytes": 7040
+    },
+    {
+      "requested_batch": 3,
+      "keys": [
+        "actions"
+      ],
+      "batch_size": 3,
+      "action_steps": 16,
+      "action_numbers": 10,
+      "first_s": 17.985,
+      "median_later_s": 4.064,
+      "min_later_s": 4.061,
+      "max_later_s": 4.073,
+      "calls": 4,
+      "request_bytes": 1400137,
+      "answer_bytes": 10552
+    },
+    {
+      "requested_batch": 4,
+      "keys": [
+        "actions"
+      ],
+      "batch_size": 4,
+      "action_steps": 16,
+      "action_numbers": 10,
+      "first_s": 22.356,
+      "median_later_s": 4.649,
+      "min_later_s": 4.634,
+      "max_later_s": 4.662,
+      "calls": 4,
+      "request_bytes": 1866839,
+      "answer_bytes": 14066
+    },
+    {
+      "requested_batch": 5,
+      "keys": [
+        "actions"
+      ],
+      "batch_size": 5,
+      "action_steps": 16,
+      "action_numbers": 10,
+      "first_s": 30.163,
+      "median_later_s": 5.571,
+      "min_later_s": 5.561,
+      "max_later_s": 5.572,
+      "calls": 4,
+      "request_bytes": 2333549,
+      "answer_bytes": 17615
+    },
+    {
+      "requested_batch": 6,
+      "keys": [
+        "actions"
+      ],
+      "batch_size": 6,
+      "action_steps": 16,
+      "action_numbers": 10,
+      "first_s": 35.051,
+      "median_later_s": 6.235,
+      "min_later_s": 6.234,
+      "max_later_s": 6.242,
+      "calls": 4,
+      "request_bytes": 2800251,
+      "answer_bytes": 21111
+    },
+    {
+      "requested_batch": 7,
+      "keys": [
+        "actions"
+      ],
+      "batch_size": 7,
+      "action_steps": 16,
+      "action_numbers": 10,
+      "first_s": 42.88,
+      "median_later_s": 7.655,
+      "min_later_s": 7.655,
+      "max_later_s": 7.661,
+      "calls": 4,
+      "request_bytes": 3266965,
+      "answer_bytes": 24606
+    },
+    {
+      "requested_batch": 8,
+      "keys": [
+        "actions"
+      ],
+      "batch_size": 8,
+      "action_steps": 16,
+      "action_numbers": 10,
+      "first_s": 50.554,
+      "median_later_s": 8.351,
+      "min_later_s": 8.341,
+      "max_later_s": 8.363,
+      "calls": 4,
+      "request_bytes": 3733675,
+      "answer_bytes": 28142
+    }
+  ]
+}

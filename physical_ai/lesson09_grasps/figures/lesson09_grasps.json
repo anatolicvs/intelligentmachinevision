@@ -1,0 +1,112 @@
+{
+ "schema": "pai-grasps-1",
+ "object": {
+  "type": "box",
+  "size_m": [
+   0.03,
+   0.06,
+   0.05
+  ]
+ },
+ "frames": {
+  "object": "box centre, z up",
+  "tool": "z approach, x closing (fixed to moving jaw)"
+ },
+ "grasps": [
+  {
+   "name": "top_centre",
+   "position": [
+    -0.007,
+    0.0,
+    0.0
+   ],
+   "quat_wxyz": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "approach": [
+    -0.0,
+    -0.0,
+    -1.0
+   ]
+  },
+  {
+   "name": "top_plus_y",
+   "position": [
+    -0.007,
+    0.02,
+    0.0
+   ],
+   "quat_wxyz": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "approach": [
+    -0.0,
+    -0.0,
+    -1.0
+   ]
+  },
+  {
+   "name": "top_minus_y",
+   "position": [
+    -0.007,
+    -0.02,
+    0.0
+   ],
+   "quat_wxyz": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "approach": [
+    -0.0,
+    -0.0,
+    -1.0
+   ]
+  },
+  {
+   "name": "end_plus_y",
+   "position": [
+    -0.007,
+    0.016,
+    0.0
+   ],
+   "quat_wxyz": [
+    0.707106781,
+    0.707106781,
+    -0.0,
+    0.0
+   ],
+   "approach": [
+    -0.0,
+    -1.0,
+    -0.0
+   ]
+  },
+  {
+   "name": "end_minus_y",
+   "position": [
+    -0.007,
+    -0.016,
+    0.0
+   ],
+   "quat_wxyz": [
+    0.707106781,
+    -0.707106781,
+    0.0,
+    0.0
+   ],
+   "approach": [
+    0.0,
+    1.0,
+    0.0
+   ]
+  }
+ ]
+}

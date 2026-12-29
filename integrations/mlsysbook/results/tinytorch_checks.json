@@ -1,0 +1,93 @@
+{
+ "meta": {
+  "kind": "tinytorch_checks",
+  "job": "26318199",
+  "node": "node-4a59",
+  "python": "3.12.16",
+  "date_utc": "2026-12-18T16:36:54Z",
+  "submodule_commit": "5d08bfc05fd8be79cfcd8481ade6a800cdb9242b",
+  "numpy": "2.5.5"
+ },
+ "cpu": "x86_64",
+ "tinytorch_version": "0.2.3",
+ "quantizer": {
+  "scale_rel": 0.0,
+  "zero_point_abs": 0,
+  "dequant_abs": 2.3748360433728521e-07,
+  "code_mismatches": 0,
+  "cases": 100
+ },
+ "profiler": {
+  "params_tinytorch": 86544,
+  "params_formula": 86544,
+  "flops_tinytorch": 172544,
+  "flops_formula": 172032,
+  "relu_outputs": 512,
+  "adam_state_over_grad_tinytorch": 2.0,
+  "adam_state_over_grad_formula": 2,
+  "roofline_regime_matches": true
+ },
+ "latency": [
+  {
+   "impl": "numpy",
+   "batch": 1,
+   "p50_us": 17.97,
+   "p99_us": 24.597090000000005,
+   "mean_us": 18.096576199999998,
+   "calls": 5000,
+   "max_abs_output_difference": 2.086162567138672e-07
+  },
+  {
+   "impl": "tinytorch",
+   "batch": 1,
+   "p50_us": 899.313,
+   "p99_us": 1174.07939,
+   "mean_us": 906.5508788000001,
+   "calls": 5000,
+   "max_abs_output_difference": 2.086162567138672e-07
+  },
+  {
+   "impl": "pytorch",
+   "batch": 1,
+   "p50_us": 69.07,
+   "p99_us": 80.08814,
+   "mean_us": 69.83977560000001,
+   "calls": 5000,
+   "max_abs_output_difference": 2.086162567138672e-07
+  },
+  {
+   "impl": "numpy",
+   "batch": 32,
+   "p50_us": 111.191,
+   "p99_us": 122.69704,
+   "mean_us": 112.30783599999998,
+   "calls": 5000,
+   "max_abs_output_difference": 5.662441253662109e-07
+  },
+  {
+   "impl": "tinytorch",
+   "batch": 32,
+   "p50_us": 21700.344,
+   "p99_us": 22021.795,
+   "mean_us": 21708.9174974,
+   "calls": 5000,
+   "max_abs_output_difference": 5.662441253662109e-07
+  },
+  {
+   "impl": "pytorch",
+   "batch": 32,
+   "p50_us": 139.6695,
+   "p99_us": 152.81302,
+   "mean_us": 141.433159,
+   "calls": 5000,
+   "max_abs_output_difference": 5.662441253662109e-07
+  }
+ ],
+ "policy_sizes": [
+  64,
+  256,
+  256,
+  16
+ ],
+ "threads": 1
+}

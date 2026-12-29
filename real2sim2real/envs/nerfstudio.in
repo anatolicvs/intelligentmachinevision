@@ -1,0 +1,8 @@
+# Splatfacto, the Gaussian splat trainer of nerfstudio, for real2sim2real/experiments/splat_race.py
+nerfstudio @ git+https://github.com/nerfstudio-project/nerfstudio@50e0e3c70c775e89333256213363badbf074f29d
+gsplat @ https://github.com/nerfstudio-project/gsplat/releases/download/v1.4.0/gsplat-1.4.0%2Bpt22cu121-cp310-cp310-linux_x86_64.whl
+torch==2.2.0
+torchvision==0.17.0
+numpy==1.26.4
+setuptools<81
+pillow==10.4.0   # nerfstudio calls a private Pillow function that later versions changed

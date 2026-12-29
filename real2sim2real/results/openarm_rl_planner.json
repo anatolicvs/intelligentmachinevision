@@ -1,0 +1,9211 @@
+{
+ "jitter_m": 0.03,
+ "seeds": [
+  1000,
+  1199
+ ],
+ "table": [
+  {
+   "finger_friction": "upstream 1.0",
+   "who": "default",
+   "episodes": 200,
+   "successes": 157,
+   "wilson95": [
+    0.7229757022632792,
+    0.836282074363278
+   ]
+  },
+  {
+   "finger_friction": "upstream 1.0",
+   "who": "first",
+   "episodes": 200,
+   "successes": 200,
+   "wilson95": [
+    0.9811539940816791,
+    1.0
+   ]
+  },
+  {
+   "finger_friction": "upstream 1.0",
+   "who": "preview_mmp",
+   "episodes": 200,
+   "successes": 200,
+   "wilson95": [
+    0.9811539940816791,
+    1.0
+   ]
+  },
+  {
+   "finger_friction": "upstream 1.0",
+   "who": "any",
+   "episodes": 200,
+   "successes": 200,
+   "wilson95": [
+    0.9811539940816791,
+    1.0
+   ]
+  },
+  {
+   "finger_friction": 0.2,
+   "who": "default",
+   "episodes": 200,
+   "successes": 87,
+   "wilson95": [
+    0.368156071588974,
+    0.5042939091804078
+   ]
+  },
+  {
+   "finger_friction": 0.2,
+   "who": "first",
+   "episodes": 200,
+   "successes": 115,
+   "wilson95": [
+    0.5057080512046821,
+    0.6414650479075696
+   ]
+  },
+  {
+   "finger_friction": 0.2,
+   "who": "preview_mmp",
+   "episodes": 200,
+   "successes": 195,
+   "wilson95": [
+    0.9428208558483829,
+    0.9892754385292123
+   ]
+  },
+  {
+   "finger_friction": 0.2,
+   "who": "any",
+   "episodes": 200,
+   "successes": 200,
+   "wilson95": [
+    0.9811539940816791,
+    1.0
+   ]
+  },
+  {
+   "finger_friction": 0.1,
+   "who": "default",
+   "episodes": 200,
+   "successes": 33,
+   "wilson95": [
+    0.11996784122663977,
+    0.22265898273863527
+   ]
+  },
+  {
+   "finger_friction": 0.1,
+   "who": "first",
+   "episodes": 200,
+   "successes": 57,
+   "wilson95": [
+    0.22694905173277297,
+    0.3511547308121051
+   ]
+  },
+  {
+   "finger_friction": 0.1,
+   "who": "preview_mmp",
+   "episodes": 200,
+   "successes": 80,
+   "wilson95": [
+    0.3346046396837895,
+    0.46916456149987484
+   ]
+  },
+  {
+   "finger_friction": 0.1,
+   "who": "any",
+   "episodes": 200,
+   "successes": 194,
+   "wilson95": [
+    0.9361048802675267,
+    0.9861798741692518
+   ]
+  },
+  {
+   "finger_friction": 0.05,
+   "who": "default",
+   "episodes": 200,
+   "successes": 1,
+   "wilson95": [
+    0.0008831459893662054,
+    0.02777439986977148
+   ]
+  },
+  {
+   "finger_friction": 0.05,
+   "who": "first",
+   "episodes": 200,
+   "successes": 25,
+   "wilson95": [
+    0.0861191515921568,
+    0.1780153528465839
+   ]
+  },
+  {
+   "finger_friction": 0.05,
+   "who": "preview_mmp",
+   "episodes": 200,
+   "successes": 33,
+   "wilson95": [
+    0.11996784122663977,
+    0.22265898273863527
+   ]
+  },
+  {
+   "finger_friction": 0.05,
+   "who": "any",
+   "episodes": 200,
+   "successes": 180,
+   "wilson95": [
+    0.8505931364369146,
+    0.9343300588284289
+   ]
+  },
+  {
+   "finger_friction": 0.02,
+   "who": "default",
+   "episodes": 200,
+   "successes": 0,
+   "wilson95": [
+    0.0,
+    0.018846005918320894
+   ]
+  },
+  {
+   "finger_friction": 0.02,
+   "who": "first",
+   "episodes": 200,
+   "successes": 0,
+   "wilson95": [
+    0.0,
+    0.018846005918320894
+   ]
+  },
+  {
+   "finger_friction": 0.02,
+   "who": "preview_mmp",
+   "episodes": 200,
+   "successes": 0,
+   "wilson95": [
+    0.0,
+    0.018846005918320894
+   ]
+  },
+  {
+   "finger_friction": 0.02,
+   "who": "any",
+   "episodes": 200,
+   "successes": 0,
+   "wilson95": [
+    0.0,
+    0.018846005918320894
+   ]
+  }
+ ],
+ "rows": [
+  {
+   "seed": 1000,
+   "finger_friction": null,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1001,
+   "finger_friction": null,
+   "approaches": 5,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1002,
+   "finger_friction": null,
+   "approaches": 7,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1003,
+   "finger_friction": null,
+   "approaches": 6,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1004,
+   "finger_friction": null,
+   "approaches": 5,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1005,
+   "finger_friction": null,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1006,
+   "finger_friction": null,
+   "approaches": 10,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1007,
+   "finger_friction": null,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1008,
+   "finger_friction": null,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1009,
+   "finger_friction": null,
+   "approaches": 6,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1010,
+   "finger_friction": null,
+   "approaches": 10,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1011,
+   "finger_friction": null,
+   "approaches": 10,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1012,
+   "finger_friction": null,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1013,
+   "finger_friction": null,
+   "approaches": 5,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1014,
+   "finger_friction": null,
+   "approaches": 9,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1015,
+   "finger_friction": null,
+   "approaches": 10,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1016,
+   "finger_friction": null,
+   "approaches": 9,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1017,
+   "finger_friction": null,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1018,
+   "finger_friction": null,
+   "approaches": 8,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1019,
+   "finger_friction": null,
+   "approaches": 8,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1020,
+   "finger_friction": null,
+   "approaches": 7,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1021,
+   "finger_friction": null,
+   "approaches": 5,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1022,
+   "finger_friction": null,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1023,
+   "finger_friction": null,
+   "approaches": 9,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1024,
+   "finger_friction": null,
+   "approaches": 6,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1025,
+   "finger_friction": null,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1026,
+   "finger_friction": null,
+   "approaches": 10,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1027,
+   "finger_friction": null,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1028,
+   "finger_friction": null,
+   "approaches": 9,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1029,
+   "finger_friction": null,
+   "approaches": 10,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1030,
+   "finger_friction": null,
+   "approaches": 5,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1031,
+   "finger_friction": null,
+   "approaches": 11,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1032,
+   "finger_friction": null,
+   "approaches": 7,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1033,
+   "finger_friction": null,
+   "approaches": 12,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1034,
+   "finger_friction": null,
+   "approaches": 5,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1035,
+   "finger_friction": null,
+   "approaches": 8,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1036,
+   "finger_friction": null,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1037,
+   "finger_friction": null,
+   "approaches": 5,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1038,
+   "finger_friction": null,
+   "approaches": 5,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1039,
+   "finger_friction": null,
+   "approaches": 8,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1040,
+   "finger_friction": null,
+   "approaches": 9,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1041,
+   "finger_friction": null,
+   "approaches": 8,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1042,
+   "finger_friction": null,
+   "approaches": 7,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1043,
+   "finger_friction": null,
+   "approaches": 5,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1044,
+   "finger_friction": null,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1045,
+   "finger_friction": null,
+   "approaches": 7,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1046,
+   "finger_friction": null,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1047,
+   "finger_friction": null,
+   "approaches": 8,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1048,
+   "finger_friction": null,
+   "approaches": 5,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1049,
+   "finger_friction": null,
+   "approaches": 10,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1050,
+   "finger_friction": null,
+   "approaches": 7,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1051,
+   "finger_friction": null,
+   "approaches": 6,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1052,
+   "finger_friction": null,
+   "approaches": 9,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1053,
+   "finger_friction": null,
+   "approaches": 7,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1054,
+   "finger_friction": null,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1055,
+   "finger_friction": null,
+   "approaches": 5,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1056,
+   "finger_friction": null,
+   "approaches": 5,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1057,
+   "finger_friction": null,
+   "approaches": 9,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1058,
+   "finger_friction": null,
+   "approaches": 4,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1059,
+   "finger_friction": null,
+   "approaches": 7,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1060,
+   "finger_friction": null,
+   "approaches": 5,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1061,
+   "finger_friction": null,
+   "approaches": 8,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1062,
+   "finger_friction": null,
+   "approaches": 5,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1063,
+   "finger_friction": null,
+   "approaches": 8,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1064,
+   "finger_friction": null,
+   "approaches": 8,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1065,
+   "finger_friction": null,
+   "approaches": 7,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1066,
+   "finger_friction": null,
+   "approaches": 10,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1067,
+   "finger_friction": null,
+   "approaches": 14,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1068,
+   "finger_friction": null,
+   "approaches": 9,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1069,
+   "finger_friction": null,
+   "approaches": 11,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1070,
+   "finger_friction": null,
+   "approaches": 10,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1071,
+   "finger_friction": null,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1072,
+   "finger_friction": null,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1073,
+   "finger_friction": null,
+   "approaches": 10,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1074,
+   "finger_friction": null,
+   "approaches": 9,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1075,
+   "finger_friction": null,
+   "approaches": 12,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1076,
+   "finger_friction": null,
+   "approaches": 5,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1077,
+   "finger_friction": null,
+   "approaches": 5,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1078,
+   "finger_friction": null,
+   "approaches": 5,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1079,
+   "finger_friction": null,
+   "approaches": 11,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1080,
+   "finger_friction": null,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1081,
+   "finger_friction": null,
+   "approaches": 9,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1082,
+   "finger_friction": null,
+   "approaches": 8,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1083,
+   "finger_friction": null,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1084,
+   "finger_friction": null,
+   "approaches": 5,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1085,
+   "finger_friction": null,
+   "approaches": 7,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1086,
+   "finger_friction": null,
+   "approaches": 5,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1087,
+   "finger_friction": null,
+   "approaches": 5,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1088,
+   "finger_friction": null,
+   "approaches": 5,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1089,
+   "finger_friction": null,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1090,
+   "finger_friction": null,
+   "approaches": 4,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1091,
+   "finger_friction": null,
+   "approaches": 4,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1092,
+   "finger_friction": null,
+   "approaches": 7,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1093,
+   "finger_friction": null,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1094,
+   "finger_friction": null,
+   "approaches": 6,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1095,
+   "finger_friction": null,
+   "approaches": 7,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1096,
+   "finger_friction": null,
+   "approaches": 9,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1097,
+   "finger_friction": null,
+   "approaches": 10,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1098,
+   "finger_friction": null,
+   "approaches": 8,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1099,
+   "finger_friction": null,
+   "approaches": 10,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1100,
+   "finger_friction": null,
+   "approaches": 5,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1101,
+   "finger_friction": null,
+   "approaches": 5,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1102,
+   "finger_friction": null,
+   "approaches": 5,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1103,
+   "finger_friction": null,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1104,
+   "finger_friction": null,
+   "approaches": 6,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1105,
+   "finger_friction": null,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1106,
+   "finger_friction": null,
+   "approaches": 11,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1107,
+   "finger_friction": null,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1108,
+   "finger_friction": null,
+   "approaches": 8,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1109,
+   "finger_friction": null,
+   "approaches": 5,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1110,
+   "finger_friction": null,
+   "approaches": 10,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1111,
+   "finger_friction": null,
+   "approaches": 8,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1112,
+   "finger_friction": null,
+   "approaches": 9,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1113,
+   "finger_friction": null,
+   "approaches": 5,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1114,
+   "finger_friction": null,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1115,
+   "finger_friction": null,
+   "approaches": 10,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1116,
+   "finger_friction": null,
+   "approaches": 9,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1117,
+   "finger_friction": null,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1118,
+   "finger_friction": null,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1119,
+   "finger_friction": null,
+   "approaches": 9,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1120,
+   "finger_friction": null,
+   "approaches": 10,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1121,
+   "finger_friction": null,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1122,
+   "finger_friction": null,
+   "approaches": 8,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1123,
+   "finger_friction": null,
+   "approaches": 6,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1124,
+   "finger_friction": null,
+   "approaches": 8,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1125,
+   "finger_friction": null,
+   "approaches": 7,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1126,
+   "finger_friction": null,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1127,
+   "finger_friction": null,
+   "approaches": 10,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1128,
+   "finger_friction": null,
+   "approaches": 8,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1129,
+   "finger_friction": null,
+   "approaches": 10,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1130,
+   "finger_friction": null,
+   "approaches": 8,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1131,
+   "finger_friction": null,
+   "approaches": 5,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1132,
+   "finger_friction": null,
+   "approaches": 6,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1133,
+   "finger_friction": null,
+   "approaches": 12,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1134,
+   "finger_friction": null,
+   "approaches": 8,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1135,
+   "finger_friction": null,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1136,
+   "finger_friction": null,
+   "approaches": 5,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1137,
+   "finger_friction": null,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1138,
+   "finger_friction": null,
+   "approaches": 9,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1139,
+   "finger_friction": null,
+   "approaches": 6,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1140,
+   "finger_friction": null,
+   "approaches": 7,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1141,
+   "finger_friction": null,
+   "approaches": 9,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1142,
+   "finger_friction": null,
+   "approaches": 5,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1143,
+   "finger_friction": null,
+   "approaches": 8,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1144,
+   "finger_friction": null,
+   "approaches": 9,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1145,
+   "finger_friction": null,
+   "approaches": 5,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1146,
+   "finger_friction": null,
+   "approaches": 11,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1147,
+   "finger_friction": null,
+   "approaches": 9,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1148,
+   "finger_friction": null,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1149,
+   "finger_friction": null,
+   "approaches": 10,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1150,
+   "finger_friction": null,
+   "approaches": 9,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1151,
+   "finger_friction": null,
+   "approaches": 5,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1152,
+   "finger_friction": null,
+   "approaches": 6,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1153,
+   "finger_friction": null,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1154,
+   "finger_friction": null,
+   "approaches": 5,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1155,
+   "finger_friction": null,
+   "approaches": 8,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1156,
+   "finger_friction": null,
+   "approaches": 5,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1157,
+   "finger_friction": null,
+   "approaches": 9,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1158,
+   "finger_friction": null,
+   "approaches": 9,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1159,
+   "finger_friction": null,
+   "approaches": 8,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1160,
+   "finger_friction": null,
+   "approaches": 10,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1161,
+   "finger_friction": null,
+   "approaches": 9,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1162,
+   "finger_friction": null,
+   "approaches": 5,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1163,
+   "finger_friction": null,
+   "approaches": 9,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1164,
+   "finger_friction": null,
+   "approaches": 8,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1165,
+   "finger_friction": null,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1166,
+   "finger_friction": null,
+   "approaches": 10,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1167,
+   "finger_friction": null,
+   "approaches": 7,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1168,
+   "finger_friction": null,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1169,
+   "finger_friction": null,
+   "approaches": 11,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1170,
+   "finger_friction": null,
+   "approaches": 10,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1171,
+   "finger_friction": null,
+   "approaches": 9,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1172,
+   "finger_friction": null,
+   "approaches": 8,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1173,
+   "finger_friction": null,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1174,
+   "finger_friction": null,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1175,
+   "finger_friction": null,
+   "approaches": 6,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1176,
+   "finger_friction": null,
+   "approaches": 6,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1177,
+   "finger_friction": null,
+   "approaches": 10,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1178,
+   "finger_friction": null,
+   "approaches": 6,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1179,
+   "finger_friction": null,
+   "approaches": 8,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1180,
+   "finger_friction": null,
+   "approaches": 9,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1181,
+   "finger_friction": null,
+   "approaches": 8,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1182,
+   "finger_friction": null,
+   "approaches": 9,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1183,
+   "finger_friction": null,
+   "approaches": 5,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1184,
+   "finger_friction": null,
+   "approaches": 11,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1185,
+   "finger_friction": null,
+   "approaches": 6,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1186,
+   "finger_friction": null,
+   "approaches": 7,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1187,
+   "finger_friction": null,
+   "approaches": 7,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1188,
+   "finger_friction": null,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1189,
+   "finger_friction": null,
+   "approaches": 5,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1190,
+   "finger_friction": null,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1191,
+   "finger_friction": null,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1192,
+   "finger_friction": null,
+   "approaches": 13,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1193,
+   "finger_friction": null,
+   "approaches": 9,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1194,
+   "finger_friction": null,
+   "approaches": 7,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1195,
+   "finger_friction": null,
+   "approaches": 9,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1196,
+   "finger_friction": null,
+   "approaches": 6,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1197,
+   "finger_friction": null,
+   "approaches": 5,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1198,
+   "finger_friction": null,
+   "approaches": 10,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1199,
+   "finger_friction": null,
+   "approaches": 9,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1000,
+   "finger_friction": 0.2,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1001,
+   "finger_friction": 0.2,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1002,
+   "finger_friction": 0.2,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1003,
+   "finger_friction": 0.2,
+   "approaches": 6,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1004,
+   "finger_friction": 0.2,
+   "approaches": 5,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1005,
+   "finger_friction": 0.2,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1006,
+   "finger_friction": 0.2,
+   "approaches": 10,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1007,
+   "finger_friction": 0.2,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1008,
+   "finger_friction": 0.2,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1009,
+   "finger_friction": 0.2,
+   "approaches": 6,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1010,
+   "finger_friction": 0.2,
+   "approaches": 10,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1011,
+   "finger_friction": 0.2,
+   "approaches": 10,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1012,
+   "finger_friction": 0.2,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1013,
+   "finger_friction": 0.2,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1014,
+   "finger_friction": 0.2,
+   "approaches": 9,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1015,
+   "finger_friction": 0.2,
+   "approaches": 10,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1016,
+   "finger_friction": 0.2,
+   "approaches": 9,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1017,
+   "finger_friction": 0.2,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1018,
+   "finger_friction": 0.2,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1019,
+   "finger_friction": 0.2,
+   "approaches": 8,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1020,
+   "finger_friction": 0.2,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1021,
+   "finger_friction": 0.2,
+   "approaches": 5,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1022,
+   "finger_friction": 0.2,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1023,
+   "finger_friction": 0.2,
+   "approaches": 9,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1024,
+   "finger_friction": 0.2,
+   "approaches": 6,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1025,
+   "finger_friction": 0.2,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1026,
+   "finger_friction": 0.2,
+   "approaches": 10,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1027,
+   "finger_friction": 0.2,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1028,
+   "finger_friction": 0.2,
+   "approaches": 9,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1029,
+   "finger_friction": 0.2,
+   "approaches": 10,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1030,
+   "finger_friction": 0.2,
+   "approaches": 5,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1031,
+   "finger_friction": 0.2,
+   "approaches": 11,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1032,
+   "finger_friction": 0.2,
+   "approaches": 7,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1033,
+   "finger_friction": 0.2,
+   "approaches": 12,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1034,
+   "finger_friction": 0.2,
+   "approaches": 5,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1035,
+   "finger_friction": 0.2,
+   "approaches": 8,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1036,
+   "finger_friction": 0.2,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1037,
+   "finger_friction": 0.2,
+   "approaches": 5,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1038,
+   "finger_friction": 0.2,
+   "approaches": 5,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1039,
+   "finger_friction": 0.2,
+   "approaches": 8,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1040,
+   "finger_friction": 0.2,
+   "approaches": 9,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1041,
+   "finger_friction": 0.2,
+   "approaches": 8,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1042,
+   "finger_friction": 0.2,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1043,
+   "finger_friction": 0.2,
+   "approaches": 5,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1044,
+   "finger_friction": 0.2,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1045,
+   "finger_friction": 0.2,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1046,
+   "finger_friction": 0.2,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1047,
+   "finger_friction": 0.2,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1048,
+   "finger_friction": 0.2,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1049,
+   "finger_friction": 0.2,
+   "approaches": 10,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1050,
+   "finger_friction": 0.2,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1051,
+   "finger_friction": 0.2,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1052,
+   "finger_friction": 0.2,
+   "approaches": 9,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1053,
+   "finger_friction": 0.2,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1054,
+   "finger_friction": 0.2,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1055,
+   "finger_friction": 0.2,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1056,
+   "finger_friction": 0.2,
+   "approaches": 5,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1057,
+   "finger_friction": 0.2,
+   "approaches": 9,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1058,
+   "finger_friction": 0.2,
+   "approaches": 4,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1059,
+   "finger_friction": 0.2,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1060,
+   "finger_friction": 0.2,
+   "approaches": 5,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1061,
+   "finger_friction": 0.2,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1062,
+   "finger_friction": 0.2,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1063,
+   "finger_friction": 0.2,
+   "approaches": 8,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1064,
+   "finger_friction": 0.2,
+   "approaches": 8,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1065,
+   "finger_friction": 0.2,
+   "approaches": 7,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1066,
+   "finger_friction": 0.2,
+   "approaches": 10,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1067,
+   "finger_friction": 0.2,
+   "approaches": 14,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1068,
+   "finger_friction": 0.2,
+   "approaches": 9,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1069,
+   "finger_friction": 0.2,
+   "approaches": 11,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1070,
+   "finger_friction": 0.2,
+   "approaches": 10,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1071,
+   "finger_friction": 0.2,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1072,
+   "finger_friction": 0.2,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1073,
+   "finger_friction": 0.2,
+   "approaches": 10,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1074,
+   "finger_friction": 0.2,
+   "approaches": 9,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1075,
+   "finger_friction": 0.2,
+   "approaches": 12,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1076,
+   "finger_friction": 0.2,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1077,
+   "finger_friction": 0.2,
+   "approaches": 5,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1078,
+   "finger_friction": 0.2,
+   "approaches": 5,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1079,
+   "finger_friction": 0.2,
+   "approaches": 11,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1080,
+   "finger_friction": 0.2,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1081,
+   "finger_friction": 0.2,
+   "approaches": 9,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1082,
+   "finger_friction": 0.2,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1083,
+   "finger_friction": 0.2,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1084,
+   "finger_friction": 0.2,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1085,
+   "finger_friction": 0.2,
+   "approaches": 7,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1086,
+   "finger_friction": 0.2,
+   "approaches": 5,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1087,
+   "finger_friction": 0.2,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1088,
+   "finger_friction": 0.2,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1089,
+   "finger_friction": 0.2,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1090,
+   "finger_friction": 0.2,
+   "approaches": 4,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1091,
+   "finger_friction": 0.2,
+   "approaches": 4,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1092,
+   "finger_friction": 0.2,
+   "approaches": 7,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1093,
+   "finger_friction": 0.2,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1094,
+   "finger_friction": 0.2,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1095,
+   "finger_friction": 0.2,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1096,
+   "finger_friction": 0.2,
+   "approaches": 9,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1097,
+   "finger_friction": 0.2,
+   "approaches": 10,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1098,
+   "finger_friction": 0.2,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1099,
+   "finger_friction": 0.2,
+   "approaches": 10,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1100,
+   "finger_friction": 0.2,
+   "approaches": 5,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1101,
+   "finger_friction": 0.2,
+   "approaches": 5,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1102,
+   "finger_friction": 0.2,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1103,
+   "finger_friction": 0.2,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1104,
+   "finger_friction": 0.2,
+   "approaches": 6,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1105,
+   "finger_friction": 0.2,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1106,
+   "finger_friction": 0.2,
+   "approaches": 11,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1107,
+   "finger_friction": 0.2,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1108,
+   "finger_friction": 0.2,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1109,
+   "finger_friction": 0.2,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1110,
+   "finger_friction": 0.2,
+   "approaches": 10,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1111,
+   "finger_friction": 0.2,
+   "approaches": 8,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1112,
+   "finger_friction": 0.2,
+   "approaches": 9,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1113,
+   "finger_friction": 0.2,
+   "approaches": 5,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1114,
+   "finger_friction": 0.2,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1115,
+   "finger_friction": 0.2,
+   "approaches": 10,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1116,
+   "finger_friction": 0.2,
+   "approaches": 9,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1117,
+   "finger_friction": 0.2,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1118,
+   "finger_friction": 0.2,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1119,
+   "finger_friction": 0.2,
+   "approaches": 9,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1120,
+   "finger_friction": 0.2,
+   "approaches": 10,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1121,
+   "finger_friction": 0.2,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1122,
+   "finger_friction": 0.2,
+   "approaches": 8,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1123,
+   "finger_friction": 0.2,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1124,
+   "finger_friction": 0.2,
+   "approaches": 8,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1125,
+   "finger_friction": 0.2,
+   "approaches": 7,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1126,
+   "finger_friction": 0.2,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1127,
+   "finger_friction": 0.2,
+   "approaches": 10,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1128,
+   "finger_friction": 0.2,
+   "approaches": 8,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1129,
+   "finger_friction": 0.2,
+   "approaches": 10,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1130,
+   "finger_friction": 0.2,
+   "approaches": 8,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1131,
+   "finger_friction": 0.2,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1132,
+   "finger_friction": 0.2,
+   "approaches": 6,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1133,
+   "finger_friction": 0.2,
+   "approaches": 12,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1134,
+   "finger_friction": 0.2,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1135,
+   "finger_friction": 0.2,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1136,
+   "finger_friction": 0.2,
+   "approaches": 5,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1137,
+   "finger_friction": 0.2,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1138,
+   "finger_friction": 0.2,
+   "approaches": 9,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1139,
+   "finger_friction": 0.2,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1140,
+   "finger_friction": 0.2,
+   "approaches": 7,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1141,
+   "finger_friction": 0.2,
+   "approaches": 9,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1142,
+   "finger_friction": 0.2,
+   "approaches": 5,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1143,
+   "finger_friction": 0.2,
+   "approaches": 8,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1144,
+   "finger_friction": 0.2,
+   "approaches": 9,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1145,
+   "finger_friction": 0.2,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1146,
+   "finger_friction": 0.2,
+   "approaches": 11,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1147,
+   "finger_friction": 0.2,
+   "approaches": 9,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1148,
+   "finger_friction": 0.2,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1149,
+   "finger_friction": 0.2,
+   "approaches": 10,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1150,
+   "finger_friction": 0.2,
+   "approaches": 9,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1151,
+   "finger_friction": 0.2,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1152,
+   "finger_friction": 0.2,
+   "approaches": 6,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1153,
+   "finger_friction": 0.2,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1154,
+   "finger_friction": 0.2,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1155,
+   "finger_friction": 0.2,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1156,
+   "finger_friction": 0.2,
+   "approaches": 5,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1157,
+   "finger_friction": 0.2,
+   "approaches": 9,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1158,
+   "finger_friction": 0.2,
+   "approaches": 9,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1159,
+   "finger_friction": 0.2,
+   "approaches": 8,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1160,
+   "finger_friction": 0.2,
+   "approaches": 10,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1161,
+   "finger_friction": 0.2,
+   "approaches": 9,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1162,
+   "finger_friction": 0.2,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1163,
+   "finger_friction": 0.2,
+   "approaches": 9,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1164,
+   "finger_friction": 0.2,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1165,
+   "finger_friction": 0.2,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1166,
+   "finger_friction": 0.2,
+   "approaches": 10,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1167,
+   "finger_friction": 0.2,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1168,
+   "finger_friction": 0.2,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1169,
+   "finger_friction": 0.2,
+   "approaches": 11,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1170,
+   "finger_friction": 0.2,
+   "approaches": 10,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1171,
+   "finger_friction": 0.2,
+   "approaches": 9,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1172,
+   "finger_friction": 0.2,
+   "approaches": 8,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1173,
+   "finger_friction": 0.2,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1174,
+   "finger_friction": 0.2,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1175,
+   "finger_friction": 0.2,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1176,
+   "finger_friction": 0.2,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1177,
+   "finger_friction": 0.2,
+   "approaches": 10,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1178,
+   "finger_friction": 0.2,
+   "approaches": 6,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1179,
+   "finger_friction": 0.2,
+   "approaches": 8,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1180,
+   "finger_friction": 0.2,
+   "approaches": 9,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1181,
+   "finger_friction": 0.2,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1182,
+   "finger_friction": 0.2,
+   "approaches": 9,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1183,
+   "finger_friction": 0.2,
+   "approaches": 5,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1184,
+   "finger_friction": 0.2,
+   "approaches": 11,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1185,
+   "finger_friction": 0.2,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1186,
+   "finger_friction": 0.2,
+   "approaches": 7,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1187,
+   "finger_friction": 0.2,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1188,
+   "finger_friction": 0.2,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1189,
+   "finger_friction": 0.2,
+   "approaches": 5,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1190,
+   "finger_friction": 0.2,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1191,
+   "finger_friction": 0.2,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1192,
+   "finger_friction": 0.2,
+   "approaches": 13,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1193,
+   "finger_friction": 0.2,
+   "approaches": 9,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1194,
+   "finger_friction": 0.2,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1195,
+   "finger_friction": 0.2,
+   "approaches": 9,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1196,
+   "finger_friction": 0.2,
+   "approaches": 6,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1197,
+   "finger_friction": 0.2,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1198,
+   "finger_friction": 0.2,
+   "approaches": 10,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1199,
+   "finger_friction": 0.2,
+   "approaches": 9,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1000,
+   "finger_friction": 0.1,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1001,
+   "finger_friction": 0.1,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1002,
+   "finger_friction": 0.1,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1003,
+   "finger_friction": 0.1,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1004,
+   "finger_friction": 0.1,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1005,
+   "finger_friction": 0.1,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1006,
+   "finger_friction": 0.1,
+   "approaches": 10,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1007,
+   "finger_friction": 0.1,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1008,
+   "finger_friction": 0.1,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1009,
+   "finger_friction": 0.1,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1010,
+   "finger_friction": 0.1,
+   "approaches": 10,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1011,
+   "finger_friction": 0.1,
+   "approaches": 10,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1012,
+   "finger_friction": 0.1,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1013,
+   "finger_friction": 0.1,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1014,
+   "finger_friction": 0.1,
+   "approaches": 9,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1015,
+   "finger_friction": 0.1,
+   "approaches": 10,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1016,
+   "finger_friction": 0.1,
+   "approaches": 9,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1017,
+   "finger_friction": 0.1,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1018,
+   "finger_friction": 0.1,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1019,
+   "finger_friction": 0.1,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1020,
+   "finger_friction": 0.1,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1021,
+   "finger_friction": 0.1,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1022,
+   "finger_friction": 0.1,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1023,
+   "finger_friction": 0.1,
+   "approaches": 9,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1024,
+   "finger_friction": 0.1,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1025,
+   "finger_friction": 0.1,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1026,
+   "finger_friction": 0.1,
+   "approaches": 10,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1027,
+   "finger_friction": 0.1,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1028,
+   "finger_friction": 0.1,
+   "approaches": 9,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1029,
+   "finger_friction": 0.1,
+   "approaches": 10,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1030,
+   "finger_friction": 0.1,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1031,
+   "finger_friction": 0.1,
+   "approaches": 11,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1032,
+   "finger_friction": 0.1,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1033,
+   "finger_friction": 0.1,
+   "approaches": 12,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1034,
+   "finger_friction": 0.1,
+   "approaches": 5,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1035,
+   "finger_friction": 0.1,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1036,
+   "finger_friction": 0.1,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1037,
+   "finger_friction": 0.1,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1038,
+   "finger_friction": 0.1,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1039,
+   "finger_friction": 0.1,
+   "approaches": 8,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1040,
+   "finger_friction": 0.1,
+   "approaches": 9,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1041,
+   "finger_friction": 0.1,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1042,
+   "finger_friction": 0.1,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1043,
+   "finger_friction": 0.1,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1044,
+   "finger_friction": 0.1,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1045,
+   "finger_friction": 0.1,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1046,
+   "finger_friction": 0.1,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1047,
+   "finger_friction": 0.1,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1048,
+   "finger_friction": 0.1,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1049,
+   "finger_friction": 0.1,
+   "approaches": 10,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1050,
+   "finger_friction": 0.1,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1051,
+   "finger_friction": 0.1,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1052,
+   "finger_friction": 0.1,
+   "approaches": 9,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1053,
+   "finger_friction": 0.1,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1054,
+   "finger_friction": 0.1,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1055,
+   "finger_friction": 0.1,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1056,
+   "finger_friction": 0.1,
+   "approaches": 5,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1057,
+   "finger_friction": 0.1,
+   "approaches": 9,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1058,
+   "finger_friction": 0.1,
+   "approaches": 4,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1059,
+   "finger_friction": 0.1,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1060,
+   "finger_friction": 0.1,
+   "approaches": 5,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1061,
+   "finger_friction": 0.1,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1062,
+   "finger_friction": 0.1,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1063,
+   "finger_friction": 0.1,
+   "approaches": 8,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1064,
+   "finger_friction": 0.1,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1065,
+   "finger_friction": 0.1,
+   "approaches": 7,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1066,
+   "finger_friction": 0.1,
+   "approaches": 10,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1067,
+   "finger_friction": 0.1,
+   "approaches": 14,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1068,
+   "finger_friction": 0.1,
+   "approaches": 9,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1069,
+   "finger_friction": 0.1,
+   "approaches": 11,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1070,
+   "finger_friction": 0.1,
+   "approaches": 10,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1071,
+   "finger_friction": 0.1,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1072,
+   "finger_friction": 0.1,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1073,
+   "finger_friction": 0.1,
+   "approaches": 10,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1074,
+   "finger_friction": 0.1,
+   "approaches": 9,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1075,
+   "finger_friction": 0.1,
+   "approaches": 12,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1076,
+   "finger_friction": 0.1,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1077,
+   "finger_friction": 0.1,
+   "approaches": 5,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1078,
+   "finger_friction": 0.1,
+   "approaches": 5,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1079,
+   "finger_friction": 0.1,
+   "approaches": 11,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1080,
+   "finger_friction": 0.1,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1081,
+   "finger_friction": 0.1,
+   "approaches": 9,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1082,
+   "finger_friction": 0.1,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1083,
+   "finger_friction": 0.1,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1084,
+   "finger_friction": 0.1,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1085,
+   "finger_friction": 0.1,
+   "approaches": 7,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1086,
+   "finger_friction": 0.1,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1087,
+   "finger_friction": 0.1,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1088,
+   "finger_friction": 0.1,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1089,
+   "finger_friction": 0.1,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1090,
+   "finger_friction": 0.1,
+   "approaches": 4,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1091,
+   "finger_friction": 0.1,
+   "approaches": 4,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1092,
+   "finger_friction": 0.1,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1093,
+   "finger_friction": 0.1,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1094,
+   "finger_friction": 0.1,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1095,
+   "finger_friction": 0.1,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1096,
+   "finger_friction": 0.1,
+   "approaches": 9,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1097,
+   "finger_friction": 0.1,
+   "approaches": 10,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1098,
+   "finger_friction": 0.1,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1099,
+   "finger_friction": 0.1,
+   "approaches": 10,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1100,
+   "finger_friction": 0.1,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1101,
+   "finger_friction": 0.1,
+   "approaches": 5,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1102,
+   "finger_friction": 0.1,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1103,
+   "finger_friction": 0.1,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1104,
+   "finger_friction": 0.1,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1105,
+   "finger_friction": 0.1,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1106,
+   "finger_friction": 0.1,
+   "approaches": 11,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1107,
+   "finger_friction": 0.1,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1108,
+   "finger_friction": 0.1,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1109,
+   "finger_friction": 0.1,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1110,
+   "finger_friction": 0.1,
+   "approaches": 10,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1111,
+   "finger_friction": 0.1,
+   "approaches": 8,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1112,
+   "finger_friction": 0.1,
+   "approaches": 9,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1113,
+   "finger_friction": 0.1,
+   "approaches": 5,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1114,
+   "finger_friction": 0.1,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1115,
+   "finger_friction": 0.1,
+   "approaches": 10,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1116,
+   "finger_friction": 0.1,
+   "approaches": 9,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1117,
+   "finger_friction": 0.1,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1118,
+   "finger_friction": 0.1,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1119,
+   "finger_friction": 0.1,
+   "approaches": 9,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1120,
+   "finger_friction": 0.1,
+   "approaches": 10,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1121,
+   "finger_friction": 0.1,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1122,
+   "finger_friction": 0.1,
+   "approaches": 8,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1123,
+   "finger_friction": 0.1,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1124,
+   "finger_friction": 0.1,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1125,
+   "finger_friction": 0.1,
+   "approaches": 7,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1126,
+   "finger_friction": 0.1,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1127,
+   "finger_friction": 0.1,
+   "approaches": 10,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1128,
+   "finger_friction": 0.1,
+   "approaches": 8,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1129,
+   "finger_friction": 0.1,
+   "approaches": 10,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1130,
+   "finger_friction": 0.1,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1131,
+   "finger_friction": 0.1,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1132,
+   "finger_friction": 0.1,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1133,
+   "finger_friction": 0.1,
+   "approaches": 12,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1134,
+   "finger_friction": 0.1,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1135,
+   "finger_friction": 0.1,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1136,
+   "finger_friction": 0.1,
+   "approaches": 5,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1137,
+   "finger_friction": 0.1,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1138,
+   "finger_friction": 0.1,
+   "approaches": 9,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1139,
+   "finger_friction": 0.1,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1140,
+   "finger_friction": 0.1,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1141,
+   "finger_friction": 0.1,
+   "approaches": 9,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1142,
+   "finger_friction": 0.1,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1143,
+   "finger_friction": 0.1,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1144,
+   "finger_friction": 0.1,
+   "approaches": 9,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1145,
+   "finger_friction": 0.1,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1146,
+   "finger_friction": 0.1,
+   "approaches": 11,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1147,
+   "finger_friction": 0.1,
+   "approaches": 9,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1148,
+   "finger_friction": 0.1,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1149,
+   "finger_friction": 0.1,
+   "approaches": 10,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1150,
+   "finger_friction": 0.1,
+   "approaches": 9,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1151,
+   "finger_friction": 0.1,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1152,
+   "finger_friction": 0.1,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1153,
+   "finger_friction": 0.1,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1154,
+   "finger_friction": 0.1,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1155,
+   "finger_friction": 0.1,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1156,
+   "finger_friction": 0.1,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1157,
+   "finger_friction": 0.1,
+   "approaches": 9,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1158,
+   "finger_friction": 0.1,
+   "approaches": 9,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1159,
+   "finger_friction": 0.1,
+   "approaches": 8,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1160,
+   "finger_friction": 0.1,
+   "approaches": 10,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1161,
+   "finger_friction": 0.1,
+   "approaches": 9,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1162,
+   "finger_friction": 0.1,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1163,
+   "finger_friction": 0.1,
+   "approaches": 9,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1164,
+   "finger_friction": 0.1,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1165,
+   "finger_friction": 0.1,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1166,
+   "finger_friction": 0.1,
+   "approaches": 10,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1167,
+   "finger_friction": 0.1,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1168,
+   "finger_friction": 0.1,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1169,
+   "finger_friction": 0.1,
+   "approaches": 11,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1170,
+   "finger_friction": 0.1,
+   "approaches": 10,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1171,
+   "finger_friction": 0.1,
+   "approaches": 9,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1172,
+   "finger_friction": 0.1,
+   "approaches": 8,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1173,
+   "finger_friction": 0.1,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1174,
+   "finger_friction": 0.1,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1175,
+   "finger_friction": 0.1,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1176,
+   "finger_friction": 0.1,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1177,
+   "finger_friction": 0.1,
+   "approaches": 10,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1178,
+   "finger_friction": 0.1,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1179,
+   "finger_friction": 0.1,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1180,
+   "finger_friction": 0.1,
+   "approaches": 9,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1181,
+   "finger_friction": 0.1,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1182,
+   "finger_friction": 0.1,
+   "approaches": 9,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1183,
+   "finger_friction": 0.1,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1184,
+   "finger_friction": 0.1,
+   "approaches": 11,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1185,
+   "finger_friction": 0.1,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1186,
+   "finger_friction": 0.1,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1187,
+   "finger_friction": 0.1,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1188,
+   "finger_friction": 0.1,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1189,
+   "finger_friction": 0.1,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1190,
+   "finger_friction": 0.1,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1191,
+   "finger_friction": 0.1,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1192,
+   "finger_friction": 0.1,
+   "approaches": 13,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1193,
+   "finger_friction": 0.1,
+   "approaches": 9,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1194,
+   "finger_friction": 0.1,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1195,
+   "finger_friction": 0.1,
+   "approaches": 9,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1196,
+   "finger_friction": 0.1,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1197,
+   "finger_friction": 0.1,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1198,
+   "finger_friction": 0.1,
+   "approaches": 10,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1199,
+   "finger_friction": 0.1,
+   "approaches": 9,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1000,
+   "finger_friction": 0.05,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1001,
+   "finger_friction": 0.05,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1002,
+   "finger_friction": 0.05,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1003,
+   "finger_friction": 0.05,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1004,
+   "finger_friction": 0.05,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1005,
+   "finger_friction": 0.05,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1006,
+   "finger_friction": 0.05,
+   "approaches": 10,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1007,
+   "finger_friction": 0.05,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1008,
+   "finger_friction": 0.05,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1009,
+   "finger_friction": 0.05,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1010,
+   "finger_friction": 0.05,
+   "approaches": 10,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1011,
+   "finger_friction": 0.05,
+   "approaches": 10,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1012,
+   "finger_friction": 0.05,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1013,
+   "finger_friction": 0.05,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1014,
+   "finger_friction": 0.05,
+   "approaches": 9,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1015,
+   "finger_friction": 0.05,
+   "approaches": 10,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1016,
+   "finger_friction": 0.05,
+   "approaches": 9,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1017,
+   "finger_friction": 0.05,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1018,
+   "finger_friction": 0.05,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1019,
+   "finger_friction": 0.05,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1020,
+   "finger_friction": 0.05,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1021,
+   "finger_friction": 0.05,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1022,
+   "finger_friction": 0.05,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1023,
+   "finger_friction": 0.05,
+   "approaches": 9,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1024,
+   "finger_friction": 0.05,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1025,
+   "finger_friction": 0.05,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1026,
+   "finger_friction": 0.05,
+   "approaches": 10,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1027,
+   "finger_friction": 0.05,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1028,
+   "finger_friction": 0.05,
+   "approaches": 9,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1029,
+   "finger_friction": 0.05,
+   "approaches": 10,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1030,
+   "finger_friction": 0.05,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1031,
+   "finger_friction": 0.05,
+   "approaches": 11,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1032,
+   "finger_friction": 0.05,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1033,
+   "finger_friction": 0.05,
+   "approaches": 12,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1034,
+   "finger_friction": 0.05,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1035,
+   "finger_friction": 0.05,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1036,
+   "finger_friction": 0.05,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1037,
+   "finger_friction": 0.05,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1038,
+   "finger_friction": 0.05,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1039,
+   "finger_friction": 0.05,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1040,
+   "finger_friction": 0.05,
+   "approaches": 9,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1041,
+   "finger_friction": 0.05,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1042,
+   "finger_friction": 0.05,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1043,
+   "finger_friction": 0.05,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1044,
+   "finger_friction": 0.05,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1045,
+   "finger_friction": 0.05,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1046,
+   "finger_friction": 0.05,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1047,
+   "finger_friction": 0.05,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1048,
+   "finger_friction": 0.05,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1049,
+   "finger_friction": 0.05,
+   "approaches": 10,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1050,
+   "finger_friction": 0.05,
+   "approaches": 7,
+   "default": 1.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1051,
+   "finger_friction": 0.05,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1052,
+   "finger_friction": 0.05,
+   "approaches": 9,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1053,
+   "finger_friction": 0.05,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1054,
+   "finger_friction": 0.05,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1055,
+   "finger_friction": 0.05,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1056,
+   "finger_friction": 0.05,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1057,
+   "finger_friction": 0.05,
+   "approaches": 9,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1058,
+   "finger_friction": 0.05,
+   "approaches": 4,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1059,
+   "finger_friction": 0.05,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1060,
+   "finger_friction": 0.05,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1061,
+   "finger_friction": 0.05,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1062,
+   "finger_friction": 0.05,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1063,
+   "finger_friction": 0.05,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1064,
+   "finger_friction": 0.05,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1065,
+   "finger_friction": 0.05,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1066,
+   "finger_friction": 0.05,
+   "approaches": 10,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1067,
+   "finger_friction": 0.05,
+   "approaches": 14,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1068,
+   "finger_friction": 0.05,
+   "approaches": 9,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1069,
+   "finger_friction": 0.05,
+   "approaches": 11,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1070,
+   "finger_friction": 0.05,
+   "approaches": 10,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1071,
+   "finger_friction": 0.05,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1072,
+   "finger_friction": 0.05,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1073,
+   "finger_friction": 0.05,
+   "approaches": 10,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1074,
+   "finger_friction": 0.05,
+   "approaches": 9,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1075,
+   "finger_friction": 0.05,
+   "approaches": 12,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1076,
+   "finger_friction": 0.05,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1077,
+   "finger_friction": 0.05,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1078,
+   "finger_friction": 0.05,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1079,
+   "finger_friction": 0.05,
+   "approaches": 11,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1080,
+   "finger_friction": 0.05,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1081,
+   "finger_friction": 0.05,
+   "approaches": 9,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1082,
+   "finger_friction": 0.05,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1083,
+   "finger_friction": 0.05,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1084,
+   "finger_friction": 0.05,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1085,
+   "finger_friction": 0.05,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1086,
+   "finger_friction": 0.05,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1087,
+   "finger_friction": 0.05,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1088,
+   "finger_friction": 0.05,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1089,
+   "finger_friction": 0.05,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1090,
+   "finger_friction": 0.05,
+   "approaches": 4,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1091,
+   "finger_friction": 0.05,
+   "approaches": 4,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1092,
+   "finger_friction": 0.05,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1093,
+   "finger_friction": 0.05,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1094,
+   "finger_friction": 0.05,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1095,
+   "finger_friction": 0.05,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1096,
+   "finger_friction": 0.05,
+   "approaches": 9,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1097,
+   "finger_friction": 0.05,
+   "approaches": 10,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1098,
+   "finger_friction": 0.05,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1099,
+   "finger_friction": 0.05,
+   "approaches": 10,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1100,
+   "finger_friction": 0.05,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1101,
+   "finger_friction": 0.05,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1102,
+   "finger_friction": 0.05,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1103,
+   "finger_friction": 0.05,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1104,
+   "finger_friction": 0.05,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1105,
+   "finger_friction": 0.05,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1106,
+   "finger_friction": 0.05,
+   "approaches": 11,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1107,
+   "finger_friction": 0.05,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1108,
+   "finger_friction": 0.05,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1109,
+   "finger_friction": 0.05,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1110,
+   "finger_friction": 0.05,
+   "approaches": 10,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1111,
+   "finger_friction": 0.05,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1112,
+   "finger_friction": 0.05,
+   "approaches": 9,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1113,
+   "finger_friction": 0.05,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1114,
+   "finger_friction": 0.05,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1115,
+   "finger_friction": 0.05,
+   "approaches": 10,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1116,
+   "finger_friction": 0.05,
+   "approaches": 9,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1117,
+   "finger_friction": 0.05,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1118,
+   "finger_friction": 0.05,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1119,
+   "finger_friction": 0.05,
+   "approaches": 9,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1120,
+   "finger_friction": 0.05,
+   "approaches": 10,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1121,
+   "finger_friction": 0.05,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1122,
+   "finger_friction": 0.05,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1123,
+   "finger_friction": 0.05,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1124,
+   "finger_friction": 0.05,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1125,
+   "finger_friction": 0.05,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1126,
+   "finger_friction": 0.05,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1127,
+   "finger_friction": 0.05,
+   "approaches": 10,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1128,
+   "finger_friction": 0.05,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1129,
+   "finger_friction": 0.05,
+   "approaches": 10,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1130,
+   "finger_friction": 0.05,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1131,
+   "finger_friction": 0.05,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1132,
+   "finger_friction": 0.05,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1133,
+   "finger_friction": 0.05,
+   "approaches": 12,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1134,
+   "finger_friction": 0.05,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1135,
+   "finger_friction": 0.05,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1136,
+   "finger_friction": 0.05,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1137,
+   "finger_friction": 0.05,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1138,
+   "finger_friction": 0.05,
+   "approaches": 9,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1139,
+   "finger_friction": 0.05,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1140,
+   "finger_friction": 0.05,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1141,
+   "finger_friction": 0.05,
+   "approaches": 9,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1142,
+   "finger_friction": 0.05,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1143,
+   "finger_friction": 0.05,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1144,
+   "finger_friction": 0.05,
+   "approaches": 9,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1145,
+   "finger_friction": 0.05,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1146,
+   "finger_friction": 0.05,
+   "approaches": 11,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1147,
+   "finger_friction": 0.05,
+   "approaches": 9,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1148,
+   "finger_friction": 0.05,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1149,
+   "finger_friction": 0.05,
+   "approaches": 10,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1150,
+   "finger_friction": 0.05,
+   "approaches": 9,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1151,
+   "finger_friction": 0.05,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1152,
+   "finger_friction": 0.05,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1153,
+   "finger_friction": 0.05,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 1.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1154,
+   "finger_friction": 0.05,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1155,
+   "finger_friction": 0.05,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1156,
+   "finger_friction": 0.05,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1157,
+   "finger_friction": 0.05,
+   "approaches": 9,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1158,
+   "finger_friction": 0.05,
+   "approaches": 9,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1159,
+   "finger_friction": 0.05,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1160,
+   "finger_friction": 0.05,
+   "approaches": 10,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1161,
+   "finger_friction": 0.05,
+   "approaches": 9,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1162,
+   "finger_friction": 0.05,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1163,
+   "finger_friction": 0.05,
+   "approaches": 9,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1164,
+   "finger_friction": 0.05,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1165,
+   "finger_friction": 0.05,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1166,
+   "finger_friction": 0.05,
+   "approaches": 10,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1167,
+   "finger_friction": 0.05,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1168,
+   "finger_friction": 0.05,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1169,
+   "finger_friction": 0.05,
+   "approaches": 11,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1170,
+   "finger_friction": 0.05,
+   "approaches": 10,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1171,
+   "finger_friction": 0.05,
+   "approaches": 9,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1172,
+   "finger_friction": 0.05,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1173,
+   "finger_friction": 0.05,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1174,
+   "finger_friction": 0.05,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1175,
+   "finger_friction": 0.05,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1176,
+   "finger_friction": 0.05,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1177,
+   "finger_friction": 0.05,
+   "approaches": 10,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1178,
+   "finger_friction": 0.05,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1179,
+   "finger_friction": 0.05,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1180,
+   "finger_friction": 0.05,
+   "approaches": 9,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1181,
+   "finger_friction": 0.05,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1182,
+   "finger_friction": 0.05,
+   "approaches": 9,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1183,
+   "finger_friction": 0.05,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1184,
+   "finger_friction": 0.05,
+   "approaches": 11,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1185,
+   "finger_friction": 0.05,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1186,
+   "finger_friction": 0.05,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1187,
+   "finger_friction": 0.05,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1188,
+   "finger_friction": 0.05,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1189,
+   "finger_friction": 0.05,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1190,
+   "finger_friction": 0.05,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1191,
+   "finger_friction": 0.05,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1192,
+   "finger_friction": 0.05,
+   "approaches": 13,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1193,
+   "finger_friction": 0.05,
+   "approaches": 9,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1194,
+   "finger_friction": 0.05,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1195,
+   "finger_friction": 0.05,
+   "approaches": 9,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1196,
+   "finger_friction": 0.05,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1197,
+   "finger_friction": 0.05,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1198,
+   "finger_friction": 0.05,
+   "approaches": 10,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 1.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1199,
+   "finger_friction": 0.05,
+   "approaches": 9,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 1.0
+  },
+  {
+   "seed": 1000,
+   "finger_friction": 0.02,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1001,
+   "finger_friction": 0.02,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1002,
+   "finger_friction": 0.02,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1003,
+   "finger_friction": 0.02,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1004,
+   "finger_friction": 0.02,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1005,
+   "finger_friction": 0.02,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1006,
+   "finger_friction": 0.02,
+   "approaches": 10,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1007,
+   "finger_friction": 0.02,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1008,
+   "finger_friction": 0.02,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1009,
+   "finger_friction": 0.02,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1010,
+   "finger_friction": 0.02,
+   "approaches": 10,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1011,
+   "finger_friction": 0.02,
+   "approaches": 10,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1012,
+   "finger_friction": 0.02,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1013,
+   "finger_friction": 0.02,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1014,
+   "finger_friction": 0.02,
+   "approaches": 9,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1015,
+   "finger_friction": 0.02,
+   "approaches": 10,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1016,
+   "finger_friction": 0.02,
+   "approaches": 9,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1017,
+   "finger_friction": 0.02,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1018,
+   "finger_friction": 0.02,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1019,
+   "finger_friction": 0.02,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1020,
+   "finger_friction": 0.02,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1021,
+   "finger_friction": 0.02,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1022,
+   "finger_friction": 0.02,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1023,
+   "finger_friction": 0.02,
+   "approaches": 9,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1024,
+   "finger_friction": 0.02,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1025,
+   "finger_friction": 0.02,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1026,
+   "finger_friction": 0.02,
+   "approaches": 10,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1027,
+   "finger_friction": 0.02,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1028,
+   "finger_friction": 0.02,
+   "approaches": 9,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1029,
+   "finger_friction": 0.02,
+   "approaches": 10,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1030,
+   "finger_friction": 0.02,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1031,
+   "finger_friction": 0.02,
+   "approaches": 11,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1032,
+   "finger_friction": 0.02,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1033,
+   "finger_friction": 0.02,
+   "approaches": 12,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1034,
+   "finger_friction": 0.02,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1035,
+   "finger_friction": 0.02,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1036,
+   "finger_friction": 0.02,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1037,
+   "finger_friction": 0.02,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1038,
+   "finger_friction": 0.02,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1039,
+   "finger_friction": 0.02,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1040,
+   "finger_friction": 0.02,
+   "approaches": 9,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1041,
+   "finger_friction": 0.02,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1042,
+   "finger_friction": 0.02,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1043,
+   "finger_friction": 0.02,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1044,
+   "finger_friction": 0.02,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1045,
+   "finger_friction": 0.02,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1046,
+   "finger_friction": 0.02,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1047,
+   "finger_friction": 0.02,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1048,
+   "finger_friction": 0.02,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1049,
+   "finger_friction": 0.02,
+   "approaches": 10,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1050,
+   "finger_friction": 0.02,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1051,
+   "finger_friction": 0.02,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1052,
+   "finger_friction": 0.02,
+   "approaches": 9,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1053,
+   "finger_friction": 0.02,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1054,
+   "finger_friction": 0.02,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1055,
+   "finger_friction": 0.02,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1056,
+   "finger_friction": 0.02,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1057,
+   "finger_friction": 0.02,
+   "approaches": 9,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1058,
+   "finger_friction": 0.02,
+   "approaches": 4,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1059,
+   "finger_friction": 0.02,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1060,
+   "finger_friction": 0.02,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1061,
+   "finger_friction": 0.02,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1062,
+   "finger_friction": 0.02,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1063,
+   "finger_friction": 0.02,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1064,
+   "finger_friction": 0.02,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1065,
+   "finger_friction": 0.02,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1066,
+   "finger_friction": 0.02,
+   "approaches": 10,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1067,
+   "finger_friction": 0.02,
+   "approaches": 14,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1068,
+   "finger_friction": 0.02,
+   "approaches": 9,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1069,
+   "finger_friction": 0.02,
+   "approaches": 11,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1070,
+   "finger_friction": 0.02,
+   "approaches": 10,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1071,
+   "finger_friction": 0.02,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1072,
+   "finger_friction": 0.02,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1073,
+   "finger_friction": 0.02,
+   "approaches": 10,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1074,
+   "finger_friction": 0.02,
+   "approaches": 9,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1075,
+   "finger_friction": 0.02,
+   "approaches": 12,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1076,
+   "finger_friction": 0.02,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1077,
+   "finger_friction": 0.02,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1078,
+   "finger_friction": 0.02,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1079,
+   "finger_friction": 0.02,
+   "approaches": 11,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1080,
+   "finger_friction": 0.02,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1081,
+   "finger_friction": 0.02,
+   "approaches": 9,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1082,
+   "finger_friction": 0.02,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1083,
+   "finger_friction": 0.02,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1084,
+   "finger_friction": 0.02,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1085,
+   "finger_friction": 0.02,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1086,
+   "finger_friction": 0.02,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1087,
+   "finger_friction": 0.02,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1088,
+   "finger_friction": 0.02,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1089,
+   "finger_friction": 0.02,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1090,
+   "finger_friction": 0.02,
+   "approaches": 4,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1091,
+   "finger_friction": 0.02,
+   "approaches": 4,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1092,
+   "finger_friction": 0.02,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1093,
+   "finger_friction": 0.02,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1094,
+   "finger_friction": 0.02,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1095,
+   "finger_friction": 0.02,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1096,
+   "finger_friction": 0.02,
+   "approaches": 9,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1097,
+   "finger_friction": 0.02,
+   "approaches": 10,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1098,
+   "finger_friction": 0.02,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1099,
+   "finger_friction": 0.02,
+   "approaches": 10,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1100,
+   "finger_friction": 0.02,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1101,
+   "finger_friction": 0.02,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1102,
+   "finger_friction": 0.02,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1103,
+   "finger_friction": 0.02,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1104,
+   "finger_friction": 0.02,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1105,
+   "finger_friction": 0.02,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1106,
+   "finger_friction": 0.02,
+   "approaches": 11,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1107,
+   "finger_friction": 0.02,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1108,
+   "finger_friction": 0.02,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1109,
+   "finger_friction": 0.02,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1110,
+   "finger_friction": 0.02,
+   "approaches": 10,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1111,
+   "finger_friction": 0.02,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1112,
+   "finger_friction": 0.02,
+   "approaches": 9,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1113,
+   "finger_friction": 0.02,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1114,
+   "finger_friction": 0.02,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1115,
+   "finger_friction": 0.02,
+   "approaches": 10,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1116,
+   "finger_friction": 0.02,
+   "approaches": 9,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1117,
+   "finger_friction": 0.02,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1118,
+   "finger_friction": 0.02,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1119,
+   "finger_friction": 0.02,
+   "approaches": 9,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1120,
+   "finger_friction": 0.02,
+   "approaches": 10,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1121,
+   "finger_friction": 0.02,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1122,
+   "finger_friction": 0.02,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1123,
+   "finger_friction": 0.02,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1124,
+   "finger_friction": 0.02,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1125,
+   "finger_friction": 0.02,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1126,
+   "finger_friction": 0.02,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1127,
+   "finger_friction": 0.02,
+   "approaches": 10,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1128,
+   "finger_friction": 0.02,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1129,
+   "finger_friction": 0.02,
+   "approaches": 10,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1130,
+   "finger_friction": 0.02,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1131,
+   "finger_friction": 0.02,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1132,
+   "finger_friction": 0.02,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1133,
+   "finger_friction": 0.02,
+   "approaches": 12,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1134,
+   "finger_friction": 0.02,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1135,
+   "finger_friction": 0.02,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1136,
+   "finger_friction": 0.02,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1137,
+   "finger_friction": 0.02,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1138,
+   "finger_friction": 0.02,
+   "approaches": 9,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1139,
+   "finger_friction": 0.02,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1140,
+   "finger_friction": 0.02,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1141,
+   "finger_friction": 0.02,
+   "approaches": 9,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1142,
+   "finger_friction": 0.02,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1143,
+   "finger_friction": 0.02,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1144,
+   "finger_friction": 0.02,
+   "approaches": 9,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1145,
+   "finger_friction": 0.02,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1146,
+   "finger_friction": 0.02,
+   "approaches": 11,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1147,
+   "finger_friction": 0.02,
+   "approaches": 9,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1148,
+   "finger_friction": 0.02,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1149,
+   "finger_friction": 0.02,
+   "approaches": 10,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1150,
+   "finger_friction": 0.02,
+   "approaches": 9,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1151,
+   "finger_friction": 0.02,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1152,
+   "finger_friction": 0.02,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1153,
+   "finger_friction": 0.02,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1154,
+   "finger_friction": 0.02,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1155,
+   "finger_friction": 0.02,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1156,
+   "finger_friction": 0.02,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1157,
+   "finger_friction": 0.02,
+   "approaches": 9,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1158,
+   "finger_friction": 0.02,
+   "approaches": 9,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1159,
+   "finger_friction": 0.02,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1160,
+   "finger_friction": 0.02,
+   "approaches": 10,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1161,
+   "finger_friction": 0.02,
+   "approaches": 9,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1162,
+   "finger_friction": 0.02,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1163,
+   "finger_friction": 0.02,
+   "approaches": 9,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1164,
+   "finger_friction": 0.02,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1165,
+   "finger_friction": 0.02,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1166,
+   "finger_friction": 0.02,
+   "approaches": 10,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1167,
+   "finger_friction": 0.02,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1168,
+   "finger_friction": 0.02,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1169,
+   "finger_friction": 0.02,
+   "approaches": 11,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1170,
+   "finger_friction": 0.02,
+   "approaches": 10,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1171,
+   "finger_friction": 0.02,
+   "approaches": 9,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1172,
+   "finger_friction": 0.02,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1173,
+   "finger_friction": 0.02,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1174,
+   "finger_friction": 0.02,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1175,
+   "finger_friction": 0.02,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1176,
+   "finger_friction": 0.02,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1177,
+   "finger_friction": 0.02,
+   "approaches": 10,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1178,
+   "finger_friction": 0.02,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1179,
+   "finger_friction": 0.02,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1180,
+   "finger_friction": 0.02,
+   "approaches": 9,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1181,
+   "finger_friction": 0.02,
+   "approaches": 8,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1182,
+   "finger_friction": 0.02,
+   "approaches": 9,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1183,
+   "finger_friction": 0.02,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1184,
+   "finger_friction": 0.02,
+   "approaches": 11,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1185,
+   "finger_friction": 0.02,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1186,
+   "finger_friction": 0.02,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1187,
+   "finger_friction": 0.02,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1188,
+   "finger_friction": 0.02,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1189,
+   "finger_friction": 0.02,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1190,
+   "finger_friction": 0.02,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1191,
+   "finger_friction": 0.02,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1192,
+   "finger_friction": 0.02,
+   "approaches": 13,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1193,
+   "finger_friction": 0.02,
+   "approaches": 9,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1194,
+   "finger_friction": 0.02,
+   "approaches": 7,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1195,
+   "finger_friction": 0.02,
+   "approaches": 9,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1196,
+   "finger_friction": 0.02,
+   "approaches": 6,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1197,
+   "finger_friction": 0.02,
+   "approaches": 5,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1198,
+   "finger_friction": 0.02,
+   "approaches": 10,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  },
+  {
+   "seed": 1199,
+   "finger_friction": 0.02,
+   "approaches": 9,
+   "default": 0.0,
+   "first": 0.0,
+   "preview_mmp": 0.0,
+   "any": 0.0
+  }
+ ]
+}

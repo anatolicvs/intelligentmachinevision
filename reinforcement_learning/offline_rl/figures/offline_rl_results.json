@@ -1,0 +1,5984 @@
+{
+ "runs": 175,
+ "seconds": 24.9,
+ "summary": {
+  "exp1_fqi_by_composition": {
+   "optimal": {
+    "overestimation_train_dist": {
+     "mean": -0.2796,
+     "std": 0.6559,
+     "n": 5
+    },
+    "overestimation_learned_policy": {
+     "mean": 1.0522,
+     "std": 1.6103,
+     "n": 5
+    },
+    "mean_overestimation": {
+     "mean": 6.3687,
+     "std": 2.0855,
+     "n": 5
+    },
+    "normalized_return": {
+     "mean": 0.4,
+     "std": 0.5477,
+     "n": 5
+    }
+   },
+   "random": {
+    "overestimation_train_dist": {
+     "mean": 33.6662,
+     "std": 67.2375,
+     "n": 5
+    },
+    "overestimation_learned_policy": {
+     "mean": 110.3914,
+     "std": 231.5472,
+     "n": 5
+    },
+    "mean_overestimation": {
+     "mean": 37.3731,
+     "std": 75.3159,
+     "n": 5
+    },
+    "normalized_return": {
+     "mean": 0.4,
+     "std": 0.5477,
+     "n": 5
+    }
+   },
+   "random+optimal": {
+    "overestimation_train_dist": {
+     "mean": 5.2993,
+     "std": 3.0587,
+     "n": 5
+    },
+    "overestimation_learned_policy": {
+     "mean": 7.8326,
+     "std": 4.964,
+     "n": 5
+    },
+    "mean_overestimation": {
+     "mean": 3.3785,
+     "std": 1.4553,
+     "n": 5
+    },
+    "normalized_return": {
+     "mean": 0.6,
+     "std": 0.5477,
+     "n": 5
+    }
+   },
+   "mixed": {
+    "overestimation_train_dist": {
+     "mean": 323.0829,
+     "std": 739.1686,
+     "n": 5
+    },
+    "overestimation_learned_policy": {
+     "mean": 1847.8711,
+     "std": 4145.7507,
+     "n": 5
+    },
+    "mean_overestimation": {
+     "mean": 790.8564,
+     "std": 1772.889,
+     "n": 5
+    },
+    "normalized_return": {
+     "mean": 0.0,
+     "std": 0.0,
+     "n": 5
+    }
+   },
+   "uniform": {
+    "overestimation_train_dist": {
+     "mean": 1.6925,
+     "std": 2.4381,
+     "n": 5
+    },
+    "overestimation_learned_policy": {
+     "mean": 4.7403,
+     "std": 7.8026,
+     "n": 5
+    },
+    "mean_overestimation": {
+     "mean": 1.6925,
+     "std": 2.4381,
+     "n": 5
+    },
+    "normalized_return": {
+     "mean": 0.8,
+     "std": 0.4472,
+     "n": 5
+    }
+   }
+  },
+  "exp2_cql_by_variant_alpha": {
+   "v1_alpha0.1": {
+    "overestimation_train_dist": {
+     "mean": -1.8207,
+     "std": 0.0216,
+     "n": 5
+    },
+    "overestimation_learned_policy": {
+     "mean": -1.5131,
+     "std": 0.3214,
+     "n": 5
+    },
+    "mean_overestimation": {
+     "mean": 4.6933,
+     "std": 1.4986,
+     "n": 5
+    },
+    "normalized_return": {
+     "mean": 0.6,
+     "std": 0.5477,
+     "n": 5
+    }
+   },
+   "v1_alpha0.3": {
+    "overestimation_train_dist": {
+     "mean": -2.9091,
+     "std": 0.029,
+     "n": 5
+    },
+    "overestimation_learned_policy": {
+     "mean": -2.8391,
+     "std": 0.0435,
+     "n": 5
+    },
+    "mean_overestimation": {
+     "mean": 3.6314,
+     "std": 1.6259,
+     "n": 5
+    },
+    "normalized_return": {
+     "mean": 1.0,
+     "std": 0.0,
+     "n": 5
+    }
+   },
+   "v1_alpha1.0": {
+    "overestimation_train_dist": {
+     "mean": -8.1885,
+     "std": 0.017,
+     "n": 5
+    },
+    "overestimation_learned_policy": {
+     "mean": -8.1281,
+     "std": 0.0343,
+     "n": 5
+    },
+    "mean_overestimation": {
+     "mean": -1.2072,
+     "std": 1.0046,
+     "n": 5
+    },
+    "normalized_return": {
+     "mean": 1.0,
+     "std": 0.0,
+     "n": 5
+    }
+   },
+   "v1_alpha3.0": {
+    "overestimation_train_dist": {
+     "mean": -25.5765,
+     "std": 0.0482,
+     "n": 5
+    },
+    "overestimation_learned_policy": {
+     "mean": -25.5011,
+     "std": 0.0759,
+     "n": 5
+    },
+    "mean_overestimation": {
+     "mean": -18.8454,
+     "std": 2.0101,
+     "n": 5
+    },
+    "normalized_return": {
+     "mean": 1.0,
+     "std": 0.0,
+     "n": 5
+    }
+   },
+   "v1_alpha10.0": {
+    "overestimation_train_dist": {
+     "mean": -89.2844,
+     "std": 0.6172,
+     "n": 5
+    },
+    "overestimation_learned_policy": {
+     "mean": -83.9624,
+     "std": 14.7367,
+     "n": 5
+    },
+    "mean_overestimation": {
+     "mean": -69.6319,
+     "std": 12.276,
+     "n": 5
+    },
+    "normalized_return": {
+     "mean": 0.2,
+     "std": 0.4472,
+     "n": 5
+    }
+   },
+   "v2_alpha0.1": {
+    "overestimation_train_dist": {
+     "mean": 2.8059,
+     "std": 0.0791,
+     "n": 5
+    },
+    "overestimation_learned_policy": {
+     "mean": 2.8393,
+     "std": 0.0721,
+     "n": 5
+    },
+    "mean_overestimation": {
+     "mean": 7.2421,
+     "std": 1.8491,
+     "n": 5
+    },
+    "normalized_return": {
+     "mean": 1.0,
+     "std": 0.0,
+     "n": 5
+    }
+   },
+   "v2_alpha0.3": {
+    "overestimation_train_dist": {
+     "mean": 2.7134,
+     "std": 0.2074,
+     "n": 5
+    },
+    "overestimation_learned_policy": {
+     "mean": 2.7266,
+     "std": 0.2233,
+     "n": 5
+    },
+    "mean_overestimation": {
+     "mean": 7.3017,
+     "std": 2.4843,
+     "n": 5
+    },
+    "normalized_return": {
+     "mean": 1.0,
+     "std": 0.0,
+     "n": 5
+    }
+   },
+   "v2_alpha1.0": {
+    "overestimation_train_dist": {
+     "mean": 1.7877,
+     "std": 0.7584,
+     "n": 5
+    },
+    "overestimation_learned_policy": {
+     "mean": 1.7823,
+     "std": 0.7837,
+     "n": 5
+    },
+    "mean_overestimation": {
+     "mean": 6.2051,
+     "std": 1.8114,
+     "n": 5
+    },
+    "normalized_return": {
+     "mean": 1.0,
+     "std": 0.0,
+     "n": 5
+    }
+   },
+   "v2_alpha3.0": {
+    "overestimation_train_dist": {
+     "mean": -2.0377,
+     "std": 2.9292,
+     "n": 5
+    },
+    "overestimation_learned_policy": {
+     "mean": -2.0928,
+     "std": 2.9108,
+     "n": 5
+    },
+    "mean_overestimation": {
+     "mean": 0.2242,
+     "std": 2.9687,
+     "n": 5
+    },
+    "normalized_return": {
+     "mean": 1.0,
+     "std": 0.0,
+     "n": 5
+    }
+   },
+   "v2_alpha10.0": {
+    "overestimation_train_dist": {
+     "mean": -10.7186,
+     "std": 3.6429,
+     "n": 5
+    },
+    "overestimation_learned_policy": {
+     "mean": -10.7119,
+     "std": 3.6278,
+     "n": 5
+    },
+    "mean_overestimation": {
+     "mean": -3.9902,
+     "std": 1.9672,
+     "n": 5
+    },
+    "normalized_return": {
+     "mean": 1.0,
+     "std": 0.0,
+     "n": 5
+    }
+   }
+  },
+  "exp3_by_composition_size": {
+   "optimal_n20_fqi": {
+    "overestimation_train_dist": {
+     "mean": 59816.2715,
+     "std": 126801.7863,
+     "n": 5
+    },
+    "overestimation_learned_policy": {
+     "mean": 23683.0328,
+     "std": 47281.8164,
+     "n": 5
+    },
+    "mean_overestimation": {
+     "mean": 23109.5834,
+     "std": 48442.2733,
+     "n": 5
+    },
+    "normalized_return": {
+     "mean": 0.0,
+     "std": 0.0,
+     "n": 5
+    }
+   },
+   "optimal_n20_cql": {
+    "overestimation_train_dist": {
+     "mean": -1.5729,
+     "std": 1.1328,
+     "n": 5
+    },
+    "overestimation_learned_policy": {
+     "mean": -4.2013,
+     "std": 5.2248,
+     "n": 5
+    },
+    "mean_overestimation": {
+     "mean": -1.9992,
+     "std": 3.8429,
+     "n": 5
+    },
+    "normalized_return": {
+     "mean": 0.0,
+     "std": 0.0,
+     "n": 5
+    }
+   },
+   "optimal_n50_fqi": {
+    "overestimation_train_dist": {
+     "mean": 68416.3934,
+     "std": 152391.2014,
+     "n": 5
+    },
+    "overestimation_learned_policy": {
+     "mean": 25867.6955,
+     "std": 56713.3999,
+     "n": 5
+    },
+    "mean_overestimation": {
+     "mean": 25980.1433,
+     "std": 57582.4312,
+     "n": 5
+    },
+    "normalized_return": {
+     "mean": 0.0,
+     "std": 0.0,
+     "n": 5
+    }
+   },
+   "optimal_n50_cql": {
+    "overestimation_train_dist": {
+     "mean": -0.6422,
+     "std": 1.534,
+     "n": 5
+    },
+    "overestimation_learned_policy": {
+     "mean": -1.472,
+     "std": 7.8082,
+     "n": 5
+    },
+    "mean_overestimation": {
+     "mean": -0.5768,
+     "std": 5.6317,
+     "n": 5
+    },
+    "normalized_return": {
+     "mean": 0.2,
+     "std": 0.4472,
+     "n": 5
+    }
+   },
+   "optimal_n100_fqi": {
+    "overestimation_train_dist": {
+     "mean": 115891.235,
+     "std": 175991.2426,
+     "n": 5
+    },
+    "overestimation_learned_policy": {
+     "mean": 49976.5308,
+     "std": 70514.0382,
+     "n": 5
+    },
+    "mean_overestimation": {
+     "mean": 48528.706,
+     "std": 69106.9658,
+     "n": 5
+    },
+    "normalized_return": {
+     "mean": 0.0,
+     "std": 0.0,
+     "n": 5
+    }
+   },
+   "optimal_n100_cql": {
+    "overestimation_train_dist": {
+     "mean": 0.328,
+     "std": 0.1367,
+     "n": 5
+    },
+    "overestimation_learned_policy": {
+     "mean": 0.6511,
+     "std": 0.3019,
+     "n": 5
+    },
+    "mean_overestimation": {
+     "mean": 3.6223,
+     "std": 0.9166,
+     "n": 5
+    },
+    "normalized_return": {
+     "mean": 0.6,
+     "std": 0.5477,
+     "n": 5
+    }
+   },
+   "optimal_n500_fqi": {
+    "overestimation_train_dist": {
+     "mean": 103.4476,
+     "std": 218.5355,
+     "n": 5
+    },
+    "overestimation_learned_policy": {
+     "mean": 940.8354,
+     "std": 1999.9665,
+     "n": 5
+    },
+    "mean_overestimation": {
+     "mean": 360.8506,
+     "std": 743.9931,
+     "n": 5
+    },
+    "normalized_return": {
+     "mean": 0.0,
+     "std": 0.0,
+     "n": 5
+    }
+   },
+   "optimal_n500_cql": {
+    "overestimation_train_dist": {
+     "mean": 0.5979,
+     "std": 0.0422,
+     "n": 5
+    },
+    "overestimation_learned_policy": {
+     "mean": 0.9221,
+     "std": 0.2564,
+     "n": 5
+    },
+    "mean_overestimation": {
+     "mean": 5.7163,
+     "std": 1.8873,
+     "n": 5
+    },
+    "normalized_return": {
+     "mean": 0.4,
+     "std": 0.5477,
+     "n": 5
+    }
+   },
+   "optimal_n2000_fqi": {
+    "overestimation_train_dist": {
+     "mean": 6.6988,
+     "std": 12.2345,
+     "n": 5
+    },
+    "overestimation_learned_policy": {
+     "mean": 60.5341,
+     "std": 131.128,
+     "n": 5
+    },
+    "mean_overestimation": {
+     "mean": 30.4107,
+     "std": 50.9322,
+     "n": 5
+    },
+    "normalized_return": {
+     "mean": 0.2,
+     "std": 0.4472,
+     "n": 5
+    }
+   },
+   "optimal_n2000_cql": {
+    "overestimation_train_dist": {
+     "mean": 0.5765,
+     "std": 0.0608,
+     "n": 5
+    },
+    "overestimation_learned_policy": {
+     "mean": 1.2009,
+     "std": 1.0535,
+     "n": 5
+    },
+    "mean_overestimation": {
+     "mean": 6.4558,
+     "std": 1.8773,
+     "n": 5
+    },
+    "normalized_return": {
+     "mean": 0.6,
+     "std": 0.5477,
+     "n": 5
+    }
+   },
+   "random+optimal_n20_fqi": {
+    "overestimation_train_dist": {
+     "mean": 25816.4355,
+     "std": 34881.5907,
+     "n": 5
+    },
+    "overestimation_learned_policy": {
+     "mean": 15133.9118,
+     "std": 25113.6787,
+     "n": 5
+    },
+    "mean_overestimation": {
+     "mean": 13860.0632,
+     "std": 18328.7096,
+     "n": 5
+    },
+    "normalized_return": {
+     "mean": 0.0,
+     "std": 0.0,
+     "n": 5
+    }
+   },
+   "random+optimal_n20_cql": {
+    "overestimation_train_dist": {
+     "mean": -24.0031,
+     "std": 24.0704,
+     "n": 5
+    },
+    "overestimation_learned_policy": {
+     "mean": -43.8742,
+     "std": 46.6225,
+     "n": 5
+    },
+    "mean_overestimation": {
+     "mean": -41.6412,
+     "std": 41.8658,
+     "n": 5
+    },
+    "normalized_return": {
+     "mean": 0.0,
+     "std": 0.0,
+     "n": 5
+    }
+   },
+   "random+optimal_n50_fqi": {
+    "overestimation_train_dist": {
+     "mean": 1202.7784,
+     "std": 2585.7147,
+     "n": 5
+    },
+    "overestimation_learned_policy": {
+     "mean": 1091.8474,
+     "std": 2349.2931,
+     "n": 5
+    },
+    "mean_overestimation": {
+     "mean": 1054.5378,
+     "std": 2265.8141,
+     "n": 5
+    },
+    "normalized_return": {
+     "mean": 0.0,
+     "std": 0.0,
+     "n": 5
+    }
+   },
+   "random+optimal_n50_cql": {
+    "overestimation_train_dist": {
+     "mean": 29.9725,
+     "std": 73.869,
+     "n": 5
+    },
+    "overestimation_learned_policy": {
+     "mean": 47.1972,
+     "std": 88.7824,
+     "n": 5
+    },
+    "mean_overestimation": {
+     "mean": 11.834,
+     "std": 39.7553,
+     "n": 5
+    },
+    "normalized_return": {
+     "mean": 0.0,
+     "std": 0.0,
+     "n": 5
+    }
+   },
+   "random+optimal_n100_fqi": {
+    "overestimation_train_dist": {
+     "mean": 605.3218,
+     "std": 629.4745,
+     "n": 5
+    },
+    "overestimation_learned_policy": {
+     "mean": 543.567,
+     "std": 515.8947,
+     "n": 5
+    },
+    "mean_overestimation": {
+     "mean": 780.4576,
+     "std": 1051.1704,
+     "n": 5
+    },
+    "normalized_return": {
+     "mean": 0.0,
+     "std": 0.0,
+     "n": 5
+    }
+   },
+   "random+optimal_n100_cql": {
+    "overestimation_train_dist": {
+     "mean": -0.8823,
+     "std": 0.8348,
+     "n": 5
+    },
+    "overestimation_learned_policy": {
+     "mean": 2.0086,
+     "std": 0.5758,
+     "n": 5
+    },
+    "mean_overestimation": {
+     "mean": -2.6651,
+     "std": 1.4678,
+     "n": 5
+    },
+    "normalized_return": {
+     "mean": 0.0,
+     "std": 0.0,
+     "n": 5
+    }
+   },
+   "random+optimal_n500_fqi": {
+    "overestimation_train_dist": {
+     "mean": 10.8168,
+     "std": 5.6812,
+     "n": 5
+    },
+    "overestimation_learned_policy": {
+     "mean": 12.363,
+     "std": 8.6276,
+     "n": 5
+    },
+    "mean_overestimation": {
+     "mean": 8.9952,
+     "std": 2.824,
+     "n": 5
+    },
+    "normalized_return": {
+     "mean": 0.4,
+     "std": 0.5477,
+     "n": 5
+    }
+   },
+   "random+optimal_n500_cql": {
+    "overestimation_train_dist": {
+     "mean": 0.6397,
+     "std": 0.354,
+     "n": 5
+    },
+    "overestimation_learned_policy": {
+     "mean": 0.8231,
+     "std": 0.4894,
+     "n": 5
+    },
+    "mean_overestimation": {
+     "mean": 0.519,
+     "std": 0.5368,
+     "n": 5
+    },
+    "normalized_return": {
+     "mean": 0.4,
+     "std": 0.5477,
+     "n": 5
+    }
+   },
+   "random+optimal_n2000_fqi": {
+    "overestimation_train_dist": {
+     "mean": 7.6937,
+     "std": 5.1922,
+     "n": 5
+    },
+    "overestimation_learned_policy": {
+     "mean": 8.5687,
+     "std": 5.3417,
+     "n": 5
+    },
+    "mean_overestimation": {
+     "mean": 6.5253,
+     "std": 4.5065,
+     "n": 5
+    },
+    "normalized_return": {
+     "mean": 0.4,
+     "std": 0.5477,
+     "n": 5
+    }
+   },
+   "random+optimal_n2000_cql": {
+    "overestimation_train_dist": {
+     "mean": 0.6781,
+     "std": 0.1642,
+     "n": 5
+    },
+    "overestimation_learned_policy": {
+     "mean": 0.7612,
+     "std": 0.268,
+     "n": 5
+    },
+    "mean_overestimation": {
+     "mean": 0.7116,
+     "std": 0.2504,
+     "n": 5
+    },
+    "normalized_return": {
+     "mean": 0.8,
+     "std": 0.4472,
+     "n": 5
+    }
+   }
+  }
+ },
+ "rows": [
+  {
+   "kind": "exp1",
+   "alg": "fqi",
+   "setting": "optimal",
+   "seed": 0,
+   "seconds": 4.23,
+   "total_abs_error": 1607.753342555336,
+   "overestimation_train_dist": -0.1411165332084239,
+   "overestimation_learned_policy": 0.02746161499675394,
+   "mean_overestimation": 9.82838230846618,
+   "greedy_return": 13.966745921874983,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 1.0
+  },
+  {
+   "kind": "exp1",
+   "alg": "fqi",
+   "setting": "optimal",
+   "seed": 1,
+   "seconds": 4.12,
+   "total_abs_error": 985.6358767964393,
+   "overestimation_train_dist": 0.6130353902972426,
+   "overestimation_learned_policy": 1.2338393564755405,
+   "mean_overestimation": 6.068936184478743,
+   "greedy_return": 0.0,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 0.0
+  },
+  {
+   "kind": "exp1",
+   "alg": "fqi",
+   "setting": "optimal",
+   "seed": 2,
+   "seconds": 4.03,
+   "total_abs_error": 763.6232608231812,
+   "overestimation_train_dist": -1.2090641337650652,
+   "overestimation_learned_policy": 0.6627264845597758,
+   "mean_overestimation": 4.379403346461996,
+   "greedy_return": 0.0,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 0.0
+  },
+  {
+   "kind": "exp1",
+   "alg": "fqi",
+   "setting": "optimal",
+   "seed": 3,
+   "seconds": 2.68,
+   "total_abs_error": 886.9086108067943,
+   "overestimation_train_dist": -0.46464501388149027,
+   "overestimation_learned_policy": -0.3782786472416078,
+   "mean_overestimation": 5.1937788751551945,
+   "greedy_return": 13.966745921874983,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 1.0
+  },
+  {
+   "kind": "exp1",
+   "alg": "fqi",
+   "setting": "optimal",
+   "seed": 4,
+   "seconds": 4.04,
+   "total_abs_error": 1111.9926971354114,
+   "overestimation_train_dist": -0.19636287414704234,
+   "overestimation_learned_policy": 3.715164544131196,
+   "mean_overestimation": 6.372997413260682,
+   "greedy_return": 0.0,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 0.0
+  },
+  {
+   "kind": "exp1",
+   "alg": "fqi",
+   "setting": "random",
+   "seed": 0,
+   "seconds": 4.13,
+   "total_abs_error": 27518.143078753623,
+   "overestimation_train_dist": 153.82105999103726,
+   "overestimation_learned_policy": 524.3712032326072,
+   "mean_overestimation": 171.98839424221015,
+   "greedy_return": 0.0,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 0.0
+  },
+  {
+   "kind": "exp1",
+   "alg": "fqi",
+   "setting": "random",
+   "seed": 1,
+   "seconds": 4.18,
+   "total_abs_error": 478.4749700077817,
+   "overestimation_train_dist": 2.303974347434411,
+   "overestimation_learned_policy": 1.994095665141557,
+   "mean_overestimation": 2.4140652094611963,
+   "greedy_return": 13.966745921874983,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 1.0
+  },
+  {
+   "kind": "exp1",
+   "alg": "fqi",
+   "setting": "random",
+   "seed": 2,
+   "seconds": 4.13,
+   "total_abs_error": 236.25541109992918,
+   "overestimation_train_dist": 0.34276057221238054,
+   "overestimation_learned_policy": -0.5057185692342573,
+   "mean_overestimation": 0.39737095242534454,
+   "greedy_return": 13.966745921874983,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 1.0
+  },
+  {
+   "kind": "exp1",
+   "alg": "fqi",
+   "setting": "random",
+   "seed": 3,
+   "seconds": 4.08,
+   "total_abs_error": 1420.206485094603,
+   "overestimation_train_dist": 8.56905429250995,
+   "overestimation_learned_policy": 19.28727332662782,
+   "mean_overestimation": 8.764731242006466,
+   "greedy_return": 0.0,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 0.0
+  },
+  {
+   "kind": "exp1",
+   "alg": "fqi",
+   "setting": "random",
+   "seed": 4,
+   "seconds": 4.14,
+   "total_abs_error": 528.1545634659838,
+   "overestimation_train_dist": 3.2942917828191964,
+   "overestimation_learned_policy": 6.810325834056755,
+   "mean_overestimation": 3.3009660216623984,
+   "greedy_return": 0.0,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 0.0
+  },
+  {
+   "kind": "exp1",
+   "alg": "fqi",
+   "setting": "random+optimal",
+   "seed": 0,
+   "seconds": 4.16,
+   "total_abs_error": 715.7199805742291,
+   "overestimation_train_dist": 7.909506373841465,
+   "overestimation_learned_policy": 12.33736923539407,
+   "mean_overestimation": 4.470066942704661,
+   "greedy_return": 13.966745921874983,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 1.0
+  },
+  {
+   "kind": "exp1",
+   "alg": "fqi",
+   "setting": "random+optimal",
+   "seed": 1,
+   "seconds": 4.14,
+   "total_abs_error": 754.8654862734387,
+   "overestimation_train_dist": 8.91136477831775,
+   "overestimation_learned_policy": 13.76700540684839,
+   "mean_overestimation": 4.7179092892089916,
+   "greedy_return": 13.966745921874983,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 1.0
+  },
+  {
+   "kind": "exp1",
+   "alg": "fqi",
+   "setting": "random+optimal",
+   "seed": 2,
+   "seconds": 4.12,
+   "total_abs_error": 323.64281713279325,
+   "overestimation_train_dist": 2.3848720470434404,
+   "overestimation_learned_policy": 4.04314382697866,
+   "mean_overestimation": 1.2006070569733223,
+   "greedy_return": 13.966745921874983,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 1.0
+  },
+  {
+   "kind": "exp1",
+   "alg": "fqi",
+   "setting": "random+optimal",
+   "seed": 3,
+   "seconds": 4.14,
+   "total_abs_error": 496.8156568336251,
+   "overestimation_train_dist": 2.3043789734979607,
+   "overestimation_learned_policy": 2.6933996063582617,
+   "mean_overestimation": 2.6555257123539286,
+   "greedy_return": 0.0,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 0.0
+  },
+  {
+   "kind": "exp1",
+   "alg": "fqi",
+   "setting": "random+optimal",
+   "seed": 4,
+   "seconds": 4.14,
+   "total_abs_error": 616.3693994423122,
+   "overestimation_train_dist": 4.986465846125762,
+   "overestimation_learned_policy": 6.321925255671458,
+   "mean_overestimation": 3.8481895249912577,
+   "greedy_return": 0.0,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 0.0
+  },
+  {
+   "kind": "exp1",
+   "alg": "fqi",
+   "setting": "mixed",
+   "seed": 0,
+   "seconds": 3.98,
+   "total_abs_error": 636436.5621493557,
+   "overestimation_train_dist": 1645.3159107086365,
+   "overestimation_learned_policy": 9263.999045695362,
+   "mean_overestimation": 3962.283295081241,
+   "greedy_return": 0.0,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 0.0
+  },
+  {
+   "kind": "exp1",
+   "alg": "fqi",
+   "setting": "mixed",
+   "seed": 1,
+   "seconds": 4.11,
+   "total_abs_error": 1164.3083355558206,
+   "overestimation_train_dist": -12.467551033760607,
+   "overestimation_learned_policy": -15.017400963587194,
+   "mean_overestimation": -7.174121194228709,
+   "greedy_return": 0.0,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 0.0
+  },
+  {
+   "kind": "exp1",
+   "alg": "fqi",
+   "setting": "mixed",
+   "seed": 2,
+   "seconds": 4.12,
+   "total_abs_error": 784.4580617419737,
+   "overestimation_train_dist": -2.598263665882121,
+   "overestimation_learned_policy": 5.314964758419497,
+   "mean_overestimation": 2.6783256200717824,
+   "greedy_return": 0.0,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 0.0
+  },
+  {
+   "kind": "exp1",
+   "alg": "fqi",
+   "setting": "mixed",
+   "seed": 3,
+   "seconds": 4.23,
+   "total_abs_error": 1160.4824943413128,
+   "overestimation_train_dist": -12.756116219495054,
+   "overestimation_learned_policy": -14.116837074895177,
+   "mean_overestimation": -7.0758300941094685,
+   "greedy_return": 0.0,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 0.0
+  },
+  {
+   "kind": "exp1",
+   "alg": "fqi",
+   "setting": "mixed",
+   "seed": 4,
+   "seconds": 4.15,
+   "total_abs_error": 994.81560503798,
+   "overestimation_train_dist": -2.0796380484944166,
+   "overestimation_learned_policy": -0.8244858870853158,
+   "mean_overestimation": 3.570337766093954,
+   "greedy_return": 0.0,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 0.0
+  },
+  {
+   "kind": "exp1",
+   "alg": "fqi",
+   "setting": "uniform",
+   "seed": 0,
+   "seconds": 4.13,
+   "total_abs_error": 852.5879628750394,
+   "overestimation_train_dist": 5.328674767968996,
+   "overestimation_learned_policy": 18.03517093299213,
+   "mean_overestimation": 5.328674767968996,
+   "greedy_return": 13.966745921874983,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 1.0
+  },
+  {
+   "kind": "exp1",
+   "alg": "fqi",
+   "setting": "uniform",
+   "seed": 1,
+   "seconds": 4.1,
+   "total_abs_error": 171.38626144362152,
+   "overestimation_train_dist": 0.5398744626546341,
+   "overestimation_learned_policy": 0.49372203980072166,
+   "mean_overestimation": 0.5398744626546341,
+   "greedy_return": 13.966745921874983,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 1.0
+  },
+  {
+   "kind": "exp1",
+   "alg": "fqi",
+   "setting": "uniform",
+   "seed": 2,
+   "seconds": 4.16,
+   "total_abs_error": 257.2470500377109,
+   "overestimation_train_dist": -0.7328755132278366,
+   "overestimation_learned_policy": -0.980079132413563,
+   "mean_overestimation": -0.7328755132278365,
+   "greedy_return": 13.966745921874983,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 1.0
+  },
+  {
+   "kind": "exp1",
+   "alg": "fqi",
+   "setting": "uniform",
+   "seed": 3,
+   "seconds": 4.04,
+   "total_abs_error": 112.94159031310382,
+   "overestimation_train_dist": 0.3705466664040523,
+   "overestimation_learned_policy": 0.7880111873073894,
+   "mean_overestimation": 0.3705466664040523,
+   "greedy_return": 13.966745921874983,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 1.0
+  },
+  {
+   "kind": "exp1",
+   "alg": "fqi",
+   "setting": "uniform",
+   "seed": 4,
+   "seconds": 4.13,
+   "total_abs_error": 472.9777148458074,
+   "overestimation_train_dist": 2.956110717786296,
+   "overestimation_learned_policy": 5.364711006938563,
+   "mean_overestimation": 2.956110717786296,
+   "greedy_return": 0.0,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 0.0
+  },
+  {
+   "kind": "exp2",
+   "alg": "cql",
+   "setting": [
+    "v1",
+    0.1
+   ],
+   "seed": 0,
+   "seconds": 4.35,
+   "total_abs_error": 1383.6986735183004,
+   "overestimation_train_dist": -1.8027637692353562,
+   "overestimation_learned_policy": -1.7271482552827306,
+   "mean_overestimation": 7.171333230716928,
+   "greedy_return": 13.966745921874983,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 1.0
+  },
+  {
+   "kind": "exp2",
+   "alg": "cql",
+   "setting": [
+    "v1",
+    0.1
+   ],
+   "seed": 1,
+   "seconds": 4.34,
+   "total_abs_error": 900.0079285795736,
+   "overestimation_train_dist": -1.8518403017747305,
+   "overestimation_learned_policy": -1.202871948431618,
+   "mean_overestimation": 4.37022171976213,
+   "greedy_return": 0.0,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 0.0
+  },
+  {
+   "kind": "exp2",
+   "alg": "cql",
+   "setting": [
+    "v1",
+    0.1
+   ],
+   "seed": 2,
+   "seconds": 4.24,
+   "total_abs_error": 780.8896141376179,
+   "overestimation_train_dist": -1.8087495697020033,
+   "overestimation_learned_policy": -1.1231108875425684,
+   "mean_overestimation": 3.141494717879041,
+   "greedy_return": 0.0,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 0.0
+  },
+  {
+   "kind": "exp2",
+   "alg": "cql",
+   "setting": [
+    "v1",
+    0.1
+   ],
+   "seed": 3,
+   "seconds": 4.31,
+   "total_abs_error": 901.8684242555294,
+   "overestimation_train_dist": -1.8056283073183497,
+   "overestimation_learned_policy": -1.7350379844814616,
+   "mean_overestimation": 4.119649482203468,
+   "greedy_return": 13.966745921874983,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 1.0
+  },
+  {
+   "kind": "exp2",
+   "alg": "cql",
+   "setting": [
+    "v1",
+    0.1
+   ],
+   "seed": 4,
+   "seconds": 4.32,
+   "total_abs_error": 1039.5557725244953,
+   "overestimation_train_dist": -1.8347466380540618,
+   "overestimation_learned_policy": -1.7773372374723528,
+   "mean_overestimation": 4.663919932825311,
+   "greedy_return": 13.966745921874983,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 1.0
+  },
+  {
+   "kind": "exp2",
+   "alg": "cql",
+   "setting": [
+    "v1",
+    0.3
+   ],
+   "seed": 0,
+   "seconds": 4.22,
+   "total_abs_error": 1385.449574149799,
+   "overestimation_train_dist": -2.9253603668989836,
+   "overestimation_learned_policy": -2.8183981562775737,
+   "mean_overestimation": 6.157829878909333,
+   "greedy_return": 13.966745921874983,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 1.0
+  },
+  {
+   "kind": "exp2",
+   "alg": "cql",
+   "setting": [
+    "v1",
+    0.3
+   ],
+   "seed": 1,
+   "seconds": 4.32,
+   "total_abs_error": 979.9390335090986,
+   "overestimation_train_dist": -2.9215927501125587,
+   "overestimation_learned_policy": -2.8418974396128105,
+   "mean_overestimation": 3.6673990101197793,
+   "greedy_return": 13.966745921874983,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 1.0
+  },
+  {
+   "kind": "exp2",
+   "alg": "cql",
+   "setting": [
+    "v1",
+    0.3
+   ],
+   "seed": 2,
+   "seconds": 1.34,
+   "total_abs_error": 818.4330647699006,
+   "overestimation_train_dist": -2.9414002364555745,
+   "overestimation_learned_policy": -2.9060198540271878,
+   "mean_overestimation": 1.7719408399069743,
+   "greedy_return": 13.966745921874983,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 1.0
+  },
+  {
+   "kind": "exp2",
+   "alg": "cql",
+   "setting": [
+    "v1",
+    0.3
+   ],
+   "seed": 3,
+   "seconds": 1.33,
+   "total_abs_error": 1005.9951483451836,
+   "overestimation_train_dist": -2.874058443321182,
+   "overestimation_learned_policy": -2.787614509222947,
+   "mean_overestimation": 3.772091580239876,
+   "greedy_return": 13.966745921874983,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 1.0
+  },
+  {
+   "kind": "exp2",
+   "alg": "cql",
+   "setting": [
+    "v1",
+    0.3
+   ],
+   "seed": 4,
+   "seconds": 1.33,
+   "total_abs_error": 982.1646830943515,
+   "overestimation_train_dist": -2.8830089613182017,
+   "overestimation_learned_policy": -2.84159899119208,
+   "mean_overestimation": 2.7875594080070094,
+   "greedy_return": 13.966745921874983,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 1.0
+  },
+  {
+   "kind": "exp2",
+   "alg": "cql",
+   "setting": [
+    "v1",
+    1.0
+   ],
+   "seed": 0,
+   "seconds": 1.34,
+   "total_abs_error": 1244.5837201533009,
+   "overestimation_train_dist": -8.200359481353638,
+   "overestimation_learned_policy": -8.166989595179809,
+   "mean_overestimation": -0.8327709880081873,
+   "greedy_return": 13.966745921874983,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 1.0
+  },
+  {
+   "kind": "exp2",
+   "alg": "cql",
+   "setting": [
+    "v1",
+    1.0
+   ],
+   "seed": 1,
+   "seconds": 1.33,
+   "total_abs_error": 1246.6446906832148,
+   "overestimation_train_dist": -8.198270800797808,
+   "overestimation_learned_policy": -8.115692686266906,
+   "mean_overestimation": -0.2511761176755588,
+   "greedy_return": 13.966745921874983,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 1.0
+  },
+  {
+   "kind": "exp2",
+   "alg": "cql",
+   "setting": [
+    "v1",
+    1.0
+   ],
+   "seed": 2,
+   "seconds": 1.33,
+   "total_abs_error": 1050.368280163138,
+   "overestimation_train_dist": -8.202442028832243,
+   "overestimation_learned_policy": -8.15493280784183,
+   "mean_overestimation": -2.0342175445875093,
+   "greedy_return": 13.966745921874983,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 1.0
+  },
+  {
+   "kind": "exp2",
+   "alg": "cql",
+   "setting": [
+    "v1",
+    1.0
+   ],
+   "seed": 3,
+   "seconds": 1.33,
+   "total_abs_error": 1179.9250873831202,
+   "overestimation_train_dist": -8.16393743069506,
+   "overestimation_learned_policy": -8.080378833345028,
+   "mean_overestimation": -0.4168654571643035,
+   "greedy_return": 13.966745921874983,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 1.0
+  },
+  {
+   "kind": "exp2",
+   "alg": "cql",
+   "setting": [
+    "v1",
+    1.0
+   ],
+   "seed": 4,
+   "seconds": 1.34,
+   "total_abs_error": 1001.218970941483,
+   "overestimation_train_dist": -8.177310134270112,
+   "overestimation_learned_policy": -8.122524631995837,
+   "mean_overestimation": -2.5011981054797707,
+   "greedy_return": 13.966745921874983,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 1.0
+  },
+  {
+   "kind": "exp2",
+   "alg": "cql",
+   "setting": [
+    "v1",
+    3.0
+   ],
+   "seed": 0,
+   "seconds": 1.33,
+   "total_abs_error": 3578.826122870772,
+   "overestimation_train_dist": -25.617974791442364,
+   "overestimation_learned_policy": -25.56006861811321,
+   "mean_overestimation": -22.341644031496898,
+   "greedy_return": 13.966745921874983,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 1.0
+  },
+  {
+   "kind": "exp2",
+   "alg": "cql",
+   "setting": [
+    "v1",
+    3.0
+   ],
+   "seed": 1,
+   "seconds": 1.33,
+   "total_abs_error": 2902.452467253535,
+   "overestimation_train_dist": -25.607054081981723,
+   "overestimation_learned_policy": -25.575015760559083,
+   "mean_overestimation": -18.14032792033459,
+   "greedy_return": 13.966745921874983,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 1.0
+  },
+  {
+   "kind": "exp2",
+   "alg": "cql",
+   "setting": [
+    "v1",
+    3.0
+   ],
+   "seed": 2,
+   "seconds": 1.33,
+   "total_abs_error": 2752.1661813912083,
+   "overestimation_train_dist": -25.496989805276172,
+   "overestimation_learned_policy": -25.385501758023985,
+   "mean_overestimation": -17.201038633695052,
+   "greedy_return": 13.966745921874983,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 1.0
+  },
+  {
+   "kind": "exp2",
+   "alg": "cql",
+   "setting": [
+    "v1",
+    3.0
+   ],
+   "seed": 3,
+   "seconds": 1.33,
+   "total_abs_error": 2891.5473266151835,
+   "overestimation_train_dist": -25.567945433281427,
+   "overestimation_learned_policy": -25.509751122747407,
+   "mean_overestimation": -18.072170791344895,
+   "greedy_return": 13.966745921874983,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 1.0
+  },
+  {
+   "kind": "exp2",
+   "alg": "cql",
+   "setting": [
+    "v1",
+    3.0
+   ],
+   "seed": 4,
+   "seconds": 1.33,
+   "total_abs_error": 2955.4907188919474,
+   "overestimation_train_dist": -25.59258362637043,
+   "overestimation_learned_policy": -25.475062274189856,
+   "mean_overestimation": -18.471816993074672,
+   "greedy_return": 13.966745921874983,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 1.0
+  },
+  {
+   "kind": "exp2",
+   "alg": "cql",
+   "setting": [
+    "v1",
+    10.0
+   ],
+   "seed": 0,
+   "seconds": 1.34,
+   "total_abs_error": 14421.58053331646,
+   "overestimation_train_dist": -90.27144932923528,
+   "overestimation_learned_policy": -89.37022203349113,
+   "mean_overestimation": -90.13487833322787,
+   "greedy_return": 0.0,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 0.0
+  },
+  {
+   "kind": "exp2",
+   "alg": "cql",
+   "setting": [
+    "v1",
+    10.0
+   ],
+   "seed": 1,
+   "seconds": 1.33,
+   "total_abs_error": 9915.074785759774,
+   "overestimation_train_dist": -88.83763345030496,
+   "overestimation_learned_policy": -96.54202984489427,
+   "mean_overestimation": -61.96921741099859,
+   "greedy_return": 0.0,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 0.0
+  },
+  {
+   "kind": "exp2",
+   "alg": "cql",
+   "setting": [
+    "v1",
+    10.0
+   ],
+   "seed": 2,
+   "seconds": 1.34,
+   "total_abs_error": 9498.583833029597,
+   "overestimation_train_dist": -88.75124281457057,
+   "overestimation_learned_policy": -86.78441798691655,
+   "mean_overestimation": -59.366148956434984,
+   "greedy_return": 0.0,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 0.0
+  },
+  {
+   "kind": "exp2",
+   "alg": "cql",
+   "setting": [
+    "v1",
+    10.0
+   ],
+   "seed": 3,
+   "seconds": 1.33,
+   "total_abs_error": 11373.525075247613,
+   "overestimation_train_dist": -89.09997160314498,
+   "overestimation_learned_policy": -88.66891194240256,
+   "mean_overestimation": -71.08453172029758,
+   "greedy_return": 13.966745921874983,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 1.0
+  },
+  {
+   "kind": "exp2",
+   "alg": "cql",
+   "setting": [
+    "v1",
+    10.0
+   ],
+   "seed": 4,
+   "seconds": 1.33,
+   "total_abs_error": 10496.735722830621,
+   "overestimation_train_dist": -89.4618604329898,
+   "overestimation_learned_policy": -58.446334339662684,
+   "mean_overestimation": -65.60459826769139,
+   "greedy_return": 0.0,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 0.0
+  },
+  {
+   "kind": "exp2",
+   "alg": "cql",
+   "setting": [
+    "v2",
+    0.1
+   ],
+   "seed": 0,
+   "seconds": 1.37,
+   "total_abs_error": 1693.4699219327517,
+   "overestimation_train_dist": 2.835459918643864,
+   "overestimation_learned_policy": 2.868995382003565,
+   "mean_overestimation": 9.916427382511838,
+   "greedy_return": 13.966745921874983,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 1.0
+  },
+  {
+   "kind": "exp2",
+   "alg": "cql",
+   "setting": [
+    "v2",
+    0.1
+   ],
+   "seed": 1,
+   "seconds": 1.39,
+   "total_abs_error": 1306.1983679636917,
+   "overestimation_train_dist": 2.7113810488838617,
+   "overestimation_learned_policy": 2.8019533509132604,
+   "mean_overestimation": 7.931140567047342,
+   "greedy_return": 13.966745921874983,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 1.0
+  },
+  {
+   "kind": "exp2",
+   "alg": "cql",
+   "setting": [
+    "v2",
+    0.1
+   ],
+   "seed": 2,
+   "seconds": 1.39,
+   "total_abs_error": 920.9438338146034,
+   "overestimation_train_dist": 2.8011900688616054,
+   "overestimation_learned_policy": 2.778012507839798,
+   "mean_overestimation": 4.889762368855818,
+   "greedy_return": 13.966745921874983,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 1.0
+  },
+  {
+   "kind": "exp2",
+   "alg": "cql",
+   "setting": [
+    "v2",
+    0.1
+   ],
+   "seed": 3,
+   "seconds": 1.38,
+   "total_abs_error": 1096.8598483873945,
+   "overestimation_train_dist": 2.9207201847514765,
+   "overestimation_learned_policy": 2.952428473660839,
+   "mean_overestimation": 6.788368275446638,
+   "greedy_return": 13.966745921874983,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 1.0
+  },
+  {
+   "kind": "exp2",
+   "alg": "cql",
+   "setting": [
+    "v2",
+    0.1
+   ],
+   "seed": 4,
+   "seconds": 1.38,
+   "total_abs_error": 1152.722446168238,
+   "overestimation_train_dist": 2.7606910789767904,
+   "overestimation_learned_policy": 2.7949236835765734,
+   "mean_overestimation": 6.684684307558283,
+   "greedy_return": 13.966745921874983,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 1.0
+  },
+  {
+   "kind": "exp2",
+   "alg": "cql",
+   "setting": [
+    "v2",
+    0.3
+   ],
+   "seed": 0,
+   "seconds": 1.38,
+   "total_abs_error": 1882.2464161167804,
+   "overestimation_train_dist": 2.5933803359923324,
+   "overestimation_learned_policy": 2.571527363357329,
+   "mean_overestimation": 11.22737990735267,
+   "greedy_return": 13.966745921874983,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 1.0
+  },
+  {
+   "kind": "exp2",
+   "alg": "cql",
+   "setting": [
+    "v2",
+    0.3
+   ],
+   "seed": 1,
+   "seconds": 1.38,
+   "total_abs_error": 1325.811038704945,
+   "overestimation_train_dist": 2.517906973487928,
+   "overestimation_learned_policy": 2.5736754656196155,
+   "mean_overestimation": 7.983140525651916,
+   "greedy_return": 13.966745921874983,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 1.0
+  },
+  {
+   "kind": "exp2",
+   "alg": "cql",
+   "setting": [
+    "v2",
+    0.3
+   ],
+   "seed": 2,
+   "seconds": 1.38,
+   "total_abs_error": 902.9197914371681,
+   "overestimation_train_dist": 2.58056392449479,
+   "overestimation_learned_policy": 2.5467868015993176,
+   "mean_overestimation": 4.696987378096027,
+   "greedy_return": 13.966745921874983,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 1.0
+  },
+  {
+   "kind": "exp2",
+   "alg": "cql",
+   "setting": [
+    "v2",
+    0.3
+   ],
+   "seed": 3,
+   "seconds": 1.39,
+   "total_abs_error": 1051.1301177539845,
+   "overestimation_train_dist": 2.962244416571027,
+   "overestimation_learned_policy": 2.9907678889273885,
+   "mean_overestimation": 6.404360381198868,
+   "greedy_return": 13.966745921874983,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 1.0
+  },
+  {
+   "kind": "exp2",
+   "alg": "cql",
+   "setting": [
+    "v2",
+    0.3
+   ],
+   "seed": 4,
+   "seconds": 1.38,
+   "total_abs_error": 1112.4115468918526,
+   "overestimation_train_dist": 2.9130456504991273,
+   "overestimation_learned_policy": 2.950162942373544,
+   "mean_overestimation": 6.196533859951241,
+   "greedy_return": 13.966745921874983,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 1.0
+  },
+  {
+   "kind": "exp2",
+   "alg": "cql",
+   "setting": [
+    "v2",
+    1.0
+   ],
+   "seed": 0,
+   "seconds": 1.38,
+   "total_abs_error": 1814.7029880758514,
+   "overestimation_train_dist": 1.410646596639953,
+   "overestimation_learned_policy": 1.357676031226279,
+   "mean_overestimation": 8.770179099833413,
+   "greedy_return": 13.966745921874983,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 1.0
+  },
+  {
+   "kind": "exp2",
+   "alg": "cql",
+   "setting": [
+    "v2",
+    1.0
+   ],
+   "seed": 1,
+   "seconds": 1.38,
+   "total_abs_error": 1105.9412166091624,
+   "overestimation_train_dist": 0.79702544417687,
+   "overestimation_learned_policy": 0.7788649300653459,
+   "mean_overestimation": 3.918106417229219,
+   "greedy_return": 13.966745921874983,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 1.0
+  },
+  {
+   "kind": "exp2",
+   "alg": "cql",
+   "setting": [
+    "v2",
+    1.0
+   ],
+   "seed": 2,
+   "seconds": 1.38,
+   "total_abs_error": 1166.0710715829791,
+   "overestimation_train_dist": 1.839044132198187,
+   "overestimation_learned_policy": 1.815386514624801,
+   "mean_overestimation": 5.208146290166123,
+   "greedy_return": 13.966745921874983,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 1.0
+  },
+  {
+   "kind": "exp2",
+   "alg": "cql",
+   "setting": [
+    "v2",
+    1.0
+   ],
+   "seed": 3,
+   "seconds": 1.38,
+   "total_abs_error": 1172.7255000547812,
+   "overestimation_train_dist": 2.0537538126068062,
+   "overestimation_learned_policy": 2.095700178425079,
+   "mean_overestimation": 6.741068436635478,
+   "greedy_return": 13.966745921874983,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 1.0
+  },
+  {
+   "kind": "exp2",
+   "alg": "cql",
+   "setting": [
+    "v2",
+    1.0
+   ],
+   "seed": 4,
+   "seconds": 1.38,
+   "total_abs_error": 1178.4684174514186,
+   "overestimation_train_dist": 2.8381974587543923,
+   "overestimation_learned_policy": 2.864014533102007,
+   "mean_overestimation": 6.388198895437463,
+   "greedy_return": 13.966745921874983,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 1.0
+  },
+  {
+   "kind": "exp2",
+   "alg": "cql",
+   "setting": [
+    "v2",
+    3.0
+   ],
+   "seed": 0,
+   "seconds": 1.38,
+   "total_abs_error": 1263.1904464867998,
+   "overestimation_train_dist": -5.950569407473689,
+   "overestimation_learned_policy": -5.919480719487493,
+   "mean_overestimation": -4.068143314065592,
+   "greedy_return": 13.966745921874983,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 1.0
+  },
+  {
+   "kind": "exp2",
+   "alg": "cql",
+   "setting": [
+    "v2",
+    3.0
+   ],
+   "seed": 1,
+   "seconds": 1.38,
+   "total_abs_error": 1323.0003636968686,
+   "overestimation_train_dist": -3.824283103918923,
+   "overestimation_learned_policy": -3.9190946809617957,
+   "mean_overestimation": -0.4444615177467403,
+   "greedy_return": 13.966745921874983,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 1.0
+  },
+  {
+   "kind": "exp2",
+   "alg": "cql",
+   "setting": [
+    "v2",
+    3.0
+   ],
+   "seed": 2,
+   "seconds": 1.38,
+   "total_abs_error": 1137.5439666472205,
+   "overestimation_train_dist": -0.6224414880367999,
+   "overestimation_learned_policy": -0.6477959832251079,
+   "mean_overestimation": 3.4730657235363567,
+   "greedy_return": 13.966745921874983,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 1.0
+  },
+  {
+   "kind": "exp2",
+   "alg": "cql",
+   "setting": [
+    "v2",
+    3.0
+   ],
+   "seed": 3,
+   "seconds": 1.38,
+   "total_abs_error": 1097.262049740188,
+   "overestimation_train_dist": -1.4183589219894222,
+   "overestimation_learned_policy": -1.565359316538527,
+   "mean_overestimation": -0.3960736711865227,
+   "greedy_return": 13.966745921874983,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 1.0
+  },
+  {
+   "kind": "exp2",
+   "alg": "cql",
+   "setting": [
+    "v2",
+    3.0
+   ],
+   "seed": 4,
+   "seconds": 1.38,
+   "total_abs_error": 1127.9520788238992,
+   "overestimation_train_dist": 1.6272697401339444,
+   "overestimation_learned_policy": 1.5875520503325349,
+   "mean_overestimation": 2.5567251463064986,
+   "greedy_return": 13.966745921874983,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 1.0
+  },
+  {
+   "kind": "exp2",
+   "alg": "cql",
+   "setting": [
+    "v2",
+    10.0
+   ],
+   "seed": 0,
+   "seconds": 1.38,
+   "total_abs_error": 1493.5093439546201,
+   "overestimation_train_dist": -15.757764987278447,
+   "overestimation_learned_policy": -15.755360527512014,
+   "mean_overestimation": -6.416061881906998,
+   "greedy_return": 13.966745921874983,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 1.0
+  },
+  {
+   "kind": "exp2",
+   "alg": "cql",
+   "setting": [
+    "v2",
+    10.0
+   ],
+   "seed": 1,
+   "seconds": 1.38,
+   "total_abs_error": 1263.8228913304497,
+   "overestimation_train_dist": -12.46485680873849,
+   "overestimation_learned_policy": -12.378303638211245,
+   "mean_overestimation": -4.219258469378756,
+   "greedy_return": 13.966745921874983,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 1.0
+  },
+  {
+   "kind": "exp2",
+   "alg": "cql",
+   "setting": [
+    "v2",
+    10.0
+   ],
+   "seed": 2,
+   "seconds": 1.38,
+   "total_abs_error": 1141.035294763432,
+   "overestimation_train_dist": -6.529894253888744,
+   "overestimation_learned_policy": -6.5315049350901315,
+   "mean_overestimation": -1.1037483958883147,
+   "greedy_return": 13.966745921874983,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 1.0
+  },
+  {
+   "kind": "exp2",
+   "alg": "cql",
+   "setting": [
+    "v2",
+    10.0
+   ],
+   "seed": 3,
+   "seconds": 1.38,
+   "total_abs_error": 1204.8026193948301,
+   "overestimation_train_dist": -10.784617714638133,
+   "overestimation_learned_policy": -10.817665570376773,
+   "mean_overestimation": -4.875074666983628,
+   "greedy_return": 13.966745921874983,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 1.0
+  },
+  {
+   "kind": "exp2",
+   "alg": "cql",
+   "setting": [
+    "v2",
+    10.0
+   ],
+   "seed": 4,
+   "seconds": 1.38,
+   "total_abs_error": 1213.4543577340532,
+   "overestimation_train_dist": -8.055791467844678,
+   "overestimation_learned_policy": -8.076593526249074,
+   "mean_overestimation": -3.3366931139847202,
+   "greedy_return": 13.966745921874983,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 1.0
+  },
+  {
+   "kind": "exp3",
+   "alg": "fqi",
+   "setting": [
+    "optimal",
+    20,
+    0.0
+   ],
+   "seed": 0,
+   "seconds": 3.18,
+   "total_abs_error": 34721.899580766396,
+   "overestimation_train_dist": 617.2954152956249,
+   "overestimation_learned_policy": 259.18269192671676,
+   "mean_overestimation": 211.34831833831203,
+   "greedy_return": 0.0,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 0.0,
+   "normalized_return_every_5_iters": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kind": "exp3",
+   "alg": "cql",
+   "setting": [
+    "optimal",
+    20,
+    0.1
+   ],
+   "seed": 0,
+   "seconds": 3.54,
+   "total_abs_error": 1905.6262656831163,
+   "overestimation_train_dist": -3.048139315948683,
+   "overestimation_learned_policy": -11.145143876160558,
+   "mean_overestimation": -2.243056794570939,
+   "greedy_return": 0.0,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 0.0,
+   "normalized_return_every_5_iters": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kind": "exp3",
+   "alg": "fqi",
+   "setting": [
+    "optimal",
+    20,
+    0.0
+   ],
+   "seed": 1,
+   "seconds": 3.18,
+   "total_abs_error": 752768.3057511542,
+   "overestimation_train_dist": 9534.190428986969,
+   "overestimation_learned_policy": 9051.857019800962,
+   "mean_overestimation": 4704.801910944714,
+   "greedy_return": 0.0,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 0.0,
+   "normalized_return_every_5_iters": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kind": "exp3",
+   "alg": "cql",
+   "setting": [
+    "optimal",
+    20,
+    0.1
+   ],
+   "seed": 1,
+   "seconds": 3.57,
+   "total_abs_error": 1715.0260857824599,
+   "overestimation_train_dist": -0.316772821486919,
+   "overestimation_learned_policy": 1.1514214870859654,
+   "mean_overestimation": 4.391937659365877,
+   "greedy_return": 0.0,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 0.0,
+   "normalized_return_every_5_iters": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kind": "exp3",
+   "alg": "fqi",
+   "setting": [
+    "optimal",
+    20,
+    0.0
+   ],
+   "seed": 2,
+   "seconds": 3.17,
+   "total_abs_error": 149290.90514994587,
+   "overestimation_train_dist": 2387.1110458124735,
+   "overestimation_learned_policy": 1109.5645148684514,
+   "mean_overestimation": 933.0681571871617,
+   "greedy_return": 0.0,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 0.0,
+   "normalized_return_every_5_iters": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kind": "exp3",
+   "alg": "cql",
+   "setting": [
+    "optimal",
+    20,
+    0.1
+   ],
+   "seed": 2,
+   "seconds": 3.55,
+   "total_abs_error": 1611.0000808436007,
+   "overestimation_train_dist": -1.598099990365974,
+   "overestimation_learned_policy": -8.199984445793843,
+   "mean_overestimation": -5.771581672726379,
+   "greedy_return": 0.0,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 0.0,
+   "normalized_return_every_5_iters": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kind": "exp3",
+   "alg": "fqi",
+   "setting": [
+    "optimal",
+    20,
+    0.0
+   ],
+   "seed": 3,
+   "seconds": 3.15,
+   "total_abs_error": 1056.7441669213026,
+   "overestimation_train_dist": -1.692326498046529,
+   "overestimation_learned_policy": -3.0163205223980856,
+   "mean_overestimation": -0.11268127620051911,
+   "greedy_return": 0.0,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 0.0,
+   "normalized_return_every_5_iters": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kind": "exp3",
+   "alg": "cql",
+   "setting": [
+    "optimal",
+    20,
+    0.1
+   ],
+   "seed": 3,
+   "seconds": 3.56,
+   "total_abs_error": 1467.0212753769624,
+   "overestimation_train_dist": -2.2718841590593826,
+   "overestimation_learned_policy": -2.004253599498106,
+   "mean_overestimation": -2.4403462759574817,
+   "greedy_return": 0.0,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 0.0,
+   "normalized_return_every_5_iters": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kind": "exp3",
+   "alg": "fqi",
+   "setting": [
+    "optimal",
+    20,
+    0.0
+   ],
+   "seed": 4,
+   "seconds": 3.18,
+   "total_abs_error": 17551809.773983665,
+   "overestimation_train_dist": 286544.45307858667,
+   "overestimation_learned_policy": 107997.57594029109,
+   "mean_overestimation": 109698.8110873979,
+   "greedy_return": 0.0,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 0.0,
+   "normalized_return_every_5_iters": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kind": "exp3",
+   "alg": "cql",
+   "setting": [
+    "optimal",
+    20,
+    0.1
+   ],
+   "seed": 4,
+   "seconds": 3.55,
+   "total_abs_error": 1732.875111239692,
+   "overestimation_train_dist": -0.6297730071996941,
+   "overestimation_learned_policy": -0.8086889641691316,
+   "mean_overestimation": -3.9328135588562048,
+   "greedy_return": 0.0,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 0.0,
+   "normalized_return_every_5_iters": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kind": "exp3",
+   "alg": "fqi",
+   "setting": [
+    "optimal",
+    50,
+    0.0
+   ],
+   "seed": 0,
+   "seconds": 3.17,
+   "total_abs_error": 1421.77227691287,
+   "overestimation_train_dist": -1.8283620693771512,
+   "overestimation_learned_policy": -3.645591561078606,
+   "mean_overestimation": 1.3953540599549252,
+   "greedy_return": 0.0,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 0.0,
+   "normalized_return_every_5_iters": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kind": "exp3",
+   "alg": "cql",
+   "setting": [
+    "optimal",
+    50,
+    0.1
+   ],
+   "seed": 0,
+   "seconds": 3.55,
+   "total_abs_error": 2591.784498254453,
+   "overestimation_train_dist": -3.3128869826929006,
+   "overestimation_learned_policy": -14.322892285427388,
+   "mean_overestimation": -10.185346639890403,
+   "greedy_return": 0.0,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 0.0,
+   "normalized_return_every_5_iters": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kind": "exp3",
+   "alg": "fqi",
+   "setting": [
+    "optimal",
+    50,
+    0.0
+   ],
+   "seed": 1,
+   "seconds": 3.17,
+   "total_abs_error": 998.9387953385559,
+   "overestimation_train_dist": -0.18258219912067014,
+   "overestimation_learned_policy": 1.5140070153018437,
+   "mean_overestimation": 3.253425829356356,
+   "greedy_return": 0.0,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 0.0,
+   "normalized_return_every_5_iters": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kind": "exp3",
+   "alg": "cql",
+   "setting": [
+    "optimal",
+    50,
+    0.1
+   ],
+   "seed": 1,
+   "seconds": 3.57,
+   "total_abs_error": 1403.828090382312,
+   "overestimation_train_dist": -0.14588460683949517,
+   "overestimation_learned_policy": 0.9154805328212352,
+   "mean_overestimation": 0.06825408661906325,
+   "greedy_return": 0.0,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 0.0,
+   "normalized_return_every_5_iters": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kind": "exp3",
+   "alg": "fqi",
+   "setting": [
+    "optimal",
+    50,
+    0.0
+   ],
+   "seed": 2,
+   "seconds": 3.17,
+   "total_abs_error": 29916.304024909245,
+   "overestimation_train_dist": 244.19961376974715,
+   "overestimation_learned_policy": 564.7137827397833,
+   "mean_overestimation": 185.43622399285601,
+   "greedy_return": 0.0,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 0.0,
+   "normalized_return_every_5_iters": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kind": "exp3",
+   "alg": "cql",
+   "setting": [
+    "optimal",
+    50,
+    0.1
+   ],
+   "seed": 2,
+   "seconds": 3.58,
+   "total_abs_error": 1123.4102680455858,
+   "overestimation_train_dist": -0.0719930383883968,
+   "overestimation_learned_policy": -0.6572468762295174,
+   "mean_overestimation": 1.151295976770862,
+   "greedy_return": 0.0,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 0.0,
+   "normalized_return_every_5_iters": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kind": "exp3",
+   "alg": "fqi",
+   "setting": [
+    "optimal",
+    50,
+    0.0
+   ],
+   "seed": 3,
+   "seconds": 3.16,
+   "total_abs_error": 116042.67820424763,
+   "overestimation_train_dist": 818.3740800520254,
+   "overestimation_learned_policy": 1461.8291082689002,
+   "mean_overestimation": 725.2667387765476,
+   "greedy_return": 0.0,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 0.0,
+   "normalized_return_every_5_iters": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kind": "exp3",
+   "alg": "cql",
+   "setting": [
+    "optimal",
+    50,
+    0.1
+   ],
+   "seed": 3,
+   "seconds": 3.56,
+   "total_abs_error": 1148.6353439445852,
+   "overestimation_train_dist": 0.6194930877466057,
+   "overestimation_learned_policy": 6.945225529327798,
+   "mean_overestimation": 4.6163076416233615,
+   "greedy_return": 0.0,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 0.0,
+   "normalized_return_every_5_iters": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kind": "exp3",
+   "alg": "fqi",
+   "setting": [
+    "optimal",
+    50,
+    0.0
+   ],
+   "seed": 4,
+   "seconds": 3.17,
+   "total_abs_error": 20637658.379940696,
+   "overestimation_train_dist": 341021.404211801,
+   "overestimation_learned_policy": 127314.06600413511,
+   "mean_overestimation": 128985.36487462935,
+   "greedy_return": 0.0,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 0.0,
+   "normalized_return_every_5_iters": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kind": "exp3",
+   "alg": "cql",
+   "setting": [
+    "optimal",
+    50,
+    0.1
+   ],
+   "seed": 4,
+   "seconds": 3.58,
+   "total_abs_error": 1085.2864112017814,
+   "overestimation_train_dist": -0.2999330436589779,
+   "overestimation_learned_policy": -0.240716758532526,
+   "mean_overestimation": 1.4652980588952143,
+   "greedy_return": 13.966745921874983,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 1.0,
+   "normalized_return_every_5_iters": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "kind": "exp3",
+   "alg": "fqi",
+   "setting": [
+    "optimal",
+    100,
+    0.0
+   ],
+   "seed": 0,
+   "seconds": 3.16,
+   "total_abs_error": 15016248.916744897,
+   "overestimation_train_dist": 181483.64551871817,
+   "overestimation_learned_policy": 99967.73936387965,
+   "mean_overestimation": 93851.5557296556,
+   "greedy_return": 0.0,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 0.0,
+   "normalized_return_every_5_iters": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kind": "exp3",
+   "alg": "cql",
+   "setting": [
+    "optimal",
+    100,
+    0.1
+   ],
+   "seed": 0,
+   "seconds": 3.57,
+   "total_abs_error": 1465.5073018953572,
+   "overestimation_train_dist": 0.34725223566445546,
+   "overestimation_learned_policy": 0.47963623058716365,
+   "mean_overestimation": 4.943977786658151,
+   "greedy_return": 13.966745921874983,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 1.0,
+   "normalized_return_every_5_iters": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "kind": "exp3",
+   "alg": "fqi",
+   "setting": [
+    "optimal",
+    100,
+    0.0
+   ],
+   "seed": 1,
+   "seconds": 3.18,
+   "total_abs_error": 1114.5791037156596,
+   "overestimation_train_dist": -0.02500197533625762,
+   "overestimation_learned_policy": 1.2993671227802472,
+   "mean_overestimation": 3.953383712900622,
+   "greedy_return": 0.0,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 0.0,
+   "normalized_return_every_5_iters": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kind": "exp3",
+   "alg": "cql",
+   "setting": [
+    "optimal",
+    100,
+    0.1
+   ],
+   "seed": 1,
+   "seconds": 3.56,
+   "total_abs_error": 1370.4622323788153,
+   "overestimation_train_dist": 0.09160998208368323,
+   "overestimation_learned_policy": 1.1466636682453248,
+   "mean_overestimation": 3.2973750062862477,
+   "greedy_return": 0.0,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 0.0,
+   "normalized_return_every_5_iters": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kind": "exp3",
+   "alg": "fqi",
+   "setting": [
+    "optimal",
+    100,
+    0.0
+   ],
+   "seed": 2,
+   "seconds": 3.18,
+   "total_abs_error": 845.8941587015122,
+   "overestimation_train_dist": 0.3513767397733937,
+   "overestimation_learned_policy": 4.03959885235787,
+   "mean_overestimation": 5.069978168291791,
+   "greedy_return": 0.0,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 0.0,
+   "normalized_return_every_5_iters": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kind": "exp3",
+   "alg": "cql",
+   "setting": [
+    "optimal",
+    100,
+    0.1
+   ],
+   "seed": 2,
+   "seconds": 3.58,
+   "total_abs_error": 889.6249546976671,
+   "overestimation_train_dist": 0.38325666757231874,
+   "overestimation_learned_policy": 0.7290554318880518,
+   "mean_overestimation": 3.427382980903431,
+   "greedy_return": 0.0,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 0.0,
+   "normalized_return_every_5_iters": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kind": "exp3",
+   "alg": "fqi",
+   "setting": [
+    "optimal",
+    100,
+    0.0
+   ],
+   "seed": 3,
+   "seconds": 3.18,
+   "total_abs_error": 35656.20358622995,
+   "overestimation_train_dist": 342.8145682696078,
+   "overestimation_learned_policy": 298.25062689515966,
+   "mean_overestimation": 222.8512724139372,
+   "greedy_return": 0.0,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 0.0,
+   "normalized_return_every_5_iters": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kind": "exp3",
+   "alg": "cql",
+   "setting": [
+    "optimal",
+    100,
+    0.1
+   ],
+   "seed": 3,
+   "seconds": 3.57,
+   "total_abs_error": 979.6358105919937,
+   "overestimation_train_dist": 0.3741522988367525,
+   "overestimation_learned_policy": 0.4126154363546551,
+   "mean_overestimation": 3.9794726367684143,
+   "greedy_return": 13.966745921874983,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 1.0,
+   "normalized_return_every_5_iters": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "kind": "exp3",
+   "alg": "fqi",
+   "setting": [
+    "optimal",
+    100,
+    0.0
+   ],
+   "seed": 4,
+   "seconds": 3.17,
+   "total_abs_error": 23769615.93078298,
+   "overestimation_train_dist": 397629.38845460524,
+   "overestimation_learned_policy": 149611.32525668663,
+   "mean_overestimation": 148560.09956739363,
+   "greedy_return": 0.0,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 0.0,
+   "normalized_return_every_5_iters": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kind": "exp3",
+   "alg": "cql",
+   "setting": [
+    "optimal",
+    100,
+    0.1
+   ],
+   "seed": 4,
+   "seconds": 3.54,
+   "total_abs_error": 1190.0648558672733,
+   "overestimation_train_dist": 0.44352206671285216,
+   "overestimation_learned_policy": 0.48755681169284865,
+   "mean_overestimation": 2.463454397732212,
+   "greedy_return": 13.966745921874983,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 1.0,
+   "normalized_return_every_5_iters": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "kind": "exp3",
+   "alg": "fqi",
+   "setting": [
+    "optimal",
+    500,
+    0.0
+   ],
+   "seed": 0,
+   "seconds": 3.22,
+   "total_abs_error": 270532.11801595415,
+   "overestimation_train_dist": 494.2927094263214,
+   "overestimation_learned_policy": 4517.5054457479,
+   "mean_overestimation": 1690.8257375997134,
+   "greedy_return": 0.0,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 0.0,
+   "normalized_return_every_5_iters": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kind": "exp3",
+   "alg": "cql",
+   "setting": [
+    "optimal",
+    500,
+    0.1
+   ],
+   "seed": 0,
+   "seconds": 3.58,
+   "total_abs_error": 1542.8515279610833,
+   "overestimation_train_dist": 0.5729661069575498,
+   "overestimation_learned_policy": 0.6562566064539501,
+   "mean_overestimation": 9.075626824481233,
+   "greedy_return": 13.966745921874983,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 1.0,
+   "normalized_return_every_5_iters": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "kind": "exp3",
+   "alg": "fqi",
+   "setting": [
+    "optimal",
+    500,
+    0.0
+   ],
+   "seed": 1,
+   "seconds": 3.2,
+   "total_abs_error": 2031.5459296199392,
+   "overestimation_train_dist": 3.352302834560096,
+   "overestimation_learned_policy": 15.491208124458117,
+   "mean_overestimation": 12.69716206012462,
+   "greedy_return": 0.0,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 0.0,
+   "normalized_return_every_5_iters": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kind": "exp3",
+   "alg": "cql",
+   "setting": [
+    "optimal",
+    500,
+    0.1
+   ],
+   "seed": 1,
+   "seconds": 3.57,
+   "total_abs_error": 1105.729741651155,
+   "overestimation_train_dist": 0.6276912968333417,
+   "overestimation_learned_policy": 1.1912158463256435,
+   "mean_overestimation": 4.9504667678957865,
+   "greedy_return": 0.0,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 0.0,
+   "normalized_return_every_5_iters": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "kind": "exp3",
+   "alg": "fqi",
+   "setting": [
+    "optimal",
+    500,
+    0.0
+   ],
+   "seed": 2,
+   "seconds": 3.18,
+   "total_abs_error": 3077.0998180600714,
+   "overestimation_train_dist": 5.5613851725007315,
+   "overestimation_learned_policy": 42.00167361475258,
+   "mean_overestimation": 19.231873862875446,
+   "greedy_return": 0.0,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 0.0,
+   "normalized_return_every_5_iters": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kind": "exp3",
+   "alg": "cql",
+   "setting": [
+    "optimal",
+    500,
+    0.1
+   ],
+   "seed": 2,
+   "seconds": 3.58,
+   "total_abs_error": 838.5239703855098,
+   "overestimation_train_dist": 0.6415891570207664,
+   "overestimation_learned_policy": 1.0102313765172959,
+   "mean_overestimation": 4.826135658902868,
+   "greedy_return": 0.0,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 0.0,
+   "normalized_return_every_5_iters": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kind": "exp3",
+   "alg": "fqi",
+   "setting": [
+    "optimal",
+    500,
+    0.0
+   ],
+   "seed": 3,
+   "seconds": 3.2,
+   "total_abs_error": 1067.2175624926813,
+   "overestimation_train_dist": 1.0079184553913378,
+   "overestimation_learned_policy": 4.93700363326118,
+   "mean_overestimation": 5.930505985824211,
+   "greedy_return": 0.0,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 0.0,
+   "normalized_return_every_5_iters": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kind": "exp3",
+   "alg": "cql",
+   "setting": [
+    "optimal",
+    500,
+    0.1
+   ],
+   "seed": 3,
+   "seconds": 3.58,
+   "total_abs_error": 900.7717347704315,
+   "overestimation_train_dist": 0.5380322215418165,
+   "overestimation_learned_policy": 0.6440896909285154,
+   "mean_overestimation": 4.607255295535369,
+   "greedy_return": 13.966745921874983,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 1.0,
+   "normalized_return_every_5_iters": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "kind": "exp3",
+   "alg": "fqi",
+   "setting": [
+    "optimal",
+    500,
+    0.0
+   ],
+   "seed": 4,
+   "seconds": 3.18,
+   "total_abs_error": 12090.807536790046,
+   "overestimation_train_dist": 13.023570279246819,
+   "overestimation_learned_policy": 124.24146786331002,
+   "mean_overestimation": 75.56754710493779,
+   "greedy_return": 0.0,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 0.0,
+   "normalized_return_every_5_iters": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kind": "exp3",
+   "alg": "cql",
+   "setting": [
+    "optimal",
+    500,
+    0.1
+   ],
+   "seed": 4,
+   "seconds": 3.58,
+   "total_abs_error": 1021.2870594744572,
+   "overestimation_train_dist": 0.6092751829414568,
+   "overestimation_learned_policy": 1.1086470169548266,
+   "mean_overestimation": 5.122190374472931,
+   "greedy_return": 0.0,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 0.0,
+   "normalized_return_every_5_iters": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kind": "exp3",
+   "alg": "fqi",
+   "setting": [
+    "optimal",
+    2000,
+    0.0
+   ],
+   "seed": 0,
+   "seconds": 3.21,
+   "total_abs_error": 1695.285241245217,
+   "overestimation_train_dist": 0.9700760973726544,
+   "overestimation_learned_policy": 1.6065752424559108,
+   "mean_overestimation": 10.543743391020044,
+   "greedy_return": 0.0,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 0.0,
+   "normalized_return_every_5_iters": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kind": "exp3",
+   "alg": "cql",
+   "setting": [
+    "optimal",
+    2000,
+    0.1
+   ],
+   "seed": 0,
+   "seconds": 3.6,
+   "total_abs_error": 1509.3572043427453,
+   "overestimation_train_dist": 0.5523134145713678,
+   "overestimation_learned_policy": 0.6236878779665622,
+   "mean_overestimation": 9.383685384375795,
+   "greedy_return": 13.966745921874983,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 1.0,
+   "normalized_return_every_5_iters": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "kind": "exp3",
+   "alg": "fqi",
+   "setting": [
+    "optimal",
+    2000,
+    0.0
+   ],
+   "seed": 1,
+   "seconds": 3.23,
+   "total_abs_error": 1375.714349934728,
+   "overestimation_train_dist": 3.145964067957441,
+   "overestimation_learned_policy": 3.3209298807152394,
+   "mean_overestimation": 8.59821468709205,
+   "greedy_return": 13.966745921874983,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 1.0,
+   "normalized_return_every_5_iters": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    1.0,
+    0.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "kind": "exp3",
+   "alg": "cql",
+   "setting": [
+    "optimal",
+    2000,
+    0.1
+   ],
+   "seed": 1,
+   "seconds": 3.59,
+   "total_abs_error": 1062.962282432123,
+   "overestimation_train_dist": 0.5582322577437313,
+   "overestimation_learned_policy": 0.6341370907940193,
+   "mean_overestimation": 6.537940077168687,
+   "greedy_return": 13.966745921874983,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 1.0,
+   "normalized_return_every_5_iters": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "kind": "exp3",
+   "alg": "fqi",
+   "setting": [
+    "optimal",
+    2000,
+    0.0
+   ],
+   "seed": 2,
+   "seconds": 3.22,
+   "total_abs_error": 19431.604179570346,
+   "overestimation_train_dist": 28.4917137831389,
+   "overestimation_learned_policy": 295.09816552139006,
+   "mean_overestimation": 121.44752612231466,
+   "greedy_return": 0.0,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 0.0,
+   "normalized_return_every_5_iters": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kind": "exp3",
+   "alg": "cql",
+   "setting": [
+    "optimal",
+    2000,
+    0.1
+   ],
+   "seed": 2,
+   "seconds": 3.59,
+   "total_abs_error": 808.8678628774595,
+   "overestimation_train_dist": 0.5766026527323657,
+   "overestimation_learned_policy": 0.6251842904149998,
+   "mean_overestimation": 4.779304907901033,
+   "greedy_return": 13.966745921874983,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 1.0,
+   "normalized_return_every_5_iters": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "kind": "exp3",
+   "alg": "fqi",
+   "setting": [
+    "optimal",
+    2000,
+    0.0
+   ],
+   "seed": 3,
+   "seconds": 3.22,
+   "total_abs_error": 891.0652091429265,
+   "overestimation_train_dist": 0.6593801968615519,
+   "overestimation_learned_policy": 1.503312801715547,
+   "mean_overestimation": 5.532028955278738,
+   "greedy_return": 0.0,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 0.0,
+   "normalized_return_every_5_iters": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kind": "exp3",
+   "alg": "cql",
+   "setting": [
+    "optimal",
+    2000,
+    0.1
+   ],
+   "seed": 3,
+   "seconds": 3.59,
+   "total_abs_error": 821.8840858102224,
+   "overestimation_train_dist": 0.6782202929467944,
+   "overestimation_learned_policy": 3.0545086679994258,
+   "mean_overestimation": 4.835766383318051,
+   "greedy_return": 0.0,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 0.0,
+   "normalized_return_every_5_iters": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kind": "exp3",
+   "alg": "fqi",
+   "setting": [
+    "optimal",
+    2000,
+    0.0
+   ],
+   "seed": 4,
+   "seconds": 3.2,
+   "total_abs_error": 962.7645345606591,
+   "overestimation_train_dist": 0.2267934696919035,
+   "overestimation_learned_policy": 1.1414793288740268,
+   "mean_overestimation": 5.931804139597161,
+   "greedy_return": 0.0,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 0.0,
+   "normalized_return_every_5_iters": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kind": "exp3",
+   "alg": "cql",
+   "setting": [
+    "optimal",
+    2000,
+    0.1
+   ],
+   "seed": 4,
+   "seconds": 3.6,
+   "total_abs_error": 1094.579387883411,
+   "overestimation_train_dist": 0.5170564131557214,
+   "overestimation_learned_policy": 1.066949806609301,
+   "mean_overestimation": 6.742339972836717,
+   "greedy_return": 0.0,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 0.0,
+   "normalized_return_every_5_iters": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kind": "exp3",
+   "alg": "fqi",
+   "setting": [
+    "random+optimal",
+    20,
+    0.0
+   ],
+   "seed": 0,
+   "seconds": 3.17,
+   "total_abs_error": 230583.17800588335,
+   "overestimation_train_dist": 1933.781254491835,
+   "overestimation_learned_policy": 239.62678015407568,
+   "mean_overestimation": 1441.144862536771,
+   "greedy_return": 0.0,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 0.0,
+   "normalized_return_every_5_iters": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kind": "exp3",
+   "alg": "cql",
+   "setting": [
+    "random+optimal",
+    20,
+    0.1
+   ],
+   "seed": 0,
+   "seconds": 3.57,
+   "total_abs_error": 13102.356177527272,
+   "overestimation_train_dist": -49.80197424394872,
+   "overestimation_learned_policy": -90.44277255437487,
+   "mean_overestimation": -79.99404693566095,
+   "greedy_return": 0.0,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 0.0,
+   "normalized_return_every_5_iters": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kind": "exp3",
+   "alg": "fqi",
+   "setting": [
+    "random+optimal",
+    20,
+    0.0
+   ],
+   "seed": 1,
+   "seconds": 3.18,
+   "total_abs_error": 5394414.220411012,
+   "overestimation_train_dist": 56074.89748806466,
+   "overestimation_learned_policy": 57999.79291126729,
+   "mean_overestimation": 33715.08887756882,
+   "greedy_return": 0.0,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 0.0,
+   "normalized_return_every_5_iters": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kind": "exp3",
+   "alg": "cql",
+   "setting": [
+    "random+optimal",
+    20,
+    0.1
+   ],
+   "seed": 1,
+   "seconds": 3.56,
+   "total_abs_error": 2410.1443972304814,
+   "overestimation_train_dist": -8.175468792702127,
+   "overestimation_learned_policy": -6.704714251426481,
+   "mean_overestimation": -14.115068157821142,
+   "greedy_return": 0.0,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 0.0,
+   "normalized_return_every_5_iters": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kind": "exp3",
+   "alg": "fqi",
+   "setting": [
+    "random+optimal",
+    20,
+    0.0
+   ],
+   "seed": 2,
+   "seconds": 3.17,
+   "total_abs_error": 857.7654068725201,
+   "overestimation_train_dist": 2.5658950280509147,
+   "overestimation_learned_policy": 1.2286012408049496,
+   "mean_overestimation": 4.743925805074914,
+   "greedy_return": 0.0,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 0.0,
+   "normalized_return_every_5_iters": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kind": "exp3",
+   "alg": "cql",
+   "setting": [
+    "random+optimal",
+    20,
+    0.1
+   ],
+   "seed": 2,
+   "seconds": 3.57,
+   "total_abs_error": 2144.4766307209748,
+   "overestimation_train_dist": -7.513334938989381,
+   "overestimation_learned_policy": -12.513655222082045,
+   "mean_overestimation": -12.732555233676166,
+   "greedy_return": 0.0,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 0.0,
+   "normalized_return_every_5_iters": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kind": "exp3",
+   "alg": "fqi",
+   "setting": [
+    "random+optimal",
+    20,
+    0.0
+   ],
+   "seed": 3,
+   "seconds": 3.15,
+   "total_abs_error": 1247.0779247448202,
+   "overestimation_train_dist": -0.9288814899228994,
+   "overestimation_learned_policy": -4.69024428994452,
+   "mean_overestimation": 0.07943411237728473,
+   "greedy_return": 0.0,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 0.0,
+   "normalized_return_every_5_iters": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kind": "exp3",
+   "alg": "cql",
+   "setting": [
+    "random+optimal",
+    20,
+    0.1
+   ],
+   "seed": 3,
+   "seconds": 3.55,
+   "total_abs_error": 15608.244394847785,
+   "overestimation_train_dist": -50.802607220724525,
+   "overestimation_learned_policy": -99.12570795477394,
+   "mean_overestimation": -94.17446539824661,
+   "greedy_return": 0.0,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 0.0,
+   "normalized_return_every_5_iters": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kind": "exp3",
+   "alg": "fqi",
+   "setting": [
+    "random+optimal",
+    20,
+    0.0
+   ],
+   "seed": 4,
+   "seconds": 3.18,
+   "total_abs_error": 5481902.286357563,
+   "overestimation_train_dist": 71071.86186958617,
+   "overestimation_learned_policy": 17433.600965651378,
+   "mean_overestimation": 34139.25910225181,
+   "greedy_return": 0.0,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 0.0,
+   "normalized_return_every_5_iters": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kind": "exp3",
+   "alg": "cql",
+   "setting": [
+    "random+optimal",
+    20,
+    0.1
+   ],
+   "seed": 4,
+   "seconds": 3.54,
+   "total_abs_error": 1642.0114359122995,
+   "overestimation_train_dist": -3.7219919541105284,
+   "overestimation_learned_policy": -10.584231232687522,
+   "mean_overestimation": -7.1896972181631185,
+   "greedy_return": 0.0,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 0.0,
+   "normalized_return_every_5_iters": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kind": "exp3",
+   "alg": "fqi",
+   "setting": [
+    "random+optimal",
+    50,
+    0.0
+   ],
+   "seed": 0,
+   "seconds": 3.15,
+   "total_abs_error": 817290.4228531811,
+   "overestimation_train_dist": 5826.671594075514,
+   "overestimation_learned_policy": 5293.109957105319,
+   "mean_overestimation": 5106.6954056960185,
+   "greedy_return": 0.0,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 0.0,
+   "normalized_return_every_5_iters": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kind": "exp3",
+   "alg": "cql",
+   "setting": [
+    "random+optimal",
+    50,
+    0.1
+   ],
+   "seed": 0,
+   "seconds": 3.52,
+   "total_abs_error": 15522.610041677148,
+   "overestimation_train_dist": 161.94520865603312,
+   "overestimation_learned_policy": 192.55983622352753,
+   "mean_overestimation": 82.31157791285013,
+   "greedy_return": 0.0,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 0.0,
+   "normalized_return_every_5_iters": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kind": "exp3",
+   "alg": "fqi",
+   "setting": [
+    "random+optimal",
+    50,
+    0.0
+   ],
+   "seed": 1,
+   "seconds": 3.16,
+   "total_abs_error": 20849.55847234455,
+   "overestimation_train_dist": 163.2834220107285,
+   "overestimation_learned_policy": 141.66166959667504,
+   "mean_overestimation": 130.30974045215345,
+   "greedy_return": 0.0,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 0.0,
+   "normalized_return_every_5_iters": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kind": "exp3",
+   "alg": "cql",
+   "setting": [
+    "random+optimal",
+    50,
+    0.1
+   ],
+   "seed": 1,
+   "seconds": 3.54,
+   "total_abs_error": 1466.7888428441174,
+   "overestimation_train_dist": -4.950002127815706,
+   "overestimation_learned_policy": -11.461011388477758,
+   "mean_overestimation": -8.9307700522134,
+   "greedy_return": 0.0,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 0.0,
+   "normalized_return_every_5_iters": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kind": "exp3",
+   "alg": "fqi",
+   "setting": [
+    "random+optimal",
+    50,
+    0.0
+   ],
+   "seed": 2,
+   "seconds": 3.16,
+   "total_abs_error": 1871.4824835750173,
+   "overestimation_train_dist": 7.786579965634613,
+   "overestimation_learned_policy": 12.840882694185877,
+   "mean_overestimation": 11.696765522343858,
+   "greedy_return": 0.0,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 0.0,
+   "normalized_return_every_5_iters": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kind": "exp3",
+   "alg": "cql",
+   "setting": [
+    "random+optimal",
+    50,
+    0.1
+   ],
+   "seed": 2,
+   "seconds": 3.52,
+   "total_abs_error": 2908.182836855529,
+   "overestimation_train_dist": 2.6085568915600907,
+   "overestimation_learned_policy": 72.66143697784767,
+   "mean_overestimation": 2.5060455506311796,
+   "greedy_return": 0.0,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 0.0,
+   "normalized_return_every_5_iters": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kind": "exp3",
+   "alg": "fqi",
+   "setting": [
+    "random+optimal",
+    50,
+    0.0
+   ],
+   "seed": 3,
+   "seconds": 3.15,
+   "total_abs_error": 1088.8782157561761,
+   "overestimation_train_dist": 0.7775537331776501,
+   "overestimation_learned_policy": 0.6871097282577836,
+   "mean_overestimation": 3.0176818833330707,
+   "greedy_return": 0.0,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 0.0,
+   "normalized_return_every_5_iters": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kind": "exp3",
+   "alg": "cql",
+   "setting": [
+    "random+optimal",
+    50,
+    0.1
+   ],
+   "seed": 3,
+   "seconds": 3.55,
+   "total_abs_error": 2099.751582831027,
+   "overestimation_train_dist": -7.445278577210779,
+   "overestimation_learned_policy": -11.957746699255981,
+   "mean_overestimation": -11.614195960609422,
+   "greedy_return": 0.0,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 0.0,
+   "normalized_return_every_5_iters": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kind": "exp3",
+   "alg": "fqi",
+   "setting": [
+    "random+optimal",
+    50,
+    0.0
+   ],
+   "seed": 4,
+   "seconds": 3.15,
+   "total_abs_error": 3358.8962742348594,
+   "overestimation_train_dist": 15.372993379834107,
+   "overestimation_learned_policy": 10.937289109193044,
+   "mean_overestimation": 20.969244928343038,
+   "greedy_return": 0.0,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 0.0,
+   "normalized_return_every_5_iters": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kind": "exp3",
+   "alg": "cql",
+   "setting": [
+    "random+optimal",
+    50,
+    0.1
+   ],
+   "seed": 4,
+   "seconds": 3.55,
+   "total_abs_error": 906.0711670086498,
+   "overestimation_train_dist": -2.296216332569215,
+   "overestimation_learned_policy": -5.816565568385181,
+   "mean_overestimation": -5.10258946329187,
+   "greedy_return": 0.0,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 0.0,
+   "normalized_return_every_5_iters": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kind": "exp3",
+   "alg": "fqi",
+   "setting": [
+    "random+optimal",
+    100,
+    0.0
+   ],
+   "seed": 0,
+   "seconds": 3.15,
+   "total_abs_error": 140944.22674138274,
+   "overestimation_train_dist": 807.1409218765434,
+   "overestimation_learned_policy": 657.5427193072389,
+   "mean_overestimation": 879.2111769412288,
+   "greedy_return": 0.0,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 0.0,
+   "normalized_return_every_5_iters": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kind": "exp3",
+   "alg": "cql",
+   "setting": [
+    "random+optimal",
+    100,
+    0.1
+   ],
+   "seed": 0,
+   "seconds": 3.54,
+   "total_abs_error": 557.4242220822282,
+   "overestimation_train_dist": -0.0061848875615498344,
+   "overestimation_learned_policy": 2.7483297353568465,
+   "mean_overestimation": -2.101170752512471,
+   "greedy_return": 0.0,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 0.0,
+   "normalized_return_every_5_iters": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kind": "exp3",
+   "alg": "fqi",
+   "setting": [
+    "random+optimal",
+    100,
+    0.0
+   ],
+   "seed": 1,
+   "seconds": 3.16,
+   "total_abs_error": 2622.107449719579,
+   "overestimation_train_dist": 12.162587970079532,
+   "overestimation_learned_policy": 36.443480585749064,
+   "mean_overestimation": 16.38817156074737,
+   "greedy_return": 0.0,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 0.0,
+   "normalized_return_every_5_iters": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kind": "exp3",
+   "alg": "cql",
+   "setting": [
+    "random+optimal",
+    100,
+    0.1
+   ],
+   "seed": 1,
+   "seconds": 3.55,
+   "total_abs_error": 839.570635271993,
+   "overestimation_train_dist": -1.2293748312344963,
+   "overestimation_learned_policy": 1.955603726627901,
+   "mean_overestimation": -3.0986509966903304,
+   "greedy_return": 0.0,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 0.0,
+   "normalized_return_every_5_iters": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kind": "exp3",
+   "alg": "fqi",
+   "setting": [
+    "random+optimal",
+    100,
+    0.0
+   ],
+   "seed": 2,
+   "seconds": 3.15,
+   "total_abs_error": 1806.3764061928966,
+   "overestimation_train_dist": 6.336130961902532,
+   "overestimation_learned_policy": 10.396145384320452,
+   "mean_overestimation": 11.236022008361115,
+   "greedy_return": 0.0,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 0.0,
+   "normalized_return_every_5_iters": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kind": "exp3",
+   "alg": "cql",
+   "setting": [
+    "random+optimal",
+    100,
+    0.1
+   ],
+   "seed": 2,
+   "seconds": 3.53,
+   "total_abs_error": 931.3144011056057,
+   "overestimation_train_dist": -2.023106786464812,
+   "overestimation_learned_policy": 1.6838825792833088,
+   "mean_overestimation": -5.008473497618169,
+   "greedy_return": 0.0,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 0.0,
+   "normalized_return_every_5_iters": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kind": "exp3",
+   "alg": "fqi",
+   "setting": [
+    "random+optimal",
+    100,
+    0.0
+   ],
+   "seed": 3,
+   "seconds": 3.15,
+   "total_abs_error": 71612.16522044863,
+   "overestimation_train_dist": 686.2219322700926,
+   "overestimation_learned_policy": 805.3304794788435,
+   "mean_overestimation": 447.57603262780395,
+   "greedy_return": 0.0,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 0.0,
+   "normalized_return_every_5_iters": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kind": "exp3",
+   "alg": "cql",
+   "setting": [
+    "random+optimal",
+    100,
+    0.1
+   ],
+   "seed": 3,
+   "seconds": 3.55,
+   "total_abs_error": 798.8481074036806,
+   "overestimation_train_dist": -1.0296897290918492,
+   "overestimation_learned_policy": 1.2774581667945801,
+   "mean_overestimation": -1.8514128765447004,
+   "greedy_return": 0.0,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 0.0,
+   "normalized_return_every_5_iters": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kind": "exp3",
+   "alg": "fqi",
+   "setting": [
+    "random+optimal",
+    100,
+    0.0
+   ],
+   "seed": 4,
+   "seconds": 3.17,
+   "total_abs_error": 408550.0772460073,
+   "overestimation_train_dist": 1514.7474082465874,
+   "overestimation_learned_policy": 1208.1220542748479,
+   "mean_overestimation": 2547.8767438334057,
+   "greedy_return": 0.0,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 0.0,
+   "normalized_return_every_5_iters": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kind": "exp3",
+   "alg": "cql",
+   "setting": [
+    "random+optimal",
+    100,
+    0.1
+   ],
+   "seed": 4,
+   "seconds": 3.55,
+   "total_abs_error": 425.21040476342444,
+   "overestimation_train_dist": -0.12331014800949439,
+   "overestimation_learned_policy": 2.377880503462359,
+   "mean_overestimation": -1.2657381776610326,
+   "greedy_return": 0.0,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 0.0,
+   "normalized_return_every_5_iters": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kind": "exp3",
+   "alg": "fqi",
+   "setting": [
+    "random+optimal",
+    500,
+    0.0
+   ],
+   "seed": 0,
+   "seconds": 3.17,
+   "total_abs_error": 1369.6478551779246,
+   "overestimation_train_dist": 8.323299841524886,
+   "overestimation_learned_policy": 8.66772095900498,
+   "mean_overestimation": 8.555876073671325,
+   "greedy_return": 0.0,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 0.0,
+   "normalized_return_every_5_iters": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kind": "exp3",
+   "alg": "cql",
+   "setting": [
+    "random+optimal",
+    500,
+    0.1
+   ],
+   "seed": 0,
+   "seconds": 3.57,
+   "total_abs_error": 221.72237692478527,
+   "overestimation_train_dist": 0.4992961297691739,
+   "overestimation_learned_policy": 0.7231755333263588,
+   "mean_overestimation": 0.1349918869899648,
+   "greedy_return": 0.0,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 0.0,
+   "normalized_return_every_5_iters": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kind": "exp3",
+   "alg": "fqi",
+   "setting": [
+    "random+optimal",
+    500,
+    0.0
+   ],
+   "seed": 1,
+   "seconds": 3.18,
+   "total_abs_error": 1999.4443914535354,
+   "overestimation_train_dist": 17.903473868935524,
+   "overestimation_learned_policy": 24.392428134029064,
+   "mean_overestimation": 12.496527446584597,
+   "greedy_return": 13.966745921874983,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 1.0,
+   "normalized_return_every_5_iters": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "kind": "exp3",
+   "alg": "cql",
+   "setting": [
+    "random+optimal",
+    500,
+    0.1
+   ],
+   "seed": 1,
+   "seconds": 3.58,
+   "total_abs_error": 521.999386243682,
+   "overestimation_train_dist": 1.1458835565028487,
+   "overestimation_learned_policy": 1.668062706780574,
+   "mean_overestimation": 0.92218497745861,
+   "greedy_return": 0.0,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 0.0,
+   "normalized_return_every_5_iters": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kind": "exp3",
+   "alg": "fqi",
+   "setting": [
+    "random+optimal",
+    500,
+    0.0
+   ],
+   "seed": 2,
+   "seconds": 3.19,
+   "total_abs_error": 1025.7524717514525,
+   "overestimation_train_dist": 5.750870063737781,
+   "overestimation_learned_policy": 5.423570881701386,
+   "mean_overestimation": 5.93824154377152,
+   "greedy_return": 13.966745921874983,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 1.0,
+   "normalized_return_every_5_iters": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "kind": "exp3",
+   "alg": "cql",
+   "setting": [
+    "random+optimal",
+    500,
+    0.1
+   ],
+   "seed": 2,
+   "seconds": 3.58,
+   "total_abs_error": 163.62623005419846,
+   "overestimation_train_dist": 0.30933834524702936,
+   "overestimation_learned_policy": 0.44016784249320384,
+   "mean_overestimation": 0.07144360361789046,
+   "greedy_return": 13.966745921874983,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 1.0,
+   "normalized_return_every_5_iters": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "kind": "exp3",
+   "alg": "fqi",
+   "setting": [
+    "random+optimal",
+    500,
+    0.0
+   ],
+   "seed": 3,
+   "seconds": 3.2,
+   "total_abs_error": 1093.7948054458034,
+   "overestimation_train_dist": 6.211274587570889,
+   "overestimation_learned_policy": 4.947948208549594,
+   "mean_overestimation": 6.745269031693979,
+   "greedy_return": 0.0,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 0.0,
+   "normalized_return_every_5_iters": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.0,
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kind": "exp3",
+   "alg": "cql",
+   "setting": [
+    "random+optimal",
+    500,
+    0.1
+   ],
+   "seed": 3,
+   "seconds": 3.57,
+   "total_abs_error": 216.60840988091104,
+   "overestimation_train_dist": 0.38142040735163446,
+   "overestimation_learned_policy": 0.5374878970631131,
+   "mean_overestimation": 0.20849917080421623,
+   "greedy_return": 13.966745921874983,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 1.0,
+   "normalized_return_every_5_iters": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "kind": "exp3",
+   "alg": "fqi",
+   "setting": [
+    "random+optimal",
+    500,
+    0.0
+   ],
+   "seed": 4,
+   "seconds": 3.19,
+   "total_abs_error": 1802.0644269975733,
+   "overestimation_train_dist": 15.895172622694915,
+   "overestimation_learned_policy": 18.383244160015227,
+   "mean_overestimation": 11.240285001938982,
+   "greedy_return": 0.0,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 0.0,
+   "normalized_return_every_5_iters": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kind": "exp3",
+   "alg": "cql",
+   "setting": [
+    "random+optimal",
+    500,
+    0.1
+   ],
+   "seed": 4,
+   "seconds": 3.56,
+   "total_abs_error": 336.46466300891365,
+   "overestimation_train_dist": 0.8624126723327239,
+   "overestimation_learned_policy": 0.746762988968612,
+   "mean_overestimation": 1.2577391185442048,
+   "greedy_return": 0.0,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 0.0,
+   "normalized_return_every_5_iters": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "kind": "exp3",
+   "alg": "fqi",
+   "setting": [
+    "random+optimal",
+    2000,
+    0.0
+   ],
+   "seed": 0,
+   "seconds": 3.23,
+   "total_abs_error": 1934.6625079604696,
+   "overestimation_train_dist": 15.095873150926037,
+   "overestimation_learned_policy": 15.91064505473847,
+   "mean_overestimation": 12.091640674752934,
+   "greedy_return": 0.0,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 0.0,
+   "normalized_return_every_5_iters": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kind": "exp3",
+   "alg": "cql",
+   "setting": [
+    "random+optimal",
+    2000,
+    0.1
+   ],
+   "seed": 0,
+   "seconds": 3.6,
+   "total_abs_error": 274.2562018201685,
+   "overestimation_train_dist": 0.7278767289151802,
+   "overestimation_learned_policy": 0.6206868766830262,
+   "mean_overestimation": 1.0059619116241172,
+   "greedy_return": 13.966745921874983,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 1.0,
+   "normalized_return_every_5_iters": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "kind": "exp3",
+   "alg": "fqi",
+   "setting": [
+    "random+optimal",
+    2000,
+    0.0
+   ],
+   "seed": 1,
+   "seconds": 3.21,
+   "total_abs_error": 1675.1279003116201,
+   "overestimation_train_dist": 9.880846747758234,
+   "overestimation_learned_policy": 10.334796387551346,
+   "mean_overestimation": 10.469549376947626,
+   "greedy_return": 0.0,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 0.0,
+   "normalized_return_every_5_iters": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    1.0,
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kind": "exp3",
+   "alg": "cql",
+   "setting": [
+    "random+optimal",
+    2000,
+    0.1
+   ],
+   "seed": 1,
+   "seconds": 3.6,
+   "total_abs_error": 229.1298444850042,
+   "overestimation_train_dist": 0.9112655914389949,
+   "overestimation_learned_policy": 0.9625984509375697,
+   "mean_overestimation": 0.9270662210526007,
+   "greedy_return": 13.966745921874983,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 1.0,
+   "normalized_return_every_5_iters": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "kind": "exp3",
+   "alg": "fqi",
+   "setting": [
+    "random+optimal",
+    2000,
+    0.0
+   ],
+   "seed": 2,
+   "seconds": 3.21,
+   "total_abs_error": 453.93112436857916,
+   "overestimation_train_dist": 3.418006020025686,
+   "overestimation_learned_policy": 4.357494052978917,
+   "mean_overestimation": 2.83706952730362,
+   "greedy_return": 13.966745921874983,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 1.0,
+   "normalized_return_every_5_iters": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "kind": "exp3",
+   "alg": "cql",
+   "setting": [
+    "random+optimal",
+    2000,
+    0.1
+   ],
+   "seed": 2,
+   "seconds": 3.6,
+   "total_abs_error": 113.46232022778388,
+   "overestimation_train_dist": 0.45785862003677325,
+   "overestimation_learned_policy": 0.5082544277429117,
+   "mean_overestimation": 0.39814378941599904,
+   "greedy_return": 13.966745921874983,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 1.0,
+   "normalized_return_every_5_iters": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "kind": "exp3",
+   "alg": "fqi",
+   "setting": [
+    "random+optimal",
+    2000,
+    0.0
+   ],
+   "seed": 3,
+   "seconds": 3.21,
+   "total_abs_error": 519.2621217298272,
+   "overestimation_train_dist": 2.220739824006002,
+   "overestimation_learned_policy": 2.4198269961065413,
+   "mean_overestimation": 2.1755316023359135,
+   "greedy_return": 13.966745921874983,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 1.0,
+   "normalized_return_every_5_iters": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "kind": "exp3",
+   "alg": "cql",
+   "setting": [
+    "random+optimal",
+    2000,
+    0.1
+   ],
+   "seed": 3,
+   "seconds": 3.59,
+   "total_abs_error": 305.6864304385874,
+   "overestimation_train_dist": 0.6300912715316608,
+   "overestimation_learned_policy": 0.5884776719892819,
+   "mean_overestimation": 0.622732936648472,
+   "greedy_return": 13.966745921874983,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 1.0,
+   "normalized_return_every_5_iters": [
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "kind": "exp3",
+   "alg": "fqi",
+   "setting": [
+    "random+optimal",
+    2000,
+    0.0
+   ],
+   "seed": 4,
+   "seconds": 3.2,
+   "total_abs_error": 808.91964919296,
+   "overestimation_train_dist": 7.852800730071399,
+   "overestimation_learned_policy": 9.8208165357974,
+   "mean_overestimation": 5.052943862659676,
+   "greedy_return": 0.0,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 0.0,
+   "normalized_return_every_5_iters": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    1.0,
+    1.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "kind": "exp3",
+   "alg": "cql",
+   "setting": [
+    "random+optimal",
+    2000,
+    0.1
+   ],
+   "seed": 4,
+   "seconds": 3.58,
+   "total_abs_error": 187.9198552216491,
+   "overestimation_train_dist": 0.6633160938286407,
+   "overestimation_learned_policy": 1.1260803626304883,
+   "mean_overestimation": 0.6043302920291262,
+   "greedy_return": 0.0,
+   "optimal_return": 13.966745921874983,
+   "normalized_return": 0.0,
+   "normalized_return_every_5_iters": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ]
+  }
+ ]
+}

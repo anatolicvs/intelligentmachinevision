@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 1272" width="1040" height="1272" role="img" aria-labelledby="per-perception-four-stacks-title per-perception-four-stacks-desc">
+<title id="per-perception-four-stacks-title">Where the code of the three labs comes from, and who uses it</title>
+<desc id="per-perception-four-stacks-desc">Three labs with synthetic data. metrictrail_lab.py uses no other folder. nvblox_lab.py uses the TSDF and ESDF code of fundamentals/tsdf_mapping and the MuJoCo model of the reBot-Arm B601-DM. click3r_and_bispectrum_lab.py uses SO2onDisk and CnonCn from third_party/bispectrum. The pick-and-place script agents/spatialclaw_workflow uses parts of nvblox_lab.py and click3r_and_bispectrum_lab.py. The policy benchmark uses SO2onDisk through click3r_and_bispectrum_lab.py. Each lab also writes one figure and one JSON file to perception/figures/.</desc>
+<defs><marker id="per-perception-four-stacks-head" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#1b1b1b"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<path d="M250.0 146.0 L456.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#per-perception-four-stacks-head)"/>
+<path d="M250.0 460.0 L456.0 460.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#per-perception-four-stacks-head)"/>
+<path d="M250.0 774.0 L345.0 774.0 Q355.0 774.0 355.0 764.0 L355.0 470.0 Q355.0 460.0 365.0 460.0 L456.0 460.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#per-perception-four-stacks-head)"/>
+<path d="M250.0 1088.0 L456.0 1088.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#per-perception-four-stacks-head)"/>
+<path d="M580.0 460.0 L786.0 460.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#per-perception-four-stacks-head)"/>
+<path d="M580.0 1088.0 L675.0 1088.0 Q685.0 1088.0 685.0 1078.0 L685.0 470.0 Q685.0 460.0 695.0 460.0 L786.0 460.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#per-perception-four-stacks-head)"/>
+<path d="M580.0 1088.0 L786.0 1088.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#per-perception-four-stacks-head)"/>
+<rect x="130.0" y="86.0" width="120" height="120" fill="#db6a2a"/>
+<g transform="translate(149.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 32 H32 L40 20 H60 L68 32 H90 V82 H10 Z"/><circle cx="50" cy="56" r="17" fill="#db6a2a"/><circle cx="50" cy="56" r="7"/><path d="M76 42 H82" stroke-width="4"/></g></g>
+<text x="190" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Camera path</text>
+<text x="190" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">synthetic</text>
+<rect x="130.0" y="400.0" width="120" height="120" fill="#db6a2a"/>
+<g transform="translate(149.2 419.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 50 L50 70 L92 50"/><path d="M8 70 L50 90 L92 70"/><path d="M50 10 L92 30 L50 50 L8 30 Z" fill="#fff"/></g></g>
+<text x="190" y="560.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Distance maps</text>
+<text x="190" y="586.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">fundamentals/tsdf_mapping</text>
+<rect x="130.0" y="714.0" width="120" height="120" fill="#db6a2a"/>
+<g transform="translate(149.2 733.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 90 H62 M24 90 V80 H52 V90"/><path d="M38 80 V66 L26 38 L66 20"/><circle cx="38" cy="66" r="6" fill="#fff"/><circle cx="26" cy="38" r="6" fill="#fff"/><path d="M66 20 L76 16 M84 6 L74 10 L80 26 L90 22"/></g></g>
+<text x="190" y="874.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Arm model</text>
+<text x="190" y="900.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">hardware/rebot_b601_dm</text>
+<rect x="130.0" y="1028.0" width="120" height="120" fill="#db6a2a"/>
+<g transform="translate(149.2 1047.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M80 40 C72 18 40 10 22 30 M20 60 C28 82 60 90 78 70"/><path d="M80 18 V40 H58 M20 82 V60 H42"/></g></g>
+<text x="190" y="1188.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Bispectrum</text>
+<text x="190" y="1214.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">third_party/bispectrum</text>
+<rect x="460.0" y="86.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(479.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-linecap="round"><path d="M12 88 C30 88 32 60 50 58 S70 30 90 28" stroke-width="3" opacity=".7"/><path d="M12 80 C28 80 28 52 46 50 S66 22 88 20" stroke-width="5" stroke-dasharray="9 7"/><circle cx="12" cy="80" r="7" fill="#fff"/><circle cx="46" cy="50" r="7" fill="#fff"/><circle cx="88" cy="20" r="7" fill="#fff"/></g></g>
+<text x="520" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Scale drift</text>
+<text x="520" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">metrictrail_lab.py</text>
+<rect x="460.0" y="400.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(479.2 419.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 22 L36 12 L64 22 L92 12 V78 L64 88 L36 78 L8 88 Z M36 12 V78 M64 22 V88"/></g></g>
+<text x="520" y="560.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Depth maps</text>
+<text x="520" y="586.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">nvblox_lab.py</text>
+<rect x="460.0" y="1028.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(479.2 1047.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="70" r="7" fill="#fff" stroke="none"/><circle cx="30" cy="52" r="5" fill="#fff" stroke="none"/><circle cx="42" cy="66" r="5" fill="#fff" stroke="none"/><circle cx="50" cy="40" r="7" fill="#fff" stroke="none"/><circle cx="60" cy="58" r="5" fill="#fff" stroke="none"/><circle cx="70" cy="30" r="5" fill="#fff" stroke="none"/><circle cx="80" cy="48" r="7" fill="#fff" stroke="none"/><circle cx="36" cy="34" r="5" fill="#fff" stroke="none"/><circle cx="64" cy="78" r="5" fill="#fff" stroke="none"/><circle cx="84" cy="70" r="7" fill="#fff" stroke="none"/><circle cx="24" cy="30" r="5" fill="#fff" stroke="none"/><circle cx="52" cy="84" r="5" fill="#fff" stroke="none"/><circle cx="14" cy="50" r="7" fill="#fff" stroke="none"/><circle cx="88" cy="24" r="5" fill="#fff" stroke="none"/></g></g>
+<text x="520" y="1188.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Points, parts</text>
+<text x="520" y="1214.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">click3r_and_</text>
+<text x="520" y="1238.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#1f5fa8" text-anchor="middle">bispectrum_lab.py</text>
+<rect x="790.0" y="400.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(809.2 419.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M50 8 V30 M28 30 H72"/><path d="M30 30 V58 L40 76 M70 30 V58 L60 76"/><rect x="38" y="62" width="24" height="24" rx="3" fill="#fff"/></g></g>
+<text x="850" y="560.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Pick and place</text>
+<text x="850" y="586.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">agents/spatialclaw_workflow</text>
+<rect x="790.0" y="1028.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(809.2 1047.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"><path d="M14 10 V86 H92" stroke-width="5"/><path d="M22 22 C30 56 40 64 52 68 S76 74 88 75" stroke-width="5"/><path d="M22 78 C34 74 42 60 52 46 S72 26 88 24" stroke-width="4" stroke-dasharray="7 6"/></g></g>
+<text x="850" y="1188.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Benchmark</text>
+<text x="850" y="1214.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">benchmarks/</text>
+</svg>

@@ -1,0 +1,46 @@
+{
+ "rows": [
+  {
+   "topic": "Across GPUs",
+   "question": "How long does pi0.5 think about 10 motions?",
+   "measured": "62 ms on NVIDIA RTX PRO 6000 Blackwell Server Edition, 1090 ms on Tesla V100-PCIE-32GB",
+   "file": "real2sim2real/results/policy_speed.json"
+  },
+  {
+   "topic": "Serving latency",
+   "question": "Does the GPU work all that time? (Nsight Systems)",
+   "measured": "no: NVIDIA RTX A6000 waits 22 % of an answer, NVIDIA H100 NVL 46 %",
+   "file": "real2sim2real/results/policy_speed.json"
+  },
+  {
+   "topic": "Serving latency",
+   "question": "What does TensorRT bring for an image encoder?",
+   "measured": "58.4 ms become 7.7 ms",
+   "file": "integrations/policy_api/edge/results/latency.json"
+  },
+  {
+   "topic": "Throughput",
+   "question": "Four GPUs instead of one for pi0.5?",
+   "measured": "23 become 91 answers per second",
+   "file": "integrations/serving_reliability/results/vla_gpu.json"
+  },
+  {
+   "topic": "Throughput",
+   "question": "128 robots ask one small policy: answer in groups?",
+   "measured": "5,150 become 43,888 answers per second",
+   "file": "integrations/serving_reliability/results/policy_gpu.json"
+  },
+  {
+   "topic": "Recovery",
+   "question": "The server dies. How long is the robot without answers?",
+   "measured": "1.9 s with one server, 0.3 s with a second one ready",
+   "file": "integrations/serving_reliability/results/policy_gpu.json"
+  },
+  {
+   "topic": "Deployment",
+   "question": "64 Kubernetes pods instead of one for a robot test?",
+   "measured": "506 s become 13 s",
+   "file": "integrations/pipeline_k8s/results/scale.json"
+  }
+ ]
+}

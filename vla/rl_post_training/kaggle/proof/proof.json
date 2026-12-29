@@ -1,0 +1,126 @@
+{
+ "kaggle": {
+  "what": "run of so101_vla_grpo.ipynb on Kaggle, accelerator GPU T4 x2, the default settings (RL_EPISODES=1, RL_ITERATIONS=2, RL_GROUP=4, RL_EPISODE_STEPS=100), files from the Hub",
+  "date": "2026-12-24",
+  "cells_with_errors": 0,
+  "notebook_results": {
+   "source": "anatolicvs/so101-nemotron-vla-grpo",
+   "device": "cuda",
+   "gpus": [
+    "Tesla T4, 580.178.04",
+    "Tesla T4, 580.178.04"
+   ],
+   "renderer": "egl",
+   "episodes_per_goal": 1,
+   "evaluation": {
+    "train": {
+     "episodes": 2,
+     "success": 1,
+     "rate": 0.5,
+     "wilson95": [
+      0.09453120463920084,
+      0.9054687953607992
+     ],
+     "nearest_is_goal": 1
+    },
+    "paraphrase": {
+     "episodes": 2,
+     "success": 1,
+     "rate": 0.5,
+     "wilson95": [
+      0.09453120463920084,
+      0.9054687953607992
+     ],
+     "nearest_is_goal": 1
+    }
+   },
+   "episodes_equal_to_cluster": [
+    4,
+    4
+   ],
+   "evaluation_seconds": 745.2,
+   "grpo_updates": [
+    {
+     "reward_means": {
+      "lift": 0.875,
+      "side": 0.875,
+      "place": 0.625
+     },
+     "approx_kl": 0.017174206452677025
+    },
+    {
+     "reward_means": {
+      "lift": 0.75,
+      "side": 0.625,
+      "place": 0.5
+     },
+     "approx_kl": 0.005293305243889336
+    }
+   ],
+   "grpo_seconds": 936.3,
+   "total_seconds": 1777.3
+  }
+ },
+ "cpu": {
+  "what": "local test run of so101_vla_grpo.ipynb with jupyter nbconvert --execute, a new work folder, USER=root, the default settings (RL_EPISODES=1, RL_ITERATIONS=2, RL_GROUP=4, RL_EPISODE_STEPS=100), RL_SOURCE = a local copy of the staged Hub folder (grpo_s0)",
+  "date": "2026-12-08",
+  "device_note": "CPU: the GPU of the test machine (V100, driver 580) does not run the CUDA 13 build of PyTorch of the Playground lock",
+  "cells_with_errors": 0,
+  "notebook_results": {
+   "source": "local folder",
+   "device": "cpu",
+   "gpus": [
+    "Tesla V100-PCIE-32GB, 580.178.04"
+   ],
+   "renderer": "egl",
+   "episodes_per_goal": 1,
+   "evaluation": {
+    "train": {
+     "episodes": 2,
+     "success": 1,
+     "rate": 0.5,
+     "wilson95": [
+      0.09453120463920084,
+      0.9054687953607992
+     ],
+     "nearest_is_goal": 1
+    },
+    "paraphrase": {
+     "episodes": 2,
+     "success": 1,
+     "rate": 0.5,
+     "wilson95": [
+      0.09453120463920084,
+      0.9054687953607992
+     ],
+     "nearest_is_goal": 1
+    }
+   },
+   "episodes_equal_to_cluster": [
+    0,
+    0
+   ],
+   "evaluation_seconds": 858.4,
+   "grpo_updates": [
+    {
+     "reward_means": {
+      "lift": 1.0,
+      "side": 0.75,
+      "place": 0.75
+     },
+     "approx_kl": 0.01932637341087684
+    },
+    {
+     "reward_means": {
+      "lift": 0.875,
+      "side": 0.375,
+      "place": 0.125
+     },
+     "approx_kl": 0.004641783056285931
+    }
+   ],
+   "grpo_seconds": 3070.4,
+   "total_seconds": 4103.8
+  }
+ }
+}

@@ -1,0 +1,3077 @@
+{
+ "seeds_per_text": 10,
+ "by_text": {
+  "lift the cube and hold it on the left": {
+   "stored": {
+    "episodes": 10,
+    "success": 10,
+    "rate": 1.0,
+    "wilson95": [
+     0.7225,
+     1.0
+    ],
+    "nearest_left": 10,
+    "nearest_right": 0,
+    "errors": 0
+   },
+   "vllm": {
+    "episodes": 10,
+    "success": 10,
+    "rate": 1.0,
+    "wilson95": [
+     0.7225,
+     1.0
+    ],
+    "nearest_left": 10,
+    "nearest_right": 0,
+    "errors": 0
+   },
+   "cube_diff_m": {
+    "max": 0.009972963451251588,
+    "mean": 0.0024045368562814707
+   },
+   "same_verdict": 10
+  },
+  "lift the cube and hold it on the right": {
+   "stored": {
+    "episodes": 10,
+    "success": 10,
+    "rate": 1.0,
+    "wilson95": [
+     0.7225,
+     1.0
+    ],
+    "nearest_left": 0,
+    "nearest_right": 10,
+    "errors": 0
+   },
+   "vllm": {
+    "episodes": 10,
+    "success": 10,
+    "rate": 1.0,
+    "wilson95": [
+     0.7225,
+     1.0
+    ],
+    "nearest_left": 0,
+    "nearest_right": 10,
+    "errors": 0
+   },
+   "cube_diff_m": {
+    "max": 0.006531462317123162,
+    "mean": 0.0022829708487268267
+   },
+   "same_verdict": 10
+  },
+  "pick up the block and move it to the left side": {
+   "stored": {
+    "episodes": 10,
+    "success": 10,
+    "rate": 1.0,
+    "wilson95": [
+     0.7225,
+     1.0
+    ],
+    "nearest_left": 10,
+    "nearest_right": 0,
+    "errors": 0
+   },
+   "vllm": {
+    "episodes": 10,
+    "success": 10,
+    "rate": 1.0,
+    "wilson95": [
+     0.7225,
+     1.0
+    ],
+    "nearest_left": 10,
+    "nearest_right": 0,
+    "errors": 0
+   },
+   "cube_diff_m": {
+    "max": 0.004745524207081891,
+    "mean": 0.0027507299202700086
+   },
+   "same_verdict": 10
+  },
+  "pick up the block and move it to the right side": {
+   "stored": {
+    "episodes": 10,
+    "success": 0,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.2775
+    ],
+    "nearest_left": 10,
+    "nearest_right": 0,
+    "errors": 0
+   },
+   "vllm": {
+    "episodes": 10,
+    "success": 0,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.2775
+    ],
+    "nearest_left": 10,
+    "nearest_right": 0,
+    "errors": 0
+   },
+   "cube_diff_m": {
+    "max": 0.00429534631898291,
+    "mean": 0.0024577964394447076
+   },
+   "same_verdict": 10
+  }
+ },
+ "pairs": [
+  {
+   "instruction": "lift the cube and hold it on the left",
+   "seed": 10000,
+   "stored": "success",
+   "vllm": "success",
+   "same_verdict": true,
+   "cube_diff_m": 0.0008660254037844314,
+   "max_abs_diff_vector": 2.5113677978515625
+  },
+  {
+   "instruction": "lift the cube and hold it on the left",
+   "seed": 10002,
+   "stored": "success",
+   "vllm": "success",
+   "same_verdict": true,
+   "cube_diff_m": 0.001452583904633391,
+   "max_abs_diff_vector": 2.5113677978515625
+  },
+  {
+   "instruction": "lift the cube and hold it on the left",
+   "seed": 10004,
+   "stored": "success",
+   "vllm": "success",
+   "same_verdict": true,
+   "cube_diff_m": 0.001729161646579062,
+   "max_abs_diff_vector": 2.5113677978515625
+  },
+  {
+   "instruction": "lift the cube and hold it on the left",
+   "seed": 10006,
+   "stored": "success",
+   "vllm": "success",
+   "same_verdict": true,
+   "cube_diff_m": 0.0017088007490635162,
+   "max_abs_diff_vector": 2.5113677978515625
+  },
+  {
+   "instruction": "lift the cube and hold it on the left",
+   "seed": 10008,
+   "stored": "success",
+   "vllm": "success",
+   "same_verdict": true,
+   "cube_diff_m": 0.001486606874731883,
+   "max_abs_diff_vector": 2.5113677978515625
+  },
+  {
+   "instruction": "lift the cube and hold it on the left",
+   "seed": 10010,
+   "stored": "success",
+   "vllm": "success",
+   "same_verdict": true,
+   "cube_diff_m": 0.0008831760866327864,
+   "max_abs_diff_vector": 2.5113677978515625
+  },
+  {
+   "instruction": "lift the cube and hold it on the left",
+   "seed": 10012,
+   "stored": "success",
+   "vllm": "success",
+   "same_verdict": true,
+   "cube_diff_m": 0.0003605551275464131,
+   "max_abs_diff_vector": 2.5113677978515625
+  },
+  {
+   "instruction": "lift the cube and hold it on the left",
+   "seed": 10014,
+   "stored": "success",
+   "vllm": "success",
+   "same_verdict": true,
+   "cube_diff_m": 0.005224940191045254,
+   "max_abs_diff_vector": 2.5113677978515625
+  },
+  {
+   "instruction": "lift the cube and hold it on the left",
+   "seed": 10016,
+   "stored": "success",
+   "vllm": "success",
+   "same_verdict": true,
+   "cube_diff_m": 0.0003605551275463823,
+   "max_abs_diff_vector": 2.5113677978515625
+  },
+  {
+   "instruction": "lift the cube and hold it on the left",
+   "seed": 10018,
+   "stored": "success",
+   "vllm": "success",
+   "same_verdict": true,
+   "cube_diff_m": 0.009972963451251588,
+   "max_abs_diff_vector": 2.5113677978515625
+  },
+  {
+   "instruction": "lift the cube and hold it on the right",
+   "seed": 10001,
+   "stored": "success",
+   "vllm": "success",
+   "same_verdict": true,
+   "cube_diff_m": 0.006531462317123162,
+   "max_abs_diff_vector": 2.1477203369140625
+  },
+  {
+   "instruction": "lift the cube and hold it on the right",
+   "seed": 10003,
+   "stored": "success",
+   "vllm": "success",
+   "same_verdict": true,
+   "cube_diff_m": 0.001910497317454279,
+   "max_abs_diff_vector": 2.1477203369140625
+  },
+  {
+   "instruction": "lift the cube and hold it on the right",
+   "seed": 10005,
+   "stored": "success",
+   "vllm": "success",
+   "same_verdict": true,
+   "cube_diff_m": 0.002209072203437436,
+   "max_abs_diff_vector": 2.1477203369140625
+  },
+  {
+   "instruction": "lift the cube and hold it on the right",
+   "seed": 10007,
+   "stored": "success",
+   "vllm": "success",
+   "same_verdict": true,
+   "cube_diff_m": 0.002172556098240067,
+   "max_abs_diff_vector": 2.1477203369140625
+  },
+  {
+   "instruction": "lift the cube and hold it on the right",
+   "seed": 10009,
+   "stored": "success",
+   "vllm": "success",
+   "same_verdict": true,
+   "cube_diff_m": 0.0015524174696260064,
+   "max_abs_diff_vector": 2.1477203369140625
+  },
+  {
+   "instruction": "lift the cube and hold it on the right",
+   "seed": 10011,
+   "stored": "success",
+   "vllm": "success",
+   "same_verdict": true,
+   "cube_diff_m": 0.001951922129594302,
+   "max_abs_diff_vector": 2.1477203369140625
+  },
+  {
+   "instruction": "lift the cube and hold it on the right",
+   "seed": 10013,
+   "stored": "success",
+   "vllm": "success",
+   "same_verdict": true,
+   "cube_diff_m": 0.0007874007874011737,
+   "max_abs_diff_vector": 2.1477203369140625
+  },
+  {
+   "instruction": "lift the cube and hold it on the right",
+   "seed": 10015,
+   "stored": "success",
+   "vllm": "success",
+   "same_verdict": true,
+   "cube_diff_m": 0.001337908816025959,
+   "max_abs_diff_vector": 2.1477203369140625
+  },
+  {
+   "instruction": "lift the cube and hold it on the right",
+   "seed": 10017,
+   "stored": "success",
+   "vllm": "success",
+   "same_verdict": true,
+   "cube_diff_m": 0.001972308292331633,
+   "max_abs_diff_vector": 2.1477203369140625
+  },
+  {
+   "instruction": "lift the cube and hold it on the right",
+   "seed": 10019,
+   "stored": "success",
+   "vllm": "success",
+   "same_verdict": true,
+   "cube_diff_m": 0.0024041630560342484,
+   "max_abs_diff_vector": 2.1477203369140625
+  },
+  {
+   "instruction": "pick up the block and move it to the left side",
+   "seed": 10000,
+   "stored": "success",
+   "vllm": "success",
+   "same_verdict": true,
+   "cube_diff_m": 0.0033181320046073983,
+   "max_abs_diff_vector": 1.2291717529296875
+  },
+  {
+   "instruction": "pick up the block and move it to the left side",
+   "seed": 10002,
+   "stored": "success",
+   "vllm": "success",
+   "same_verdict": true,
+   "cube_diff_m": 0.0019849433241279275,
+   "max_abs_diff_vector": 1.2291717529296875
+  },
+  {
+   "instruction": "pick up the block and move it to the left side",
+   "seed": 10004,
+   "stored": "success",
+   "vllm": "success",
+   "same_verdict": true,
+   "cube_diff_m": 0.0011999999999999927,
+   "max_abs_diff_vector": 1.2291717529296875
+  },
+  {
+   "instruction": "pick up the block and move it to the left side",
+   "seed": 10006,
+   "stored": "success",
+   "vllm": "success",
+   "same_verdict": true,
+   "cube_diff_m": 0.002264950330581227,
+   "max_abs_diff_vector": 1.2291717529296875
+  },
+  {
+   "instruction": "pick up the block and move it to the left side",
+   "seed": 10008,
+   "stored": "success",
+   "vllm": "success",
+   "same_verdict": true,
+   "cube_diff_m": 0.004745524207081891,
+   "max_abs_diff_vector": 1.2291717529296875
+  },
+  {
+   "instruction": "pick up the block and move it to the left side",
+   "seed": 10010,
+   "stored": "success",
+   "vllm": "success",
+   "same_verdict": true,
+   "cube_diff_m": 0.004249705872175178,
+   "max_abs_diff_vector": 1.2291717529296875
+  },
+  {
+   "instruction": "pick up the block and move it to the left side",
+   "seed": 10012,
+   "stored": "success",
+   "vllm": "success",
+   "same_verdict": true,
+   "cube_diff_m": 0.00029999999999998545,
+   "max_abs_diff_vector": 1.2291717529296875
+  },
+  {
+   "instruction": "pick up the block and move it to the left side",
+   "seed": 10014,
+   "stored": "success",
+   "vllm": "success",
+   "same_verdict": true,
+   "cube_diff_m": 0.004114608122288221,
+   "max_abs_diff_vector": 1.2291717529296875
+  },
+  {
+   "instruction": "pick up the block and move it to the left side",
+   "seed": 10016,
+   "stored": "success",
+   "vllm": "success",
+   "same_verdict": true,
+   "cube_diff_m": 0.002803569153775234,
+   "max_abs_diff_vector": 1.2291717529296875
+  },
+  {
+   "instruction": "pick up the block and move it to the left side",
+   "seed": 10018,
+   "stored": "success",
+   "vllm": "success",
+   "same_verdict": true,
+   "cube_diff_m": 0.002525866188063028,
+   "max_abs_diff_vector": 1.2291717529296875
+  },
+  {
+   "instruction": "pick up the block and move it to the right side",
+   "seed": 10001,
+   "stored": "wrong side",
+   "vllm": "wrong side",
+   "same_verdict": true,
+   "cube_diff_m": 0.0021023796041628883,
+   "max_abs_diff_vector": 1.6458282470703125
+  },
+  {
+   "instruction": "pick up the block and move it to the right side",
+   "seed": 10003,
+   "stored": "wrong side",
+   "vllm": "wrong side",
+   "same_verdict": true,
+   "cube_diff_m": 0.0016792855623746618,
+   "max_abs_diff_vector": 1.6458282470703125
+  },
+  {
+   "instruction": "pick up the block and move it to the right side",
+   "seed": 10005,
+   "stored": "wrong side",
+   "vllm": "wrong side",
+   "same_verdict": true,
+   "cube_diff_m": 0.0031591137997862744,
+   "max_abs_diff_vector": 1.6458282470703125
+  },
+  {
+   "instruction": "pick up the block and move it to the right side",
+   "seed": 10007,
+   "stored": "wrong side",
+   "vllm": "wrong side",
+   "same_verdict": true,
+   "cube_diff_m": 0.0014247806848775016,
+   "max_abs_diff_vector": 1.6458282470703125
+  },
+  {
+   "instruction": "pick up the block and move it to the right side",
+   "seed": 10009,
+   "stored": "wrong side",
+   "vllm": "wrong side",
+   "same_verdict": true,
+   "cube_diff_m": 0.00149999999999999,
+   "max_abs_diff_vector": 1.6458282470703125
+  },
+  {
+   "instruction": "pick up the block and move it to the right side",
+   "seed": 10011,
+   "stored": "wrong side",
+   "vllm": "wrong side",
+   "same_verdict": true,
+   "cube_diff_m": 0.003251153641401757,
+   "max_abs_diff_vector": 1.6458282470703125
+  },
+  {
+   "instruction": "pick up the block and move it to the right side",
+   "seed": 10013,
+   "stored": "wrong side",
+   "vllm": "wrong side",
+   "same_verdict": true,
+   "cube_diff_m": 0.00429534631898291,
+   "max_abs_diff_vector": 1.6458282470703125
+  },
+  {
+   "instruction": "pick up the block and move it to the right side",
+   "seed": 10015,
+   "stored": "wrong side",
+   "vllm": "wrong side",
+   "same_verdict": true,
+   "cube_diff_m": 0.0031304951684996748,
+   "max_abs_diff_vector": 1.6458282470703125
+  },
+  {
+   "instruction": "pick up the block and move it to the right side",
+   "seed": 10017,
+   "stored": "wrong side",
+   "vllm": "wrong side",
+   "same_verdict": true,
+   "cube_diff_m": 0.0021118712081942713,
+   "max_abs_diff_vector": 1.6458282470703125
+  },
+  {
+   "instruction": "pick up the block and move it to the right side",
+   "seed": 10019,
+   "stored": "wrong side",
+   "vllm": "wrong side",
+   "same_verdict": true,
+   "cube_diff_m": 0.001923538406167144,
+   "max_abs_diff_vector": 1.6458282470703125
+  }
+ ],
+ "episodes": [
+  {
+   "instruction": "lift the cube and hold it on the left",
+   "goal": "left",
+   "seed": 10000,
+   "source": "stored",
+   "repeat": false,
+   "status": "done",
+   "verdict": "success",
+   "nearest": "left",
+   "cube": [
+    0.2519,
+    0.0834,
+    0.1549
+   ],
+   "dist": {
+    "left": 0.0084,
+    "right": 0.1734
+   },
+   "embed_ms": null,
+   "episode_s": 14.055561893619597,
+   "action_p50_ms": 37.624,
+   "slot": 0,
+   "text": {},
+   "error": null,
+   "id": "316cba124a19",
+   "lesson_cube_diff_m": 0.0006403124237432967,
+   "lesson_verdict": "success"
+  },
+  {
+   "instruction": "lift the cube and hold it on the left",
+   "goal": "left",
+   "seed": 10000,
+   "source": "vllm",
+   "repeat": false,
+   "status": "done",
+   "verdict": "success",
+   "nearest": "left",
+   "cube": [
+    0.252,
+    0.0841,
+    0.1544
+   ],
+   "dist": {
+    "left": 0.0077,
+    "right": 0.1742
+   },
+   "embed_ms": 61.64,
+   "episode_s": 14.67204850865528,
+   "action_p50_ms": 37.764,
+   "slot": 1,
+   "text": {
+    "raw_norm": 205.2571,
+    "norm": 3.8946,
+    "side": 2.08,
+    "orthogonal": 3.2926,
+    "max_abs_diff_to_stored": 2.5113677978515625
+   },
+   "error": null,
+   "id": "0ce81c0438dc",
+   "lesson_cube_diff_m": 0.0006480740698407831,
+   "lesson_verdict": "success"
+  },
+  {
+   "instruction": "lift the cube and hold it on the left",
+   "goal": "left",
+   "seed": 10002,
+   "source": "stored",
+   "repeat": false,
+   "status": "done",
+   "verdict": "success",
+   "nearest": "left",
+   "cube": [
+    0.2549,
+    0.0818,
+    0.1539
+   ],
+   "dist": {
+    "left": 0.0103,
+    "right": 0.1719
+   },
+   "embed_ms": null,
+   "episode_s": 14.073493157047778,
+   "action_p50_ms": 37.669,
+   "slot": 2,
+   "text": {},
+   "error": null,
+   "id": "a8e798195c49",
+   "lesson_cube_diff_m": 0.005834380858325943,
+   "lesson_verdict": "success"
+  },
+  {
+   "instruction": "lift the cube and hold it on the left",
+   "goal": "left",
+   "seed": 10002,
+   "source": "vllm",
+   "repeat": false,
+   "status": "done",
+   "verdict": "success",
+   "nearest": "left",
+   "cube": [
+    0.2546,
+    0.0809,
+    0.155
+   ],
+   "dist": {
+    "left": 0.0114,
+    "right": 0.171
+   },
+   "embed_ms": 37.16,
+   "episode_s": 14.838046331889927,
+   "action_p50_ms": 38.599,
+   "slot": 3,
+   "text": {
+    "raw_norm": 205.2571,
+    "norm": 3.8946,
+    "side": 2.08,
+    "orthogonal": 3.2926,
+    "max_abs_diff_to_stored": 2.5113677978515625
+   },
+   "error": null,
+   "id": "57d477cfd808",
+   "lesson_cube_diff_m": 0.004966890375275068,
+   "lesson_verdict": "success"
+  },
+  {
+   "instruction": "lift the cube and hold it on the left",
+   "goal": "left",
+   "seed": 10004,
+   "source": "stored",
+   "repeat": false,
+   "status": "done",
+   "verdict": "success",
+   "nearest": "left",
+   "cube": [
+    0.2486,
+    0.0846,
+    0.1473
+   ],
+   "dist": {
+    "left": 0.0061,
+    "right": 0.1747
+   },
+   "embed_ms": null,
+   "episode_s": 13.392197071108967,
+   "action_p50_ms": 35.744,
+   "slot": 0,
+   "text": {},
+   "error": null,
+   "id": "41b7bc7bbf3b",
+   "lesson_cube_diff_m": 0.0057367238037054165,
+   "lesson_verdict": "success"
+  },
+  {
+   "instruction": "lift the cube and hold it on the left",
+   "goal": "left",
+   "seed": 10004,
+   "source": "vllm",
+   "repeat": false,
+   "status": "done",
+   "verdict": "success",
+   "nearest": "left",
+   "cube": [
+    0.2493,
+    0.0831,
+    0.1478
+   ],
+   "dist": {
+    "left": 0.0073,
+    "right": 0.1731
+   },
+   "embed_ms": 36.41,
+   "episode_s": 13.592114068102092,
+   "action_p50_ms": 35.595,
+   "slot": 2,
+   "text": {
+    "raw_norm": 205.2571,
+    "norm": 3.8946,
+    "side": 2.08,
+    "orthogonal": 3.2926,
+    "max_abs_diff_to_stored": 2.5113677978515625
+   },
+   "error": null,
+   "id": "bc77e33f4262",
+   "lesson_cube_diff_m": 0.0055892754449928745,
+   "lesson_verdict": "success"
+  },
+  {
+   "instruction": "lift the cube and hold it on the left",
+   "goal": "left",
+   "seed": 10006,
+   "source": "stored",
+   "repeat": false,
+   "status": "done",
+   "verdict": "success",
+   "nearest": "left",
+   "cube": [
+    0.2497,
+    0.0853,
+    0.152
+   ],
+   "dist": {
+    "left": 0.0051,
+    "right": 0.1753
+   },
+   "embed_ms": null,
+   "episode_s": 14.656919539906085,
+   "action_p50_ms": 38.965,
+   "slot": 1,
+   "text": {},
+   "error": null,
+   "id": "fa13c4797421",
+   "lesson_cube_diff_m": 0.0021307275752662437,
+   "lesson_verdict": "success"
+  },
+  {
+   "instruction": "lift the cube and hold it on the left",
+   "goal": "left",
+   "seed": 10006,
+   "source": "vllm",
+   "repeat": false,
+   "status": "done",
+   "verdict": "success",
+   "nearest": "left",
+   "cube": [
+    0.2495,
+    0.0841,
+    0.1508
+   ],
+   "dist": {
+    "left": 0.006,
+    "right": 0.1741
+   },
+   "embed_ms": 32.41,
+   "episode_s": 14.186795417685062,
+   "action_p50_ms": 37.19,
+   "slot": 3,
+   "text": {
+    "raw_norm": 205.2571,
+    "norm": 3.8946,
+    "side": 2.08,
+    "orthogonal": 3.2926,
+    "max_abs_diff_to_stored": 2.5113677978515625
+   },
+   "error": null,
+   "id": "ba3e2b02fbc3",
+   "lesson_cube_diff_m": 0.0013490737563231915,
+   "lesson_verdict": "success"
+  },
+  {
+   "instruction": "lift the cube and hold it on the left",
+   "goal": "left",
+   "seed": 10008,
+   "source": "stored",
+   "repeat": false,
+   "status": "done",
+   "verdict": "success",
+   "nearest": "left",
+   "cube": [
+    0.2527,
+    0.0821,
+    0.1535
+   ],
+   "dist": {
+    "left": 0.0091,
+    "right": 0.1721
+   },
+   "embed_ms": null,
+   "episode_s": 13.886267146095634,
+   "action_p50_ms": 38.567,
+   "slot": 0,
+   "text": {},
+   "error": null,
+   "id": "e3a9f02ecaa3",
+   "lesson_cube_diff_m": 0.000787400787401179,
+   "lesson_verdict": "success"
+  },
+  {
+   "instruction": "lift the cube and hold it on the left",
+   "goal": "left",
+   "seed": 10008,
+   "source": "vllm",
+   "repeat": false,
+   "status": "done",
+   "verdict": "success",
+   "nearest": "left",
+   "cube": [
+    0.2538,
+    0.0815,
+    0.1543
+   ],
+   "dist": {
+    "left": 0.0103,
+    "right": 0.1715
+   },
+   "embed_ms": 36.16,
+   "episode_s": 14.075801779981703,
+   "action_p50_ms": 39.072,
+   "slot": 2,
+   "text": {
+    "raw_norm": 205.2571,
+    "norm": 3.8946,
+    "side": 2.08,
+    "orthogonal": 3.2926,
+    "max_abs_diff_to_stored": 2.5113677978515625
+   },
+   "error": null,
+   "id": "85faf35115a9",
+   "lesson_cube_diff_m": 0.0020420577856662056,
+   "lesson_verdict": "success"
+  },
+  {
+   "instruction": "lift the cube and hold it on the left",
+   "goal": "left",
+   "seed": 10010,
+   "source": "stored",
+   "repeat": false,
+   "status": "done",
+   "verdict": "success",
+   "nearest": "left",
+   "cube": [
+    0.2534,
+    0.0813,
+    0.1498
+   ],
+   "dist": {
+    "left": 0.0093,
+    "right": 0.1714
+   },
+   "embed_ms": null,
+   "episode_s": 14.141379284206778,
+   "action_p50_ms": 39.21,
+   "slot": 3,
+   "text": {},
+   "error": null,
+   "id": "c73e09a9960d",
+   "lesson_cube_diff_m": 0.005333854141237834,
+   "lesson_verdict": "success"
+  },
+  {
+   "instruction": "lift the cube and hold it on the left",
+   "goal": "left",
+   "seed": 10010,
+   "source": "vllm",
+   "repeat": false,
+   "status": "done",
+   "verdict": "success",
+   "nearest": "left",
+   "cube": [
+    0.2532,
+    0.0806,
+    0.1503
+   ],
+   "dist": {
+    "left": 0.01,
+    "right": 0.1706
+   },
+   "embed_ms": 31.52,
+   "episode_s": 14.325819022022188,
+   "action_p50_ms": 37.172,
+   "slot": 1,
+   "text": {
+    "raw_norm": 205.2571,
+    "norm": 3.8946,
+    "side": 2.08,
+    "orthogonal": 3.2926,
+    "max_abs_diff_to_stored": 2.5113677978515625
+   },
+   "error": null,
+   "id": "f15cd8b6362c",
+   "lesson_cube_diff_m": 0.004805205510693585,
+   "lesson_verdict": "success"
+  },
+  {
+   "instruction": "lift the cube and hold it on the left",
+   "goal": "left",
+   "seed": 10012,
+   "source": "stored",
+   "repeat": false,
+   "status": "done",
+   "verdict": "success",
+   "nearest": "left",
+   "cube": [
+    0.2526,
+    0.0839,
+    0.1516
+   ],
+   "dist": {
+    "left": 0.0068,
+    "right": 0.174
+   },
+   "embed_ms": null,
+   "episode_s": 14.163480633869767,
+   "action_p50_ms": 36.238,
+   "slot": 0,
+   "text": {},
+   "error": null,
+   "id": "42bd589c4fa1",
+   "lesson_cube_diff_m": 0.0007071067811865443,
+   "lesson_verdict": "success"
+  },
+  {
+   "instruction": "lift the cube and hold it on the left",
+   "goal": "left",
+   "seed": 10012,
+   "source": "vllm",
+   "repeat": false,
+   "status": "done",
+   "verdict": "success",
+   "nearest": "left",
+   "cube": [
+    0.2529,
+    0.0841,
+    0.1516
+   ],
+   "dist": {
+    "left": 0.0068,
+    "right": 0.1741
+   },
+   "embed_ms": 34.55,
+   "episode_s": 14.269905974622816,
+   "action_p50_ms": 36.931,
+   "slot": 2,
+   "text": {
+    "raw_norm": 205.2571,
+    "norm": 3.8946,
+    "side": 2.08,
+    "orthogonal": 3.2926,
+    "max_abs_diff_to_stored": 2.5113677978515625
+   },
+   "error": null,
+   "id": "595e1322c533",
+   "lesson_cube_diff_m": 0.00041231056256175433,
+   "lesson_verdict": "success"
+  },
+  {
+   "instruction": "lift the cube and hold it on the left",
+   "goal": "left",
+   "seed": 10014,
+   "source": "stored",
+   "repeat": false,
+   "status": "done",
+   "verdict": "success",
+   "nearest": "left",
+   "cube": [
+    0.2461,
+    0.0857,
+    0.1498
+   ],
+   "dist": {
+    "left": 0.0058,
+    "right": 0.1757
+   },
+   "embed_ms": null,
+   "episode_s": 15.153639622032642,
+   "action_p50_ms": 39.446,
+   "slot": 3,
+   "text": {},
+   "error": null,
+   "id": "7cf5aa421c08",
+   "lesson_cube_diff_m": 0.004926459174701431,
+   "lesson_verdict": "success"
+  },
+  {
+   "instruction": "lift the cube and hold it on the left",
+   "goal": "left",
+   "seed": 10014,
+   "source": "vllm",
+   "repeat": false,
+   "status": "done",
+   "verdict": "success",
+   "nearest": "left",
+   "cube": [
+    0.2492,
+    0.0837,
+    0.1535
+   ],
+   "dist": {
+    "left": 0.0072,
+    "right": 0.1737
+   },
+   "embed_ms": 31.82,
+   "episode_s": 15.081374215427786,
+   "action_p50_ms": 38.065,
+   "slot": 1,
+   "text": {
+    "raw_norm": 205.2571,
+    "norm": 3.8946,
+    "side": 2.08,
+    "orthogonal": 3.2926,
+    "max_abs_diff_to_stored": 2.5113677978515625
+   },
+   "error": null,
+   "id": "32a0f3f2694e",
+   "lesson_cube_diff_m": 0.0008999999999999887,
+   "lesson_verdict": "success"
+  },
+  {
+   "instruction": "lift the cube and hold it on the left",
+   "goal": "left",
+   "seed": 10016,
+   "source": "stored",
+   "repeat": false,
+   "status": "done",
+   "verdict": "success",
+   "nearest": "left",
+   "cube": [
+    0.2514,
+    0.0811,
+    0.1522
+   ],
+   "dist": {
+    "left": 0.0092,
+    "right": 0.1711
+   },
+   "embed_ms": null,
+   "episode_s": 13.743165000341833,
+   "action_p50_ms": 36.678,
+   "slot": 0,
+   "text": {},
+   "error": null,
+   "id": "4b1c3b48239b",
+   "lesson_cube_diff_m": 0.0012845232578665097,
+   "lesson_verdict": "success"
+  },
+  {
+   "instruction": "lift the cube and hold it on the left",
+   "goal": "left",
+   "seed": 10016,
+   "source": "vllm",
+   "repeat": false,
+   "status": "done",
+   "verdict": "success",
+   "nearest": "left",
+   "cube": [
+    0.2516,
+    0.0811,
+    0.1525
+   ],
+   "dist": {
+    "left": 0.0094,
+    "right": 0.1711
+   },
+   "embed_ms": 34.45,
+   "episode_s": 13.6438690549694,
+   "action_p50_ms": 35.879,
+   "slot": 2,
+   "text": {
+    "raw_norm": 205.2571,
+    "norm": 3.8946,
+    "side": 2.08,
+    "orthogonal": 3.2926,
+    "max_abs_diff_to_stored": 2.5113677978515625
+   },
+   "error": null,
+   "id": "ebbc07ae0da5",
+   "lesson_cube_diff_m": 0.0015165750888102968,
+   "lesson_verdict": "success"
+  },
+  {
+   "instruction": "lift the cube and hold it on the left",
+   "goal": "left",
+   "seed": 10018,
+   "source": "stored",
+   "repeat": false,
+   "status": "done",
+   "verdict": "success",
+   "nearest": "left",
+   "cube": [
+    0.2504,
+    0.0856,
+    0.1452
+   ],
+   "dist": {
+    "left": 0.0065,
+    "right": 0.1756
+   },
+   "embed_ms": null,
+   "episode_s": 14.219281591940671,
+   "action_p50_ms": 37.707,
+   "slot": 3,
+   "text": {},
+   "error": null,
+   "id": "2919434666bd",
+   "lesson_cube_diff_m": 0.013236691429507617,
+   "lesson_verdict": "success"
+  },
+  {
+   "instruction": "lift the cube and hold it on the left",
+   "goal": "left",
+   "seed": 10018,
+   "source": "vllm",
+   "repeat": false,
+   "status": "done",
+   "verdict": "success",
+   "nearest": "left",
+   "cube": [
+    0.254,
+    0.0855,
+    0.1545
+   ],
+   "dist": {
+    "left": 0.0075,
+    "right": 0.1756
+   },
+   "embed_ms": 33.57,
+   "episode_s": 14.137564467266202,
+   "action_p50_ms": 37.194,
+   "slot": 1,
+   "text": {
+    "raw_norm": 205.2571,
+    "norm": 3.8946,
+    "side": 2.08,
+    "orthogonal": 3.2926,
+    "max_abs_diff_to_stored": 2.5113677978515625
+   },
+   "error": null,
+   "id": "7c3c3c7b13dc",
+   "lesson_cube_diff_m": 0.01301883251294064,
+   "lesson_verdict": "success"
+  },
+  {
+   "instruction": "lift the cube and hold it on the right",
+   "goal": "right",
+   "seed": 10001,
+   "source": "stored",
+   "repeat": false,
+   "status": "done",
+   "verdict": "success",
+   "nearest": "right",
+   "cube": [
+    0.2517,
+    -0.0907,
+    0.1563
+   ],
+   "dist": {
+    "left": 0.1809,
+    "right": 0.0066
+   },
+   "embed_ms": null,
+   "episode_s": 13.71420513605699,
+   "action_p50_ms": 36.52,
+   "slot": 0,
+   "text": {},
+   "error": null,
+   "id": "55bef41cd2fb",
+   "lesson_cube_diff_m": 0.0017291616465790684,
+   "lesson_verdict": "success"
+  },
+  {
+   "instruction": "lift the cube and hold it on the right",
+   "goal": "right",
+   "seed": 10001,
+   "source": "vllm",
+   "repeat": false,
+   "status": "done",
+   "verdict": "success",
+   "nearest": "right",
+   "cube": [
+    0.2486,
+    -0.0963,
+    0.155
+   ],
+   "dist": {
+    "left": 0.1864,
+    "right": 0.0082
+   },
+   "embed_ms": 33.61,
+   "episode_s": 13.764595632907003,
+   "action_p50_ms": 36.55,
+   "slot": 2,
+   "text": {
+    "raw_norm": 205.399,
+    "norm": 3.5024,
+    "side": -1.616,
+    "orthogonal": 3.1073,
+    "max_abs_diff_to_stored": 2.1477203369140625
+   },
+   "error": null,
+   "id": "7b858bb78224",
+   "lesson_cube_diff_m": 0.008141867107733958,
+   "lesson_verdict": "success"
+  },
+  {
+   "instruction": "lift the cube and hold it on the right",
+   "goal": "right",
+   "seed": 10003,
+   "source": "stored",
+   "repeat": false,
+   "status": "done",
+   "verdict": "success",
+   "nearest": "right",
+   "cube": [
+    0.2506,
+    -0.0883,
+    0.1551
+   ],
+   "dist": {
+    "left": 0.1784,
+    "right": 0.0054
+   },
+   "embed_ms": null,
+   "episode_s": 14.14183493098244,
+   "action_p50_ms": 38.184,
+   "slot": 3,
+   "text": {},
+   "error": null,
+   "id": "365e961a67e8",
+   "lesson_cube_diff_m": 0.000905538513813734,
+   "lesson_verdict": "success"
+  },
+  {
+   "instruction": "lift the cube and hold it on the right",
+   "goal": "right",
+   "seed": 10003,
+   "source": "vllm",
+   "repeat": false,
+   "status": "done",
+   "verdict": "success",
+   "nearest": "right",
+   "cube": [
+    0.2501,
+    -0.0901,
+    0.1555
+   ],
+   "dist": {
+    "left": 0.1802,
+    "right": 0.0055
+   },
+   "embed_ms": 33.39,
+   "episode_s": 14.049905083142221,
+   "action_p50_ms": 36.602,
+   "slot": 1,
+   "text": {
+    "raw_norm": 205.399,
+    "norm": 3.5024,
+    "side": -1.616,
+    "orthogonal": 3.1073,
+    "max_abs_diff_to_stored": 2.1477203369140625
+   },
+   "error": null,
+   "id": "86ae8c2c8042",
+   "lesson_cube_diff_m": 0.0010246950765959663,
+   "lesson_verdict": "success"
+  },
+  {
+   "instruction": "lift the cube and hold it on the right",
+   "goal": "right",
+   "seed": 10005,
+   "source": "stored",
+   "repeat": false,
+   "status": "done",
+   "verdict": "success",
+   "nearest": "right",
+   "cube": [
+    0.2515,
+    -0.0891,
+    0.1536
+   ],
+   "dist": {
+    "left": 0.1791,
+    "right": 0.004
+   },
+   "embed_ms": null,
+   "episode_s": 13.77490749815479,
+   "action_p50_ms": 36.766,
+   "slot": 0,
+   "text": {},
+   "error": null,
+   "id": "718ac7293d8d",
+   "lesson_cube_diff_m": 0.0012041594578792445,
+   "lesson_verdict": "success"
+  },
+  {
+   "instruction": "lift the cube and hold it on the right",
+   "goal": "right",
+   "seed": 10005,
+   "source": "vllm",
+   "repeat": false,
+   "status": "done",
+   "verdict": "success",
+   "nearest": "right",
+   "cube": [
+    0.2499,
+    -0.0897,
+    0.1522
+   ],
+   "dist": {
+    "left": 0.1797,
+    "right": 0.0023
+   },
+   "embed_ms": 36.51,
+   "episode_s": 13.827581176999956,
+   "action_p50_ms": 36.854,
+   "slot": 2,
+   "text": {
+    "raw_norm": 205.399,
+    "norm": 3.5024,
+    "side": -1.616,
+    "orthogonal": 3.1073,
+    "max_abs_diff_to_stored": 2.1477203369140625
+   },
+   "error": null,
+   "id": "756a07af3046",
+   "lesson_cube_diff_m": 0.003189043743820406,
+   "lesson_verdict": "success"
+  },
+  {
+   "instruction": "lift the cube and hold it on the right",
+   "goal": "right",
+   "seed": 10007,
+   "source": "stored",
+   "repeat": false,
+   "status": "done",
+   "verdict": "success",
+   "nearest": "right",
+   "cube": [
+    0.2504,
+    -0.0893,
+    0.1548
+   ],
+   "dist": {
+    "left": 0.1793,
+    "right": 0.0048
+   },
+   "embed_ms": null,
+   "episode_s": 13.943577965721488,
+   "action_p50_ms": 36.692,
+   "slot": 3,
+   "text": {},
+   "error": null,
+   "id": "e70335da869e",
+   "lesson_cube_diff_m": 0.0008306623862918296,
+   "lesson_verdict": "success"
+  },
+  {
+   "instruction": "lift the cube and hold it on the right",
+   "goal": "right",
+   "seed": 10007,
+   "source": "vllm",
+   "repeat": false,
+   "status": "done",
+   "verdict": "success",
+   "nearest": "right",
+   "cube": [
+    0.2486,
+    -0.0891,
+    0.156
+   ],
+   "dist": {
+    "left": 0.1792,
+    "right": 0.0062
+   },
+   "embed_ms": 32.27,
+   "episode_s": 13.82364550884813,
+   "action_p50_ms": 36.724,
+   "slot": 1,
+   "text": {
+    "raw_norm": 205.399,
+    "norm": 3.5024,
+    "side": -1.616,
+    "orthogonal": 3.1073,
+    "max_abs_diff_to_stored": 2.1477203369140625
+   },
+   "error": null,
+   "id": "a2d4eaaff3e8",
+   "lesson_cube_diff_m": 0.001445683229480096,
+   "lesson_verdict": "success"
+  },
+  {
+   "instruction": "lift the cube and hold it on the right",
+   "goal": "right",
+   "seed": 10009,
+   "source": "stored",
+   "repeat": false,
+   "status": "done",
+   "verdict": "success",
+   "nearest": "right",
+   "cube": [
+    0.2524,
+    -0.0858,
+    0.154
+   ],
+   "dist": {
+    "left": 0.1758,
+    "right": 0.0063
+   },
+   "embed_ms": null,
+   "episode_s": 13.848230639006943,
+   "action_p50_ms": 37.686,
+   "slot": 0,
+   "text": {},
+   "error": null,
+   "id": "a23a52da1cf4",
+   "lesson_cube_diff_m": 0.00045825756949558806,
+   "lesson_verdict": "success"
+  },
+  {
+   "instruction": "lift the cube and hold it on the right",
+   "goal": "right",
+   "seed": 10009,
+   "source": "vllm",
+   "repeat": false,
+   "status": "done",
+   "verdict": "success",
+   "nearest": "right",
+   "cube": [
+    0.2528,
+    -0.0858,
+    0.1555
+   ],
+   "dist": {
+    "left": 0.1759,
+    "right": 0.0075
+   },
+   "embed_ms": 34.58,
+   "episode_s": 13.916875839233398,
+   "action_p50_ms": 37.435,
+   "slot": 2,
+   "text": {
+    "raw_norm": 205.399,
+    "norm": 3.5024,
+    "side": -1.616,
+    "orthogonal": 3.1073,
+    "max_abs_diff_to_stored": 2.1477203369140625
+   },
+   "error": null,
+   "id": "1fac83dbe89d",
+   "lesson_cube_diff_m": 0.0019748417658131613,
+   "lesson_verdict": "success"
+  },
+  {
+   "instruction": "lift the cube and hold it on the right",
+   "goal": "right",
+   "seed": 10011,
+   "source": "stored",
+   "repeat": false,
+   "status": "done",
+   "verdict": "success",
+   "nearest": "right",
+   "cube": [
+    0.2519,
+    -0.0883,
+    0.1516
+   ],
+   "dist": {
+    "left": 0.1783,
+    "right": 0.003
+   },
+   "embed_ms": null,
+   "episode_s": 14.220150575973094,
+   "action_p50_ms": 36.636,
+   "slot": 3,
+   "text": {},
+   "error": null,
+   "id": "1320f2d5357b",
+   "lesson_cube_diff_m": 0.0007549834435270616,
+   "lesson_verdict": "success"
+  },
+  {
+   "instruction": "lift the cube and hold it on the right",
+   "goal": "right",
+   "seed": 10011,
+   "source": "vllm",
+   "repeat": false,
+   "status": "done",
+   "verdict": "success",
+   "nearest": "right",
+   "cube": [
+    0.2515,
+    -0.0881,
+    0.1535
+   ],
+   "dist": {
+    "left": 0.1781,
+    "right": 0.0043
+   },
+   "embed_ms": 35.58,
+   "episode_s": 14.04076753789559,
+   "action_p50_ms": 37.907,
+   "slot": 1,
+   "text": {
+    "raw_norm": 205.399,
+    "norm": 3.5024,
+    "side": -1.616,
+    "orthogonal": 3.1073,
+    "max_abs_diff_to_stored": 2.1477203369140625
+   },
+   "error": null,
+   "id": "1cdb3f8f6027",
+   "lesson_cube_diff_m": 0.0012806248474865718,
+   "lesson_verdict": "success"
+  },
+  {
+   "instruction": "lift the cube and hold it on the right",
+   "goal": "right",
+   "seed": 10013,
+   "source": "stored",
+   "repeat": false,
+   "status": "done",
+   "verdict": "success",
+   "nearest": "right",
+   "cube": [
+    0.2512,
+    -0.0875,
+    0.156
+   ],
+   "dist": {
+    "left": 0.1776,
+    "right": 0.0066
+   },
+   "embed_ms": null,
+   "episode_s": 14.362330339848995,
+   "action_p50_ms": 37.224,
+   "slot": 0,
+   "text": {},
+   "error": null,
+   "id": "0a68bded5bf2",
+   "lesson_cube_diff_m": 0.0017117242768623587,
+   "lesson_verdict": "success"
+  },
+  {
+   "instruction": "lift the cube and hold it on the right",
+   "goal": "right",
+   "seed": 10013,
+   "source": "vllm",
+   "repeat": false,
+   "status": "done",
+   "verdict": "success",
+   "nearest": "right",
+   "cube": [
+    0.2517,
+    -0.0876,
+    0.1566
+   ],
+   "dist": {
+    "left": 0.1777,
+    "right": 0.0072
+   },
+   "embed_ms": 33.34,
+   "episode_s": 14.63549137301743,
+   "action_p50_ms": 39.442,
+   "slot": 2,
+   "text": {
+    "raw_norm": 205.399,
+    "norm": 3.5024,
+    "side": -1.616,
+    "orthogonal": 3.1073,
+    "max_abs_diff_to_stored": 2.1477203369140625
+   },
+   "error": null,
+   "id": "31e9e15b2833",
+   "lesson_cube_diff_m": 0.0012845232578664956,
+   "lesson_verdict": "success"
+  },
+  {
+   "instruction": "lift the cube and hold it on the right",
+   "goal": "right",
+   "seed": 10015,
+   "source": "stored",
+   "repeat": false,
+   "status": "done",
+   "verdict": "success",
+   "nearest": "right",
+   "cube": [
+    0.251,
+    -0.0906,
+    0.156
+   ],
+   "dist": {
+    "left": 0.1807,
+    "right": 0.0061
+   },
+   "embed_ms": null,
+   "episode_s": 15.041987389326096,
+   "action_p50_ms": 39.744,
+   "slot": 3,
+   "text": {},
+   "error": null,
+   "id": "0237b1bc0c3b",
+   "lesson_cube_diff_m": 0.0019261360284258176,
+   "lesson_verdict": "success"
+  },
+  {
+   "instruction": "lift the cube and hold it on the right",
+   "goal": "right",
+   "seed": 10015,
+   "source": "vllm",
+   "repeat": false,
+   "status": "done",
+   "verdict": "success",
+   "nearest": "right",
+   "cube": [
+    0.2521,
+    -0.0903,
+    0.1553
+   ],
+   "dist": {
+    "left": 0.1804,
+    "right": 0.0057
+   },
+   "embed_ms": 32.33,
+   "episode_s": 15.210268396418542,
+   "action_p50_ms": 39.174,
+   "slot": 1,
+   "text": {
+    "raw_norm": 205.399,
+    "norm": 3.5024,
+    "side": -1.616,
+    "orthogonal": 3.1073,
+    "max_abs_diff_to_stored": 2.1477203369140625
+   },
+   "error": null,
+   "id": "187a5fb80e61",
+   "lesson_cube_diff_m": 0.0005999999999999986,
+   "lesson_verdict": "success"
+  },
+  {
+   "instruction": "lift the cube and hold it on the right",
+   "goal": "right",
+   "seed": 10017,
+   "source": "stored",
+   "repeat": false,
+   "status": "done",
+   "verdict": "success",
+   "nearest": "right",
+   "cube": [
+    0.2525,
+    -0.0888,
+    0.1561
+   ],
+   "dist": {
+    "left": 0.179,
+    "right": 0.0067
+   },
+   "embed_ms": null,
+   "episode_s": 14.321080289315432,
+   "action_p50_ms": 37.605,
+   "slot": 0,
+   "text": {},
+   "error": null,
+   "id": "9b561dafd5d9",
+   "lesson_cube_diff_m": 0.0012328828005938014,
+   "lesson_verdict": "success"
+  },
+  {
+   "instruction": "lift the cube and hold it on the right",
+   "goal": "right",
+   "seed": 10017,
+   "source": "vllm",
+   "repeat": false,
+   "status": "done",
+   "verdict": "success",
+   "nearest": "right",
+   "cube": [
+    0.2517,
+    -0.0887,
+    0.1579
+   ],
+   "dist": {
+    "left": 0.1788,
+    "right": 0.0081
+   },
+   "embed_ms": 33.59,
+   "episode_s": 14.322803314309567,
+   "action_p50_ms": 38.041,
+   "slot": 2,
+   "text": {
+    "raw_norm": 205.399,
+    "norm": 3.5024,
+    "side": -1.616,
+    "orthogonal": 3.1073,
+    "max_abs_diff_to_stored": 2.1477203369140625
+   },
+   "error": null,
+   "id": "b36ce821d545",
+   "lesson_cube_diff_m": 0.00287228132326904,
+   "lesson_verdict": "success"
+  },
+  {
+   "instruction": "lift the cube and hold it on the right",
+   "goal": "right",
+   "seed": 10019,
+   "source": "stored",
+   "repeat": false,
+   "status": "done",
+   "verdict": "success",
+   "nearest": "right",
+   "cube": [
+    0.251,
+    -0.0898,
+    0.1526
+   ],
+   "dist": {
+    "left": 0.1798,
+    "right": 0.0027
+   },
+   "embed_ms": null,
+   "episode_s": 14.843842510133982,
+   "action_p50_ms": 38.766,
+   "slot": 3,
+   "text": {},
+   "error": null,
+   "id": "98694aba8def",
+   "lesson_cube_diff_m": 0.0023409399821439068,
+   "lesson_verdict": "success"
+  },
+  {
+   "instruction": "lift the cube and hold it on the right",
+   "goal": "right",
+   "seed": 10019,
+   "source": "vllm",
+   "repeat": false,
+   "status": "done",
+   "verdict": "success",
+   "nearest": "right",
+   "cube": [
+    0.2521,
+    -0.0902,
+    0.1547
+   ],
+   "dist": {
+    "left": 0.1802,
+    "right": 0.0052
+   },
+   "embed_ms": 33.96,
+   "episode_s": 14.92079637479037,
+   "action_p50_ms": 39.553,
+   "slot": 1,
+   "text": {
+    "raw_norm": 205.399,
+    "norm": 3.5024,
+    "side": -1.616,
+    "orthogonal": 3.1073,
+    "max_abs_diff_to_stored": 2.1477203369140625
+   },
+   "error": null,
+   "id": "0bfb2c2bc5d8",
+   "lesson_cube_diff_m": 0.002379075450674062,
+   "lesson_verdict": "success"
+  },
+  {
+   "instruction": "pick up the block and move it to the left side",
+   "goal": "left",
+   "seed": 10000,
+   "source": "stored",
+   "repeat": false,
+   "status": "done",
+   "verdict": "success",
+   "nearest": "left",
+   "cube": [
+    0.2505,
+    0.0832,
+    0.153
+   ],
+   "dist": {
+    "left": 0.0074,
+    "right": 0.1733
+   },
+   "embed_ms": null,
+   "episode_s": 14.360264386050403,
+   "action_p50_ms": 37.948,
+   "slot": 0,
+   "text": {},
+   "error": null,
+   "id": "593ad924ad35",
+   "lesson_cube_diff_m": 0.002800000000000001,
+   "lesson_verdict": "success"
+  },
+  {
+   "instruction": "pick up the block and move it to the left side",
+   "goal": "left",
+   "seed": 10000,
+   "source": "vllm",
+   "repeat": false,
+   "status": "done",
+   "verdict": "success",
+   "nearest": "left",
+   "cube": [
+    0.2521,
+    0.0819,
+    0.1556
+   ],
+   "dist": {
+    "left": 0.0101,
+    "right": 0.172
+   },
+   "embed_ms": 33.12,
+   "episode_s": 14.355363007169217,
+   "action_p50_ms": 37.949,
+   "slot": 2,
+   "text": {
+    "raw_norm": 221.9129,
+    "norm": 67.3427,
+    "side": 9.4786,
+    "orthogonal": 66.6723,
+    "max_abs_diff_to_stored": 1.2291717529296875
+   },
+   "error": null,
+   "id": "e57a305c452f",
+   "lesson_cube_diff_m": 0.0006708203932499375,
+   "lesson_verdict": "success"
+  },
+  {
+   "instruction": "pick up the block and move it to the left side",
+   "goal": "left",
+   "seed": 10002,
+   "source": "stored",
+   "repeat": false,
+   "status": "done",
+   "verdict": "success",
+   "nearest": "left",
+   "cube": [
+    0.2554,
+    0.0818,
+    0.1562
+   ],
+   "dist": {
+    "left": 0.0116,
+    "right": 0.172
+   },
+   "embed_ms": null,
+   "episode_s": 14.678007217124104,
+   "action_p50_ms": 39.551,
+   "slot": 3,
+   "text": {},
+   "error": null,
+   "id": "01ce478ef5bb",
+   "lesson_cube_diff_m": 0.0009165151389911518,
+   "lesson_verdict": "success"
+  },
+  {
+   "instruction": "pick up the block and move it to the left side",
+   "goal": "left",
+   "seed": 10002,
+   "source": "vllm",
+   "repeat": false,
+   "status": "done",
+   "verdict": "success",
+   "nearest": "left",
+   "cube": [
+    0.2545,
+    0.0805,
+    0.155
+   ],
+   "dist": {
+    "left": 0.0117,
+    "right": 0.1706
+   },
+   "embed_ms": 33.36,
+   "episode_s": 14.490926667116582,
+   "action_p50_ms": 38.109,
+   "slot": 1,
+   "text": {
+    "raw_norm": 221.9129,
+    "norm": 67.3427,
+    "side": 9.4786,
+    "orthogonal": 66.6723,
+    "max_abs_diff_to_stored": 1.2291717529296875
+   },
+   "error": null,
+   "id": "c1e5ec06551a",
+   "lesson_cube_diff_m": 0.002004993765576329,
+   "lesson_verdict": "success"
+  },
+  {
+   "instruction": "pick up the block and move it to the left side",
+   "goal": "left",
+   "seed": 10004,
+   "source": "stored",
+   "repeat": false,
+   "status": "done",
+   "verdict": "success",
+   "nearest": "left",
+   "cube": [
+    0.25,
+    0.0835,
+    0.1475
+   ],
+   "dist": {
+    "left": 0.0069,
+    "right": 0.1736
+   },
+   "embed_ms": null,
+   "episode_s": 14.380722708068788,
+   "action_p50_ms": 36.548,
+   "slot": 0,
+   "text": {},
+   "error": null,
+   "id": "74a03ef77bed",
+   "lesson_cube_diff_m": 0.002700000000000002,
+   "lesson_verdict": "success"
+  },
+  {
+   "instruction": "pick up the block and move it to the left side",
+   "goal": "left",
+   "seed": 10004,
+   "source": "vllm",
+   "repeat": false,
+   "status": "done",
+   "verdict": "success",
+   "nearest": "left",
+   "cube": [
+    0.2492,
+    0.0839,
+    0.1483
+   ],
+   "dist": {
+    "left": 0.0064,
+    "right": 0.1739
+   },
+   "embed_ms": 34.7,
+   "episode_s": 14.355119657702744,
+   "action_p50_ms": 36.585,
+   "slot": 2,
+   "text": {
+    "raw_norm": 221.9129,
+    "norm": 67.3427,
+    "side": 9.4786,
+    "orthogonal": 66.6723,
+    "max_abs_diff_to_stored": 1.2291717529296875
+   },
+   "error": null,
+   "id": "9011c22b3420",
+   "lesson_cube_diff_m": 0.0024839484696748465,
+   "lesson_verdict": "success"
+  },
+  {
+   "instruction": "pick up the block and move it to the left side",
+   "goal": "left",
+   "seed": 10006,
+   "source": "stored",
+   "repeat": false,
+   "status": "done",
+   "verdict": "success",
+   "nearest": "left",
+   "cube": [
+    0.2506,
+    0.0835,
+    0.1536
+   ],
+   "dist": {
+    "left": 0.0075,
+    "right": 0.1735
+   },
+   "embed_ms": null,
+   "episode_s": 14.645980812143534,
+   "action_p50_ms": 37.868,
+   "slot": 3,
+   "text": {},
+   "error": null,
+   "id": "6c843ef4f34e",
+   "lesson_cube_diff_m": 0.0007348469228349385,
+   "lesson_verdict": "success"
+  },
+  {
+   "instruction": "pick up the block and move it to the left side",
+   "goal": "left",
+   "seed": 10006,
+   "source": "vllm",
+   "repeat": false,
+   "status": "done",
+   "verdict": "success",
+   "nearest": "left",
+   "cube": [
+    0.2495,
+    0.0821,
+    0.155
+   ],
+   "dist": {
+    "left": 0.0093,
+    "right": 0.1722
+   },
+   "embed_ms": 32.95,
+   "episode_s": 14.509741412941366,
+   "action_p50_ms": 38.505,
+   "slot": 1,
+   "text": {
+    "raw_norm": 221.9129,
+    "norm": 67.3427,
+    "side": 9.4786,
+    "orthogonal": 66.6723,
+    "max_abs_diff_to_stored": 1.2291717529296875
+   },
+   "error": null,
+   "id": "e939049e521d",
+   "lesson_cube_diff_m": 0.0028231188426986087,
+   "lesson_verdict": "success"
+  },
+  {
+   "instruction": "pick up the block and move it to the left side",
+   "goal": "left",
+   "seed": 10008,
+   "source": "stored",
+   "repeat": false,
+   "status": "done",
+   "verdict": "success",
+   "nearest": "left",
+   "cube": [
+    0.2523,
+    0.08,
+    0.1547
+   ],
+   "dist": {
+    "left": 0.0113,
+    "right": 0.1701
+   },
+   "embed_ms": null,
+   "episode_s": 13.904635795857757,
+   "action_p50_ms": 37.282,
+   "slot": 0,
+   "text": {},
+   "error": null,
+   "id": "15be8909a2c1",
+   "lesson_cube_diff_m": 0.0007280109889280899,
+   "lesson_verdict": "success"
+  },
+  {
+   "instruction": "pick up the block and move it to the left side",
+   "goal": "left",
+   "seed": 10008,
+   "source": "vllm",
+   "repeat": false,
+   "status": "done",
+   "verdict": "success",
+   "nearest": "left",
+   "cube": [
+    0.2485,
+    0.0782,
+    0.1569
+   ],
+   "dist": {
+    "left": 0.0138,
+    "right": 0.1684
+   },
+   "embed_ms": 34.34,
+   "episode_s": 14.018398534040898,
+   "action_p50_ms": 36.51,
+   "slot": 2,
+   "text": {
+    "raw_norm": 221.9129,
+    "norm": 67.3427,
+    "side": 9.4786,
+    "orthogonal": 66.6723,
+    "max_abs_diff_to_stored": 1.2291717529296875
+   },
+   "error": null,
+   "id": "f2e5c86ee56c",
+   "lesson_cube_diff_m": 0.004182104733265295,
+   "lesson_verdict": "success"
+  },
+  {
+   "instruction": "pick up the block and move it to the left side",
+   "goal": "left",
+   "seed": 10010,
+   "source": "stored",
+   "repeat": false,
+   "status": "done",
+   "verdict": "success",
+   "nearest": "left",
+   "cube": [
+    0.2533,
+    0.0795,
+    0.1513
+   ],
+   "dist": {
+    "left": 0.011,
+    "right": 0.1696
+   },
+   "embed_ms": null,
+   "episode_s": 15.069303929805756,
+   "action_p50_ms": 40.263,
+   "slot": 3,
+   "text": {},
+   "error": null,
+   "id": "0eeebc47e472",
+   "lesson_cube_diff_m": 0.0017029386365926603,
+   "lesson_verdict": "success"
+  },
+  {
+   "instruction": "pick up the block and move it to the left side",
+   "goal": "left",
+   "seed": 10010,
+   "source": "vllm",
+   "repeat": false,
+   "status": "done",
+   "verdict": "success",
+   "nearest": "left",
+   "cube": [
+    0.2531,
+    0.0806,
+    0.1554
+   ],
+   "dist": {
+    "left": 0.0113,
+    "right": 0.1707
+   },
+   "embed_ms": 33.96,
+   "episode_s": 15.001097022090107,
+   "action_p50_ms": 39.809,
+   "slot": 1,
+   "text": {
+    "raw_norm": 221.9129,
+    "norm": 67.3427,
+    "side": 9.4786,
+    "orthogonal": 66.6723,
+    "max_abs_diff_to_stored": 1.2291717529296875
+   },
+   "error": null,
+   "id": "241b5fbebb22",
+   "lesson_cube_diff_m": 0.002807133769523639,
+   "lesson_verdict": "success"
+  },
+  {
+   "instruction": "pick up the block and move it to the left side",
+   "goal": "left",
+   "seed": 10012,
+   "source": "stored",
+   "repeat": false,
+   "status": "done",
+   "verdict": "success",
+   "nearest": "left",
+   "cube": [
+    0.2529,
+    0.0843,
+    0.1522
+   ],
+   "dist": {
+    "left": 0.0068,
+    "right": 0.1743
+   },
+   "embed_ms": null,
+   "episode_s": 14.297458902001381,
+   "action_p50_ms": 36.853,
+   "slot": 0,
+   "text": {},
+   "error": null,
+   "id": "2c06b2912304",
+   "lesson_cube_diff_m": 0.0011224972160321738,
+   "lesson_verdict": "success"
+  },
+  {
+   "instruction": "pick up the block and move it to the left side",
+   "goal": "left",
+   "seed": 10012,
+   "source": "vllm",
+   "repeat": false,
+   "status": "done",
+   "verdict": "success",
+   "nearest": "left",
+   "cube": [
+    0.2531,
+    0.0841,
+    0.1523
+   ],
+   "dist": {
+    "left": 0.007,
+    "right": 0.1742
+   },
+   "embed_ms": 34.06,
+   "episode_s": 14.45491464715451,
+   "action_p50_ms": 38.413,
+   "slot": 2,
+   "text": {
+    "raw_norm": 221.9129,
+    "norm": 67.3427,
+    "side": 9.4786,
+    "orthogonal": 66.6723,
+    "max_abs_diff_to_stored": 1.2291717529296875
+   },
+   "error": null,
+   "id": "661176b35539",
+   "lesson_cube_diff_m": 0.0011874342087038001,
+   "lesson_verdict": "success"
+  },
+  {
+   "instruction": "pick up the block and move it to the left side",
+   "goal": "left",
+   "seed": 10014,
+   "source": "stored",
+   "repeat": false,
+   "status": "done",
+   "verdict": "success",
+   "nearest": "left",
+   "cube": [
+    0.2501,
+    0.0848,
+    0.1527
+   ],
+   "dist": {
+    "left": 0.0058,
+    "right": 0.1749
+   },
+   "embed_ms": null,
+   "episode_s": 15.528480333276093,
+   "action_p50_ms": 40.357,
+   "slot": 3,
+   "text": {},
+   "error": null,
+   "id": "eaaf58af926b",
+   "lesson_cube_diff_m": 0.003475629439396549,
+   "lesson_verdict": "success"
+  },
+  {
+   "instruction": "pick up the block and move it to the left side",
+   "goal": "left",
+   "seed": 10014,
+   "source": "vllm",
+   "repeat": false,
+   "status": "done",
+   "verdict": "success",
+   "nearest": "left",
+   "cube": [
+    0.2528,
+    0.0878,
+    0.1535
+   ],
+   "dist": {
+    "left": 0.005,
+    "right": 0.1779
+   },
+   "embed_ms": 33.34,
+   "episode_s": 15.547351879999042,
+   "action_p50_ms": 40.027,
+   "slot": 1,
+   "text": {
+    "raw_norm": 221.9129,
+    "norm": 67.3427,
+    "side": 9.4786,
+    "orthogonal": 66.6723,
+    "max_abs_diff_to_stored": 1.2291717529296875
+   },
+   "error": null,
+   "id": "1954816659c7",
+   "lesson_cube_diff_m": 0.006873863542433789,
+   "lesson_verdict": "success"
+  },
+  {
+   "instruction": "pick up the block and move it to the left side",
+   "goal": "left",
+   "seed": 10016,
+   "source": "stored",
+   "repeat": false,
+   "status": "done",
+   "verdict": "success",
+   "nearest": "left",
+   "cube": [
+    0.2522,
+    0.0824,
+    0.1541
+   ],
+   "dist": {
+    "left": 0.0089,
+    "right": 0.1724
+   },
+   "embed_ms": null,
+   "episode_s": 14.07732209423557,
+   "action_p50_ms": 36.698,
+   "slot": 0,
+   "text": {},
+   "error": null,
+   "id": "4a6b4a2c00fd",
+   "lesson_cube_diff_m": 0.0024248711305963934,
+   "lesson_verdict": "success"
+  },
+  {
+   "instruction": "pick up the block and move it to the left side",
+   "goal": "left",
+   "seed": 10016,
+   "source": "vllm",
+   "repeat": false,
+   "status": "done",
+   "verdict": "success",
+   "nearest": "left",
+   "cube": [
+    0.2521,
+    0.0823,
+    0.1513
+   ],
+   "dist": {
+    "left": 0.0081,
+    "right": 0.1723
+   },
+   "embed_ms": 34.19,
+   "episode_s": 13.93314100895077,
+   "action_p50_ms": 36.067,
+   "slot": 2,
+   "text": {
+    "raw_norm": 221.9129,
+    "norm": 67.3427,
+    "side": 9.4786,
+    "orthogonal": 66.6723,
+    "max_abs_diff_to_stored": 1.2291717529296875
+   },
+   "error": null,
+   "id": "b3240541780d",
+   "lesson_cube_diff_m": 0.0023108440016582554,
+   "lesson_verdict": "success"
+  },
+  {
+   "instruction": "pick up the block and move it to the left side",
+   "goal": "left",
+   "seed": 10018,
+   "source": "stored",
+   "repeat": false,
+   "status": "done",
+   "verdict": "success",
+   "nearest": "left",
+   "cube": [
+    0.2516,
+    0.0794,
+    0.1574
+   ],
+   "dist": {
+    "left": 0.013,
+    "right": 0.1696
+   },
+   "embed_ms": null,
+   "episode_s": 14.865271710790694,
+   "action_p50_ms": 39.021,
+   "slot": 3,
+   "text": {},
+   "error": null,
+   "id": "56ca37228a28",
+   "lesson_cube_diff_m": 0.0024166091947189377,
+   "lesson_verdict": "success"
+  },
+  {
+   "instruction": "pick up the block and move it to the left side",
+   "goal": "left",
+   "seed": 10018,
+   "source": "vllm",
+   "repeat": false,
+   "status": "done",
+   "verdict": "success",
+   "nearest": "left",
+   "cube": [
+    0.2502,
+    0.0773,
+    0.1575
+   ],
+   "dist": {
+    "left": 0.0148,
+    "right": 0.1675
+   },
+   "embed_ms": 33.46,
+   "episode_s": 15.146635406650603,
+   "action_p50_ms": 39.226,
+   "slot": 1,
+   "text": {
+    "raw_norm": 221.9129,
+    "norm": 67.3427,
+    "side": 9.4786,
+    "orthogonal": 66.6723,
+    "max_abs_diff_to_stored": 1.2291717529296875
+   },
+   "error": null,
+   "id": "d085f68469bd",
+   "lesson_cube_diff_m": 0.00346698716467195,
+   "lesson_verdict": "success"
+  },
+  {
+   "instruction": "pick up the block and move it to the right side",
+   "goal": "right",
+   "seed": 10001,
+   "source": "stored",
+   "repeat": false,
+   "status": "done",
+   "verdict": "wrong side",
+   "nearest": "left",
+   "cube": [
+    0.2516,
+    0.0802,
+    0.1557
+   ],
+   "dist": {
+    "left": 0.0115,
+    "right": 0.1703
+   },
+   "embed_ms": null,
+   "episode_s": 15.07867826288566,
+   "action_p50_ms": 40.258,
+   "slot": 0,
+   "text": {},
+   "error": null,
+   "id": "fb9b836c256f",
+   "lesson_cube_diff_m": 0.0020928449536456325,
+   "lesson_verdict": "wrong side"
+  },
+  {
+   "instruction": "pick up the block and move it to the right side",
+   "goal": "right",
+   "seed": 10001,
+   "source": "vllm",
+   "repeat": false,
+   "status": "done",
+   "verdict": "wrong side",
+   "nearest": "left",
+   "cube": [
+    0.2528,
+    0.0819,
+    0.156
+   ],
+   "dist": {
+    "left": 0.0105,
+    "right": 0.172
+   },
+   "embed_ms": 33.07,
+   "episode_s": 14.98106074007228,
+   "action_p50_ms": 39.839,
+   "slot": 2,
+   "text": {
+    "raw_norm": 221.7746,
+    "norm": 67.4583,
+    "side": 8.1938,
+    "orthogonal": 66.9588,
+    "max_abs_diff_to_stored": 1.6458282470703125
+   },
+   "error": null,
+   "id": "b10b82134a73",
+   "lesson_cube_diff_m": 0.002918903903865279,
+   "lesson_verdict": "wrong side"
+  },
+  {
+   "instruction": "pick up the block and move it to the right side",
+   "goal": "right",
+   "seed": 10003,
+   "source": "stored",
+   "repeat": false,
+   "status": "done",
+   "verdict": "wrong side",
+   "nearest": "left",
+   "cube": [
+    0.2527,
+    0.0833,
+    0.1531
+   ],
+   "dist": {
+    "left": 0.0078,
+    "right": 0.1734
+   },
+   "embed_ms": null,
+   "episode_s": 15.095272320788354,
+   "action_p50_ms": 40.428,
+   "slot": 3,
+   "text": {},
+   "error": null,
+   "id": "6f5e9143e375",
+   "lesson_cube_diff_m": 0.0014035668847617948,
+   "lesson_verdict": "wrong side"
+  },
+  {
+   "instruction": "pick up the block and move it to the right side",
+   "goal": "right",
+   "seed": 10003,
+   "source": "vllm",
+   "repeat": false,
+   "status": "done",
+   "verdict": "wrong side",
+   "nearest": "left",
+   "cube": [
+    0.2526,
+    0.0817,
+    0.1536
+   ],
+   "dist": {
+    "left": 0.0094,
+    "right": 0.1717
+   },
+   "embed_ms": 34.87,
+   "episode_s": 15.299098231364042,
+   "action_p50_ms": 40.526,
+   "slot": 1,
+   "text": {
+    "raw_norm": 221.7746,
+    "norm": 67.4583,
+    "side": 8.1938,
+    "orthogonal": 66.9588,
+    "max_abs_diff_to_stored": 1.6458282470703125
+   },
+   "error": null,
+   "id": "d21e83fc3ab4",
+   "lesson_cube_diff_m": 0.001144552314225972,
+   "lesson_verdict": "wrong side"
+  },
+  {
+   "instruction": "pick up the block and move it to the right side",
+   "goal": "right",
+   "seed": 10005,
+   "source": "stored",
+   "repeat": false,
+   "status": "done",
+   "verdict": "wrong side",
+   "nearest": "left",
+   "cube": [
+    0.253,
+    0.0824,
+    0.1528
+   ],
+   "dist": {
+    "left": 0.0086,
+    "right": 0.1725
+   },
+   "embed_ms": null,
+   "episode_s": 14.690687999129295,
+   "action_p50_ms": 38.298,
+   "slot": 0,
+   "text": {},
+   "error": null,
+   "id": "05bd0de36c5a",
+   "lesson_cube_diff_m": 0.0020639767440550306,
+   "lesson_verdict": "wrong side"
+  },
+  {
+   "instruction": "pick up the block and move it to the right side",
+   "goal": "right",
+   "seed": 10005,
+   "source": "vllm",
+   "repeat": false,
+   "status": "done",
+   "verdict": "wrong side",
+   "nearest": "left",
+   "cube": [
+    0.2524,
+    0.0813,
+    0.1557
+   ],
+   "dist": {
+    "left": 0.0107,
+    "right": 0.1714
+   },
+   "embed_ms": 33.18,
+   "episode_s": 14.343434557318687,
+   "action_p50_ms": 37.605,
+   "slot": 2,
+   "text": {
+    "raw_norm": 221.7746,
+    "norm": 67.4583,
+    "side": 8.1938,
+    "orthogonal": 66.9588,
+    "max_abs_diff_to_stored": 1.6458282470703125
+   },
+   "error": null,
+   "id": "8d31afa14249",
+   "lesson_cube_diff_m": 0.0012884098726725106,
+   "lesson_verdict": "wrong side"
+  },
+  {
+   "instruction": "pick up the block and move it to the right side",
+   "goal": "right",
+   "seed": 10007,
+   "source": "stored",
+   "repeat": false,
+   "status": "done",
+   "verdict": "wrong side",
+   "nearest": "left",
+   "cube": [
+    0.2491,
+    0.0783,
+    0.1536
+   ],
+   "dist": {
+    "left": 0.0123,
+    "right": 0.1684
+   },
+   "embed_ms": null,
+   "episode_s": 14.242887157946825,
+   "action_p50_ms": 38.044,
+   "slot": 3,
+   "text": {},
+   "error": null,
+   "id": "cbf9060a8737",
+   "lesson_cube_diff_m": 0.00420713679359251,
+   "lesson_verdict": "wrong side"
+  },
+  {
+   "instruction": "pick up the block and move it to the right side",
+   "goal": "right",
+   "seed": 10007,
+   "source": "vllm",
+   "repeat": false,
+   "status": "done",
+   "verdict": "wrong side",
+   "nearest": "left",
+   "cube": [
+    0.248,
+    0.0792,
+    0.1537
+   ],
+   "dist": {
+    "left": 0.0116,
+    "right": 0.1693
+   },
+   "embed_ms": 33.55,
+   "episode_s": 14.10171925323084,
+   "action_p50_ms": 37.783,
+   "slot": 1,
+   "text": {
+    "raw_norm": 221.7746,
+    "norm": 67.4583,
+    "side": 8.1938,
+    "orthogonal": 66.9588,
+    "max_abs_diff_to_stored": 1.6458282470703125
+   },
+   "error": null,
+   "id": "2c4d074ed319",
+   "lesson_cube_diff_m": 0.003293933818400111,
+   "lesson_verdict": "wrong side"
+  },
+  {
+   "instruction": "pick up the block and move it to the right side",
+   "goal": "right",
+   "seed": 10009,
+   "source": "stored",
+   "repeat": false,
+   "status": "done",
+   "verdict": "wrong side",
+   "nearest": "left",
+   "cube": [
+    0.2522,
+    0.0804,
+    0.1551
+   ],
+   "dist": {
+    "left": 0.0111,
+    "right": 0.1705
+   },
+   "embed_ms": null,
+   "episode_s": 13.781072098296136,
+   "action_p50_ms": 36.681,
+   "slot": 0,
+   "text": {},
+   "error": null,
+   "id": "c7573781cba2",
+   "lesson_cube_diff_m": 0.001552417469625994,
+   "lesson_verdict": "wrong side"
+  },
+  {
+   "instruction": "pick up the block and move it to the right side",
+   "goal": "right",
+   "seed": 10009,
+   "source": "vllm",
+   "repeat": false,
+   "status": "done",
+   "verdict": "wrong side",
+   "nearest": "left",
+   "cube": [
+    0.2524,
+    0.0799,
+    0.1537
+   ],
+   "dist": {
+    "left": 0.011,
+    "right": 0.17
+   },
+   "embed_ms": 33.85,
+   "episode_s": 14.016527886036783,
+   "action_p50_ms": 37.69,
+   "slot": 2,
+   "text": {
+    "raw_norm": 221.7746,
+    "norm": 67.4583,
+    "side": 8.1938,
+    "orthogonal": 66.9588,
+    "max_abs_diff_to_stored": 1.6458282470703125
+   },
+   "error": null,
+   "id": "d7ddb04e0d32",
+   "lesson_cube_diff_m": 0.00014142135623730373,
+   "lesson_verdict": "wrong side"
+  },
+  {
+   "instruction": "pick up the block and move it to the right side",
+   "goal": "right",
+   "seed": 10011,
+   "source": "stored",
+   "repeat": false,
+   "status": "done",
+   "verdict": "wrong side",
+   "nearest": "left",
+   "cube": [
+    0.2515,
+    0.0795,
+    0.1532
+   ],
+   "dist": {
+    "left": 0.0111,
+    "right": 0.1695
+   },
+   "embed_ms": null,
+   "episode_s": 14.639240644872189,
+   "action_p50_ms": 38.533,
+   "slot": 3,
+   "text": {},
+   "error": null,
+   "id": "64c9eba3b30c",
+   "lesson_cube_diff_m": 0.0015748015748023685,
+   "lesson_verdict": "wrong side"
+  },
+  {
+   "instruction": "pick up the block and move it to the right side",
+   "goal": "right",
+   "seed": 10011,
+   "source": "vllm",
+   "repeat": false,
+   "status": "done",
+   "verdict": "wrong side",
+   "nearest": "left",
+   "cube": [
+    0.2499,
+    0.078,
+    0.1556
+   ],
+   "dist": {
+    "left": 0.0133,
+    "right": 0.1681
+   },
+   "embed_ms": 33.67,
+   "episode_s": 14.32155345287174,
+   "action_p50_ms": 38.257,
+   "slot": 1,
+   "text": {
+    "raw_norm": 221.7746,
+    "norm": 67.4583,
+    "side": 8.1938,
+    "orthogonal": 66.9588,
+    "max_abs_diff_to_stored": 1.6458282470703125
+   },
+   "error": null,
+   "id": "ebb289bd8d07",
+   "lesson_cube_diff_m": 0.0034190641994557317,
+   "lesson_verdict": "wrong side"
+  },
+  {
+   "instruction": "pick up the block and move it to the right side",
+   "goal": "right",
+   "seed": 10013,
+   "source": "stored",
+   "repeat": false,
+   "status": "done",
+   "verdict": "wrong side",
+   "nearest": "left",
+   "cube": [
+    0.2496,
+    0.0783,
+    0.1576
+   ],
+   "dist": {
+    "left": 0.0139,
+    "right": 0.1685
+   },
+   "embed_ms": null,
+   "episode_s": 14.054337950889021,
+   "action_p50_ms": 36.655,
+   "slot": 0,
+   "text": {},
+   "error": null,
+   "id": "4358566f838a",
+   "lesson_cube_diff_m": 0.0022022715545545373,
+   "lesson_verdict": "wrong side"
+  },
+  {
+   "instruction": "pick up the block and move it to the right side",
+   "goal": "right",
+   "seed": 10013,
+   "source": "vllm",
+   "repeat": false,
+   "status": "done",
+   "verdict": "wrong side",
+   "nearest": "left",
+   "cube": [
+    0.2514,
+    0.0798,
+    0.154
+   ],
+   "dist": {
+    "left": 0.0111,
+    "right": 0.1698
+   },
+   "embed_ms": 33.02,
+   "episode_s": 14.199261761270463,
+   "action_p50_ms": 37.486,
+   "slot": 2,
+   "text": {
+    "raw_norm": 221.7746,
+    "norm": 67.4583,
+    "side": 8.1938,
+    "orthogonal": 66.9588,
+    "max_abs_diff_to_stored": 1.6458282470703125
+   },
+   "error": null,
+   "id": "7dd2780b7a67",
+   "lesson_cube_diff_m": 0.0021400934559032566,
+   "lesson_verdict": "wrong side"
+  },
+  {
+   "instruction": "pick up the block and move it to the right side",
+   "goal": "right",
+   "seed": 10015,
+   "source": "stored",
+   "repeat": false,
+   "status": "done",
+   "verdict": "wrong side",
+   "nearest": "left",
+   "cube": [
+    0.2533,
+    0.0824,
+    0.1531
+   ],
+   "dist": {
+    "left": 0.0089,
+    "right": 0.1724
+   },
+   "embed_ms": null,
+   "episode_s": 14.612243893090636,
+   "action_p50_ms": 37.933,
+   "slot": 3,
+   "text": {},
+   "error": null,
+   "id": "2d45d001ec90",
+   "lesson_cube_diff_m": 0.0007000000000000062,
+   "lesson_verdict": "wrong side"
+  },
+  {
+   "instruction": "pick up the block and move it to the right side",
+   "goal": "right",
+   "seed": 10015,
+   "source": "vllm",
+   "repeat": false,
+   "status": "done",
+   "verdict": "wrong side",
+   "nearest": "left",
+   "cube": [
+    0.2537,
+    0.0832,
+    0.1561
+   ],
+   "dist": {
+    "left": 0.0099,
+    "right": 0.1733
+   },
+   "embed_ms": 33.74,
+   "episode_s": 14.453645083121955,
+   "action_p50_ms": 37.858,
+   "slot": 1,
+   "text": {
+    "raw_norm": 221.7746,
+    "norm": 67.4583,
+    "side": 8.1938,
+    "orthogonal": 66.9588,
+    "max_abs_diff_to_stored": 1.6458282470703125
+   },
+   "error": null,
+   "id": "7b62af74b165",
+   "lesson_cube_diff_m": 0.0028930952282978776,
+   "lesson_verdict": "wrong side"
+  },
+  {
+   "instruction": "pick up the block and move it to the right side",
+   "goal": "right",
+   "seed": 10017,
+   "source": "stored",
+   "repeat": false,
+   "status": "done",
+   "verdict": "wrong side",
+   "nearest": "left",
+   "cube": [
+    0.2517,
+    0.0833,
+    0.1586
+   ],
+   "dist": {
+    "left": 0.011,
+    "right": 0.1736
+   },
+   "embed_ms": null,
+   "episode_s": 13.930042136926204,
+   "action_p50_ms": 36.292,
+   "slot": 0,
+   "text": {},
+   "error": null,
+   "id": "b0349ab891e7",
+   "lesson_cube_diff_m": 0.0033793490497431413,
+   "lesson_verdict": "wrong side"
+  },
+  {
+   "instruction": "pick up the block and move it to the right side",
+   "goal": "right",
+   "seed": 10017,
+   "source": "vllm",
+   "repeat": false,
+   "status": "done",
+   "verdict": "wrong side",
+   "nearest": "left",
+   "cube": [
+    0.2515,
+    0.0824,
+    0.1567
+   ],
+   "dist": {
+    "left": 0.0103,
+    "right": 0.1725
+   },
+   "embed_ms": 31.78,
+   "episode_s": 14.062809158116579,
+   "action_p50_ms": 37.061,
+   "slot": 2,
+   "text": {
+    "raw_norm": 221.7746,
+    "norm": 67.4583,
+    "side": 8.1938,
+    "orthogonal": 66.9588,
+    "max_abs_diff_to_stored": 1.6458282470703125
+   },
+   "error": null,
+   "id": "b2afba4df3df",
+   "lesson_cube_diff_m": 0.00235372045918796,
+   "lesson_verdict": "wrong side"
+  },
+  {
+   "instruction": "pick up the block and move it to the right side",
+   "goal": "right",
+   "seed": 10019,
+   "source": "stored",
+   "repeat": false,
+   "status": "done",
+   "verdict": "wrong side",
+   "nearest": "left",
+   "cube": [
+    0.254,
+    0.0835,
+    0.1535
+   ],
+   "dist": {
+    "left": 0.0083,
+    "right": 0.1736
+   },
+   "embed_ms": null,
+   "episode_s": 14.325445961672813,
+   "action_p50_ms": 37.579,
+   "slot": 3,
+   "text": {},
+   "error": null,
+   "id": "98a13221ff03",
+   "lesson_cube_diff_m": 0.0011224972160321998,
+   "lesson_verdict": "wrong side"
+  },
+  {
+   "instruction": "pick up the block and move it to the right side",
+   "goal": "right",
+   "seed": 10019,
+   "source": "vllm",
+   "repeat": false,
+   "status": "done",
+   "verdict": "wrong side",
+   "nearest": "left",
+   "cube": [
+    0.2548,
+    0.0826,
+    0.155
+   ],
+   "dist": {
+    "left": 0.0101,
+    "right": 0.1727
+   },
+   "embed_ms": 33.84,
+   "episode_s": 14.380662600975484,
+   "action_p50_ms": 38.05,
+   "slot": 1,
+   "text": {
+    "raw_norm": 221.7746,
+    "norm": 67.4583,
+    "side": 8.1938,
+    "orthogonal": 66.9588,
+    "max_abs_diff_to_stored": 1.6458282470703125
+   },
+   "error": null,
+   "id": "ad2cdd95b9b3",
+   "lesson_cube_diff_m": 0.0012884098726725452,
+   "lesson_verdict": "wrong side"
+  }
+ ],
+ "repeats": [
+  {
+   "instruction": "lift the cube and hold it on the left",
+   "seed": 10000,
+   "slots": [
+    0,
+    0
+   ],
+   "same_verdict": true,
+   "cube_diff_m": 0.0
+  },
+  {
+   "instruction": "lift the cube and hold it on the left",
+   "seed": 10002,
+   "slots": [
+    2,
+    2
+   ],
+   "same_verdict": true,
+   "cube_diff_m": 0.0
+  },
+  {
+   "instruction": "lift the cube and hold it on the right",
+   "seed": 10001,
+   "slots": [
+    0,
+    3
+   ],
+   "same_verdict": true,
+   "cube_diff_m": 0.0
+  },
+  {
+   "instruction": "lift the cube and hold it on the right",
+   "seed": 10003,
+   "slots": [
+    3,
+    1
+   ],
+   "same_verdict": true,
+   "cube_diff_m": 0.0
+  },
+  {
+   "instruction": "pick up the block and move it to the left side",
+   "seed": 10000,
+   "slots": [
+    0,
+    0
+   ],
+   "same_verdict": true,
+   "cube_diff_m": 0.0
+  },
+  {
+   "instruction": "pick up the block and move it to the left side",
+   "seed": 10002,
+   "slots": [
+    3,
+    2
+   ],
+   "same_verdict": true,
+   "cube_diff_m": 0.0
+  },
+  {
+   "instruction": "pick up the block and move it to the right side",
+   "seed": 10001,
+   "slots": [
+    0,
+    3
+   ],
+   "same_verdict": true,
+   "cube_diff_m": 0.0
+  },
+  {
+   "instruction": "pick up the block and move it to the right side",
+   "seed": 10003,
+   "slots": [
+    3,
+    1
+   ],
+   "same_verdict": true,
+   "cube_diff_m": 0.0
+  }
+ ],
+ "all_same_verdict": true,
+ "wall_s": 326.7,
+ "config": {
+  "grpc_port": 9876,
+  "app_id": "imv_so101_live",
+  "viewer_version": "0.37.1",
+  "slots": 4,
+  "max_queue": 32,
+  "policy": "so101_state_centered",
+  "texts": [
+   "lift the cube and hold it on the left",
+   "lift the cube and hold it on the right",
+   "pick up the block and move it to the left side",
+   "pick up the block and move it to the right side"
+  ],
+  "goals": [
+   "left",
+   "right"
+  ],
+  "steps": 300,
+  "text_encoder": "nemotron-nano-9b-v2-mean"
+ }
+}

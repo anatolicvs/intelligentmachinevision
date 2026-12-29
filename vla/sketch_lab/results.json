@@ -1,0 +1,101 @@
+{
+ "settings": {
+  "image_px": 512.0,
+  "m_per_px": 0.001,
+  "speed_m_s": 0.1,
+  "dt_s": 0.05,
+  "horizon": 16,
+  "shifts": 200,
+  "seed": 0
+ },
+ "grid": [
+  {
+   "cols": 10,
+   "cell_px": 51.2,
+   "floor_rms_px": 20.902312471749788,
+   "point_rms_px": 21.000009108099892,
+   "path_error_mean_px": 12.053733612433028,
+   "end_error_mean_px": 18.909410367027327
+  },
+  {
+   "cols": 13,
+   "cell_px": 39.38461538461539,
+   "floor_rms_px": 16.07870190134599,
+   "point_rms_px": 16.01087059300199,
+   "path_error_mean_px": 9.044530663052317,
+   "end_error_mean_px": 14.98682300747783
+  },
+  {
+   "cols": 26,
+   "cell_px": 19.692307692307693,
+   "floor_rms_px": 8.039350950672995,
+   "point_rms_px": 7.965788026376903,
+   "path_error_mean_px": 4.7111132913879,
+   "end_error_mean_px": 7.436338885336499
+  },
+  {
+   "cols": 50,
+   "cell_px": 10.24,
+   "floor_rms_px": 4.180462494349958,
+   "point_rms_px": 4.254423372360538,
+   "path_error_mean_px": 2.307875853522719,
+   "end_error_mean_px": 4.074612852168217
+  },
+  {
+   "cols": 100,
+   "cell_px": 5.12,
+   "floor_rms_px": 2.090231247174979,
+   "point_rms_px": 2.1410745500775463,
+   "path_error_mean_px": 1.2050499586534424,
+   "end_error_mean_px": 2.0321100713526117
+  },
+  {
+   "cols": 1000,
+   "cell_px": 0.512,
+   "floor_rms_px": 0.20902312471749784,
+   "point_rms_px": 0.20990785317229996,
+   "path_error_mean_px": 0.27950014879132284,
+   "end_error_mean_px": 0.18030228992009825
+  }
+ ],
+ "fit": [
+  {
+   "points": 4,
+   "one_cubic_px": 19.85180792945949,
+   "split_rule_px": 19.85180792945949,
+   "strokes_of_4_px": 19.85180792945949
+  },
+  {
+   "points": 7,
+   "one_cubic_px": 13.219574696353423,
+   "split_rule_px": 1.9522852015736487,
+   "strokes_of_4_px": 1.9522852015736536
+  },
+  {
+   "points": 10,
+   "one_cubic_px": 12.322872155220038,
+   "split_rule_px": 2.256859062590299,
+   "strokes_of_4_px": 0.24064323796426335
+  },
+  {
+   "points": 13,
+   "one_cubic_px": 11.966648916139693,
+   "split_rule_px": 1.4119994443053316,
+   "strokes_of_4_px": 0.8171861613469021
+  }
+ ],
+ "actions": {
+  "sketch_text": "<answer><strokes><s1><points>'x6y44','x9y37','x12y31','x16y26'</points><t_values>0.00,0.33,0.67,1.00</t_values><id>path_1</id></s1><s2><points>'x16y26','x22y25','x28y28','x34y26'</points><t_values>0.00,0.33,0.67,1.00</t_values><id>path_2</id></s2><s3><points>'x34y26','x38y21','x41y15','x43y9'</points><t_values>0.00,0.33,0.67,1.00</t_values><id>path_3</id></s3></strokes></answer>",
+  "sketch_characters": 381,
+  "sketch_numbers": 36,
+  "control_steps": 124,
+  "chunks": 8,
+  "action_numbers": 248,
+  "numbers_ratio": 6.888888888888889,
+  "motion_seconds": 6.2,
+  "path_length_m": 0.6166461024273211,
+  "driven_error_mean_mm": 1.9481015635244672,
+  "driven_error_max_mm": 5.037459677257946,
+  "end_error_mm": 6.96000000000022
+ }
+}

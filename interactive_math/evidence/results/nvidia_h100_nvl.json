@@ -1,0 +1,100 @@
+{
+ "benchmark": "interactive_math/evidence/bench_perception.py",
+ "gpu": "NVIDIA H100 NVL",
+ "gpu_memory_gib": 93.1,
+ "torch": "2.4.1+cu124",
+ "cuda_of_torch": "12.4",
+ "numpy": "2.2.6",
+ "dtype": "float32",
+ "seed": 0,
+ "gpus_measured": 2,
+ "protocol": "one process for each GPU of the node at the same time, 1.5 s of warm-up, 60 repeats, torch.cuda.synchronize() around each repeat",
+ "max_abs_difference_to_numpy": {
+  "memory_copy": 0.0,
+  "pixel_to_ray": 1.3731074510747732e-07,
+  "pixel_to_ray_matmul": 1.1364943020009122e-07,
+  "project_points": 3.8796372678007174e-05,
+  "bilinear_resize": 5.960464477539063e-08,
+  "ray_triangle": 1.3306894559583782e-06,
+  "volume_render": 1.1033447497865723e-06
+ },
+ "kernels": {
+  "memory_copy": {
+   "unit": "bytes",
+   "work_per_call": 2147483648,
+   "repeats": 60,
+   "per_second_median_gpu": 3484205057407.233,
+   "per_second_slowest_gpu": 3463455801000.647,
+   "per_second_fastest_gpu": 3504954313813.819,
+   "ms_per_call_median_gpu": 0.6163700974600321,
+   "spread_p10_p90_percent": 4.025333682879211,
+   "peak_memory_gib": 2.03125
+  },
+  "pixel_to_ray": {
+   "unit": "rays",
+   "work_per_call": 19660800,
+   "repeats": 60,
+   "per_second_median_gpu": 16890918212.916626,
+   "per_second_slowest_gpu": 16830870982.746511,
+   "per_second_fastest_gpu": 16950965443.08674,
+   "ms_per_call_median_gpu": 1.1640011649525952,
+   "spread_p10_p90_percent": 3.0804874077245086,
+   "peak_memory_gib": 0.6990842819213867
+  },
+  "pixel_to_ray_matmul": {
+   "unit": "rays",
+   "work_per_call": 19660800,
+   "repeats": 60,
+   "per_second_median_gpu": 19421597644.577606,
+   "per_second_slowest_gpu": 19414188301.362556,
+   "per_second_fastest_gpu": 19429006987.792652,
+   "ms_per_call_median_gpu": 1.0123164541496685,
+   "spread_p10_p90_percent": 0.09467290430800399,
+   "peak_memory_gib": 0.2576780319213867
+  },
+  "project_points": {
+   "unit": "points",
+   "work_per_call": 16777216,
+   "repeats": 60,
+   "per_second_median_gpu": 12240951605.697803,
+   "per_second_slowest_gpu": 12174866906.23539,
+   "per_second_fastest_gpu": 12307036305.16022,
+   "ms_per_call_median_gpu": 1.3706209725356315,
+   "spread_p10_p90_percent": 1.0788261376109127,
+   "peak_memory_gib": 0.6562514305114746
+  },
+  "bilinear_resize": {
+   "unit": "images",
+   "work_per_call": 32,
+   "repeats": 60,
+   "per_second_median_gpu": 108183.61480494527,
+   "per_second_slowest_gpu": 107863.8428143019,
+   "per_second_fastest_gpu": 108503.38679558867,
+   "ms_per_call_median_gpu": 0.29579599129923817,
+   "spread_p10_p90_percent": 2.682006475109323,
+   "peak_memory_gib": 0.88330078125
+  },
+  "ray_triangle": {
+   "unit": "ray-triangle tests",
+   "work_per_call": 33554432,
+   "repeats": 60,
+   "per_second_median_gpu": 5935154694.79052,
+   "per_second_slowest_gpu": 5926279171.253468,
+   "per_second_fastest_gpu": 5944030218.327572,
+   "ms_per_call_median_gpu": 5.653518528561107,
+   "spread_p10_p90_percent": 3.139802835162782,
+   "peak_memory_gib": 2.1570167541503906
+  },
+  "volume_render": {
+   "unit": "samples",
+   "work_per_call": 16777216,
+   "repeats": 60,
+   "per_second_median_gpu": 10934004088.041351,
+   "per_second_slowest_gpu": 10916621011.67687,
+   "per_second_fastest_gpu": 10951387164.40583,
+   "ms_per_call_median_gpu": 1.5344112065246338,
+   "spread_p10_p90_percent": 0.0280851089264218,
+   "peak_memory_gib": 0.6577153205871582
+  }
+ }
+}

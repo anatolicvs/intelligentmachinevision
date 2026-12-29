@@ -1,0 +1,1725 @@
+{
+ "run": "full",
+ "task": "Erase",
+ "instruction": "Erase the writing on the whiteboard using the eraser",
+ "chunk_steps": 25,
+ "fps": 10,
+ "frame_stride": 5,
+ "sample_seed": 0,
+ "denoising_steps": 10,
+ "heldout": {
+  "episodes": 7,
+  "frames": 2756,
+  "tested_frames": 553,
+  "label_force_mean_newton": 4.574392776739317
+ },
+ "train": {
+  "episodes": 7,
+  "frames": 2151,
+  "tested_frames": 433,
+  "note": "the first episodes of the training set, as many as the held-out set has"
+ },
+ "gpu": "NVIDIA H200 NVL",
+ "checkpoints": {
+  "010000": {
+   "heldout": {
+    "angular_velocity": {
+     "mean": 0.11533833446737918,
+     "low": 0.0981408185241861,
+     "high": 0.13238782949736197,
+     "episodes": 7,
+     "unit": "rad/s"
+    },
+    "linear_velocity": {
+     "mean": 0.04812435811324596,
+     "low": 0.04279415141852614,
+     "high": 0.05311784586638647,
+     "episodes": 7,
+     "unit": "m/s"
+    },
+    "gripper_wrong": {
+     "mean": 0.029705975514506343,
+     "low": 0.02303094915035214,
+     "high": 0.0356278778565379,
+     "episodes": 7,
+     "unit": "share"
+    },
+    "stiffness_translation": {
+     "mean": 36.732321453362275,
+     "low": 30.61912744308768,
+     "high": 42.38299715858651,
+     "episodes": 7,
+     "unit": "N/m"
+    },
+    "stiffness_rotation": {
+     "mean": 0.4878986039559514,
+     "low": 0.375585714793996,
+     "high": 0.5828116032285713,
+     "episodes": 7,
+     "unit": "Nm/rad"
+    },
+    "displacement": {
+     "mean": 0.008681984750415378,
+     "low": 0.006958874002243019,
+     "high": 0.010182279483160469,
+     "episodes": 7,
+     "unit": "m"
+    },
+    "rotation_displacement": {
+     "mean": 0.004169472201233391,
+     "low": 0.0033309436947914044,
+     "high": 0.004842105991854038,
+     "episodes": 7,
+     "unit": "rad"
+    },
+    "force": {
+     "mean": 2.2431493392321658,
+     "low": 1.8456812154045494,
+     "high": 2.5976600876332276,
+     "episodes": 7,
+     "unit": "N"
+    },
+    "torque": {
+     "mean": 0.1162529377923277,
+     "low": 0.09304534978529251,
+     "high": 0.13505603189736093,
+     "episodes": 7,
+     "unit": "Nm"
+    },
+    "contact": {
+     "steps": 13430,
+     "label_contact_steps": 7465,
+     "hit": 6914,
+     "miss": 551,
+     "false_alarm": 772,
+     "recall": 0.9261888814467515,
+     "precision": 0.8995576372625553
+    },
+    "loss_action_expert": 0.9170951813459396,
+    "loss_compliance_expert": 0.6357057209525789
+   },
+   "train": {
+    "angular_velocity": {
+     "mean": 0.050850161767554095,
+     "low": 0.048114933020711306,
+     "high": 0.053337136688236655,
+     "episodes": 7,
+     "unit": "rad/s"
+    },
+    "linear_velocity": {
+     "mean": 0.02048746389181279,
+     "low": 0.019199177588003956,
+     "high": 0.021587041039605303,
+     "episodes": 7,
+     "unit": "m/s"
+    },
+    "gripper_wrong": {
+     "mean": 0.012294510836242405,
+     "low": 0.010053891561439212,
+     "high": 0.014037145650048877,
+     "episodes": 7,
+     "unit": "share"
+    },
+    "stiffness_translation": {
+     "mean": 7.09154679057197,
+     "low": 6.655879961151706,
+     "high": 7.53812419718329,
+     "episodes": 7,
+     "unit": "N/m"
+    },
+    "stiffness_rotation": {
+     "mean": 0.1100306051893043,
+     "low": 0.09718640308860652,
+     "high": 0.12229553960566263,
+     "episodes": 7,
+     "unit": "Nm/rad"
+    },
+    "displacement": {
+     "mean": 0.0021363448541960386,
+     "low": 0.001885418195145657,
+     "high": 0.0024201022717483547,
+     "episodes": 7,
+     "unit": "m"
+    },
+    "rotation_displacement": {
+     "mean": 0.0008999056074385904,
+     "low": 0.0008134809726806611,
+     "high": 0.0009808660360261514,
+     "episodes": 7,
+     "unit": "rad"
+    },
+    "force": {
+     "mean": 0.5421229028996498,
+     "low": 0.49777568897952346,
+     "high": 0.5922351354584895,
+     "episodes": 7,
+     "unit": "N"
+    },
+    "torque": {
+     "mean": 0.025223587864043006,
+     "low": 0.022944486655821005,
+     "high": 0.02733566845103964,
+     "episodes": 7,
+     "unit": "Nm"
+    },
+    "contact": {
+     "steps": 10405,
+     "label_contact_steps": 4775,
+     "hit": 4713,
+     "miss": 62,
+     "false_alarm": 173,
+     "recall": 0.9870157068062827,
+     "precision": 0.9645927138763815
+    },
+    "loss_action_expert": 0.11603226020400013,
+    "loss_compliance_expert": 0.03724962198508105
+   },
+   "seconds": 97.0
+  },
+  "020000": {
+   "heldout": {
+    "angular_velocity": {
+     "mean": 0.11246529770432415,
+     "low": 0.09540644730890559,
+     "high": 0.1297861255744687,
+     "episodes": 7,
+     "unit": "rad/s"
+    },
+    "linear_velocity": {
+     "mean": 0.047143700158772416,
+     "low": 0.04191955874132358,
+     "high": 0.052135695946642524,
+     "episodes": 7,
+     "unit": "m/s"
+    },
+    "gripper_wrong": {
+     "mean": 0.02745963925129098,
+     "low": 0.021239808569890058,
+     "high": 0.0333949157242898,
+     "episodes": 7,
+     "unit": "share"
+    },
+    "stiffness_translation": {
+     "mean": 36.7849172552186,
+     "low": 30.42537149950743,
+     "high": 42.52401589698361,
+     "episodes": 7,
+     "unit": "N/m"
+    },
+    "stiffness_rotation": {
+     "mean": 0.48481384703919594,
+     "low": 0.3700225554886484,
+     "high": 0.5847812261651808,
+     "episodes": 7,
+     "unit": "Nm/rad"
+    },
+    "displacement": {
+     "mean": 0.008586764743247122,
+     "low": 0.00683406243192198,
+     "high": 0.010096175503228397,
+     "episodes": 7,
+     "unit": "m"
+    },
+    "rotation_displacement": {
+     "mean": 0.004128804447842403,
+     "low": 0.0033337913888047085,
+     "high": 0.004788349057251891,
+     "episodes": 7,
+     "unit": "rad"
+    },
+    "force": {
+     "mean": 2.2123051875885915,
+     "low": 1.7993598896254646,
+     "high": 2.574980138116262,
+     "episodes": 7,
+     "unit": "N"
+    },
+    "torque": {
+     "mean": 0.11514900094896484,
+     "low": 0.09294736021888529,
+     "high": 0.1335799489713592,
+     "episodes": 7,
+     "unit": "Nm"
+    },
+    "contact": {
+     "steps": 13430,
+     "label_contact_steps": 7465,
+     "hit": 6838,
+     "miss": 627,
+     "false_alarm": 740,
+     "recall": 0.9160080375083725,
+     "precision": 0.9023489047242016
+    },
+    "loss_action_expert": 1.4357423918587822,
+    "loss_compliance_expert": 0.9597162043941873
+   },
+   "train": {
+    "angular_velocity": {
+     "mean": 0.03092502406073942,
+     "low": 0.029821651829382175,
+     "high": 0.03194804641501729,
+     "episodes": 7,
+     "unit": "rad/s"
+    },
+    "linear_velocity": {
+     "mean": 0.01112369236163928,
+     "low": 0.010718008764070518,
+     "high": 0.01149399265880969,
+     "episodes": 7,
+     "unit": "m/s"
+    },
+    "gripper_wrong": {
+     "mean": 0.0039282982681408014,
+     "low": 0.0030608174902122622,
+     "high": 0.004843038681748359,
+     "episodes": 7,
+     "unit": "share"
+    },
+    "stiffness_translation": {
+     "mean": 4.004549389703597,
+     "low": 3.7889472132651436,
+     "high": 4.214931510148853,
+     "episodes": 7,
+     "unit": "N/m"
+    },
+    "stiffness_rotation": {
+     "mean": 0.05746605263778635,
+     "low": 0.0526128303602833,
+     "high": 0.06247179278826805,
+     "episodes": 7,
+     "unit": "Nm/rad"
+    },
+    "displacement": {
+     "mean": 0.0011580248673384954,
+     "low": 0.0010184675206414708,
+     "high": 0.001312616011265671,
+     "episodes": 7,
+     "unit": "m"
+    },
+    "rotation_displacement": {
+     "mean": 0.00046809238844483243,
+     "low": 0.000430423996540319,
+     "high": 0.000500425796449468,
+     "episodes": 7,
+     "unit": "rad"
+    },
+    "force": {
+     "mean": 0.3242352947069194,
+     "low": 0.29705611465937215,
+     "high": 0.35560259624747653,
+     "episodes": 7,
+     "unit": "N"
+    },
+    "torque": {
+     "mean": 0.01318906972821468,
+     "low": 0.012117456490722862,
+     "high": 0.014067593261726694,
+     "episodes": 7,
+     "unit": "Nm"
+    },
+    "contact": {
+     "steps": 10405,
+     "label_contact_steps": 4775,
+     "hit": 4736,
+     "miss": 39,
+     "false_alarm": 130,
+     "recall": 0.9918324607329843,
+     "precision": 0.9732840115084258
+    },
+    "loss_action_expert": 0.06778317756418671,
+    "loss_compliance_expert": 0.02177746654238685
+   },
+   "seconds": 94.7
+  },
+  "030000": {
+   "heldout": {
+    "angular_velocity": {
+     "mean": 0.11185087218244806,
+     "low": 0.09469657664452315,
+     "high": 0.1293028641979412,
+     "episodes": 7,
+     "unit": "rad/s"
+    },
+    "linear_velocity": {
+     "mean": 0.04679261724761008,
+     "low": 0.041494539337011714,
+     "high": 0.05181492738667175,
+     "episodes": 7,
+     "unit": "m/s"
+    },
+    "gripper_wrong": {
+     "mean": 0.026815507959002994,
+     "low": 0.02055245477536682,
+     "high": 0.03315698129479294,
+     "episodes": 7,
+     "unit": "share"
+    },
+    "stiffness_translation": {
+     "mean": 36.79047577884791,
+     "low": 30.46910619496308,
+     "high": 42.39473903823522,
+     "episodes": 7,
+     "unit": "N/m"
+    },
+    "stiffness_rotation": {
+     "mean": 0.486360292872054,
+     "low": 0.3699604236137518,
+     "high": 0.5870982507483894,
+     "episodes": 7,
+     "unit": "Nm/rad"
+    },
+    "displacement": {
+     "mean": 0.008589880112107333,
+     "low": 0.0068391296737530735,
+     "high": 0.010079893254071421,
+     "episodes": 7,
+     "unit": "m"
+    },
+    "rotation_displacement": {
+     "mean": 0.004109532727907083,
+     "low": 0.0033129752832150405,
+     "high": 0.0047590255504704835,
+     "episodes": 7,
+     "unit": "rad"
+    },
+    "force": {
+     "mean": 2.214091469888869,
+     "low": 1.8077907408876341,
+     "high": 2.57096033438646,
+     "episodes": 7,
+     "unit": "N"
+    },
+    "torque": {
+     "mean": 0.11459212432477185,
+     "low": 0.09235562546452755,
+     "high": 0.13270478085892565,
+     "episodes": 7,
+     "unit": "Nm"
+    },
+    "contact": {
+     "steps": 13430,
+     "label_contact_steps": 7465,
+     "hit": 6799,
+     "miss": 666,
+     "false_alarm": 693,
+     "recall": 0.9107836570663095,
+     "precision": 0.9075013347570742
+    },
+    "loss_action_expert": 1.58629766532353,
+    "loss_compliance_expert": 1.0259025316685437
+   },
+   "train": {
+    "angular_velocity": {
+     "mean": 0.02744547200710947,
+     "low": 0.026394728734081642,
+     "high": 0.028612514958482233,
+     "episodes": 7,
+     "unit": "rad/s"
+    },
+    "linear_velocity": {
+     "mean": 0.009420701814638275,
+     "low": 0.009020692305104919,
+     "high": 0.009821169905632225,
+     "episodes": 7,
+     "unit": "m/s"
+    },
+    "gripper_wrong": {
+     "mean": 0.00319983702326731,
+     "low": 0.002336765217751653,
+     "high": 0.0041226085742214775,
+     "episodes": 7,
+     "unit": "share"
+    },
+    "stiffness_translation": {
+     "mean": 3.498705969574929,
+     "low": 3.3176747007433245,
+     "high": 3.657380824473573,
+     "episodes": 7,
+     "unit": "N/m"
+    },
+    "stiffness_rotation": {
+     "mean": 0.04812651564804415,
+     "low": 0.0439667610497746,
+     "high": 0.05223625896419951,
+     "episodes": 7,
+     "unit": "Nm/rad"
+    },
+    "displacement": {
+     "mean": 0.0010026555189781,
+     "low": 0.0008892402819515629,
+     "high": 0.0011303074490273952,
+     "episodes": 7,
+     "unit": "m"
+    },
+    "rotation_displacement": {
+     "mean": 0.00039782216677296543,
+     "low": 0.0003676153336269812,
+     "high": 0.000426361457957387,
+     "episodes": 7,
+     "unit": "rad"
+    },
+    "force": {
+     "mean": 0.2851180707071598,
+     "low": 0.26123994562620273,
+     "high": 0.3125978289763275,
+     "episodes": 7,
+     "unit": "N"
+    },
+    "torque": {
+     "mean": 0.01124141033957299,
+     "low": 0.010401717103225112,
+     "high": 0.011992258414254942,
+     "episodes": 7,
+     "unit": "Nm"
+    },
+    "contact": {
+     "steps": 10405,
+     "label_contact_steps": 4775,
+     "hit": 4738,
+     "miss": 37,
+     "false_alarm": 107,
+     "recall": 0.9922513089005236,
+     "precision": 0.9779153766769866
+    },
+    "loss_action_expert": 0.06080827788848962,
+    "loss_compliance_expert": 0.019817929752337347
+   },
+   "seconds": 93.7
+  },
+  "040000": {
+   "heldout": {
+    "angular_velocity": {
+     "mean": 0.11166002977268473,
+     "low": 0.0946417146312335,
+     "high": 0.1290604409513789,
+     "episodes": 7,
+     "unit": "rad/s"
+    },
+    "linear_velocity": {
+     "mean": 0.04671189923914006,
+     "low": 0.04137185829114683,
+     "high": 0.05176417903708653,
+     "episodes": 7,
+     "unit": "m/s"
+    },
+    "gripper_wrong": {
+     "mean": 0.02743542915771893,
+     "low": 0.021225721689026558,
+     "high": 0.033676681446342956,
+     "episodes": 7,
+     "unit": "share"
+    },
+    "stiffness_translation": {
+     "mean": 36.739561482761125,
+     "low": 30.421013784892587,
+     "high": 42.341974189712154,
+     "episodes": 7,
+     "unit": "N/m"
+    },
+    "stiffness_rotation": {
+     "mean": 0.4864879744099266,
+     "low": 0.37038180896234263,
+     "high": 0.5861652827239278,
+     "episodes": 7,
+     "unit": "Nm/rad"
+    },
+    "displacement": {
+     "mean": 0.00858498512076759,
+     "low": 0.006830722138482146,
+     "high": 0.010067376577509338,
+     "episodes": 7,
+     "unit": "m"
+    },
+    "rotation_displacement": {
+     "mean": 0.004099135954265262,
+     "low": 0.003304781377497803,
+     "high": 0.0047465779567403095,
+     "episodes": 7,
+     "unit": "rad"
+    },
+    "force": {
+     "mean": 2.214469245869237,
+     "low": 1.8061004882722518,
+     "high": 2.573460769494478,
+     "episodes": 7,
+     "unit": "N"
+    },
+    "torque": {
+     "mean": 0.11429863866429024,
+     "low": 0.0921193128994161,
+     "high": 0.13237259598053266,
+     "episodes": 7,
+     "unit": "Nm"
+    },
+    "contact": {
+     "steps": 13430,
+     "label_contact_steps": 7465,
+     "hit": 6796,
+     "miss": 669,
+     "false_alarm": 693,
+     "recall": 0.9103817816476892,
+     "precision": 0.9074642809453866
+    },
+    "loss_action_expert": 1.6101368593318122,
+    "loss_compliance_expert": 1.0410692706704139
+   },
+   "train": {
+    "angular_velocity": {
+     "mean": 0.02710908002433532,
+     "low": 0.02599492589469106,
+     "high": 0.028365982822049496,
+     "episodes": 7,
+     "unit": "rad/s"
+    },
+    "linear_velocity": {
+     "mean": 0.00931799119672587,
+     "low": 0.008894666151257573,
+     "high": 0.009712634236988338,
+     "episodes": 7,
+     "unit": "m/s"
+    },
+    "gripper_wrong": {
+     "mean": 0.0029942093176396046,
+     "low": 0.0022352156821059932,
+     "high": 0.0038106364662554297,
+     "episodes": 7,
+     "unit": "share"
+    },
+    "stiffness_translation": {
+     "mean": 3.505183606111771,
+     "low": 3.323769594854059,
+     "high": 3.6734234193082953,
+     "episodes": 7,
+     "unit": "N/m"
+    },
+    "stiffness_rotation": {
+     "mean": 0.047494884612259765,
+     "low": 0.04321007120495636,
+     "high": 0.05198175029212598,
+     "episodes": 7,
+     "unit": "Nm/rad"
+    },
+    "displacement": {
+     "mean": 0.0009938055236900455,
+     "low": 0.0008781332783358253,
+     "high": 0.0011276872744939708,
+     "episodes": 7,
+     "unit": "m"
+    },
+    "rotation_displacement": {
+     "mean": 0.00039109332462755115,
+     "low": 0.000359805168088858,
+     "high": 0.00042142824811588244,
+     "episodes": 7,
+     "unit": "rad"
+    },
+    "force": {
+     "mean": 0.2827193539707654,
+     "low": 0.2580493285190003,
+     "high": 0.31197309969470927,
+     "episodes": 7,
+     "unit": "N"
+    },
+    "torque": {
+     "mean": 0.011055340014626694,
+     "low": 0.01017344850443285,
+     "high": 0.011884428274166942,
+     "episodes": 7,
+     "unit": "Nm"
+    },
+    "contact": {
+     "steps": 10405,
+     "label_contact_steps": 4775,
+     "hit": 4733,
+     "miss": 42,
+     "false_alarm": 103,
+     "recall": 0.9912041884816754,
+     "precision": 0.978701406120761
+    },
+    "loss_action_expert": 0.060065332134919505,
+    "loss_compliance_expert": 0.01963142546342819
+   },
+   "seconds": 95.3
+  },
+  "050000": {
+   "heldout": {
+    "angular_velocity": {
+     "mean": 0.11169577207095373,
+     "low": 0.09457096208515972,
+     "high": 0.12915971813194124,
+     "episodes": 7,
+     "unit": "rad/s"
+    },
+    "linear_velocity": {
+     "mean": 0.04676158911164271,
+     "low": 0.04140882566278746,
+     "high": 0.05182368780160066,
+     "episodes": 7,
+     "unit": "m/s"
+    },
+    "gripper_wrong": {
+     "mean": 0.027274409013904127,
+     "low": 0.02123790524041743,
+     "high": 0.03334279562447976,
+     "episodes": 7,
+     "unit": "share"
+    },
+    "stiffness_translation": {
+     "mean": 36.74002617205957,
+     "low": 30.483390969638858,
+     "high": 42.317644240569514,
+     "episodes": 7,
+     "unit": "N/m"
+    },
+    "stiffness_rotation": {
+     "mean": 0.486885312874604,
+     "low": 0.3702635604270344,
+     "high": 0.587117169140568,
+     "episodes": 7,
+     "unit": "Nm/rad"
+    },
+    "displacement": {
+     "mean": 0.008606787557675011,
+     "low": 0.0068394209493894435,
+     "high": 0.010102472459232955,
+     "episodes": 7,
+     "unit": "m"
+    },
+    "rotation_displacement": {
+     "mean": 0.0040967594698550006,
+     "low": 0.0033008328079676854,
+     "high": 0.0047489351794047915,
+     "episodes": 7,
+     "unit": "rad"
+    },
+    "force": {
+     "mean": 2.2215711659609854,
+     "low": 1.8099295963966642,
+     "high": 2.5839762190914533,
+     "episodes": 7,
+     "unit": "N"
+    },
+    "torque": {
+     "mean": 0.11422933869810489,
+     "low": 0.0920103656577044,
+     "high": 0.13243173581271478,
+     "episodes": 7,
+     "unit": "Nm"
+    },
+    "contact": {
+     "steps": 13430,
+     "label_contact_steps": 7465,
+     "hit": 6778,
+     "miss": 687,
+     "false_alarm": 662,
+     "recall": 0.9079705291359679,
+     "precision": 0.9110215053763441
+    },
+    "loss_action_expert": 1.6262628244502204,
+    "loss_compliance_expert": 1.0524890634630408
+   },
+   "train": {
+    "angular_velocity": {
+     "mean": 0.026940360722960792,
+     "low": 0.025865876550851714,
+     "high": 0.028156056213857267,
+     "episodes": 7,
+     "unit": "rad/s"
+    },
+    "linear_velocity": {
+     "mean": 0.009244950516365999,
+     "low": 0.008813193486524852,
+     "high": 0.009667138368925706,
+     "episodes": 7,
+     "unit": "m/s"
+    },
+    "gripper_wrong": {
+     "mean": 0.002666112683091357,
+     "low": 0.0020111730953159485,
+     "high": 0.0034127409678363398,
+     "episodes": 7,
+     "unit": "share"
+    },
+    "stiffness_translation": {
+     "mean": 3.4766545562097164,
+     "low": 3.3626962601567656,
+     "high": 3.5647538954390834,
+     "episodes": 7,
+     "unit": "N/m"
+    },
+    "stiffness_rotation": {
+     "mean": 0.04812017519329555,
+     "low": 0.0437615411578672,
+     "high": 0.05254829595370869,
+     "episodes": 7,
+     "unit": "Nm/rad"
+    },
+    "displacement": {
+     "mean": 0.0009957578465283386,
+     "low": 0.0008905229588452472,
+     "high": 0.00111293709366333,
+     "episodes": 7,
+     "unit": "m"
+    },
+    "rotation_displacement": {
+     "mean": 0.00038940548102810846,
+     "low": 0.00035923198824059196,
+     "high": 0.0004179036002065468,
+     "episodes": 7,
+     "unit": "rad"
+    },
+    "force": {
+     "mean": 0.2815352966242521,
+     "low": 0.25968541043268123,
+     "high": 0.30776515965249596,
+     "episodes": 7,
+     "unit": "N"
+    },
+    "torque": {
+     "mean": 0.01100731615401251,
+     "low": 0.010158481991145326,
+     "high": 0.011767452160555377,
+     "episodes": 7,
+     "unit": "Nm"
+    },
+    "contact": {
+     "steps": 10405,
+     "label_contact_steps": 4775,
+     "hit": 4731,
+     "miss": 44,
+     "false_alarm": 97,
+     "recall": 0.9907853403141361,
+     "precision": 0.9799088649544325
+    },
+    "loss_action_expert": 0.05955398801181998,
+    "loss_compliance_expert": 0.019550039270792956
+   },
+   "seconds": 93.7
+  },
+  "060000": {
+   "heldout": {
+    "angular_velocity": {
+     "mean": 0.11168974780187069,
+     "low": 0.09463015850356436,
+     "high": 0.12914453781840168,
+     "episodes": 7,
+     "unit": "rad/s"
+    },
+    "linear_velocity": {
+     "mean": 0.04668584434637799,
+     "low": 0.041368055320666626,
+     "high": 0.05170293738378679,
+     "episodes": 7,
+     "unit": "m/s"
+    },
+    "gripper_wrong": {
+     "mean": 0.02680851336508294,
+     "low": 0.020862094907425986,
+     "high": 0.03282465220477524,
+     "episodes": 7,
+     "unit": "share"
+    },
+    "stiffness_translation": {
+     "mean": 36.762361874364295,
+     "low": 30.485061284549356,
+     "high": 42.362641128302194,
+     "episodes": 7,
+     "unit": "N/m"
+    },
+    "stiffness_rotation": {
+     "mean": 0.4882103562254076,
+     "low": 0.37139127783905185,
+     "high": 0.5886122609208263,
+     "episodes": 7,
+     "unit": "Nm/rad"
+    },
+    "displacement": {
+     "mean": 0.008597730198427618,
+     "low": 0.0068258157373394185,
+     "high": 0.01010525075026066,
+     "episodes": 7,
+     "unit": "m"
+    },
+    "rotation_displacement": {
+     "mean": 0.004107129750600169,
+     "low": 0.003310681141327693,
+     "high": 0.004764281464572172,
+     "episodes": 7,
+     "unit": "rad"
+    },
+    "force": {
+     "mean": 2.216428755990396,
+     "low": 1.801655189287438,
+     "high": 2.582255282287549,
+     "episodes": 7,
+     "unit": "N"
+    },
+    "torque": {
+     "mean": 0.11452458055898819,
+     "low": 0.09228649350449371,
+     "high": 0.1327591881884024,
+     "episodes": 7,
+     "unit": "Nm"
+    },
+    "contact": {
+     "steps": 13430,
+     "label_contact_steps": 7465,
+     "hit": 6787,
+     "miss": 678,
+     "false_alarm": 673,
+     "recall": 0.9091761553918285,
+     "precision": 0.9097855227882038
+    },
+    "loss_action_expert": 1.6431694158485957,
+    "loss_compliance_expert": 1.0637977419154985
+   },
+   "train": {
+    "angular_velocity": {
+     "mean": 0.026739591720052656,
+     "low": 0.025641233494378295,
+     "high": 0.027984504339939407,
+     "episodes": 7,
+     "unit": "rad/s"
+    },
+    "linear_velocity": {
+     "mean": 0.00912771715884179,
+     "low": 0.008710427298340656,
+     "high": 0.009521652347813615,
+     "episodes": 7,
+     "unit": "m/s"
+    },
+    "gripper_wrong": {
+     "mean": 0.002706365962150606,
+     "low": 0.0018605113326023717,
+     "high": 0.00372685379136992,
+     "episodes": 7,
+     "unit": "share"
+    },
+    "stiffness_translation": {
+     "mean": 3.4216286746371543,
+     "low": 3.243812397715769,
+     "high": 3.5660322324519376,
+     "episodes": 7,
+     "unit": "N/m"
+    },
+    "stiffness_rotation": {
+     "mean": 0.046803695590624736,
+     "low": 0.04288335403139702,
+     "high": 0.050878047748445406,
+     "episodes": 7,
+     "unit": "Nm/rad"
+    },
+    "displacement": {
+     "mean": 0.0009795634295260965,
+     "low": 0.0008692976567880492,
+     "high": 0.001101395349416805,
+     "episodes": 7,
+     "unit": "m"
+    },
+    "rotation_displacement": {
+     "mean": 0.00038372341430196555,
+     "low": 0.0003543709665808012,
+     "high": 0.00041264017794000993,
+     "episodes": 7,
+     "unit": "rad"
+    },
+    "force": {
+     "mean": 0.27802304120408244,
+     "low": 0.2540940422689148,
+     "high": 0.3057929789053312,
+     "episodes": 7,
+     "unit": "N"
+    },
+    "torque": {
+     "mean": 0.010845930067724755,
+     "low": 0.010033449784312929,
+     "high": 0.011604937276260474,
+     "episodes": 7,
+     "unit": "Nm"
+    },
+    "contact": {
+     "steps": 10405,
+     "label_contact_steps": 4775,
+     "hit": 4739,
+     "miss": 36,
+     "false_alarm": 106,
+     "recall": 0.9924607329842932,
+     "precision": 0.9781217750257998
+    },
+    "loss_action_expert": 0.05907982983626425,
+    "loss_compliance_expert": 0.019273370059506436
+   },
+   "seconds": 94.2
+  },
+  "070000": {
+   "heldout": {
+    "angular_velocity": {
+     "mean": 0.1115194060733394,
+     "low": 0.09442246335447187,
+     "high": 0.12902603209005206,
+     "episodes": 7,
+     "unit": "rad/s"
+    },
+    "linear_velocity": {
+     "mean": 0.04660734771529152,
+     "low": 0.041252254643410646,
+     "high": 0.05168552197300248,
+     "episodes": 7,
+     "unit": "m/s"
+    },
+    "gripper_wrong": {
+     "mean": 0.0268083836648736,
+     "low": 0.02081951970394299,
+     "high": 0.03287774440978215,
+     "episodes": 7,
+     "unit": "share"
+    },
+    "stiffness_translation": {
+     "mean": 36.67298315436379,
+     "low": 30.444151001735687,
+     "high": 42.255447614724666,
+     "episodes": 7,
+     "unit": "N/m"
+    },
+    "stiffness_rotation": {
+     "mean": 0.4871267276495414,
+     "low": 0.3704446211234707,
+     "high": 0.58785495747055,
+     "episodes": 7,
+     "unit": "Nm/rad"
+    },
+    "displacement": {
+     "mean": 0.008576288221909084,
+     "low": 0.006829199925324436,
+     "high": 0.010067160948063343,
+     "episodes": 7,
+     "unit": "m"
+    },
+    "rotation_displacement": {
+     "mean": 0.004108894510913939,
+     "low": 0.003311918383764681,
+     "high": 0.004764334221896077,
+     "episodes": 7,
+     "unit": "rad"
+    },
+    "force": {
+     "mean": 2.2092038494968675,
+     "low": 1.8006726909789117,
+     "high": 2.566926332359462,
+     "episodes": 7,
+     "unit": "N"
+    },
+    "torque": {
+     "mean": 0.11458029534794492,
+     "low": 0.09233236455843155,
+     "high": 0.1328742076058724,
+     "episodes": 7,
+     "unit": "Nm"
+    },
+    "contact": {
+     "steps": 13430,
+     "label_contact_steps": 7465,
+     "hit": 6799,
+     "miss": 666,
+     "false_alarm": 692,
+     "recall": 0.9107836570663095,
+     "precision": 0.9076224803097049
+    },
+    "loss_action_expert": 1.650900891848973,
+    "loss_compliance_expert": 1.0742593741044402
+   },
+   "train": {
+    "angular_velocity": {
+     "mean": 0.026677300545936835,
+     "low": 0.025570298615349794,
+     "high": 0.02789254170910382,
+     "episodes": 7,
+     "unit": "rad/s"
+    },
+    "linear_velocity": {
+     "mean": 0.009102235989086636,
+     "low": 0.008722661344360411,
+     "high": 0.009475730538303348,
+     "episodes": 7,
+     "unit": "m/s"
+    },
+    "gripper_wrong": {
+     "mean": 0.002668659156226066,
+     "low": 0.0019052890994888786,
+     "high": 0.003454997738579828,
+     "episodes": 7,
+     "unit": "share"
+    },
+    "stiffness_translation": {
+     "mean": 3.357132373433533,
+     "low": 3.1465079410081054,
+     "high": 3.5291676338028046,
+     "episodes": 7,
+     "unit": "N/m"
+    },
+    "stiffness_rotation": {
+     "mean": 0.04685096042084969,
+     "low": 0.04289544922440096,
+     "high": 0.05083116377162127,
+     "episodes": 7,
+     "unit": "Nm/rad"
+    },
+    "displacement": {
+     "mean": 0.0009626570414637799,
+     "low": 0.0008531484223493193,
+     "high": 0.0010828476022338449,
+     "episodes": 7,
+     "unit": "m"
+    },
+    "rotation_displacement": {
+     "mean": 0.0003850874689492574,
+     "low": 0.000355539186738486,
+     "high": 0.0004128817868024967,
+     "episodes": 7,
+     "unit": "rad"
+    },
+    "force": {
+     "mean": 0.2741850743928746,
+     "low": 0.25177984910082724,
+     "high": 0.2997547406732685,
+     "episodes": 7,
+     "unit": "N"
+    },
+    "torque": {
+     "mean": 0.010880000003352057,
+     "low": 0.010048970959969357,
+     "high": 0.011618063514381024,
+     "episodes": 7,
+     "unit": "Nm"
+    },
+    "contact": {
+     "steps": 10405,
+     "label_contact_steps": 4775,
+     "hit": 4735,
+     "miss": 40,
+     "false_alarm": 106,
+     "recall": 0.9916230366492147,
+     "precision": 0.978103697583144
+    },
+    "loss_action_expert": 0.05875745931241129,
+    "loss_compliance_expert": 0.019310749140069156
+   },
+   "seconds": 93.0
+  },
+  "080000": {
+   "heldout": {
+    "angular_velocity": {
+     "mean": 0.11162184256782227,
+     "low": 0.09453843544463571,
+     "high": 0.1290733803558535,
+     "episodes": 7,
+     "unit": "rad/s"
+    },
+    "linear_velocity": {
+     "mean": 0.046756954690714704,
+     "low": 0.04143519249841988,
+     "high": 0.05177771012715815,
+     "episodes": 7,
+     "unit": "m/s"
+    },
+    "gripper_wrong": {
+     "mean": 0.026717655887854627,
+     "low": 0.020363410933262265,
+     "high": 0.033022223573705434,
+     "episodes": 7,
+     "unit": "share"
+    },
+    "stiffness_translation": {
+     "mean": 36.590931967939646,
+     "low": 30.356104395283875,
+     "high": 42.1637947762818,
+     "episodes": 7,
+     "unit": "N/m"
+    },
+    "stiffness_rotation": {
+     "mean": 0.4867796793944068,
+     "low": 0.3710921033825487,
+     "high": 0.5870859597193416,
+     "episodes": 7,
+     "unit": "Nm/rad"
+    },
+    "displacement": {
+     "mean": 0.008571329764906835,
+     "low": 0.006814588433228919,
+     "high": 0.010060231999102272,
+     "episodes": 7,
+     "unit": "m"
+    },
+    "rotation_displacement": {
+     "mean": 0.004102819917916977,
+     "low": 0.0033118710280083596,
+     "high": 0.004758761304296775,
+     "episodes": 7,
+     "unit": "rad"
+    },
+    "force": {
+     "mean": 2.2095335508650593,
+     "low": 1.7993651460252877,
+     "high": 2.5685761559739118,
+     "episodes": 7,
+     "unit": "N"
+    },
+    "torque": {
+     "mean": 0.11440885447522472,
+     "low": 0.09232795092783998,
+     "high": 0.13269589167099843,
+     "episodes": 7,
+     "unit": "Nm"
+    },
+    "contact": {
+     "steps": 13430,
+     "label_contact_steps": 7465,
+     "hit": 6796,
+     "miss": 669,
+     "false_alarm": 679,
+     "recall": 0.9103817816476892,
+     "precision": 0.9091638795986622
+    },
+    "loss_action_expert": 1.6613359366144453,
+    "loss_compliance_expert": 1.0790414893201419
+   },
+   "train": {
+    "angular_velocity": {
+     "mean": 0.026612579489518447,
+     "low": 0.02555052788955784,
+     "high": 0.027794733077785766,
+     "episodes": 7,
+     "unit": "rad/s"
+    },
+    "linear_velocity": {
+     "mean": 0.009081700536994823,
+     "low": 0.008672379270628467,
+     "high": 0.009471985693332515,
+     "episodes": 7,
+     "unit": "m/s"
+    },
+    "gripper_wrong": {
+     "mean": 0.002677317164884074,
+     "low": 0.0018573168314027588,
+     "high": 0.0035867197318810223,
+     "episodes": 7,
+     "unit": "share"
+    },
+    "stiffness_translation": {
+     "mean": 3.3206776413971397,
+     "low": 3.155542356206501,
+     "high": 3.4639484377462146,
+     "episodes": 7,
+     "unit": "N/m"
+    },
+    "stiffness_rotation": {
+     "mean": 0.04681888594446373,
+     "low": 0.04284296994014596,
+     "high": 0.05078943748642922,
+     "episodes": 7,
+     "unit": "Nm/rad"
+    },
+    "displacement": {
+     "mean": 0.0009631274397540163,
+     "low": 0.000856074359938885,
+     "high": 0.0010844867684806766,
+     "episodes": 7,
+     "unit": "m"
+    },
+    "rotation_displacement": {
+     "mean": 0.00038407173245328454,
+     "low": 0.0003555901697655518,
+     "high": 0.000410251752556553,
+     "episodes": 7,
+     "unit": "rad"
+    },
+    "force": {
+     "mean": 0.2748014400756106,
+     "low": 0.251815333406271,
+     "high": 0.3021231435652672,
+     "episodes": 7,
+     "unit": "N"
+    },
+    "torque": {
+     "mean": 0.01085613347375407,
+     "low": 0.01008001268571145,
+     "high": 0.011553522674609644,
+     "episodes": 7,
+     "unit": "Nm"
+    },
+    "contact": {
+     "steps": 10405,
+     "label_contact_steps": 4775,
+     "hit": 4737,
+     "miss": 38,
+     "false_alarm": 105,
+     "recall": 0.9920418848167539,
+     "precision": 0.9783147459727385
+    },
+    "loss_action_expert": 0.05878197824183319,
+    "loss_compliance_expert": 0.019158004130336588
+   },
+   "seconds": 93.4
+  },
+  "090000": {
+   "heldout": {
+    "angular_velocity": {
+     "mean": 0.11172600962229427,
+     "low": 0.09462592248511603,
+     "high": 0.129189015769518,
+     "episodes": 7,
+     "unit": "rad/s"
+    },
+    "linear_velocity": {
+     "mean": 0.04675617155545397,
+     "low": 0.041457675579292544,
+     "high": 0.05177708667420178,
+     "episodes": 7,
+     "unit": "m/s"
+    },
+    "gripper_wrong": {
+     "mean": 0.027471049106163856,
+     "low": 0.02120881414066304,
+     "high": 0.03367207697297505,
+     "episodes": 7,
+     "unit": "share"
+    },
+    "stiffness_translation": {
+     "mean": 36.7436834117409,
+     "low": 30.45932715400539,
+     "high": 42.34220821659927,
+     "episodes": 7,
+     "unit": "N/m"
+    },
+    "stiffness_rotation": {
+     "mean": 0.4867492560284448,
+     "low": 0.3705264838939715,
+     "high": 0.5879425834552253,
+     "episodes": 7,
+     "unit": "Nm/rad"
+    },
+    "displacement": {
+     "mean": 0.008612143135371406,
+     "low": 0.0068440771148428154,
+     "high": 0.010117251122299378,
+     "episodes": 7,
+     "unit": "m"
+    },
+    "rotation_displacement": {
+     "mean": 0.00410680792329984,
+     "low": 0.00331173080431299,
+     "high": 0.004763327636670166,
+     "episodes": 7,
+     "unit": "rad"
+    },
+    "force": {
+     "mean": 2.22160178101336,
+     "low": 1.807556236009022,
+     "high": 2.5845755528365584,
+     "episodes": 7,
+     "unit": "N"
+    },
+    "torque": {
+     "mean": 0.11451850320971972,
+     "low": 0.09232195867184642,
+     "high": 0.13281705975176464,
+     "episodes": 7,
+     "unit": "Nm"
+    },
+    "contact": {
+     "steps": 13430,
+     "label_contact_steps": 7465,
+     "hit": 6764,
+     "miss": 701,
+     "false_alarm": 657,
+     "recall": 0.9060951105157401,
+     "precision": 0.9114674572160086
+    },
+    "loss_action_expert": 1.6683319807052612,
+    "loss_compliance_expert": 1.0873910590740188
+   },
+   "train": {
+    "angular_velocity": {
+     "mean": 0.026480513444004625,
+     "low": 0.025395584932954858,
+     "high": 0.027741758742188444,
+     "episodes": 7,
+     "unit": "rad/s"
+    },
+    "linear_velocity": {
+     "mean": 0.009005543610438814,
+     "low": 0.008655527185147694,
+     "high": 0.009349924981634825,
+     "episodes": 7,
+     "unit": "m/s"
+    },
+    "gripper_wrong": {
+     "mean": 0.0026448496324165418,
+     "low": 0.0018976815569752216,
+     "high": 0.0034768887026951543,
+     "episodes": 7,
+     "unit": "share"
+    },
+    "stiffness_translation": {
+     "mean": 3.336765703259015,
+     "low": 3.153433314382852,
+     "high": 3.4884863963843378,
+     "episodes": 7,
+     "unit": "N/m"
+    },
+    "stiffness_rotation": {
+     "mean": 0.0456541699687965,
+     "low": 0.04198736056172181,
+     "high": 0.049353994985659025,
+     "episodes": 7,
+     "unit": "Nm/rad"
+    },
+    "displacement": {
+     "mean": 0.0009661293436827589,
+     "low": 0.0008577104928404164,
+     "high": 0.001089125924764283,
+     "episodes": 7,
+     "unit": "m"
+    },
+    "rotation_displacement": {
+     "mean": 0.0003773881808776289,
+     "low": 0.00034914545046377184,
+     "high": 0.0004024009388203394,
+     "episodes": 7,
+     "unit": "rad"
+    },
+    "force": {
+     "mean": 0.27632378112777406,
+     "low": 0.25302495412572323,
+     "high": 0.30359915284027184,
+     "episodes": 7,
+     "unit": "N"
+    },
+    "torque": {
+     "mean": 0.01066930124845898,
+     "low": 0.009882757801010531,
+     "high": 0.01134463405752647,
+     "episodes": 7,
+     "unit": "Nm"
+    },
+    "contact": {
+     "steps": 10405,
+     "label_contact_steps": 4775,
+     "hit": 4736,
+     "miss": 39,
+     "false_alarm": 97,
+     "recall": 0.9918324607329843,
+     "precision": 0.9799296503207118
+    },
+    "loss_action_expert": 0.05846066972506898,
+    "loss_compliance_expert": 0.019126120031744773
+   },
+   "seconds": 93.8
+  },
+  "100000": {
+   "heldout": {
+    "angular_velocity": {
+     "mean": 0.11159644006668905,
+     "low": 0.09446493023622037,
+     "high": 0.12906577973203598,
+     "episodes": 7,
+     "unit": "rad/s"
+    },
+    "linear_velocity": {
+     "mean": 0.046654202496618946,
+     "low": 0.04132097441667608,
+     "high": 0.051713834276810464,
+     "episodes": 7,
+     "unit": "m/s"
+    },
+    "gripper_wrong": {
+     "mean": 0.027090565846399236,
+     "low": 0.021092093710787675,
+     "high": 0.033201984055096764,
+     "episodes": 7,
+     "unit": "share"
+    },
+    "stiffness_translation": {
+     "mean": 36.68076728516918,
+     "low": 30.337045700865442,
+     "high": 42.24985466803368,
+     "episodes": 7,
+     "unit": "N/m"
+    },
+    "stiffness_rotation": {
+     "mean": 0.48764785885049483,
+     "low": 0.37090576683172866,
+     "high": 0.5882744909904559,
+     "episodes": 7,
+     "unit": "Nm/rad"
+    },
+    "displacement": {
+     "mean": 0.00857795567557261,
+     "low": 0.006823205083035718,
+     "high": 0.010064801864455665,
+     "episodes": 7,
+     "unit": "m"
+    },
+    "rotation_displacement": {
+     "mean": 0.004100044525590091,
+     "low": 0.0033000553133632287,
+     "high": 0.0047506526062631406,
+     "episodes": 7,
+     "unit": "rad"
+    },
+    "force": {
+     "mean": 2.211227944046249,
+     "low": 1.8017084330112125,
+     "high": 2.5703598056422203,
+     "episodes": 7,
+     "unit": "N"
+    },
+    "torque": {
+     "mean": 0.1143199972550529,
+     "low": 0.09202418103280227,
+     "high": 0.1325145878621852,
+     "episodes": 7,
+     "unit": "Nm"
+    },
+    "contact": {
+     "steps": 13430,
+     "label_contact_steps": 7465,
+     "hit": 6786,
+     "miss": 679,
+     "false_alarm": 675,
+     "recall": 0.9090421969189552,
+     "precision": 0.9095295536791315
+    },
+    "loss_action_expert": 1.6831025523798806,
+    "loss_compliance_expert": 1.0907346168266876
+   },
+   "train": {
+    "angular_velocity": {
+     "mean": 0.026453473574927226,
+     "low": 0.025353631724647805,
+     "high": 0.02769770509205351,
+     "episodes": 7,
+     "unit": "rad/s"
+    },
+    "linear_velocity": {
+     "mean": 0.009020078689662333,
+     "low": 0.008637485113301183,
+     "high": 0.009408530132227371,
+     "episodes": 7,
+     "unit": "m/s"
+    },
+    "gripper_wrong": {
+     "mean": 0.002681155878116993,
+     "low": 0.0016380721763910187,
+     "high": 0.0037269613743427066,
+     "episodes": 7,
+     "unit": "share"
+    },
+    "stiffness_translation": {
+     "mean": 3.3011831811550896,
+     "low": 3.107110034257689,
+     "high": 3.451049359508119,
+     "episodes": 7,
+     "unit": "N/m"
+    },
+    "stiffness_rotation": {
+     "mean": 0.04543335580671671,
+     "low": 0.041631165974616406,
+     "high": 0.049187790954399006,
+     "episodes": 7,
+     "unit": "Nm/rad"
+    },
+    "displacement": {
+     "mean": 0.0009543421693094226,
+     "low": 0.000843393477949277,
+     "high": 0.001079297502531759,
+     "episodes": 7,
+     "unit": "m"
+    },
+    "rotation_displacement": {
+     "mean": 0.00037591813989079035,
+     "low": 0.00034635705568753205,
+     "high": 0.0004025433467270447,
+     "episodes": 7,
+     "unit": "rad"
+    },
+    "force": {
+     "mean": 0.2716613507670788,
+     "low": 0.2485386814199396,
+     "high": 0.2977312077208488,
+     "episodes": 7,
+     "unit": "N"
+    },
+    "torque": {
+     "mean": 0.010627670844363446,
+     "low": 0.009812653261995175,
+     "high": 0.01133907315104515,
+     "episodes": 7,
+     "unit": "Nm"
+    },
+    "contact": {
+     "steps": 10405,
+     "label_contact_steps": 4775,
+     "hit": 4737,
+     "miss": 38,
+     "false_alarm": 106,
+     "recall": 0.9920418848167539,
+     "precision": 0.9781127400371671
+    },
+    "loss_action_expert": 0.05833710766663509,
+    "loss_compliance_expert": 0.019072105255742957
+   },
+   "seconds": 94.7
+  }
+ },
+ "baselines": {
+  "no_contact": {
+   "angular_velocity": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "episodes": 7,
+    "unit": "rad/s"
+   },
+   "linear_velocity": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "episodes": 7,
+    "unit": "m/s"
+   },
+   "gripper_wrong": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "episodes": 7,
+    "unit": "share"
+   },
+   "stiffness_translation": {
+    "mean": 84.80847986797845,
+    "low": 67.36876614834878,
+    "high": 98.79574558276377,
+    "episodes": 7,
+    "unit": "N/m"
+   },
+   "stiffness_rotation": {
+    "mean": 0.7759009973084598,
+    "low": 0.6767057333606894,
+    "high": 0.8737869016164684,
+    "episodes": 7,
+    "unit": "Nm/rad"
+   },
+   "displacement": {
+    "mean": 0.015080562961980666,
+    "low": 0.011574982252287347,
+    "high": 0.017999752142326467,
+    "episodes": 7,
+    "unit": "m"
+   },
+   "rotation_displacement": {
+    "mean": 0.0050783718984529075,
+    "low": 0.0044299551618164745,
+    "high": 0.005678010414704464,
+    "episodes": 7,
+    "unit": "rad"
+   },
+   "force": {
+    "mean": 4.507594128295891,
+    "low": 3.6242508640907283,
+    "high": 5.2320736187643595,
+    "episodes": 7,
+    "unit": "N"
+   },
+   "torque": {
+    "mean": 0.14201336893701832,
+    "low": 0.12376040136455028,
+    "high": 0.1588221967572773,
+    "episodes": 7,
+    "unit": "Nm"
+   },
+   "contact": {
+    "steps": 13430,
+    "label_contact_steps": 7465,
+    "hit": 0,
+    "miss": 7465,
+    "false_alarm": 0,
+    "recall": 0.0,
+    "precision": null
+   }
+  },
+  "mean_action": {
+   "angular_velocity": {
+    "mean": 0.10476638210982704,
+    "low": 0.0908156446882885,
+    "high": 0.11889869835135276,
+    "episodes": 7,
+    "unit": "rad/s"
+   },
+   "linear_velocity": {
+    "mean": 0.06236920219931289,
+    "low": 0.06116587583094312,
+    "high": 0.06353114533513177,
+    "episodes": 7,
+    "unit": "m/s"
+   },
+   "gripper_wrong": {
+    "mean": 0.37767723275553733,
+    "low": 0.35407284518908005,
+    "high": 0.40012604480092095,
+    "episodes": 7,
+    "unit": "share"
+   },
+   "stiffness_translation": {
+    "mean": 86.30745652474168,
+    "low": 76.82459346091687,
+    "high": 93.92951302169558,
+    "episodes": 7,
+    "unit": "N/m"
+   },
+   "stiffness_rotation": {
+    "mean": 0.8304509534376867,
+    "low": 0.7793188366163611,
+    "high": 0.8863436927552472,
+    "episodes": 7,
+    "unit": "Nm/rad"
+   },
+   "displacement": {
+    "mean": 0.01578897593253884,
+    "low": 0.013573516742286964,
+    "high": 0.0178302897954127,
+    "episodes": 7,
+    "unit": "m"
+   },
+   "rotation_displacement": {
+    "mean": 0.0059382966407825356,
+    "low": 0.005325404394153089,
+    "high": 0.006506022606691256,
+    "episodes": 7,
+    "unit": "rad"
+   },
+   "force": {
+    "mean": 4.839670976327965,
+    "low": 4.508789262091754,
+    "high": 5.126607203649769,
+    "episodes": 7,
+    "unit": "N"
+   },
+   "torque": {
+    "mean": 0.1674028701040927,
+    "low": 0.1502513034024721,
+    "high": 0.1831401388813338,
+    "episodes": 7,
+    "unit": "Nm"
+   },
+   "contact": {
+    "steps": 13430,
+    "label_contact_steps": 7465,
+    "hit": 7465,
+    "miss": 0,
+    "false_alarm": 5965,
+    "recall": 1.0,
+    "precision": 0.5558451228592702
+   }
+  }
+ }
+}

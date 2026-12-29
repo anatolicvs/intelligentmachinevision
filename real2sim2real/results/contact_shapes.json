@@ -1,0 +1,216 @@
+{
+ "what": "the scanned kitchen with the OpenArm, one H200. PPO, four seeds, one hour each, tested in MuJoCo C on 200 new places per seed",
+ "rows": [
+  {
+   "contact shapes": "convex parts, all touch",
+   "steps per second": 1239752,
+   "with worlds": 32768,
+   "GB for 65,536 worlds": 55.61,
+   "tins lifted where it trained, each seed": "not trained here",
+   "tins lifted in the detailed world": "not trained here",
+   "with slippery fingers": "not trained here"
+  },
+  {
+   "contact shapes": "convex parts, only the hand touches",
+   "steps per second": 1577857,
+   "with worlds": 65536,
+   "GB for 65,536 worlds": 55.58,
+   "tins lifted where it trained, each seed": "81 %, 63 %, 87 %, 82 %",
+   "tins lifted in the detailed world": "800 of 800",
+   "with slippery fingers": "729 of 800"
+  },
+  {
+   "contact shapes": "boxes, cylinders and capsules",
+   "steps per second": 854870,
+   "with worlds": 16384,
+   "GB for 65,536 worlds": 26.93,
+   "tins lifted where it trained, each seed": "0 %, 0 %, 0 %, 0 %",
+   "tins lifted in the detailed world": "0 of 800",
+   "with slippery fingers": "0 of 800"
+  }
+ ],
+ "speeds": {
+  "scanned": [
+   {
+    "shapes": "scanned",
+    "worlds": 256,
+    "world_steps_per_second": 117584,
+    "gigabytes": 1.13,
+    "gpu": "NVIDIA H200 NVL",
+    "slowest": 113888,
+    "fastest": 117596
+   },
+   {
+    "shapes": "scanned",
+    "worlds": 2048,
+    "world_steps_per_second": 573709,
+    "gigabytes": 2.7,
+    "gpu": "NVIDIA H200 NVL",
+    "slowest": 568579,
+    "fastest": 576810
+   },
+   {
+    "shapes": "scanned",
+    "worlds": 8192,
+    "world_steps_per_second": 1033408,
+    "gigabytes": 7.92,
+    "gpu": "NVIDIA H200 NVL",
+    "slowest": 1031287,
+    "fastest": 1054418
+   },
+   {
+    "shapes": "scanned",
+    "worlds": 16384,
+    "world_steps_per_second": 1176129,
+    "gigabytes": 14.7,
+    "gpu": "NVIDIA H200 NVL",
+    "slowest": 1172152,
+    "fastest": 1181735
+   },
+   {
+    "shapes": "scanned",
+    "worlds": 32768,
+    "world_steps_per_second": 1239752,
+    "gigabytes": 28.44,
+    "gpu": "NVIDIA H200 NVL",
+    "slowest": 1237158,
+    "fastest": 1240635
+   },
+   {
+    "shapes": "scanned",
+    "worlds": 65536,
+    "world_steps_per_second": 1226322,
+    "gigabytes": 55.61,
+    "gpu": "NVIDIA H200 NVL",
+    "slowest": 1225879,
+    "fastest": 1226426
+   }
+  ],
+  "hand": [
+   {
+    "shapes": "hand",
+    "worlds": 256,
+    "world_steps_per_second": 117461,
+    "gigabytes": 1.13,
+    "gpu": "NVIDIA H200 NVL",
+    "slowest": 116213,
+    "fastest": 120553
+   },
+   {
+    "shapes": "hand",
+    "worlds": 2048,
+    "world_steps_per_second": 593039,
+    "gigabytes": 2.7,
+    "gpu": "NVIDIA H200 NVL",
+    "slowest": 590253,
+    "fastest": 594838
+   },
+   {
+    "shapes": "hand",
+    "worlds": 8192,
+    "world_steps_per_second": 1196142,
+    "gigabytes": 7.92,
+    "gpu": "NVIDIA H200 NVL",
+    "slowest": 1192425,
+    "fastest": 1201309
+   },
+   {
+    "shapes": "hand",
+    "worlds": 16384,
+    "world_steps_per_second": 1429973,
+    "gigabytes": 14.7,
+    "gpu": "NVIDIA H200 NVL",
+    "slowest": 1429463,
+    "fastest": 1441803
+   },
+   {
+    "shapes": "hand",
+    "worlds": 32768,
+    "world_steps_per_second": 1555090,
+    "gigabytes": 28.44,
+    "gpu": "NVIDIA H200 NVL",
+    "slowest": 1552247,
+    "fastest": 1558807
+   },
+   {
+    "shapes": "hand",
+    "worlds": 65536,
+    "world_steps_per_second": 1577857,
+    "gigabytes": 55.58,
+    "gpu": "NVIDIA H200 NVL",
+    "slowest": 1576353,
+    "fastest": 1582097
+   }
+  ],
+  "boxes": [
+   {
+    "shapes": "boxes",
+    "worlds": 256,
+    "world_steps_per_second": 130839,
+    "gigabytes": 1.0,
+    "gpu": "NVIDIA H200 NVL",
+    "slowest": 130751,
+    "fastest": 132122
+   },
+   {
+    "shapes": "boxes",
+    "worlds": 2048,
+    "world_steps_per_second": 560389,
+    "gigabytes": 1.73,
+    "gpu": "NVIDIA H200 NVL",
+    "slowest": 559503,
+    "fastest": 566582
+   },
+   {
+    "shapes": "boxes",
+    "worlds": 8192,
+    "world_steps_per_second": 811356,
+    "gigabytes": 4.23,
+    "gpu": "NVIDIA H200 NVL",
+    "slowest": 806995,
+    "fastest": 812906
+   },
+   {
+    "shapes": "boxes",
+    "worlds": 16384,
+    "world_steps_per_second": 854870,
+    "gigabytes": 7.46,
+    "gpu": "NVIDIA H200 NVL",
+    "slowest": 853003,
+    "fastest": 855995
+   },
+   {
+    "shapes": "boxes",
+    "worlds": 32768,
+    "world_steps_per_second": 853210,
+    "gigabytes": 13.99,
+    "gpu": "NVIDIA H200 NVL",
+    "slowest": 849914,
+    "fastest": 854010
+   },
+   {
+    "shapes": "boxes",
+    "worlds": 65536,
+    "world_steps_per_second": 815332,
+    "gigabytes": 26.93,
+    "gpu": "NVIDIA H200 NVL",
+    "slowest": 814787,
+    "fastest": 818136
+   }
+  ]
+ },
+ "each_seed": {
+  "hand": [
+   200,
+   200,
+   200,
+   200
+  ],
+  "boxes": [
+   0,
+   0,
+   0,
+   0
+  ]
+ }
+}

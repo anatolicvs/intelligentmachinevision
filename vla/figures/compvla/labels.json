@@ -1,0 +1,171 @@
+{
+ "data": "$IMV_DATA/compvla/raw_data (CompVLA demonstrations, CC BY 4.0)",
+ "pipeline": "official: third_party/CompVLA/datasets_convert/utils.py; ours: vla/vla_lab/compvla_methods.py",
+ "episodes_used_per_task": 100,
+ "fps": 10,
+ "tasks": {
+  "Erase": {
+   "episodes_in_folder": 107,
+   "episodes_used": 100,
+   "episodes_skipped": 0,
+   "frames": 32277,
+   "seconds_per_episode": {
+    "min": 24.0,
+    "max": 53.8
+   },
+   "force_label_active_percent": 42.2,
+   "torque_label_active_percent": 38.0,
+   "force_above_15_newton_percent": 1.0,
+   "torque_above_2.5_newton_metre_percent": 0.0,
+   "force_newton": {
+    "median": 0.485,
+    "p95": 11.991,
+    "max": 19.138
+   },
+   "torque_newton_metre": {
+    "median": 0.06,
+    "p95": 0.402,
+    "max": 0.698
+   },
+   "displacement_mm": {
+    "median": 0.0,
+    "p95": 45.339,
+    "max": 95.692
+   },
+   "rotation_displacement_degree": {
+    "median": 0.0,
+    "p95": 0.837,
+    "max": 1.6
+   },
+   "lowest_stiffness_newton_per_m": 200.0,
+   "lowest_stiffness_newton_metre_per_rad": 25.01,
+   "constant_stiffness_columns": true,
+   "force_reference_equals_force_where_active": true
+  },
+  "Pivot": {
+   "episodes_in_folder": 115,
+   "episodes_used": 100,
+   "episodes_skipped": 0,
+   "frames": 23482,
+   "seconds_per_episode": {
+    "min": 16.1,
+    "max": 36.2
+   },
+   "force_label_active_percent": 18.1,
+   "torque_label_active_percent": 16.8,
+   "force_above_15_newton_percent": 0.5,
+   "torque_above_2.5_newton_metre_percent": 0.0,
+   "force_newton": {
+    "median": 0.314,
+    "p95": 9.347,
+    "max": 19.23
+   },
+   "torque_newton_metre": {
+    "median": 0.048,
+    "p95": 0.271,
+    "max": 0.905
+   },
+   "displacement_mm": {
+    "median": 0.0,
+    "p95": 29.106,
+    "max": 96.149
+   },
+   "rotation_displacement_degree": {
+    "median": 0.0,
+    "p95": 0.543,
+    "max": 2.227
+   },
+   "lowest_stiffness_newton_per_m": 200.0,
+   "lowest_stiffness_newton_metre_per_rad": 23.29,
+   "constant_stiffness_columns": true,
+   "force_reference_equals_force_where_active": true
+  },
+  "Dispense": {
+   "episodes_in_folder": 111,
+   "episodes_used": 100,
+   "episodes_skipped": 0,
+   "frames": 22682,
+   "seconds_per_episode": {
+    "min": 16.8,
+    "max": 31.0
+   },
+   "force_label_active_percent": 68.2,
+   "torque_label_active_percent": 76.0,
+   "force_above_15_newton_percent": 3.3,
+   "torque_above_2.5_newton_metre_percent": 0.0,
+   "force_newton": {
+    "median": 2.047,
+    "p95": 13.257,
+    "max": 21.689
+   },
+   "torque_newton_metre": {
+    "median": 0.575,
+    "p95": 0.786,
+    "max": 1.146
+   },
+   "displacement_mm": {
+    "median": 4.287,
+    "p95": 55.857,
+    "max": 108.443
+   },
+   "rotation_displacement_degree": {
+    "median": 1.265,
+    "p95": 1.854,
+    "max": 3.087
+   },
+   "lowest_stiffness_newton_per_m": 200.0,
+   "lowest_stiffness_newton_metre_per_rad": 21.28,
+   "constant_stiffness_columns": true,
+   "force_reference_equals_force_where_active": true
+  },
+  "PnP": {
+   "episodes_in_folder": 109,
+   "episodes_used": 100,
+   "episodes_skipped": 0,
+   "frames": 22051,
+   "seconds_per_episode": {
+    "min": 17.7,
+    "max": 31.8
+   },
+   "force_label_active_percent": 2.2,
+   "torque_label_active_percent": 4.9,
+   "force_above_15_newton_percent": 0.0,
+   "torque_above_2.5_newton_metre_percent": 0.0,
+   "force_newton": {
+    "median": 0.249,
+    "p95": 0.61,
+    "max": 4.421
+   },
+   "torque_newton_metre": {
+    "median": 0.048,
+    "p95": 0.1,
+    "max": 0.244
+   },
+   "displacement_mm": {
+    "median": 0.0,
+    "p95": 0.0,
+    "max": 10.362
+   },
+   "rotation_displacement_degree": {
+    "median": 0.0,
+    "p95": 0.0,
+    "max": 0.485
+   },
+   "lowest_stiffness_newton_per_m": 426.7,
+   "lowest_stiffness_newton_metre_per_rad": 28.8,
+   "constant_stiffness_columns": true,
+   "force_reference_equals_force_where_active": true
+  }
+ },
+ "largest_difference_ours_to_official": 0.0,
+ "example_episode": {
+  "episode": "Dispense/20260526_003905",
+  "seconds": 19.9,
+  "peak_force_newton": 19.66,
+  "peak_time_seconds": 11.5,
+  "force_label_first_active_seconds": 4.3,
+  "force_label_last_active_seconds": 15.5,
+  "seconds_at_lowest_stiffness": 1.0,
+  "largest_displacement_mm": 98.3
+ }
+}

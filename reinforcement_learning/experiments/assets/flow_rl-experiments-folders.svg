@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1380 628" width="1380" height="628" role="img" aria-labelledby="rl-experiments-folders-title rl-experiments-folders-desc">
+<title id="rl-experiments-folders-title">How the folder names of a run are built</title>
+<desc id="rl-experiments-folders-desc">The exp_name ppo_so100_clip_2m gets a suffix: shorthand plus value for each key with several values, here _cli0-1. That gives the outer folder [YYYY-MM-DD_]ppo_so100_clip_2m_cli0-1. With seed 10, the inner folder is [YYYY-MM-DD_HH-MM-SS-]ppo_so100_clip_2m_cli0-1_s10. It holds config.json, progress.txt and pyt_save/model.pt.</desc>
+<defs><marker id="rl-experiments-folders-head" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#1b1b1b"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<path d="M190.0 146.0 L346.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#rl-experiments-folders-head)"/>
+<path d="M470.0 146.0 L636.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#rl-experiments-folders-head)"/>
+<path d="M740.0 146.0 L916.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#rl-experiments-folders-head)"/>
+<path d="M1020.0 146.0 L1196.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#rl-experiments-folders-head)"/>
+<path d="M970.0 408.0 L970.0 288.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#rl-experiments-folders-head)"/>
+<rect x="70.0" y="86.0" width="120" height="120" fill="#db6a2a"/>
+<g transform="translate(89.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="24" r="6" fill="#fff"/><path d="M32 24 H86"/><circle cx="18" cy="50" r="6" fill="#fff"/><path d="M32 50 H72"/><circle cx="18" cy="76" r="6" fill="#fff"/><path d="M32 76 H80"/></g></g>
+<text x="130" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">exp_name</text>
+<text x="130" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">ppo_so100_clip_2m</text>
+<rect x="350.0" y="86.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(369.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="72" r="13"/><circle cx="76" cy="72" r="13"/><path d="M33 62 L74 10 M67 62 L26 10"/></g></g>
+<text x="410" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">+ Suffix</text>
+<text x="410" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">shorthand + value: _cli0-1</text>
+<rect x="640.0" y="96.0" width="100" height="100" fill="#5ba829"/>
+<g transform="translate(656.0 112.0) scale(0.6800)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 26 H38 L46 34 H92 V84 H8 Z M8 42 H92"/></g></g>
+<text x="690" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Outer folder</text>
+<text x="690" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">ppo_so100_clip_2m_cli0-1</text>
+<rect x="920.0" y="96.0" width="100" height="100" fill="#5ba829"/>
+<g transform="translate(936.0 112.0) scale(0.6800)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 26 H38 L46 34 H92 V84 H8 Z M8 42 H92"/></g></g>
+<text x="970" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Inner folder</text>
+<text x="970" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">..._clip_2m_cli0-1_s10</text>
+<rect x="910.0" y="408.0" width="120" height="120" fill="#db6a2a"/>
+<g transform="translate(929.2 427.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="14" width="72" height="72" rx="12"/><circle cx="32" cy="32" r="6" fill="#fff" stroke="none"/><circle cx="68" cy="32" r="6" fill="#fff" stroke="none"/><circle cx="50" cy="50" r="6" fill="#fff" stroke="none"/><circle cx="32" cy="68" r="6" fill="#fff" stroke="none"/><circle cx="68" cy="68" r="6" fill="#fff" stroke="none"/></g></g>
+<text x="970" y="568.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Seed</text>
+<text x="970" y="594.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">10</text>
+<rect x="1200.0" y="96.0" width="100" height="100" fill="#5ba829"/>
+<g transform="translate(1216.0 112.0) scale(0.6800)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 8 H60 L80 28 V92 H20 Z M60 8 V28 H80"/><path d="M32 44 H68 M32 58 H68 M32 72 H56" stroke-width="4"/></g></g>
+<text x="1250" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Run files</text>
+<text x="1250" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">config.json, progress.txt</text>
+</svg>

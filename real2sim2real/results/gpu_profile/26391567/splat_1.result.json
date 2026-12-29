@@ -1,0 +1,59 @@
+{
+ "scene": "synthetic tabletop",
+ "frames": 48,
+ "image": [
+  640,
+  480
+ ],
+ "steps": 7000,
+ "test_rule": "every 8th frame held out",
+ "runs": [
+  {
+   "depth_weight": 0.0,
+   "seed": 0,
+   "psnr_mean": 35.005381193664135,
+   "ssim_mean": 0.9328943292299906,
+   "depth_absrel_mean": 0.025992683445413906,
+   "fit_seconds": 60.58585520996712,
+   "n_gaussians": 384358,
+   "peak_mem_gb": 0.952323072,
+   "gpu": "NVIDIA H100 NVL"
+  }
+ ],
+ "by_depth_weight": {
+  "0": {
+   "psnr_mean": {
+    "mean": 35.005381193664135,
+    "ci95_half": NaN,
+    "n": 1,
+    "values": [
+     35.005381193664135
+    ]
+   },
+   "ssim_mean": {
+    "mean": 0.9328943292299906,
+    "ci95_half": NaN,
+    "n": 1,
+    "values": [
+     0.9328943292299906
+    ]
+   },
+   "depth_absrel_mean": {
+    "mean": 0.025992683445413906,
+    "ci95_half": NaN,
+    "n": 1,
+    "values": [
+     0.025992683445413906
+    ]
+   },
+   "fit_seconds": {
+    "mean": 60.58585520996712,
+    "ci95_half": NaN,
+    "n": 1,
+    "values": [
+     60.58585520996712
+    ]
+   }
+  }
+ }
+}

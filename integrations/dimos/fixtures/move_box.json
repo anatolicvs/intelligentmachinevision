@@ -1,0 +1,87 @@
+{
+  "responses": [
+    {
+      "content": "",
+      "tool_calls": [
+        {
+          "name": "look",
+          "args": {},
+          "id": "call_1",
+          "type": "tool_call"
+        }
+      ]
+    },
+    {
+      "content": "",
+      "tool_calls": [
+        {
+          "name": "pick",
+          "args": {},
+          "id": "call_2",
+          "type": "tool_call"
+        }
+      ]
+    },
+    {
+      "content": "",
+      "tool_calls": [
+        {
+          "name": "stop_sweep",
+          "args": {},
+          "id": "call_3",
+          "type": "tool_call"
+        }
+      ]
+    },
+    {
+      "content": "",
+      "tool_calls": [
+        {
+          "name": "pick",
+          "args": {},
+          "id": "call_4",
+          "type": "tool_call"
+        }
+      ]
+    },
+    {
+      "content": "",
+      "tool_calls": [
+        {
+          "name": "place",
+          "args": {
+            "azimuth_deg": -30.0
+          },
+          "id": "call_5",
+          "type": "tool_call"
+        }
+      ]
+    },
+    {
+      "content": "",
+      "tool_calls": [
+        {
+          "name": "look",
+          "args": {},
+          "id": "call_6",
+          "type": "tool_call"
+        }
+      ]
+    },
+    {
+      "content": "",
+      "tool_calls": [
+        {
+          "name": "home",
+          "args": {},
+          "id": "call_7",
+          "type": "tool_call"
+        }
+      ]
+    },
+    {
+      "content": "I stopped the sweep and moved the box. The last answer of `look` holds the measured azimuth.",
+      "tool_calls": []
+    }
+  ]
+}

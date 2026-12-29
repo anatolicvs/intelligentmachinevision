@@ -1,0 +1,23 @@
+{
+ "same_checkpoint_drawn_by_render_program": {
+  "3DGUT rasterizes": 30.329,
+  "3DGRT traces rays": 28.941
+ },
+ "what": "the phone video, 10,000 steps, 480 x 640 pixels, NVIDIA RTX A6000. PSNR: test at the end of training. The other entry: the same checkpoint, drawn again by render.py of 3DGRUT",
+ "rows": [
+  {
+   "how": "3DGUT rasterizes",
+   "PSNR on hidden photos": 30.3,
+   "one picture": "7 ms",
+   "of that on the GPU (Nsight)": "5 ms",
+   "training": "4 min"
+  },
+  {
+   "how": "3DGRT traces rays",
+   "PSNR on hidden photos": 30.2,
+   "one picture": "71 ms",
+   "of that on the GPU (Nsight)": "68 ms",
+   "training": "20 min"
+  }
+ ]
+}

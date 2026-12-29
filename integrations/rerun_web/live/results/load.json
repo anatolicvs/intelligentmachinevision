@@ -1,0 +1,407 @@
+{
+ "slots": 4,
+ "max_queue": 32,
+ "runs": [
+  {
+   "sessions": 1,
+   "refused": 0,
+   "accepted": 1,
+   "done": 1,
+   "errors": 0,
+   "wall_s": 10.06,
+   "episodes_per_min": 5.96,
+   "queue_wait_s": {
+    "p50": 0.0,
+    "p95": 0.0
+   },
+   "episode_s": {
+    "p50": 9.82,
+    "p95": 9.82
+   },
+   "request_s": {
+    "p50": 9.89,
+    "p95": 9.89
+   },
+   "embed_ms": {
+    "p50": 34.45,
+    "p95": 34.45
+   },
+   "action_ms": {
+    "p50": 27.3,
+    "p95": 27.57
+   },
+   "policy_compute_ms": {
+    "p50": 26.96,
+    "p95": 27.2
+   },
+   "success": 1,
+   "gpu_memory_gib": {
+    "0": 30.48,
+    "1": 4.61
+   }
+  },
+  {
+   "sessions": 2,
+   "refused": 0,
+   "accepted": 2,
+   "done": 2,
+   "errors": 0,
+   "wall_s": 11.61,
+   "episodes_per_min": 10.33,
+   "queue_wait_s": {
+    "p50": 0.0,
+    "p95": 0.0
+   },
+   "episode_s": {
+    "p50": 11.02,
+    "p95": 11.11
+   },
+   "request_s": {
+    "p50": 11.11,
+    "p95": 11.19
+   },
+   "embed_ms": {
+    "p50": 48.08,
+    "p95": 60.58
+   },
+   "action_ms": {
+    "p50": 29.49,
+    "p95": 30.34
+   },
+   "policy_compute_ms": {
+    "p50": 29.04,
+    "p95": 29.9
+   },
+   "success": 2,
+   "gpu_memory_gib": {
+    "0": 30.48,
+    "1": 4.61
+   }
+  },
+  {
+   "sessions": 4,
+   "refused": 0,
+   "accepted": 4,
+   "done": 4,
+   "errors": 0,
+   "wall_s": 15.14,
+   "episodes_per_min": 15.85,
+   "queue_wait_s": {
+    "p50": 0.0,
+    "p95": 0.0
+   },
+   "episode_s": {
+    "p50": 14.63,
+    "p95": 14.69
+   },
+   "request_s": {
+    "p50": 14.74,
+    "p95": 14.83
+   },
+   "embed_ms": {
+    "p50": 68.27,
+    "p95": 69.76
+   },
+   "action_ms": {
+    "p50": 38.73,
+    "p95": 44.01
+   },
+   "policy_compute_ms": {
+    "p50": 38.26,
+    "p95": 43.56
+   },
+   "success": 4,
+   "gpu_memory_gib": {
+    "0": 30.48,
+    "1": 4.61
+   }
+  },
+  {
+   "sessions": 8,
+   "refused": 0,
+   "accepted": 8,
+   "done": 8,
+   "errors": 0,
+   "wall_s": 29.7,
+   "episodes_per_min": 16.16,
+   "queue_wait_s": {
+    "p50": 7.24,
+    "p95": 14.91
+   },
+   "episode_s": {
+    "p50": 14.45,
+    "p95": 14.73
+   },
+   "request_s": {
+    "p50": 21.93,
+    "p95": 29.53
+   },
+   "embed_ms": {
+    "p50": 41.72,
+    "p95": 67.82
+   },
+   "action_ms": {
+    "p50": 38.39,
+    "p95": 45.33
+   },
+   "policy_compute_ms": {
+    "p50": 37.88,
+    "p95": 44.76
+   },
+   "success": 8,
+   "gpu_memory_gib": {
+    "0": 30.48,
+    "1": 4.61
+   }
+  },
+  {
+   "sessions": 12,
+   "refused": 0,
+   "accepted": 12,
+   "done": 12,
+   "errors": 0,
+   "wall_s": 43.74,
+   "episodes_per_min": 16.46,
+   "queue_wait_s": {
+    "p50": 14.74,
+    "p95": 29.29
+   },
+   "episode_s": {
+    "p50": 14.18,
+    "p95": 14.85
+   },
+   "request_s": {
+    "p50": 28.94,
+    "p95": 43.47
+   },
+   "embed_ms": {
+    "p50": 31.85,
+    "p95": 83.07
+   },
+   "action_ms": {
+    "p50": 37.52,
+    "p95": 44.45
+   },
+   "policy_compute_ms": {
+    "p50": 37.06,
+    "p95": 43.88
+   },
+   "success": 12,
+   "gpu_memory_gib": {
+    "0": 30.48,
+    "1": 4.61
+   }
+  },
+  {
+   "sessions": 16,
+   "refused": 0,
+   "accepted": 16,
+   "done": 16,
+   "errors": 0,
+   "wall_s": 59.89,
+   "episodes_per_min": 16.03,
+   "queue_wait_s": {
+    "p50": 22.68,
+    "p95": 45.35
+   },
+   "episode_s": {
+    "p50": 14.41,
+    "p95": 15.6
+   },
+   "request_s": {
+    "p50": 37.43,
+    "p95": 59.37
+   },
+   "embed_ms": {
+    "p50": 31.21,
+    "p95": 72.52
+   },
+   "action_ms": {
+    "p50": 38.49,
+    "p95": 45.4
+   },
+   "policy_compute_ms": {
+    "p50": 38.02,
+    "p95": 44.85
+   },
+   "success": 16,
+   "gpu_memory_gib": {
+    "0": 30.48,
+    "1": 4.61
+   }
+  },
+  {
+   "sessions": 24,
+   "refused": 0,
+   "accepted": 24,
+   "done": 24,
+   "errors": 0,
+   "wall_s": 88.41,
+   "episodes_per_min": 16.29,
+   "queue_wait_s": {
+    "p50": 36.27,
+    "p95": 73.65
+   },
+   "episode_s": {
+    "p50": 14.33,
+    "p95": 15.41
+   },
+   "request_s": {
+    "p50": 50.99,
+    "p95": 87.51
+   },
+   "embed_ms": {
+    "p50": 31.31,
+    "p95": 74.41
+   },
+   "action_ms": {
+    "p50": 37.96,
+    "p95": 45.23
+   },
+   "policy_compute_ms": {
+    "p50": 37.46,
+    "p95": 44.65
+   },
+   "success": 24,
+   "gpu_memory_gib": {
+    "0": 30.48,
+    "1": 4.61
+   }
+  },
+  {
+   "sessions": 32,
+   "refused": 0,
+   "accepted": 32,
+   "done": 32,
+   "errors": 0,
+   "wall_s": 118.25,
+   "episodes_per_min": 16.24,
+   "queue_wait_s": {
+    "p50": 51.06,
+    "p95": 102.27
+   },
+   "episode_s": {
+    "p50": 14.44,
+    "p95": 15.3
+   },
+   "request_s": {
+    "p50": 65.3,
+    "p95": 116.37
+   },
+   "embed_ms": {
+    "p50": 32.0,
+    "p95": 63.8
+   },
+   "action_ms": {
+    "p50": 37.68,
+    "p95": 45.14
+   },
+   "policy_compute_ms": {
+    "p50": 37.2,
+    "p95": 44.51
+   },
+   "success": 32,
+   "gpu_memory_gib": {
+    "0": 30.48,
+    "1": 4.61
+   }
+  },
+  {
+   "sessions": 48,
+   "refused": 12,
+   "accepted": 36,
+   "done": 36,
+   "errors": 0,
+   "wall_s": 133.16,
+   "episodes_per_min": 16.22,
+   "queue_wait_s": {
+    "p50": 57.63,
+    "p95": 115.63
+   },
+   "episode_s": {
+    "p50": 14.48,
+    "p95": 15.18
+   },
+   "request_s": {
+    "p50": 72.61,
+    "p95": 130.46
+   },
+   "embed_ms": {
+    "p50": 31.85,
+    "p95": 62.33
+   },
+   "action_ms": {
+    "p50": 38.11,
+    "p95": 45.31
+   },
+   "policy_compute_ms": {
+    "p50": 37.62,
+    "p95": 44.73
+   },
+   "success": 36,
+   "gpu_memory_gib": {
+    "0": 30.48,
+    "1": 4.61
+   }
+  },
+  {
+   "sessions": 64,
+   "refused": 28,
+   "accepted": 36,
+   "done": 36,
+   "errors": 0,
+   "wall_s": 134.88,
+   "episodes_per_min": 16.01,
+   "queue_wait_s": {
+    "p50": 60.71,
+    "p95": 117.94
+   },
+   "episode_s": {
+    "p50": 14.43,
+    "p95": 16.54
+   },
+   "request_s": {
+    "p50": 75.06,
+    "p95": 131.86
+   },
+   "embed_ms": {
+    "p50": 31.26,
+    "p95": 52.86
+   },
+   "action_ms": {
+    "p50": 38.32,
+    "p95": 45.42
+   },
+   "policy_compute_ms": {
+    "p50": 37.81,
+    "p95": 44.82
+   },
+   "success": 36,
+   "gpu_memory_gib": {
+    "0": 30.48,
+    "1": 4.61
+   }
+  }
+ ],
+ "wall_s": 665.0,
+ "config": {
+  "grpc_port": 9876,
+  "app_id": "imv_so101_live",
+  "viewer_version": "0.37.1",
+  "slots": 4,
+  "max_queue": 32,
+  "policy": "so101_state_centered",
+  "texts": [
+   "lift the cube and hold it on the left",
+   "lift the cube and hold it on the right",
+   "pick up the block and move it to the left side",
+   "pick up the block and move it to the right side"
+  ],
+  "goals": [
+   "left",
+   "right"
+  ],
+  "steps": 300,
+  "text_encoder": "nemotron-nano-9b-v2-mean"
+ }
+}

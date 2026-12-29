@@ -1,0 +1,45 @@
+{
+ "passed": 8,
+ "checks": [
+  {
+   "check": "topics arrive",
+   "ok": true,
+   "detail": "seen: ['/clock', '/imu', '/isaac_joint_states', '/joint_states', '/odom', '/scan', '/scan_fixed', '/tf']"
+  },
+  {
+   "check": "/clock runs",
+   "ok": true,
+   "detail": "simulated time 3.7 s"
+  },
+  {
+   "check": "/cmd_vel 0.2 m/s for 3 s drives 0.6 m",
+   "ok": true,
+   "detail": "0.595 m on /odom"
+  },
+  {
+   "check": "/tf has odom -> base_footprint",
+   "ok": true,
+   "detail": "x 0.595 m"
+  },
+  {
+   "check": "/joint_states has the 10 moving joints",
+   "ok": true,
+   "detail": "wheel_left_joint turned 10.00 rad"
+  },
+  {
+   "check": "/imu shows gravity",
+   "ok": true,
+   "detail": "a_z 9.81 m/s^2"
+  },
+  {
+   "check": "/scan has 360 beams and -1 for no return",
+   "ok": true,
+   "detail": "38 beams without return"
+  },
+  {
+   "check": "upstream scan_fix.py turns each -1 into inf",
+   "ok": true,
+   "detail": "38 inf, 0 negative"
+  }
+ ]
+}

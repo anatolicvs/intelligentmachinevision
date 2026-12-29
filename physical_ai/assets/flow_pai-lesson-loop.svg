@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1760 350" width="1760" height="350" role="img" aria-labelledby="pai-lesson-loop-title pai-lesson-loop-desc">
+<title id="pai-lesson-loop-title">The work loop of one lesson</title>
+<desc id="pai-lesson-loop-desc">Start from an idea and a section of an NVIDIA page. The lesson README explains the idea with an analogy. You fill in exercise.py and run check.py. OPEN or FAIL sends you back to the exercise; DONE lets run.py write the figures and results.json. Then teach the idea back, check for gaps and go to the next lesson.</desc>
+<defs><marker id="pai-lesson-loop-head" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L12 6 L0 12 Z" fill="#1b1b1b"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<path d="M190.0 146.0 L316.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#pai-lesson-loop-head)"/>
+<path d="M440.0 146.0 L566.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#pai-lesson-loop-head)"/>
+<path d="M690.0 146.0 L816.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#pai-lesson-loop-head)"/>
+<path d="M940.0 146.0 L1066.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#pai-lesson-loop-head)"/><rect x="979.0" y="116.0" width="48.0" height="22" fill="#ffffff"/><text x="1003.0" y="132.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="15" font-style="italic" fill="#1b1b1b" text-anchor="middle">DONE</text>
+<path d="M1190.0 146.0 L1316.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#pai-lesson-loop-head)"/>
+<path d="M1440.0 146.0 L1566.0 146.0" fill="none" stroke="#1b1b1b" stroke-width="3" marker-end="url(#pai-lesson-loop-head)"/>
+<path d="M880.0 286.0 L880.0 300.0 Q880.0 310.0 870.0 310.0 L640.0 310.0 Q630.0 310.0 630.0 300.0 L630.0 288.0" fill="none" stroke="#1b1b1b" stroke-width="3" stroke-dasharray="10 7" marker-end="url(#pai-lesson-loop-head)"/><rect x="695.0" y="301.0" width="120.0" height="22" fill="#ffffff"/><text x="755.0" y="317.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="15" font-style="italic" fill="#1b1b1b" text-anchor="middle">OPEN or FAIL</text>
+<rect x="70.0" y="86.0" width="120" height="120" fill="#db6a2a"/>
+<g transform="translate(89.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="14" width="84" height="72" rx="6"/><path d="M8 32 H92" stroke-width="4"/><circle cx="18" cy="23" r="3.5" fill="#fff" stroke="none"/><circle cx="29" cy="23" r="3.5" fill="#fff" stroke="none"/><circle cx="40" cy="23" r="3.5" fill="#fff" stroke="none"/><path d="M20 48 H54 M20 60 H48 M20 72 H58" stroke-width="4"/><rect x="62" y="46" width="20" height="28" rx="2"/></g></g>
+<text x="130" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">NVIDIA page</text>
+<text x="130" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">idea, section</text>
+<rect x="320.0" y="86.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(339.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M50 30 C40 22 24 22 12 26 V78 C24 74 40 74 50 82 Z"/><path d="M50 30 C60 22 76 22 88 26 V78 C76 74 60 74 50 82 Z"/><g stroke-width="3.5"><path d="M20 40 C28 37 36 37 43 40"/><path d="M57 40 C64 37 72 37 80 40"/><path d="M20 52 C28 49 36 49 43 52"/><path d="M57 52 C64 49 72 49 80 52"/><path d="M20 64 C28 61 36 61 43 64"/><path d="M57 64 C64 61 72 61 80 64"/></g></g></g>
+<text x="380" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Lesson README</text>
+<text x="380" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">idea, analogy</text>
+<rect x="570.0" y="86.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(589.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><rect x="14" y="10" width="54" height="74" rx="5"/><path d="M25 28 H57 M25 42 H57 M25 56 H44" stroke-width="4"/><path d="M50 80 L80 50 L91 61 L61 91 Z" fill="#f2b200"/><path d="M50 80 L45 96 L61 91" fill="#f2b200"/><path d="M74 56 L85 67" stroke-width="4"/></g></g>
+<text x="630" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">exercise.py</text>
+<text x="630" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">you fill in</text>
+<rect x="820.0" y="86.0" width="120" height="120" fill="#3f3f3f"/>
+<g transform="translate(839.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M50 6 L94 50 L50 94 L6 50 Z"/><path d="M38 38 C38 24 62 24 62 38 C62 48 50 48 50 58" stroke-width="6"/><circle cx="50" cy="71" r="4.5" fill="#fff" stroke="none"/></g></g>
+<text x="880" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">check.py</text>
+<text x="880" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">run the tests</text>
+<rect x="1070.0" y="86.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(1089.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"><path d="M14 10 V86 H92" stroke-width="5"/><path d="M22 22 C30 56 40 64 52 68 S76 74 88 75" stroke-width="5"/><path d="M22 78 C34 74 42 60 52 46 S72 26 88 24" stroke-width="4" stroke-dasharray="7 6"/></g></g>
+<text x="1130" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">run.py</text>
+<text x="1130" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">figures, results.json</text>
+<rect x="1320.0" y="86.0" width="120" height="120" fill="#3f3f3f"/>
+<g transform="translate(1339.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16 H88 V66 H44 L24 84 V66 H12 Z"/><path d="M26 34 H74 M26 48 H60" stroke-width="4"/></g></g>
+<text x="1380" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Teach back</text>
+<text x="1380" y="272.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="16" font-weight="400" fill="#5b5b5b" text-anchor="middle">gap check</text>
+<rect x="1570.0" y="86.0" width="120" height="120" fill="#f2b200"/>
+<g transform="translate(1589.2 105.2) scale(0.8160)"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 92 V8"/><path d="M20 12 H80 L66 30 L80 48 H20" fill="#fff"/></g></g>
+<text x="1630" y="246.0" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif" font-size="21" font-weight="400" fill="#1b1b1b" text-anchor="middle">Next lesson</text>
+</svg>

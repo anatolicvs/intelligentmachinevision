@@ -1,0 +1,72 @@
+[
+ {
+  "run": "PPO_s1",
+  "filter_count_local_env_runner": 5034926,
+  "filter_count_eval_before": [
+   0
+  ],
+  "direct_returns_before": [
+   -16.9,
+   -15.4,
+   -13.7
+  ],
+  "evaluate_1_return_mean": 625.920019703893,
+  "filter_count_eval_after_1": [
+   13013
+  ],
+  "direct_returns_after_1": [
+   1370.5,
+   -192.4,
+   1365.1
+  ],
+  "evaluate_2_return_mean": 415.58592825574425,
+  "filter_count_eval_after_2": [
+   26026
+  ],
+  "filter_count_eval_after_blocking_set_state": [
+   5034926
+  ],
+  "direct_returns_after_blocking_set_state": [
+   1691.6,
+   1650.2,
+   1667.8,
+   1654.6,
+   1702.8
+  ]
+ },
+ {
+  "run": "APPO_s2",
+  "filter_count_local_env_runner": 342673,
+  "filter_count_eval_before": [
+   0
+  ],
+  "direct_returns_before": [
+   9.8,
+   17.9,
+   14.3
+  ],
+  "evaluate_1_return_mean": 626.302514246378,
+  "filter_count_eval_after_1": [
+   13013
+  ],
+  "direct_returns_after_1": [
+   882.9,
+   838.9,
+   717.0
+  ],
+  "evaluate_2_return_mean": 416.07428943754076,
+  "filter_count_eval_after_2": [
+   26026
+  ],
+  "filter_count_eval_after_blocking_set_state": [
+   342673
+  ],
+  "direct_returns_after_blocking_set_state": [
+   1023.5,
+   1051.9,
+   1002.4,
+   1039.9,
+   1027.3
+  ]
+ }
+]

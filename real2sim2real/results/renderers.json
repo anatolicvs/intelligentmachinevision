@@ -1,0 +1,117 @@
+{
+ "what": "Isaac Lab 3.1, scripts/benchmarks/benchmark_renderer.py, a Franka arm in front of a cabinet, 60 batches, median, time of drawing only, one NVIDIA RTX A6000 (it has ray tracing cores). None: the run failed",
+ "rows": [
+  {
+   "renderer": "Newton Warp",
+   "worlds": 256,
+   "pixels": "128 x 128",
+   "pictures per second": 12059,
+   "one batch in ms": 21.2
+  },
+  {
+   "renderer": "OVRTX, full materials",
+   "worlds": 256,
+   "pixels": "128 x 128",
+   "pictures per second": 68922,
+   "one batch in ms": 3.7
+  },
+  {
+   "renderer": "OVRTX, one colour per thing",
+   "worlds": 256,
+   "pixels": "128 x 128",
+   "pictures per second": 72649,
+   "one batch in ms": 3.5
+  },
+  {
+   "renderer": "OVRTX, simple materials",
+   "worlds": 256,
+   "pixels": "128 x 128",
+   "pictures per second": 72441,
+   "one batch in ms": 3.5
+  },
+  {
+   "renderer": "Newton Warp",
+   "worlds": 1024,
+   "pixels": "128 x 128",
+   "pictures per second": 12207,
+   "one batch in ms": 83.9
+  },
+  {
+   "renderer": "OVRTX, full materials",
+   "worlds": 1024,
+   "pixels": "128 x 128",
+   "pictures per second": 114007,
+   "one batch in ms": 9.0
+  },
+  {
+   "renderer": "OVRTX, one colour per thing",
+   "worlds": 1024,
+   "pixels": "128 x 128",
+   "pictures per second": 135241,
+   "one batch in ms": 7.6
+  },
+  {
+   "renderer": "OVRTX, simple materials",
+   "worlds": 1024,
+   "pixels": "128 x 128",
+   "pictures per second": 126841,
+   "one batch in ms": 8.1
+  },
+  {
+   "renderer": "Newton Warp",
+   "worlds": 4096,
+   "pixels": "128 x 128",
+   "pictures per second": 12278,
+   "one batch in ms": 333.6
+  },
+  {
+   "renderer": "OVRTX, full materials",
+   "worlds": 4096,
+   "pixels": "128 x 128",
+   "pictures per second": 140342,
+   "one batch in ms": 29.2
+  },
+  {
+   "renderer": "OVRTX, one colour per thing",
+   "worlds": 4096,
+   "pixels": "128 x 128",
+   "pictures per second": 174297,
+   "one batch in ms": 23.5
+  },
+  {
+   "renderer": "OVRTX, simple materials",
+   "worlds": 4096,
+   "pixels": "128 x 128",
+   "pictures per second": 161760,
+   "one batch in ms": 25.3
+  },
+  {
+   "renderer": "Newton Warp",
+   "worlds": 1024,
+   "pixels": "256 x 256",
+   "pictures per second": 4412,
+   "one batch in ms": 232.1
+  },
+  {
+   "renderer": "OVRTX, full materials",
+   "worlds": 1024,
+   "pixels": "256 x 256",
+   "pictures per second": 44474,
+   "one batch in ms": 23.0
+  },
+  {
+   "renderer": "OVRTX, one colour per thing",
+   "worlds": 1024,
+   "pixels": "256 x 256",
+   "pictures per second": 56481,
+   "one batch in ms": 18.1
+  },
+  {
+   "renderer": "OVRTX, simple materials",
+   "worlds": 1024,
+   "pixels": "256 x 256",
+   "pictures per second": 52424,
+   "one batch in ms": 19.5
+  }
+ ]
+}

@@ -1,0 +1,639 @@
+{
+ "source": "Liu et al., arXiv 2601.05242v1, Figure 2 (toy) and Figure 3 (counts); our code: advantages.py",
+ "rule": "a group = a multiset of per-rollout binary reward tuples; two groups count as one when their sorted advantage vectors agree to 6 decimals; GDPO before Eq. 6; no epsilon",
+ "toy_figure2": [
+  {
+   "r1": [
+    0.0,
+    0.0
+   ],
+   "r2": [
+    0.0,
+    0.0
+   ],
+   "total": [
+    0.0,
+    0.0
+   ],
+   "grpo": [
+    0.0,
+    0.0
+   ],
+   "grpo_no_std": [
+    0.0,
+    0.0
+   ],
+   "gdpo_before_eq6": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "r1": [
+    0.0,
+    0.0
+   ],
+   "r2": [
+    0.0,
+    1.0
+   ],
+   "total": [
+    0.0,
+    1.0
+   ],
+   "grpo": [
+    -0.7071,
+    0.7071
+   ],
+   "grpo_no_std": [
+    -0.5,
+    0.5
+   ],
+   "gdpo_before_eq6": [
+    -0.7071,
+    0.7071
+   ]
+  },
+  {
+   "r1": [
+    0.0,
+    1.0
+   ],
+   "r2": [
+    0.0,
+    0.0
+   ],
+   "total": [
+    0.0,
+    1.0
+   ],
+   "grpo": [
+    -0.7071,
+    0.7071
+   ],
+   "grpo_no_std": [
+    -0.5,
+    0.5
+   ],
+   "gdpo_before_eq6": [
+    -0.7071,
+    0.7071
+   ]
+  },
+  {
+   "r1": [
+    0.0,
+    1.0
+   ],
+   "r2": [
+    0.0,
+    1.0
+   ],
+   "total": [
+    0.0,
+    2.0
+   ],
+   "grpo": [
+    -0.7071,
+    0.7071
+   ],
+   "grpo_no_std": [
+    -1.0,
+    1.0
+   ],
+   "gdpo_before_eq6": [
+    -1.4142,
+    1.4142
+   ]
+  },
+  {
+   "r1": [
+    0.0,
+    0.0
+   ],
+   "r2": [
+    1.0,
+    1.0
+   ],
+   "total": [
+    1.0,
+    1.0
+   ],
+   "grpo": [
+    0.0,
+    0.0
+   ],
+   "grpo_no_std": [
+    0.0,
+    0.0
+   ],
+   "gdpo_before_eq6": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "r1": [
+    0.0,
+    1.0
+   ],
+   "r2": [
+    1.0,
+    0.0
+   ],
+   "total": [
+    1.0,
+    1.0
+   ],
+   "grpo": [
+    0.0,
+    0.0
+   ],
+   "grpo_no_std": [
+    0.0,
+    0.0
+   ],
+   "gdpo_before_eq6": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "r1": [
+    0.0,
+    1.0
+   ],
+   "r2": [
+    1.0,
+    1.0
+   ],
+   "total": [
+    1.0,
+    2.0
+   ],
+   "grpo": [
+    -0.7071,
+    0.7071
+   ],
+   "grpo_no_std": [
+    -0.5,
+    0.5
+   ],
+   "gdpo_before_eq6": [
+    -0.7071,
+    0.7071
+   ]
+  },
+  {
+   "r1": [
+    1.0,
+    1.0
+   ],
+   "r2": [
+    0.0,
+    0.0
+   ],
+   "total": [
+    1.0,
+    1.0
+   ],
+   "grpo": [
+    0.0,
+    0.0
+   ],
+   "grpo_no_std": [
+    0.0,
+    0.0
+   ],
+   "gdpo_before_eq6": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "r1": [
+    1.0,
+    1.0
+   ],
+   "r2": [
+    0.0,
+    1.0
+   ],
+   "total": [
+    1.0,
+    2.0
+   ],
+   "grpo": [
+    -0.7071,
+    0.7071
+   ],
+   "grpo_no_std": [
+    -0.5,
+    0.5
+   ],
+   "gdpo_before_eq6": [
+    -0.7071,
+    0.7071
+   ]
+  },
+  {
+   "r1": [
+    1.0,
+    1.0
+   ],
+   "r2": [
+    1.0,
+    1.0
+   ],
+   "total": [
+    2.0,
+    2.0
+   ],
+   "grpo": [
+    0.0,
+    0.0
+   ],
+   "grpo_no_std": [
+    0.0,
+    0.0
+   ],
+   "gdpo_before_eq6": [
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "figure3": {
+  "by_rollouts": {
+   "grpo": {
+    "x": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16
+    ],
+    "paper": [
+     2,
+     4,
+     7,
+     11,
+     16,
+     22,
+     29,
+     37,
+     46,
+     56,
+     67,
+     79,
+     92,
+     106,
+     121
+    ],
+    "ours": [
+     2,
+     4,
+     7,
+     11,
+     16,
+     22,
+     29,
+     37,
+     46,
+     56,
+     67,
+     79,
+     92,
+     106,
+     121
+    ]
+   },
+   "grpo_no_std": {
+    "x": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16
+    ],
+    "paper": [
+     3,
+     6,
+     10,
+     15,
+     21,
+     28,
+     36,
+     45,
+     55,
+     66,
+     78,
+     91,
+     105,
+     120,
+     136
+    ],
+    "ours": [
+     3,
+     6,
+     10,
+     15,
+     21,
+     28,
+     36,
+     45,
+     55,
+     66,
+     78,
+     91,
+     105,
+     120,
+     136
+    ]
+   },
+   "gdpo": {
+    "x": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ],
+    "paper": [
+     3,
+     6,
+     14,
+     26,
+     38,
+     59,
+     81,
+     109,
+     145,
+     186
+    ],
+    "ours": [
+     3,
+     6,
+     14,
+     26,
+     38,
+     59,
+     81,
+     109,
+     145,
+     186
+    ]
+   }
+  },
+  "by_rewards": {
+   "grpo": {
+    "x": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ],
+    "paper": [
+     7,
+     14,
+     23,
+     41,
+     56,
+     89,
+     119
+    ],
+    "ours": [
+     7,
+     14,
+     23,
+     41,
+     56,
+     89,
+     119
+    ]
+   },
+   "grpo_no_std": {
+    "x": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ],
+    "paper": [
+     10,
+     20,
+     35,
+     56,
+     84,
+     120,
+     165
+    ],
+    "ours": [
+     10,
+     20,
+     35,
+     56,
+     84,
+     120,
+     165
+    ]
+   },
+   "gdpo": {
+    "x": [
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "paper": [
+     14,
+     45,
+     127,
+     318,
+     722
+    ],
+    "ours": [
+     14,
+     45,
+     127,
+     318,
+     722
+    ]
+   }
+  }
+ },
+ "figure3_points_equal": 59,
+ "figure3_points_total": 59,
+ "gdpo_beyond_paper": {
+  "by_rollouts_gdpo": {
+   "12": 230,
+   "13": 288,
+   "14": 350,
+   "15": 419,
+   "16": 497
+  }
+ },
+ "refinement": {
+  "G2_n2": {
+   "groups": 10,
+   "grpo_classes": 2,
+   "gdpo_classes": 3,
+   "gdpo_classes_merging_grpo_classes": 0,
+   "grpo_classes_split_by_gdpo": 1
+  },
+  "G3_n2": {
+   "groups": 20,
+   "grpo_classes": 4,
+   "gdpo_classes": 6,
+   "gdpo_classes_merging_grpo_classes": 0,
+   "grpo_classes_split_by_gdpo": 2
+  },
+  "G4_n2": {
+   "groups": 35,
+   "grpo_classes": 7,
+   "gdpo_classes": 14,
+   "gdpo_classes_merging_grpo_classes": 0,
+   "grpo_classes_split_by_gdpo": 4
+  },
+  "G6_n2": {
+   "groups": 84,
+   "grpo_classes": 16,
+   "gdpo_classes": 38,
+   "gdpo_classes_merging_grpo_classes": 0,
+   "grpo_classes_split_by_gdpo": 11
+  },
+  "G8_n2": {
+   "groups": 165,
+   "grpo_classes": 29,
+   "gdpo_classes": 81,
+   "gdpo_classes_merging_grpo_classes": 0,
+   "grpo_classes_split_by_gdpo": 22
+  },
+  "G11_n2": {
+   "groups": 364,
+   "grpo_classes": 56,
+   "gdpo_classes": 186,
+   "gdpo_classes_merging_grpo_classes": 0,
+   "grpo_classes_split_by_gdpo": 46
+  },
+  "G3_n3": {
+   "groups": 120,
+   "grpo_classes": 6,
+   "gdpo_classes": 10,
+   "gdpo_classes_merging_grpo_classes": 0,
+   "grpo_classes_split_by_gdpo": 2
+  },
+  "G4_n3": {
+   "groups": 330,
+   "grpo_classes": 14,
+   "gdpo_classes": 45,
+   "gdpo_classes_merging_grpo_classes": 0,
+   "grpo_classes_split_by_gdpo": 10
+  },
+  "G4_n4": {
+   "groups": 3876,
+   "grpo_classes": 23,
+   "gdpo_classes": 127,
+   "gdpo_classes_merging_grpo_classes": 0,
+   "grpo_classes_split_by_gdpo": 19
+  },
+  "G4_n5": {
+   "groups": 52360,
+   "grpo_classes": 41,
+   "gdpo_classes": 318,
+   "gdpo_classes_merging_grpo_classes": 0,
+   "grpo_classes_split_by_gdpo": 33
+  }
+ },
+ "section31": {
+  "paper_example_r1_110_r2_001": {
+   "gdpo_before_eq6": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "grpo": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "three_rewards_four_rollouts_total_1111": {
+   "rewards": [
+    [
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "gdpo_before_eq6": [
+    -0.133975,
+    -0.133975,
+    0.133975,
+    0.133975
+   ],
+   "grpo": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "two_binary_rewards_constant_total_nonzero_gdpo_groups": {
+   "2": 0,
+   "3": 0,
+   "4": 0,
+   "5": 0,
+   "6": 0,
+   "7": 0,
+   "8": 0
+  }
+ }
+}
