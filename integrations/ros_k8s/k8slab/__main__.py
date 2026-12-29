@@ -185,7 +185,8 @@ def inner(cmd: str, args: list[str]) -> int:
     if cmd == "test":
         import pytest
 
-        return pytest.main([str(HERE / "tests"), "-p", "no:cacheprovider", "-q", *args])
+        named = any((HERE / a.split("::")[0]).exists() for a in args)       # tests/test_stream.py runs this file only
+        return pytest.main([*([] if named else [str(HERE / "tests")]), "-p", "no:cacheprovider", "-q", *args])
     sys.exit(__doc__)
 
 

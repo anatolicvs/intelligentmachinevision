@@ -1,0 +1,27 @@
+{
+ "command": "TRAIN_STEPS=200000 NSEEDS=4 LAYOUT=\"1 1 1 1\" sbatch slurms/diffusion_pusht_lerobot07.sh",
+ "steps": 200000,
+ "slurm_job": "26395665",
+ "gpu": "4 x NVIDIA H200 NVL, one run on each",
+ "versions": {
+  "python": "3.12.16",
+  "torch": "2.15.0+cu132",
+  "lerobot": "0.7.0",
+  "gym_pusht": "0.1.8"
+ },
+ "train_wall_s": 7258,
+ "episodes": 500,
+ "first_episode_seed": 100000,
+ "won": {
+  "seed100000": 338,
+  "seed100001": 302,
+  "seed100002": 316,
+  "seed100003": 315,
+  "published": 322
+ },
+ "mean_percent": 63.55,
+ "mean_interval_t": [
+  58.8,
+  68.3
+ ]
+}

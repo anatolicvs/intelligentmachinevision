@@ -126,6 +126,27 @@ The data format, the image normalization and the `gym-pusht` version changed in 
 
 One evaluation episode of seed 100000 (environment seed 100000) is in [`results/eval_seed100000_episode_seed100000.mp4`](results/eval_seed100000_episode_seed100000.mp4).
 
+### Ten times more steps (200,000)
+
+The published policy wins almost twice as many episodes. Its model card names 200,000 steps. So I guessed that the steps make the difference.
+I trained four seeds for 200,000 steps, one on each of four NVIDIA H200 NVL GPUs. Nothing else in the recipe changed.
+All policies play the same 500 episodes. The numbers and the command are in [`results/long.json`](results/long.json).
+
+| Policy | Steps | Success | 95 % interval |
+|---|---:|---:|---|
+| 26 seeds, mean | 20,000 | 33.1 % | [31.6, 34.5], Student t over seeds |
+| 4 seeds, mean | 200,000 | 63.6 % | [58.8, 68.3], Student t over seeds |
+| Seed 100000 | 200,000 | 67.6 % (338) | [63.4, 71.6], Wilson |
+| Published `main` policy | 200,000 | 64.4 % (322) | [60.1, 68.5], Wilson |
+
+The guess was right: with the same number of steps, my policies reach the published one. The other three seeds win 60.4, 63.2 and 63.0 %.
+The training took 2 h 1 min. Seed 100000 is public as [`anatolicvs/diffusion-pusht`](https://huggingface.co/anatolicvs/diffusion-pusht): tag `v1` has 20,000 steps and tag `v2` has 200,000.
+The lesson [Serve a robot policy on several GPUs](../../../integrations/gpu_serving_k8s/README.md) puts both versions into service.
+
+```bash
+TRAIN_STEPS=200000 NSEEDS=4 LAYOUT="1 1 1 1" sbatch slurms/diffusion_pusht_lerobot07.sh
+```
+
 ## Core Architecture
 
 ### Process packing and memory sizing
@@ -136,6 +157,23 @@ To fill 80 % to 90 % of GPU memory without changing the fork batch size, [`slurm
 - Training capacity per GPU: `int(VRAM_SHARE * GPU_MIB / RUN_MIB)` with defaults `VRAM_SHARE=0.90` and `RUN_MIB=6200`. That gives 20 runs on H200, 13 on H100, 11 on A100 80 GB, and 6 on L40S.
 - Evaluation concurrency per GPU: `min(int(VRAM_SHARE * min_GPU_MIB / EVAL_MIB), NCPU / (NGPU * OMP_NUM_THREADS))` with defaults `EVAL_SHARD=100`, `EVAL_MIB=2400`, and `OMP_NUM_THREADS=2`.
 - [`pool07.py`](pool07.py) assigns each waiting seed to the GPU with the most free slots and sets `CUDA_VISIBLE_DEVICES`.
+
+### Several runs on one GPU
+
+Without help, the runs on one GPU take turns: the GPU computes for one run and the others wait.
+The NVIDIA [Multi-Process Service](https://docs.nvidia.com/deploy/mps/index.html) (MPS) lets them compute at the same time.
+I measured both ways on NVIDIA H200 NVL GPUs, with 1,000 steps for each run.
+
+| Runs on one GPU | Steps/s of all runs, without MPS | Steps/s of all runs, with MPS |
+|---:|---:|---:|
+| 1 | 31.3 | 31.0 |
+| 2 | 28.7 | 38.3 |
+| 4 | 27.4 | 41.2 |
+| 8 | 27.5 | 41.4 |
+
+One run alone already shows 95 % GPU use in `nvidia-smi`. MPS still gets more work out of the same GPU.
+More than four runs bring no more speed. They only fill the memory.
+The Slurm job uses MPS by default, and `MPS=0` turns it off. [`results/mps.json`](results/mps.json) holds the numbers and the command.
 
 ### Wrapper patches (`run07.py`)
 
@@ -260,6 +298,7 @@ bash integrations/mlflow_tracking/serve.sh    # curves in the browser; stays ope
 | `SMOKE` | `0` | Set `1` for 1,000-step pilot and 100-episode evaluation. |
 | `STAGES` | `check train eval report` | Space-separated subset of stages to run. |
 | `LAYOUT` | auto (`0.90 * VRAM / 6200`) | Concurrent training runs per GPU. |
+| `MPS` | `1` | The runs of one GPU compute at the same time. Set `0` to let them take turns. |
 | `NSEEDS` | sum of `LAYOUT` | Total training seeds starting at `100000`. |
 | `WORKERS` | `clamp(cores / active - 2, 1, 12)` | DataLoader workers per training process. |
 | `EVAL_SHARD` | `100` | Episodes per `lerobot-eval` shard process. |

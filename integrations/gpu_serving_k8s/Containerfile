@@ -1,0 +1,11 @@
+# One image for the policy server and for the simulated robots. The weights are not in the image: they come in as a folder.
+ARG PROGRAMS=programs
+FROM docker.io/library/python:3.12-slim-bookworm AS programs
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 SDL_VIDEODRIVER=dummy HF_HUB_OFFLINE=1
+COPY requirements.txt /app/requirements.txt
+RUN pip install --no-cache-dir --no-deps --root-user-action=ignore -r /app/requirements.txt \
+ && rm /usr/local/lib/python3.12/site-packages/tensorrt_libs/*_win_*      # 3 GB for engines that run on Windows
+
+FROM ${PROGRAMS}
+COPY *.py /app/
+WORKDIR /app

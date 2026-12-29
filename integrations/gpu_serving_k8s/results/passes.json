@@ -1,0 +1,36 @@
+{
+ "machine": {
+  "gpus": 4,
+  "gpu": "NVIDIA H200 NVL",
+  "driver": "595.112.13",
+  "cpus": 128,
+  "kubernetes": "v1.37.4",
+  "date": "2026-12-29",
+  "slurm_job": "26396793"
+ },
+ "cluster_start_s": 57.7,
+ "model": "v2",
+ "seconds": 365,
+ "settings": [
+  {
+   "passes": 100,
+   "games": 500,
+   "won": 337
+  },
+  {
+   "passes": 20,
+   "games": 500,
+   "won": 336
+  },
+  {
+   "passes": 10,
+   "games": 500,
+   "won": 317
+  },
+  {
+   "passes": 5,
+   "games": 500,
+   "won": 325
+  }
+ ]
+}

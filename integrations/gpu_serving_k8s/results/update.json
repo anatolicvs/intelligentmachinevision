@@ -1,0 +1,52 @@
+{
+ "machine": {
+  "gpus": 4,
+  "gpu": "NVIDIA H200 NVL",
+  "driver": "595.112.13",
+  "cpus": 128,
+  "kubernetes": "v1.37.4",
+  "date": "2026-12-29",
+  "slurm_job": "26396793"
+ },
+ "cluster_start_s": 57.7,
+ "robots": 64,
+ "marks": [
+  {
+   "t": 1798559318.2121973,
+   "event": "robots play"
+  },
+  {
+   "t": 1798559468.2134264,
+   "event": "update to v2: start"
+  },
+  {
+   "t": 1798559525.9086783,
+   "event": "update to v2: end"
+  },
+  {
+   "t": 1798559675.9088118,
+   "event": "back to v1: start"
+  },
+  {
+   "t": 1798559734.3240342,
+   "event": "back to v1: end"
+  }
+ ],
+ "games": {
+  "v1": {
+   "games": 668,
+   "won": 231
+  },
+  "v2": {
+   "games": 424,
+   "won": 278
+  }
+ },
+ "requests": 37262,
+ "failed": 0,
+ "answers_per_s": 75.9,
+ "median_s": 0.047,
+ "p95_s": 0.084,
+ "slowest_s": 0.12,
+ "servers": 12
+}

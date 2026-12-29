@@ -290,7 +290,7 @@ def main(argv: list[str]) -> int:
     results = pathlib.Path(os.environ.get("RUN_DIR") or home() / "runs" / (os.environ.get("SLURM_JOB_ID") or f"local-{cmd}"))
     results.mkdir(parents=True, exist_ok=True)
     if cmd != "sif":
-        with Cluster(scene(), results, workers=workers, cpus=cpus, verbose=True) as c:
+        with Cluster({"scene": scene(), "results": results}, workers=workers, cpus=cpus, verbose=True) as c:
             c.apply(reference_map())
             if cmd == "smoke":
                 return smoke(c)

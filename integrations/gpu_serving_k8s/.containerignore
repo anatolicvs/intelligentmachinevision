@@ -1,0 +1,7 @@
+*.md
+*.sh
+assets
+results
+tests
+manifests
+requirements.in

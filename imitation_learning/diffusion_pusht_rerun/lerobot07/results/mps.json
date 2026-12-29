@@ -1,0 +1,67 @@
+{
+ "what": "trainings side by side on one GPU: 1,000 steps each, median step time over the steps 100 to 1,000",
+ "gpu": "NVIDIA H200 NVL, 143771 MiB, 595.112.13",
+ "command": "sbatch --export=ALL,SMOKE=1,STAGES=train,MPS=0,LAYOUT='1 2 4 8',NSEEDS=15,WORKERS=6 slurms/diffusion_pusht_lerobot07.sh (and MPS=1)",
+ "slurm_jobs": {
+  "without_mps": 26395698,
+  "with_mps": 26395697
+ },
+ "rows": [
+  {
+   "mps": false,
+   "trainings": 1,
+   "median_step_s": 0.032,
+   "steps_per_s_together": 31.3,
+   "wall_s_with_two_evaluations": 240
+  },
+  {
+   "mps": false,
+   "trainings": 2,
+   "median_step_s": 0.0697,
+   "steps_per_s_together": 28.7,
+   "wall_s_with_two_evaluations": 294
+  },
+  {
+   "mps": false,
+   "trainings": 4,
+   "median_step_s": 0.1458,
+   "steps_per_s_together": 27.4,
+   "wall_s_with_two_evaluations": 470
+  },
+  {
+   "mps": false,
+   "trainings": 8,
+   "median_step_s": 0.2904,
+   "steps_per_s_together": 27.5,
+   "wall_s_with_two_evaluations": 784
+  },
+  {
+   "mps": true,
+   "trainings": 1,
+   "median_step_s": 0.0323,
+   "steps_per_s_together": 31.0,
+   "wall_s_with_two_evaluations": 240
+  },
+  {
+   "mps": true,
+   "trainings": 2,
+   "median_step_s": 0.0523,
+   "steps_per_s_together": 38.3,
+   "wall_s_with_two_evaluations": 270
+  },
+  {
+   "mps": true,
+   "trainings": 4,
+   "median_step_s": 0.0972,
+   "steps_per_s_together": 41.2,
+   "wall_s_with_two_evaluations": 362
+  },
+  {
+   "mps": true,
+   "trainings": 8,
+   "median_step_s": 0.1934,
+   "steps_per_s_together": 41.4,
+   "wall_s_with_two_evaluations": 572
+  }
+ ]
+}

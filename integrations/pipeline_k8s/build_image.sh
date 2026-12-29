@@ -18,7 +18,9 @@ tag=localhost/r2s-bench:1
 sif_tool=$(command -v apptainer || command -v singularity)
 work=$(mktemp -d "/dev/shm/r2s_image.XXXXXX")
 mkdir -p "$home" "$work/tmp"
-pod() { TMPDIR=$work/tmp podman --root "$work/store" --runroot "$work/run" --storage-driver overlay \
+# The state folder and cgroupfs: Podman then needs no login session, for example inside a Slurm job.
+export XDG_RUNTIME_DIR=$work/state; mkdir -p -m 700 "$XDG_RUNTIME_DIR"
+pod() { TMPDIR=$work/tmp podman --cgroup-manager cgroupfs --root "$work/store" --runroot "$work/run" --storage-driver overlay \
   --storage-opt overlay.ignore_chown_errors=true "$@"; }
 cleanup() { pod unshare rm -rf "$work/store" 2>/dev/null || true; chmod -R u+w "$work" 2>/dev/null || true; rm -rf "$work"; }
 trap cleanup EXIT

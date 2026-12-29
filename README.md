@@ -39,11 +39,13 @@ Each row is a finished experiment. Its folder holds the code, the command and th
 |---|---|---|
 | Model serving on several GPUs | One answer of my fine-tuned vision-language model takes about 0.3 s. In a load test with recorded clips, 1 GPU gives 41 answers per second and 4 GPUs give 110. | [`integrations/policy_api/`](integrations/policy_api/README.md) |
 | Real-to-sim-to-real | A digital twin of a scene lets a robot practice in simulation. `./start` builds one from 24 rendered pictures, and a simulated robot lifts a tin. It takes two minutes and needs no GPU. | [`real2sim2real/`](real2sim2real/README.md) |
+| Robot policy on Kubernetes | With TensorRT, one GPU steers 384 simulated robots in time, and four GPUs steer 1,536. The policy gets a new version from Hugging Face while 64 robots play: 37,262 requests, none lost, and the robots win 65.6 % instead of 34.6 % of the games. | [`integrations/gpu_serving_k8s/`](integrations/gpu_serving_k8s/README.md) |
+| Training agent | A language model reads the results of robot trainings and plans the next ones. After 24 trainings, its recipes win 79.6 % of new games. Random recipes win 44.3 %. Optuna wins 67.9 %, but this gap is not yet proven (p = 0.095). | [`agents/training_agent/`](agents/training_agent/README.md) |
 | TensorRT | The image encoder needs 7.7 ms for one picture. PyTorch needs 12.7 ms on the same H200 GPU, also in half precision. | [`integrations/policy_api/edge/`](integrations/policy_api/edge/README.md) |
 | Kubernetes: speed | 250 simulated robot picks take 506 s with 1 pod and 13 s with 64 pods. | [`integrations/pipeline_k8s/`](integrations/pipeline_k8s/README.md) |
 | Kubernetes: updates | A ROS 2 perception node gets a new version while test images arrive 20 times per second. It loses no image in 5 of 5 updates. | [`integrations/ros_k8s/`](integrations/ros_k8s/README.md) |
 | MLflow | Each training gets one record with its curves, its code version and its weights. One command trains it again. | [`integrations/mlflow_tracking/`](integrations/mlflow_tracking/README.md) |
-| Generative models on a Slurm cluster | One job trains 26 diffusion policies on 2 GPUs and keeps both 99.6 % busy. They repeat the success rate of the original code in the PushT game: 33.1 % against 33.8 %. | [`imitation_learning/diffusion_pusht_rerun/`](imitation_learning/diffusion_pusht_rerun/README.md) |
+| Generative models on a Slurm cluster | One job trains 26 diffusion policies on 2 GPUs and keeps both 99.6 % busy. They repeat the success rate of the original code in the PushT game: 33.1 % against 33.8 %. With ten times more steps, my policies win 63.6 %, as many as the published one (64.4 %). | [`imitation_learning/diffusion_pusht_rerun/`](imitation_learning/diffusion_pusht_rerun/README.md) |
 | Reinforcement learning of a language model | GRPO on 4 GPUs raises the correct answers on 1,319 math questions from 68.4 % to 77.0 %. | [`reinforcement_learning/verl/`](reinforcement_learning/verl/README.md) |
 
 ## Core Architecture
@@ -64,7 +66,7 @@ Each row is a finished experiment. Its folder holds the code, the command and th
 
 | Item | Value |
 |---|---|
-| Environment tools | [`pixi`](https://pixi.sh) and [`uv`](https://docs.astral.sh/uv/). On a Slurm cluster, give `sbatch` your own partition, for example `sbatch -p gpu --gres=gpu:1 slurms/NAME.sh`. |
+| Environment tools | [`pixi`](https://pixi.sh) 0.68 or newer, and [`uv`](https://docs.astral.sh/uv/). On a Slurm cluster, give `sbatch` your own partition, for example `sbatch -p gpu --gres=gpu:1 slurms/NAME.sh`. |
 | GPU | A100, L40S, H100 or H200. The CUDA 13 PyTorch builds of the pixi environments and of the playground have kernels for `sm_75` to `sm_120` only. A V100 (`sm_70`) cannot run them. |
 | Submodules | `git submodule update --init --depth 1 third_party/mujoco_playground` gets one repository. |
 

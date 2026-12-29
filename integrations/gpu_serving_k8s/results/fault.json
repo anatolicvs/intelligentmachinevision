@@ -1,0 +1,32 @@
+{
+ "machine": {
+  "gpus": 4,
+  "gpu": "NVIDIA H200 NVL",
+  "driver": "595.112.13",
+  "cpus": 128,
+  "kubernetes": "v1.37.4",
+  "date": "2026-12-29",
+  "slurm_job": "26396793"
+ },
+ "cluster_start_s": 57.7,
+ "noticed_s": 1.07,
+ "ready_again_s": 11.1,
+ "before": {
+  "requests": 1496,
+  "failed": 0,
+  "answers_per_s": 74.8,
+  "median_s": 0.045,
+  "p95_s": 0.085,
+  "slowest_s": 0.091,
+  "servers": 4
+ },
+ "after": {
+  "requests": 848,
+  "failed": 27,
+  "answers_per_s": 74.3,
+  "median_s": 0.052,
+  "p95_s": 0.085,
+  "slowest_s": 0.104,
+  "servers": 3
+ }
+}

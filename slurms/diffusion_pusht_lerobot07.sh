@@ -49,6 +49,8 @@
 #   VRAM_SHARE           share of the GPU memory for the training runs. Default 0.90.
 #   RUN_MIB              GPU memory of one training run in MiB. Default 6200 (nvidia-smi: 6,147 MiB a run).
 #   TRAIN_STEPS          steps of each training run, for example 200000. Default: the 20,000 steps of the lesson.
+#   MPS                  1 (default): the training runs of one GPU compute at the same time (NVIDIA Multi-Process Service).
+#                        0: they take turns. Measured in lerobot07/README.md, section "Several runs on one GPU".
 #   NSEEDS               number of training runs. Default: the sum of LAYOUT, so that all runs start at once.
 #   WORKERS              DataLoader processes of each training run (--num_workers). Default: cores / active runs - 2,
 #                        at least 1, at most 12.
@@ -196,10 +198,16 @@ fi
 if want train; then
     start=$(date +%s)
     rm -rf "$RUN/seeds"
+    if [[ ${MPS:-1} == 1 ]]; then
+        export CUDA_MPS_PIPE_DIRECTORY=$JOB_TMP/mps CUDA_MPS_LOG_DIRECTORY=$RUN/mps
+        mkdir -p "$CUDA_MPS_PIPE_DIRECTORY" "$CUDA_MPS_LOG_DIRECTORY"
+        nvidia-cuda-mps-control -d || exit 1
+    fi
     "$PY" "$PART/pool07.py" train --run "$RUN" --seeds "$NSEEDS" --layout "$LAYOUT" --ngpu "$NGPU" \
         --workers "$WORKERS" $SMOKE_FLAG $OPT_FLAG \
         > "$RUN/train.out" 2>&1
     code=$?
+    [[ ${MPS:-1} == 1 ]] && echo quit | nvidia-cuda-mps-control
     grep "exit" "$RUN/train.out"
     # Remove any small training_state metadata left behind (evaluation uses pretrained_model only).
     rm -rf "$RUN"/seeds/*/train/checkpoints/*/training_state

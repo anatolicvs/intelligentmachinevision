@@ -257,14 +257,14 @@ class Lab:
         except (Unreachable, ApiError):
             return False
 
-    def start_proxy(self, node: str) -> None:
+    def start_proxy(self, node: str, one_segment: bool = False) -> None:
         cfg = {"apiVersion": "kubeproxy.config.k8s.io/v1alpha1", "kind": "KubeProxyConfiguration", "mode": "nftables",
                "clientConnection": {"kubeconfig": str(self.pki.dir / "proxy.kubeconfig")}, "hostnameOverride": node,
                "clusterCIDR": str(net.POD_NET), "healthzBindAddress": "127.0.0.1:10256",
                "metricsBindAddress": "127.0.0.1:10249",
-               # In the flat network a pod on the same segment would answer the client directly, past the address
-               # translation of the node. So the node also replaces the source address.
-               "nftables": {"masqueradeAll": self.mode == "flat"},
+               # A pod on the same segment as the client would answer it directly, past the address translation of the
+               # node. So the node also replaces the source address.
+               "nftables": {"masqueradeAll": one_segment or self.mode == "flat"},
                "conntrack": {"maxPerCore": 0, "min": 0, "tcpEstablishedTimeout": "0s", "tcpCloseWaitTimeout": "0s",
                              "udpTimeout": "0s", "udpStreamTimeout": "0s"}}
         path = WORK / f"proxy-{node}.json"

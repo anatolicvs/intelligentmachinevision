@@ -156,7 +156,7 @@ Keep the program free of both, as `worker.py` does. Then the choice stays open.
 |---|---|
 | Linux on x86_64, cgroup v2, unprivileged user namespaces, overlay mounts in them (kernel 5.11 or newer) | `bash integrations/pipeline_k8s/demo.sh doctor` |
 | Podman, and Apptainer or Singularity, for the image build | `podman --version` |
-| [pixi](https://pixi.sh) with the environment `ros` of [`pixi.toml`](../../pixi.toml): it holds the Python of the cluster scripts | `pixi run --frozen -e ros python --version` |
+| [pixi](https://pixi.sh) 0.68 or newer, with the environment `ros` of [`pixi.toml`](../../pixi.toml): it holds the Python of the cluster scripts | `pixi run --frozen -e ros python --version` |
 | 8 CPU cores for a try, 64 for the full table | `nproc` |
 | About 0.7 GB in `$IMV_DATA` (default `~/imv_data`) | `df -h ~` |
 

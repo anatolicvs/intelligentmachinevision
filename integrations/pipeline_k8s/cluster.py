@@ -38,8 +38,9 @@ def home() -> pathlib.Path:
     return pathlib.Path(os.environ.get("PIPELINE_K8S_HOME") or os.path.join(data, "k8s_demo"))
 
 
-def containerd_config(folder: pathlib.Path, bin_dir: pathlib.Path) -> str:
-    """containerd for a user namespace: no cgroups, no change of the OOM score, crun through a wrapper."""
+def containerd_config(folder: pathlib.Path, bin_dir: pathlib.Path, runtime: str = "") -> str:
+    """containerd for a user namespace: no cgroups, no change of the OOM score, crun through a wrapper.
+    `runtime` names another program that starts the containers, for example the one of NVIDIA."""
     return f'''version = 3
 root = "{folder}/containerd"
 state = "{folder}/containerd-state"
@@ -64,7 +65,7 @@ state = "{folder}/containerd-state"
     [plugins."io.containerd.cri.v1.runtime".containerd.runtimes.crun]
       runtime_type = "io.containerd.runc.v2"
       [plugins."io.containerd.cri.v1.runtime".containerd.runtimes.crun.options]
-        BinaryName = "{folder}/crun"
+        BinaryName = "{runtime or folder / 'crun'}"
         SystemdCgroup = false
 '''
 
@@ -115,14 +116,16 @@ def kubelet_config(folder: pathlib.Path, pki: pathlib.Path, ip: str, name: str, 
 class Cluster(Lab):
     """Lab with real kubelets. The machine `cloud` holds the control plane only and is no node of the cluster."""
 
-    def __init__(self, scene: pathlib.Path, results: pathlib.Path, workers: int = 2, cpus: int = 16,
-                 verbose: bool = False, first_cpu: int = 0):
+    images = (("pause.tar", PAUSE), ("r2s-bench.tar", IMAGE))      # archives in `home`, and the image in each
+
+    def __init__(self, shared: dict[str, pathlib.Path], workers: int = 2, cpus: int = 16, verbose: bool = False,
+                 first_cpu: int = 0):
         nodes = {CONTROL_PLANE: {"ip": "172.30.0.10"}}
         nodes |= {f"worker-{i}": {"ip": f"172.30.0.{10 + i}"} for i in range(1, workers + 1)}
         super().__init__(nodes=nodes, dns=False, verbose=verbose)
         self.workers, self.cpus = [n for n in nodes if n != CONTROL_PLANE], cpus
         self.home = home()
-        self.shared = {"scene": pathlib.Path(scene).resolve(), "results": pathlib.Path(results).resolve()}
+        self.shared = {name: pathlib.Path(folder).resolve() for name, folder in shared.items()}
         self.cores = sorted(os.sched_getaffinity(0))[first_cpu:]
         if len(self.cores) < workers * cpus:
             raise SystemExit(f"{workers} nodes with {cpus} CPUs need {workers * cpus} cores, {len(self.cores)} are free")
@@ -172,14 +175,20 @@ class Cluster(Lab):
             (folder / sub).mkdir(parents=True, exist_ok=True)
         (folder / "crun").write_text(crun_wrapper(self.home / "bin" / "crun"))
         (folder / "crun").chmod(0o755)
-        (folder / "containerd.toml").write_text(containerd_config(folder, self.home / "bin"))
+        (folder / "containerd.toml").write_text(containerd_config(folder, self.home / "bin", self.runtime(name)))
         # Each node has its own mount namespace: the kubelet writes to fixed paths in /var/lib and /var/log.
-        # The folder /var/lib/r2s is the shared storage: the same two folders appear on every node.
-        script = ("for d in /var/lib /var/log; do mount -t tmpfs tmpfs $d; done; mkdir -p /var/lib/r2s/scene /var/lib/r2s/results; "
-                  'mount --bind "$1" /var/lib/r2s/scene; mount --bind "$2" /var/lib/r2s/results; shift 2; exec "$@"')
-        own = ["unshare", "--mount", "sh", "-ec", script, "sh", str(self.shared["scene"]), str(self.shared["results"])]
+        # The folder /var/lib/r2s is the shared storage: the same folders appear on every node.
+        script = ("for d in /var/lib /var/log; do mount -t tmpfs tmpfs $d; done; "
+                  'while [ "$1" != -- ]; do mkdir -p "/var/lib/r2s/$1"; mount --bind "$2" "/var/lib/r2s/$1"; shift 2; done; '
+                  'shift; exec "$@"')
+        mounts = [x for key, path in self.shared.items() for x in (key, str(path))]
+        own = ["unshare", "--mount", "sh", "-ec", script, "sh", *mounts, "--"]
         self.spawn(f"containerd-{name}", [*self.pin(name), *own, "env", f"PATH={self.home}/bin:{os.environ['PATH']}",
                                           str(self.home / "bin" / "containerd"), "--config", str(folder / "containerd.toml")], name)
+
+    def runtime(self, name: str) -> str:
+        """The program that starts the containers of a node. Empty: crun."""
+        return ""
 
     def pin(self, name: str) -> list[str]:
         """Keep a node on its own cores. Its containers inherit the set from the runtime."""
@@ -194,13 +203,16 @@ class Cluster(Lab):
                                f"{self.log_tail(f'containerd-{name}')}")
         return p.stdout
 
+    def archive(self, file: str) -> pathlib.Path:
+        return self.home / file
+
     def import_images(self, name: str) -> None:
         """Load the archives of build_image.sh. A cluster with a registry pulls them instead."""
         self.wait(lambda: "Server:" in self.ctr(name, "version", check=False), 30, f"containerd on {name}")
-        for file, ref in (("pause.tar", PAUSE), ("r2s-bench.tar", IMAGE)):
+        for file, ref in self.images:
             for attempt in (1, 2, 3):           # seen one time: ctr ended without a message
                 try:
-                    self.ctr(name, "images", "import", str(self.home / file))
+                    self.ctr(name, "images", "import", str(self.archive(file)))
                     break
                 except RuntimeError as e:
                     if attempt == 3:

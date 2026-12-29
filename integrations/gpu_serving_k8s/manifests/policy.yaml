@@ -1,0 +1,65 @@
+# The policy servers: one address for all robots, and one server for each GPU.
+apiVersion: v1
+kind: Service
+metadata:
+  name: policy
+spec:
+  selector:
+    app: policy
+  ports:
+  - port: 80
+    targetPort: 8000
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: policy
+spec:
+  replicas: 1                     # `scale` changes this number
+  selector:
+    matchLabels:
+      app: policy
+  strategy:
+    rollingUpdate:                # every GPU is in use, so a new server can only start after an old one ends
+      maxSurge: 0
+      maxUnavailable: 1
+  template:
+    metadata:
+      labels:
+        app: policy
+    spec:
+      terminationGracePeriodSeconds: 30
+      containers:
+      - name: server
+        image: localhost/policy:1
+        imagePullPolicy: Never
+        command: ["python", "server.py"]
+        env:
+        - name: MODEL_VERSION     # a tag of the model on Hugging Face; `update` changes it
+          value: v1
+        - name: MODEL_DIR
+          value: /models/$(MODEL_VERSION)
+        - name: PASSES            # how many times the network runs for one answer
+          value: "10"
+        - name: GATHER_MS         # how long the server waits for more robots before a pass
+          value: "0"
+        - name: ENGINE            # pytorch, pytorch16 or tensorrt
+          value: pytorch
+        ports:
+        - containerPort: 8000
+        resources:
+          limits:
+            nvidia.com/gpu: 1
+        readinessProbe:           # no request before the model is loaded and warm
+          httpGet: {path: /ready, port: 8000}
+          periodSeconds: 1
+        lifecycle:
+          preStop:                # first leave the Service, then stop: requests on the way still get their answer
+            sleep: {seconds: 3}
+        volumeMounts:
+        - name: models
+          mountPath: /models
+          readOnly: true
+      volumes:
+      - name: models
+        hostPath: {path: /var/lib/r2s/models, type: Directory}

@@ -1,0 +1,37 @@
+{
+ "seconds": 0.6413,
+ "ranges": 5,
+ "busy": 0.598,
+ "waiting": 0.402,
+ "copies": {
+  "seconds": 0.0,
+  "megabytes": 0.3
+ },
+ "kernels": [
+  {
+   "name": "sm90_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x64x64_cgasize1x4x1_warpgroupsize1x1x1_g1_beta0_execute_segment_k_off_kernel_trt",
+   "seconds": 0.1628,
+   "share_of_busy": 0.424
+  },
+  {
+   "name": "copyPackedKernel",
+   "seconds": 0.0311,
+   "share_of_busy": 0.081
+  },
+  {
+   "name": "sm80_xmma_gemm_f16f16_f16f32_f32_nn_n_tilesize32x32x64_stage6_warpsize2x2x1_tensor16x8x16_aligna4_alignc4_execute_kernel_trt",
+   "seconds": 0.0243,
+   "share_of_busy": 0.063
+  },
+  {
+   "name": "sm90_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x64x64_cgasize1x1x1_warpgroupsize1x1x1_g1_beta0_execute_segment_k_off_kernel_trt",
+   "seconds": 0.0213,
+   "share_of_busy": 0.056
+  },
+  {
+   "name": "__myl_Inor_0xc50eeff32a3eb1354437bb4488c8ae88_vec",
+   "seconds": 0.0187,
+   "share_of_busy": 0.049
+  }
+ ]
+}
