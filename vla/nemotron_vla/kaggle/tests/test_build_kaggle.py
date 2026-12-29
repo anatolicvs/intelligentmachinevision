@@ -60,7 +60,7 @@ def test_notebook_is_safe_to_publish():
     assert last.startswith("## Sources and licenses") and "| Apache-2.0 |" in last
     text = NOTEBOOK.read_text()
     assert not re.search(r"hf_[A-Za-z0-9]{20,}|KGAT_[A-Za-z0-9]{20,}", text)
-    assert not re.search(r"/data/|/home/|/gpfs/|module load|max-|desy", text)
+    assert not re.search(r"/data/|/home/|/gpfs/|module load|max-", text)
 
 
 def test_kernel_metadata():

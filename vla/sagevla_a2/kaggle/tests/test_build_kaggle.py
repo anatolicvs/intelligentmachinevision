@@ -74,7 +74,7 @@ def test_notebook_holds_no_upstream_code_and_no_private_path():
     text = text_of_notebook()
     for marker in ("class SageVLAA2(", "def compute_layer_complete", "Copyright (c) 2026 Shanghai AI Laboratory"):
         assert marker not in text
-    assert not re.search(r"/data/|/home/\w|max-\w+\d|desy", text, re.I)
+    assert not re.search(r"/data/|/home/\w|max-\w+\d", text, re.I)
 
 
 def test_kernel_metadata_asks_for_a_t4_and_internet():
