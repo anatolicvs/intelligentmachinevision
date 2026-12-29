@@ -47,6 +47,12 @@ def lerobot_file(relative: str) -> list[str]:
     return (Path(lerobot.__file__).parent / relative).read_text().splitlines()
 
 
+@pytest.fixture(autouse=True)
+def default_length(monkeypatch):
+    """A job with TRAIN_STEPS runs these tests too. They check the 20,000 steps of the lesson."""
+    monkeypatch.delenv("TRAIN_STEPS", raising=False)
+
+
 def parsed_config(smoke: bool = False):
     """TrainPipelineConfig of lerobot 0.7 from the flags of pins07, as lerobot-train parses them."""
     pytest.importorskip("lerobot")
