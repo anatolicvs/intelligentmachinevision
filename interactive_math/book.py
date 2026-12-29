@@ -9,7 +9,7 @@
   ./book kaggle perception/09            write the Kaggle copy of a chapter
   ./book update                          refresh the recall cards, the measured results and the C++ labs
   ./book versions                        show newer versions and known weaknesses of the pinned programs
-  ./book lock                            pin the programs of the chapter pages and the country list again
+  ./book lock                            pin the programs of the chapter pages, the country list and the VPN lists again
   ./book deploy                          test everything and publish the web site
 """
 import argparse
@@ -145,7 +145,8 @@ def versions(args) -> None:
 def lock(args) -> None:
     run(sys.executable, "deploy/runtime.py", "lock")
     run(sys.executable, "deploy/countries.py", "lock")
-    print("Next: ./book preview to look at a chapter, then commit deploy/runtime.lock.json and deploy/countries.lock.json.")
+    run(sys.executable, "deploy/vpn.py", "lock")
+    print("Next: ./book preview to look at a chapter, then commit the lock files in deploy/.")
 
 
 def kaggle(args) -> None:

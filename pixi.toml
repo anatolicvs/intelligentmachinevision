@@ -8,10 +8,6 @@ platforms = ["linux-64", "win-64", "osx-arm64"]  # osx-64 dropped: torch>=2.3 (n
 [system-requirements]
 macos = "14.0"
 
-# PYTHONNOUSERSITE=1: Python ignores the user site folder (~/.local/lib/pythonX.Y/site-packages).
-# Without it, a package that "pip install --user" put there shadows the locked one.
-# This table reaches only the environment `default`. An environment with no-default-feature = true skips it,
-# so each feature below sets the variable again.
 [activation.env]
 PYTHONNOUSERSITE = "1"
 

@@ -498,6 +498,12 @@ Results computed from CC BY 4.0 data (attribution):
   for the web server. interactive_math/deploy/countries.lock.json holds the address and the SHA-256 of the list.
   The list itself is not in git. The page that the web server gives to a reader of another country carries the link
   "IP Geolocation by DB-IP".
+- interactive_math/deploy/vpn.py reads the lists output/datacenter/ipv4.txt and ipv6.txt of X4BNet/lists_vpn (MIT,
+  Copyright (c) 2026 X4B (Mathew Heard); that project builds them with the IPLocate database, CC BY-SA 4.0) when it
+  builds the web site; interactive_math/deploy/vpn.lock.json holds their commit and SHA-256, and the lists are not in
+  git. interactive_math/deploy/vpn.lock.txt.gz holds lines that we took from four public lists: the exit addresses of
+  Tor (check.torproject.org), the networks of the Google and Bing search robots (googlebot.json, bingbot.json) and
+  the egress networks of Apple iCloud Private Relay for the countries of the site (mask-api.icloud.com).
 
 Original work on the topics of GPL-3.0 courses (no GPL material is in this repository):
 - interactive_math/linear_algebra/, interactive_math/math_for_robotics/ and interactive_math/ballbot/: our own

@@ -9,6 +9,10 @@ logs/
 log/
 # outputs/: run output that tools write into the repository root (one folder for each date).
 /outputs/
+# Written by notebooks and simulators that start in the repository root: photos of a scan, model cache, client log.
+/work/
+/hub/
+/projectairsim_client.log
 .pytest_cache/
 
 # third_party/: cloned repositories stay out of git; keep the guides.
