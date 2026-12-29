@@ -31,6 +31,21 @@ To run the notebooks and the lessons that need no GPU in your browser, open a [G
   <img src="assets/readme/practice_loop.png" alt="The practice loop: read, exercise, then train on a GPU, inspect and cross-check the policy in CPU MuJoCo inside the simulation box, then the real SO-101 arm as the next step. Failures go back into training as data and randomization." width="920">
 </p>
 
+## Measured Results
+
+Each row is a finished experiment. Its folder holds the code, the command and the results file.
+
+| Topic | Result | Folder |
+|---|---|---|
+| Model serving on several GPUs | 1, 2 and 4 GPUs answer 8, 16 and 24 live camera streams. 95 % of the answers arrive within half a second. | [`integrations/policy_api/`](integrations/policy_api/README.md) |
+| From pictures to a robot task | `./start` builds a physics scene from pictures of a table, and a robot lifts a tin. It takes two minutes and needs no GPU. | [`real2sim2real/`](real2sim2real/README.md) |
+| TensorRT | The image encoder needs 7.7 ms for one picture. PyTorch needs 12.7 ms on the same H200 GPU, also in half precision. | [`integrations/policy_api/edge/`](integrations/policy_api/edge/README.md) |
+| Kubernetes: speed | 250 simulated robot picks take 506 s with 1 pod and 13 s with 64 pods. | [`integrations/pipeline_k8s/`](integrations/pipeline_k8s/README.md) |
+| Kubernetes: updates | A robot's perception program gets a new version while the camera runs. The robot loses no camera frame in 5 of 5 updates. | [`integrations/ros_k8s/`](integrations/ros_k8s/README.md) |
+| MLflow | Each training gets one record with its curves, its code version and its weights. One command trains it again. | [`integrations/mlflow_tracking/`](integrations/mlflow_tracking/README.md) |
+| Generative models on a Slurm cluster | One job trains 26 diffusion policies on 2 GPUs and keeps both 99.6 % busy. They repeat the result of the original code: 33.1 % against 33.8 % success. | [`imitation_learning/diffusion_pusht_rerun/`](imitation_learning/diffusion_pusht_rerun/README.md) |
+| Reinforcement learning of a language model | GRPO on 4 GPUs raises the correct answers on 1,319 math questions from 68.4 % to 77.0 %. | [`reinforcement_learning/verl/`](reinforcement_learning/verl/README.md) |
+
 ## Core Architecture
 
 | Path | Content |
