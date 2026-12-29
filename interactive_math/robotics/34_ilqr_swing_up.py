@@ -239,7 +239,7 @@ def _(ObservablePlot, Y, mo, plans, push, y):
             ] })
         """, variables={"plan": np.c_[_t, plans[-1][0][:, 1]].tolist(), "replay": np.c_[_t, _replay].tolist(),
                         "closed": np.c_[_t, _closed].tolist()}, width=620, height=300)
-    mo.vstack([_plot, mo.md(f"At the end the angle of the replay (orange) is {abs(_replay[-1] - np.pi):.1f} rad away from upright (green). "
+    mo.vstack([_plot, mo.md(f"At the end the angle of the replay (orange) is {abs(_replay[-1] - np.pi):.1f} rad away from π (green), full turns included. "
                             f"With feedback (blue) it is {abs(_closed[-1] - np.pi):.3f} rad away. The dashed line is the plan.")])
     return
 
@@ -256,15 +256,15 @@ def _(TangleLatex, mo):
     The notebook has no push. It runs the plan on the continuous-time cart-pole, not on the Euler model of the plan.
     That small difference is enough: the replay fails and the feedback holds the pole (book, Problem 3).
     """)}), mo.md(r"""
-    ## 3. Flat tracking: feedback without a solve
+    ## 3. Flat tracking: feedback without an optimization
 
     The unicycle of [`third_party/pora-exercises/ch03/exercises/unicycle_trajectory_tracking.ipynb`](https://github.com/StanfordASL/pora-exercises/blob/main/ch03/exercises/unicycle_trajectory_tracking.ipynb)
     has the state $(x, y, v, \theta)$. Its controls are the acceleration $a$ and the turn rate $\omega$.
     It is differentially flat: the position $z = (x, y)$ and its derivatives fix the state and the controls (book, section 3.1.2).
     So the plan is a curve $z_d(t)$, here one cubic polynomial for $x$ and one for $y$.
-    Its acceleration is a virtual control $w$ with $(a, \omega) = J(\theta, v)^{-1}\,w$ (book, equation 3.6). A PD law sets $w$ (equation 3.7):
+    The acceleration $\ddot z$ of the robot is a virtual control $w$ with $(a, \omega) = J(\theta, v)^{-1}\,w$ (book, equation 3.6). A PD law sets $w$ (equation 3.7):
     """), gain, mo.md("The notebook adds noise to the speed and to the turn rate in each step. Its gain is $k = 2$. "
-                      "Does twice that gain halve the distance to the path? Decide, then drag $k$.")])
+                      "Does twice that gain halve the distance to the plan? Decide, then drag $k$.")])
     return (gain,)
 
 
@@ -281,7 +281,7 @@ def _(ObservablePlot, coeffs, gain, mo, ref):
                 Plot.dot([[5, 5]], { symbol: "star", fill: "#147a68", r: 10 }),
             ] })
         """, variables={"ref": ref.tolist(), "path": _traj[:, :2].tolist()}, width=620, height=420)
-    mo.vstack([_plot, mo.md(f"On average the robot (blue) is {_away.mean():.3f} m from the dashed path. It ends {_away[-1]:.3f} m from the goal, the star.")])
+    mo.vstack([_plot, mo.md(f"On average the robot (blue) is {_away.mean():.3f} m from its planned position on the dashed path. It ends {_away[-1]:.3f} m from the goal, the star.")])
     return
 
 
@@ -289,7 +289,7 @@ def _(ObservablePlot, coeffs, gain, mo, ref):
 def _(coeffs, mo, ref):
     _mean = [np.hypot(*(simulate_unicycle(coeffs, k)[:, :2] - ref).T).mean() for k in (0.0, 2.0, 4.0)]
     mo.accordion({"Answer": mo.md(f"""
-    No. The mean distance is {_mean[0]:.3f} m without correction, {_mean[1]:.3f} m with $k = 2$ and {_mean[2]:.3f} m with $k = 4$.
+    No. All three runs here use the noise of the plot, one seed. The mean distance to the planned position is {_mean[0]:.3f} m without correction. It is {_mean[1]:.3f} m with $k = 2$ and {_mean[2]:.3f} m with $k = 4$.
     The speed noise has a standard deviation of {noise_scale:.2f} m/s. The robot itself starts with {s_0[2]} m/s.
     Five noise seeds with $k = 2$ end 0.04 m to 0.21 m from the goal ([`fundamentals/closed_loop/README.md`](../../fundamentals/closed_loop/README.md), section 5).
     """)})

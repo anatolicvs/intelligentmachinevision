@@ -17,7 +17,7 @@ with app.setup:
 # The functions below come from mobile_robotics/lecture16_graph_slam/solution.py and helpers.py, cut to the idea.
 @app.function
 def edge_error(xi, xj, z):
-    """The error of edges: the measured pose z of node j, seen from the predicted pose."""
+    """The error of edges: the predicted pose of node j, seen from its measured pose z."""
     ci, si, cz, sz = np.cos(xi[..., 2]), np.sin(xi[..., 2]), np.cos(z[..., 2]), np.sin(z[..., 2])
     dx, dy = xj[..., 0] - xi[..., 0], xj[..., 1] - xi[..., 1]
     qx, qy = ci * dx + si * dy - z[..., 0], -si * dx + ci * dy - z[..., 1]         # Ri^T (tj - ti) - tz
@@ -234,7 +234,7 @@ def _(clean, cn, draw, mo, n_steps, steps):
     A loop closure ties two poses in one cell, far apart in time.
     Each measurement has a noise of {clean["info"][0, 0, 0] ** -0.5:.2f} m and {np.rad2deg(clean["info"][0, 2, 2] ** -0.5):.0f}°.
 
-    The error of an edge is the measured pose seen from the predicted pose (Grisetti and others 2010, eq. 30; lecture deck `16-graph-slam`, p21):
+    The error of an edge is the predicted pose of node $j$, seen from its measured pose (Grisetti and others 2010, eq. 30; lecture deck `16-graph-slam`, p21):
 
     $$e_{{ij}} = \begin{{bmatrix}} R_z^\top \big(R_i^\top (t_j - t_i) - t_z\big) \\ \mathrm{{wrap}}(\theta_j - \theta_i - \theta_z) \end{{bmatrix}},
     \qquad s_k = e_k^\top \Omega_k\, e_k, \qquad \chi^2 = \sum_k s_k$$
@@ -287,9 +287,10 @@ def _(ate_clean, ate_l2, cn, draw, mo, root_s, width, wrong):
 
     The lesson ran {cn["sim_seeds"]} graphs with {cn["sim_poses"]} poses and {100 * cn["share"]:.0f} false per 100 true loop closures.
     The median ATE is {cn["l2_false"]} m with the squared error and {cn["cauchy_false"]} m with Cauchy. Without false loop closures it is {cn["l2_clean"]} m.
-    A kernel needs a good start. The lesson added {cn["intel_false"]} false loop closures to the Intel graph and started Cauchy twice.
+    These runs start from the odometry guess. For Cauchy it is good enough there, but not on the Intel graph.
+    The lesson added {cn["intel_false"]} false loop closures to the Intel graph and started Cauchy twice.
     From the odometry guess the map ends {cn["intel_from_odometry"]} m from the map without them. From that map it ends {cn["intel_from_clean"]} m away.
-    Both are medians of {cn["intel_runs"]} runs. At the odometry guess the true loop closures also have large errors.
+    Both are medians of {cn["intel_runs"]} runs. At this odometry guess many true loop closures have larger errors than some false ones.
     So the kernel cannot tell them apart.
     """)})])
     return

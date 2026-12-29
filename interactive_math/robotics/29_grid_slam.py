@@ -182,7 +182,7 @@ def _():
 
     A robot maps a building with a laser scanner and wheel odometry. It has no landmarks and no map.
     Odometry alone is not enough: its errors add up, and the map breaks.
-    A Rao-Blackwellized particle filter keeps many particles. Each particle is one guess of the whole path.
+    A Rao-Blackwellized particle filter keeps a set of particles. Each particle is one guess of the whole path.
     With a known path a map is easy to build. So each particle builds its own grid map (Freiburg lecture deck 15, p6):
 
     $$p(x_{1:t}, m \mid z_{1:t}, u_{0:t-1}) = \underbrace{p(x_{1:t} \mid z_{1:t}, u_{0:t-1})}_{\text{path: particles}}
@@ -275,7 +275,7 @@ def _(ObservablePlot, mo, noise, scene):
     mo.vstack([_plot, mo.md(rf"""
     Orange: 150 draws of the motion proposal, a larger dot has a larger weight. Blue: 150 draws of the improved proposal.
     Cross: the true pose. Draws that count, $n_{{eff}} = 1 / \sum_i \tilde w_i^2$ (deck 15, p34):
-    **{_w.sum() ** 2 / np.sum(_w * _w):.0f} of 150** orange, **150 of 150** blue. Heading spread:
+    **{_w.sum() ** 2 / np.sum(_w * _w):.0f} of 150** orange. The blue draws share one weight, so the formula gives 150 for them. Heading spread:
     **{math.degrees(_draws[:, 2].std()):.1f}** degrees against **{math.degrees(math.sqrt(_cov[2, 2])):.1f}** degrees.
     """), mo.accordion({"Answer": mo.md(f"""
     Only the orange cloud gets taller. The scan fixes the heading, so the blue cloud stays flat.
@@ -292,6 +292,7 @@ def _(ObservablePlot, mo, noise, scene):
     An improved particle costs more time: {_n.improved_n} of them took {_n.improved_ms} ms a step,
     {_n.motion_n} motion particles {_n.motion_ms} ms. Doubled odometry noise broke both. Good runs:
     {_n.noisy_motion_good} with {_n.noisy_motion_n} motion particles, {_n.noisy_improved_good} with {_n.noisy_improved_n} improved particles.
+    This last filter resamples only when $n_{{eff}}$ falls below half of its particles. The others resample at each step.
     """)])
     return
 

@@ -17,9 +17,11 @@ kaggle=$PWD/.pixi/envs/publish/bin/kaggle
 stage=$IMV_DATA/kaggle_staging/chapters
 mkdir -p "$stage/new" "$stage/pushed"
 
-# Only chapters that are committed without open changes: unfinished text must not go public.
+# Only chapters that have a copy in interactive_math/kaggle/notebooks/ and are committed without open changes:
+# unfinished text must not go public.
 mapfile -t chapters < <(git ls-files 'interactive_math/*/[0-9][0-9]_*.py' | while read -r file; do
-  git diff --quiet HEAD -- "$file" && name=${file#interactive_math/} && [[ $name != cpp/* ]] && echo "${name%.py}"
+  name=${file#interactive_math/} name=${name%.py}
+  [[ -f interactive_math/kaggle/notebooks/${name/\//__}.ipynb ]] && git diff --quiet HEAD -- "$file" && echo "$name"
 done)
 echo "${#chapters[@]} chapters"
 PATH="$venv:$PATH" python interactive_math/kaggle/build_kaggle.py --public --stage "$stage/new" "${chapters[@]}" || exit 1

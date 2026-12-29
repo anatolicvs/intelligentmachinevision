@@ -212,9 +212,8 @@ def _(mo, number):
     # The dynamic window approach
 
     A robot drives along a corridor at {V_MAX:g} m/s. Its goal lies in a narrow side corridor.
-    A\* in [chapter 13](13_path_planning.py) finds the shortest path on a map. But motors change the speed only in small steps.
-    The dynamic window approach (DWA) is a local planner for this problem.
-    In each control period $\Delta t$ = {DT} s it picks a velocity pair: a speed $v$ and a turn rate $\omega$.
+    A\* in [chapter 13](13_path_planning.py) finds the cheapest path on a grid map. But the motors limit how fast the speed can change.
+    The dynamic window approach (DWA) avoids collisions under this limit. In each control period $\Delta t$ = {DT} s it picks a velocity pair: a speed $v$ and a turn rate $\omega$.
     Source: [`mobile_robotics/sheet11_planning`](../../mobile_robotics/sheet11_planning/README.md), lecture deck `19-pathplanning` p6-26.
 
     ## 1. What the robot may choose
@@ -222,11 +221,12 @@ def _(mo, number):
     A pair $(v, \omega)$ drives the robot on a circular arc.
     The dynamic window $V_d$ holds the pairs that the motors reach within one control period (deck p8-9).
     With $a_v$ = {A_V} m/s² and $a_\omega$ = {A_W:g} rad/s² it is {2 * A_V * DT} m/s wide and {2 * A_W * DT} rad/s high.
+    The limits $v_{{max}}$ = {V_MAX:g} m/s and $\omega_{{max}}$ = {W_MAX} rad/s cut it: at $v_{{max}}$ only half of its width is left.
     A pair is admissible if the robot can still stop before the first obstacle on its arc (deck p7):
     ${{v \le \sqrt{{2\,\mathrm{{dist}}(v, \omega)\,a_v}}}}$. Here $\mathrm{{dist}}$ is the arc length to that obstacle.
+    The lesson puts in $\mathrm{{dist}} - v\,\Delta t$, because the robot holds a pair for one period before it brakes.
 
-    The plot shows a run of the lesson, with the {N_W} turn rates of the window at the chosen speed.
-    Each arc shows the next {T:g} s. Blue arcs are admissible, orange arcs are not. The black arc is the choice.
+    The plot shows a run of the lesson, with the {N_W} turn rates of the window at the chosen speed. Each arc shows the next {T:g} s. Blue arcs are admissible, orange arcs are not. The black arc is the choice.
 
     The side corridor begins at $x$ = {BOXES[1][0]} m. Where is the robot when its turn begins? Decide, then drag $t$.
     """), moment])
@@ -288,7 +288,7 @@ def _(mo, runs, scene, weight):
     Past the side corridor each metre takes the robot away from the goal.
     There a pair that is {A_V * DT} m/s slower loses {A_V * DT} $\\alpha$ in vel and gains {A_V * DT} $\\gamma$ in $\\Delta$nf.
     So braking wins only if $\\alpha$ is below $\\gamma$ = {GAMMA}. With $\\alpha$ = 0.9 the robot also drives past the turn.
-    But it brakes, turns and arrives after {runs[0.9][1]} s. Above $\\gamma$ the robot keeps its full speed until the far wall stops it.
+    But it brakes, turns and arrives after {runs[0.9][1]} s. Above $\\gamma$ the robot returns to {V_MAX:g} m/s and drives on until it must brake for the far wall.
 
     The lesson started each $\\alpha$ from {_n['starts']} poses, each moved a little.
     With $\\alpha$ = 0.9, {SWEEP_GOALS[0.9]} of them reach the goal. With $\\alpha$ = 1.2, {SWEEP_GOALS[1.2]} do.

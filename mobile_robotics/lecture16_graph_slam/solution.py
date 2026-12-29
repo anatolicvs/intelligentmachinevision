@@ -9,7 +9,7 @@ The course has no exercise sheet for this lecture. We wrote the tasks from the d
   Task 5   Sparsity: the fill of H, dense against sparse solves, the fill of the factor (deck p30).
 
 Conventions (ours): a pose is x = (x, y, theta). The measurement z of an edge (i, j) is the pose of node j seen
-from node i. The error of an edge is the measured pose seen from the predicted pose,
+from node i. The error of an edge is the predicted pose of node j, seen from its measured pose,
 e = t2v(Z^-1 (Xi^-1 Xj)), as in the g2o format (Grisetti et al. 2010, eq. 30).
 
 Try exercise.py first. Compare with this file after your tests pass or when you are stuck.

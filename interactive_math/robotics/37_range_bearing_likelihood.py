@@ -162,8 +162,8 @@ def _():
     # The measurement likelihood: a ring, a ray and their product
     A sensor gives a reading $z$. A sensor model answers one question: how likely is this reading if the robot stands here?
     For a fixed reading, this number is a score for each place $m$ on the map: the likelihood $p(z \mid m)$.
-    A distance to a known tower gives a ring of likely places. A bearing to a known landmark gives a ray.
-    Independent readings multiply, so two readings give the product of their shapes.
+    A distance to a known tower gives a ring of likely places. A bearing to a known landmark gives a ray if the heading is known.
+    The likelihoods of independent readings multiply, so two readings give the product of their shapes.
     The scenes, the functions and the numbers come from [`sheet05_sensor_models`](../../mobile_robotics/sheet05_sensor_models/README.md),
     a lesson on the Freiburg course "Introduction to Mobile Robotics".
     """)

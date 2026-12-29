@@ -171,10 +171,10 @@ def _(mo, number):
     mo.vstack([mo.md(rf"""
     # Who owns the clock: lockstep and free run
 
-    A robot program runs against a simulator before it runs on a robot: software in the loop (SIL).
+    A robot program can run against a simulator instead of a robot: software in the loop (SIL).
     Now two clocks exist. The simulator counts simulation time: its step count times {DT_MS:g} ms. The computer has a wall clock.
-    A SIL test repeats only when the simulator owns the clock and the controller acts on simulator steps.
     Source: [`physical_ai/lesson12_sim_time_ros2`](../../physical_ai/lesson12_sim_time_ros2/README.md).
+    The lesson's test repeats bit for bit: the simulator owns the clock, and the controller acts on simulator steps.
     The lesson runs both sides as ROS 2 nodes. This page carries its simulator, its controller and its timing in NumPy.
 
     The scene of the lesson: a differential-drive robot starts at (0, 0) m. It drives to the goal ({GOAL[0]:g}, {GOAL[1]:g}) m.
@@ -196,7 +196,7 @@ def _(mo, number):
     """), start, mo.md(rf"""
     A tick answers the newest odometry. On this page its command takes effect at the next simulator step.
 
-    Predict: the controller starts {LATE:g} ms after the simulator. Which path changes, and how far? Then drag the number.
+    Predict: the controller starts {LATE:g} ms after the simulator. Which run changes, and how far? Then drag the number.
     """)])
     return (start,)
 
@@ -207,7 +207,7 @@ def _(lock, mo, plot, start):
     mo.vstack([plot(lock[:, 0], [_free[:, 0]], [0, 2.1], "x (m)"), mo.md(f"""
     Blue: lockstep. Orange: free run. Both runs have a controller that starts {start.values["v"]:.0f} ms late.
     In free run the first command takes effect at step **{_used[0]}**.
-    The free path lies up to **{distance(_free, lock).max():.3f} m** from the lockstep path.
+    At the same simulation time the free robot is up to **{distance(_free, lock).max():.3f} m** from the lockstep robot.
     """)])
     return
 
@@ -218,7 +218,7 @@ def _(cn, mo, number):
     jitter = number(r"t_n = (n + 1) \cdot 20\,\mathrm{ms} + \varepsilon_n, \qquad |\varepsilon_n| \le \note{v}{\tangle{v}}\,\mathrm{ms}",
                     "jitter", value=0.0, min_value=0.0, max_value=10.0, step=0.5, digits=1, color="#b45b1b")
     mo.vstack([mo.accordion({"The answer": mo.md(rf"""
-    Only the free path changes. Its simulator follows the wall clock, so the simulation time runs without the controller.
+    Only the free run changes. Its simulator follows the wall clock, so the simulation time runs without the controller.
     The robot stands still for {cn["late_step"]} steps, {_still:g} ms. After that it drives its path as before, only later.
     The robot drives at most {V_GO} m/s. So the largest distance is speed times delay:
     {V_GO} m/s × {_still / 1000:g} s = {V_GO * _still / 1000:.3f} m.
@@ -237,7 +237,7 @@ def _(cn, mo, number):
     This page has no second process and no load. So a seeded random number $\varepsilon_n$ moves each tick:
     """), jitter, mo.md(rf"""
     The lesson repeats its free run {cn["runs"]} times. The plot does the same with {RUNS} seeds.
-    It shows how far each run is from the lockstep path.
+    It shows how far each run is from the lockstep run at the same simulation time.
 
     Predict: each tick comes up to 1 ms early or late, and the robot drives {V_GO} m/s.
     How far apart are two of the free paths? Then drag the jitter.

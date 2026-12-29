@@ -190,11 +190,12 @@ def _(mo, number):
     mo.vstack([mo.md(r"""
     # Sampling-based planning: RRT, RRT\* and PRM\*
 
-    A point robot must go from the dot to the cross. Four boxes block the straight line.
+    A point robot must go from the dot to the cross. Two of the four boxes block the straight line.
     The planners of this chapter do not compute the shape of the free space.
-    They draw random points and ask one question: does this straight segment touch a box?
+    They draw random points and test whether a straight segment touches a box.
     [Chapter 13](13_path_planning.py) searches a grid. This chapter uses no grid.
-    The task and the code come from chapter 4 of the book *Principles of Robot Autonomy*.
+    The task is an exercise in chapter 4 of the book *Principles of Robot Autonomy*.
+    The book gives the code of RRT\* and PRM\*. The RRT code is our solution of the exercise.
     The file is [`third_party/pora-exercises/ch04/exercises/rrt.py`](https://github.com/StanfordASL/pora-exercises/blob/main/ch04/exercises/rrt.py), with its notebook beside it.
 
     ## 1. RRT: one step toward a random point
@@ -203,7 +204,7 @@ def _(mo, number):
     and finds the nearest tree node $q_{near}$. The new node $q_{new}$ lies one step from $q_{near}$ toward $q_{rand}$.
     A nearer $q_{rand}$ is the new node itself. The planner drops a step that touches a box.
     With probability 0.05 the random point is the goal. RRT stops when a node reaches it.
-    The formula is step 3 of RRT in Section 4.4.2 of the book, and `steer_towards` in the exercise.
+    The formula is `steer_towards` in the exercise. The book gives this step in words (Section 4.4.2, step 3).
 
     Before you drag: which number falls when the step grows, the node count or the path length?
     """), step])
@@ -218,8 +219,9 @@ def _(mo, scene, step, told):
     mo.vstack([scene(_P, (_P[1:], _P[_parent[1:]]), _way),
                mo.md(f"The tree has **{len(_P)} nodes**. {told(_length)} No path on this map is shorter than {FLOOR:.2f}."),
                mo.accordion({"Answer": mo.md(r"""
-    The node count falls: a long step crosses the map with few nodes. The path length jumps up and down without a trend.
-    Random points made the path, so it zigzags at every step length. `test_tree` checks both facts on 20 seeds.
+    On average the node count falls: a long step crosses the map with few nodes. The path length jumps up and down.
+    `test_tree` compares the steps 0.5 and 2.0 on 20 seeds. The mean node count falls to less than a third.
+    The mean path length changes by less than 0.5. Random points made the path, so it zigzags.
     """)})])
     return
 

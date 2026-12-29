@@ -5,10 +5,17 @@
     learner.policy()      -> the module for the test: raw observation in, action without exploration out
 
 Every learner gets the 61 numbers of the policy, also for its critic. So no learner knows friction or mass.
+
+The PPO and SAC agents build on the files of a course without a license, so a public copy of this repository does not
+hold them. This command gets the course files and completes them. Only the training needs them, not the test of a policy:
+
+    python -c "from reinforcement_learning.kaggle.course_fill import build_lab; build_lab('rl_lab')"
+    export RL_LAB=$PWD/rl_lab/reinforcement_learning
 """
 from __future__ import annotations
 
 import copy
+import os
 import sys
 from pathlib import Path
 
@@ -16,13 +23,18 @@ import torch
 from torch import nn
 
 LAB = Path(__file__).resolve().parents[2] / "reinforcement_learning"
-if str(LAB) not in sys.path:
-    sys.path.insert(0, str(LAB))
-from algorithms.ppo_kl_stop import PPOKLStopAgent  # noqa: E402
-from exercises.ex3_ppo import PPOAgent  # noqa: E402
-from exercises.ex4_sac import SACAgent  # noqa: E402
-from rl.buffers import ReplayBatch, RolloutBatch  # noqa: E402
-from rl.networks import DoubleQNet, build_mlp  # noqa: E402
+for folder in (str(LAB), os.environ.get("RL_LAB")):
+    if folder and folder not in sys.path:
+        sys.path.insert(0, folder)
+try:
+    from algorithms.ppo_kl_stop import PPOKLStopAgent
+    from exercises.ex3_ppo import PPOAgent
+    from exercises.ex4_sac import SACAgent
+    from rl.buffers import ReplayBatch, RolloutBatch
+    from rl.networks import DoubleQNet, build_mlp
+    MISSING = None
+except ModuleNotFoundError as error:
+    MISSING = error.name
 
 HIDDEN = [512, 256, 128]
 GAMMA = 0.98            # the discount of real2sim2real/rl

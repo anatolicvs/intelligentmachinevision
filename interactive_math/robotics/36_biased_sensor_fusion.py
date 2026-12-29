@@ -177,7 +177,7 @@ def _(TangleLatex, mo):
     The filter starts with all three at zero. Every {T} s the sensors report $z = Cx + \delta$, for {T * u.shape[1]} s.
     The noise $\delta$ has a standard deviation of {std_imu} m/s² for the IMU. For lidar and GNSS it is {std_lidar:.0f} m each.
     The GNSS adds a bias $b$ to its reading. The filter has no model of it:
-    """), offset, mo.md(r"With a bias, lidar and GNSS disagree by $b$. Take $b = 10$ m. "
+    """), offset, mo.md(r"With a bias, lidar and GNSS disagree by $b$ on average. Take $b = 10$ m. "
                         r"Does the position estimate settle on the truth, 5 m beside it or 10 m beside it? Decide, then drag $b$.")])
     return (offset,)
 
@@ -202,7 +202,7 @@ def _(TangleLatex, mo, noise, x):
         notes={"s": "noise of the GNSS in m"}, theme="light"))
     mo.vstack([mo.accordion({"Answer": mo.md(f"""
     5 m beside it: half the bias. Lidar and GNSS have the same variance, so both get the same weight.
-    Two such readings fuse to their mean (book, Example 15.2.1). The lidar says $p$, the GNSS says $p + b$.
+    Two such readings fuse to their mean (book, Example 15.2.1). Without noise, the lidar says $p$ and the GNSS says $p + b$.
     In this run the bias alone moves the last estimate by {_moved:.2f} m.
     The notebook takes the root mean square error (RMSE) of the position over 10 runs.
     IMU and lidar give {rmse_runs["imu_lidar"]} m (cell 12). The biased GNSS as third sensor gives {rmse_runs["biased_gnss"]} m (cell 14).
@@ -214,7 +214,7 @@ def _(TangleLatex, mo, noise, x):
 
     $$\mu = \frac{z_1\,\sigma_2^2 + z_2\,\sigma_1^2}{\sigma_1^2 + \sigma_2^2}$$
 
-    Put in $z_1 = p$ for the lidar and $z_2 = p + b$ for the GNSS. This part of the bias stays in the estimate $\hat p$:
+    Leave out the noise: $z_1 = p$ for the lidar and $z_2 = p + b$ for the GNSS. This part of the bias stays in the estimate $\hat p$:
     """), sigma, mo.md(r"The bias stays at 10 m. A better receiver has less noise: 1 m in place of 5 m. "
                        r"Does the error of the position fall? Decide, then drag $\sigma_{\text{gnss}}$.")])
     return (sigma,)

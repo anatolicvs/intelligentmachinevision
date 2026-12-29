@@ -98,7 +98,7 @@ All numbers come from [`figures/results.json`](figures/results.json) (Slurm job 
 
 ### Task 1: the error of one edge and its Jacobians
 
-An edge says where node $j$ should be, seen from node $i$. The current poses predict another place. The error is the measured pose seen from the predicted pose.
+An edge says where node $j$ should be, seen from node $i$. The current poses predict another place. The error is the predicted pose of node $j$, seen from its measured pose.
 With $X_i$, $X_j$, $Z_{ij}$ as homogeneous transforms and $R_i$, $R_z$ as rotations of $\theta_i$, $\theta_z$:
 
 $$

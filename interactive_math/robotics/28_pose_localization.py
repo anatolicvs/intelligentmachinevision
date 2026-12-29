@@ -222,15 +222,15 @@ def _(ObservablePlot, cn, fixed, mo, noise, run):
     The prediction moves the mean with the odometry and widens the covariance by the motion noise $Q_t$.
     The correction pulls the mean towards the ranges. The range noise $R_t$ says how far it trusts them (lecture deck 11, page 18).
     Sheet 07 sets $Q_t = \mathrm{{diag}}(0.2,\ 0.2,\ 0.02)$ and $R_t = 0.5\,I$.
-    This $Q_t$ lets the position slip {np.sqrt(Q_SHEET[0, 0]):.2f} m in each step of 0.1 m.
+    This $Q_t$ gives $x$ and $y$ a standard deviation of {np.sqrt(Q_SHEET[0, 0]):.2f} m in each step of 0.1 m.
     Predict: does a smaller $Q_t$ bring the mean closer to the true path? Then drag the number.
     """), noise, _plot, mo.md(rf"""
     Gray: the true path. Blue: the mean of the EKF. Orange: its 95 % ellipse at each 15th step. Crosses: the landmarks.
     RMS position error over the drive: **{_rms:.3f} m**. Mean of the pose NEES: **{_nees:.3g}**.
-    The NEES is the normalized estimation error squared, $e^\top \Sigma_t^{{-1}} e$. A filter that knows its error has 3.
+    The NEES is the normalized estimation error squared, $e^\top \Sigma_t^{{-1}} e$. A filter that knows its error has 3 on average.
     """), mo.accordion({"The answer": mo.md(rf"""
     At first yes: at $-1$ the error falls from {fixed[0.0][0]:.3f} m to {fixed[-1.0][0]:.3f} m. Then no.
-    At $-4$ the filter trusts its wheels more than the ranges, and the error grows to {fixed[-4.0][0]:.2f} m.
+    At $-4$ the filter trusts its wheels too much, and the error grows to {fixed[-4.0][0]:.2f} m.
     Its small ellipses miss the true path: NEES {fixed[-4.0][1]:.0f}.
     With the $Q_t$ of the sheet the ellipses are far too wide: NEES {fixed[0.0][1]:.3f}.
     At $-2.5$ the NEES is {fixed[-2.5][1]:.1f}, but the error is {fixed[-2.5][0]:.2f} m.
@@ -266,13 +266,13 @@ def _(ObservablePlot, clouds, cn, lost, mo, run, step):
                         "robot": {"x": float(_truth[_t, 0]), "y": float(_truth[_t, 1])}}, width=900)
     mo.vstack([mo.md(r"""
     ## 2. The robot does not know its start. Which belief finds it?
-    The particle filter keeps the belief as $N$ guesses of the pose: the particles (lecture deck 09, page 20).
+    The particle filter keeps the belief as $N$ guesses of the pose: the particles (lecture deck 09, page 2).
     At a global start they lie all over the map. In each step a particle moves with the odometry and its own noise.
     Then its weight says how well the ranges $z_j$ to the landmarks $l_j$ fit its place (sheet 06, Ex 2b):
 
     $$w^{[k]} \propto \prod_j \mathcal N\big(z_j;\ \lVert l_j - (x^{[k]}, y^{[k]}) \rVert,\ 0.2^2\big)$$
 
-    Resampling draws $N$ new particles from the old ones, each with a chance equal to its weight.
+    Resampling draws $N$ new particles from the old ones. On average, the number of copies is proportional to the weight.
     The EKF has one mean only. Here it starts in the middle of the map, with the noise values of sheet 07.
     Predict: step 1 brings one range. Which shape do the particles form after it? Then move the slider.
     """), step, _plot, mo.md(rf"""
@@ -286,12 +286,12 @@ def _(ObservablePlot, clouds, cn, lost, mo, run, step):
     One Gaussian holds one place only. This EKF starts on the wrong side of the line and stays there until step {_back - 1}.
     From step {_back} on it is within {cn["found_limit"]} m of the robot.
     The 300 particles lose the right place. Resampling only copies particles.
-    The motion noise moves a copy by {1000 * ALPHA[2] * 0.1:.0f} mm in a straight step.
+    In a straight step the motion noise along the path is {1000 * ALPHA[2] * 0.1:.0f} mm (one standard deviation).
 
     The lesson counted {cn["starts"]} global starts, each in a new world, until the end of the drive.
     300 particles found the robot in {cn["found_300"]} runs, 1,000 in {cn["found_1000"]} and 3,000 in {cn["found_3000"]}.
     "Found" means that the mean stays within {cn["found_limit"]} m of the robot over the last 50 steps.
-    From a known start, all {cn["found_known"]} runs with 1,000 particles stayed on the robot.
+    From a known start, all {cn["found_known"]} runs with 1,000 particles met this condition.
     """)})])
     return
 

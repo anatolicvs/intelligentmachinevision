@@ -23,7 +23,7 @@ from ogbench_policy import Policy, file_sha256, load_policy, manifest, state_dig
 
 FORMAT = "ogbench-policy/1"
 REPOSITORY = "https://github.com/anatolicvs/intelligentmachinevision"
-COMMIT = "36a8c986aa4f4aa1f4ebd1b53c7a3229191c4510"  # the first public commit with the training code of both lessons
+COMMIT = "04f8df1c424b512288b2b7554017581df7b8e200"  # a public commit with the training code of both lessons
 # The networks that each acting rule needs (prefixes of the names in agent.pt).
 KEEP = {"sacbc": ("actor.",), "iql": ("actor.",), "fql": ("onestep_actor.",), "qcfql": ("onestep_actor.", "critic."),
         "ifql": ("actor_flow.", "critic."), "dsrl": ("noise_actor.", "target_bc_flow_actor."),

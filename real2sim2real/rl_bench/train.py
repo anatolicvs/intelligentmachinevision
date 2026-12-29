@@ -15,7 +15,7 @@ import torch
 
 from ..rl import task as K
 from ..rl.lift_env import LiftEnv
-from .learners import LEARNERS, NUM_ENVS
+from .learners import LEARNERS, MISSING, NUM_ENVS
 
 
 def main(argv=None) -> None:
@@ -27,6 +27,8 @@ def main(argv=None) -> None:
     ap.add_argument("--minutes", type=float, default=30)
     ap.add_argument("--log-every", type=float, default=20, help="seconds")
     a = ap.parse_args(argv)
+    if MISSING:
+        ap.error(f"the module {MISSING} of the agents is missing. The first lines of rl_bench/learners.py tell how to get it")
     from torch.utils.tensorboard import SummaryWriter
     torch.manual_seed(a.seed)
     a.run_dir.mkdir(parents=True, exist_ok=True)
