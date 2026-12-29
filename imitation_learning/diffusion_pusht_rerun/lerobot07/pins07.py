@@ -69,6 +69,8 @@ LEGACY_REVISION = "859723ffc87bb0a43d8bbc41e8913deb69b5317a"
 # the seeds 100000 to 100000 + N - 1 (pool07.py).
 FIRST_SEED = 100000
 STEPS = {"full": 20000, "smoke": 1000}
+# TRAIN_STEPS=200000 trains longer with the same recipe: one checkpoint at the end, an evaluation every 10,000 steps.
+LONG_EVAL_FREQ = 10000
 
 # The flags of lerobot-train that set the recipe of the fork run. Each value is the value of the fork:
 # lerobot/configs/policy/diffusion.yaml (fork commit 4e3c0ef) or the training command of the fork's README.
@@ -153,6 +155,11 @@ def mode(smoke: bool) -> str:
     return "smoke" if smoke else "full"
 
 
+def long_steps() -> int | None:
+    """The step count of a longer training, or None for the 20,000 steps of the lesson."""
+    return int(os.environ["TRAIN_STEPS"]) if os.environ.get("TRAIN_STEPS") else None
+
+
 def seeds(count: int) -> list[int]:
     """The training seeds of a job with COUNT runs: FIRST_SEED, FIRST_SEED + 1, ..."""
     return [FIRST_SEED + i for i in range(count)]
@@ -162,8 +169,11 @@ def train_args(seed: int, output_dir: str, dataset_root: str, smoke: bool = Fals
     """The lerobot-train flags of one training run."""
     args = [*RECIPE, f"--steps={STEPS[mode(smoke)]}", f"--seed={seed}", f"--output_dir={output_dir}",
             f"--dataset.root={dataset_root}", f"--num_workers={workers}", *RUNTIME]
-    if smoke:
-        args = [f"{a.split('=', 1)[0]}={SMOKE[a.split('=', 1)[0]]}" if a.split("=", 1)[0] in SMOKE else a
+    change = SMOKE if smoke else {}
+    if not smoke and long_steps():
+        change = {"--steps": long_steps(), "--save_freq": long_steps(), "--env_eval_freq": LONG_EVAL_FREQ}
+    if change:
+        args = [f"{a.split('=', 1)[0]}={change[a.split('=', 1)[0]]}" if a.split("=", 1)[0] in change else a
                 for a in args]
     return args
 

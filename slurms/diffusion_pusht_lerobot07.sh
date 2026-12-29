@@ -48,6 +48,7 @@
 #                        on an H200 NVL (141 GB), 13 on an H100 NVL (94 GB), 11 on an A100 80 GB, 6 on an L40S (48 GB).
 #   VRAM_SHARE           share of the GPU memory for the training runs. Default 0.90.
 #   RUN_MIB              GPU memory of one training run in MiB. Default 6200 (nvidia-smi: 6,147 MiB a run).
+#   TRAIN_STEPS          steps of each training run, for example 200000. Default: the 20,000 steps of the lesson.
 #   NSEEDS               number of training runs. Default: the sum of LAYOUT, so that all runs start at once.
 #   WORKERS              DataLoader processes of each training run (--num_workers). Default: cores / active runs - 2,
 #                        at least 1, at most 12.

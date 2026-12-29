@@ -197,6 +197,15 @@ def test_the_policy_has_the_parameter_count_of_the_fork_run():
     assert count == fork["train"]["learnable_parameters"] == 262709026
 
 
+def test_train_steps_changes_only_the_length(monkeypatch):
+    short = pins07.train_args(100000, "OUT", "DATA")
+    monkeypatch.setenv("TRAIN_STEPS", "200000")
+    long = pins07.train_args(100000, "OUT", "DATA")
+    changed = {b for a, b in zip(short, long) if a != b}
+    assert changed == {"--steps=200000", "--save_freq=200000", "--env_eval_freq=10000"}
+    assert pins07.train_args(100000, "OUT", "DATA", smoke=True).count("--steps=1000") == 1
+
+
 def test_smoke_changes_only_its_keys_and_the_steps():
     full = pins07.train_args(100003, "OUT", "DATA")
     smoke = pins07.train_args(100003, "OUT", "DATA", smoke=True)

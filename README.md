@@ -18,6 +18,7 @@ Credits, method and measured grasp: <a href="assets/readme/CREDITS.md"><code>ass
 This repository is a non-profit, open-source testbed for current robot-learning technologies.
 Here I test, analyze and share what I learn from state-of-the-art research and industry tools.
 Each topic becomes runnable code: a tested lesson, a measured experiment or an interactive notebook.
+The website [intelligentmachinevision.xyz](https://intelligentmachinevision.xyz/) shows the ongoing projects with their models and benchmarks.
 
 The work covers deep reinforcement learning, imitation learning, vision-language-action models and computer vision for manipulation.
 The target robot is the SO-101 arm with a wrist camera and an overhead camera.
