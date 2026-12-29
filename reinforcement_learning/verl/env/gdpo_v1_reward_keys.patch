@@ -1,0 +1,38 @@
+diff -ru a/verl/trainer/ppo/core_algos.py b/verl/trainer/ppo/core_algos.py
+--- a/verl/trainer/ppo/core_algos.py
++++ b/verl/trainer/ppo/core_algos.py
+@@ -416,8 +416,11 @@
+             "component keys returned by compute_score (e.g. ['format_reward', 'accuracy_reward'])."
+         )
+         device = token_level_rewards.device
+-        prompt_length = batch["prompts"].size(1)
+-        valid_response_length = batch["attention_mask"][:, prompt_length:].sum(dim=1) - 1
++        if "prompts" in batch.keys() and "attention_mask" in batch.keys():
++            prompt_length = batch["prompts"].size(1)
++            valid_response_length = batch["attention_mask"][:, prompt_length:].sum(dim=1) - 1
++        else:  # V1 trainer: the batch holds right-padded responses and their mask, no prompts
++            valid_response_length = response_mask.sum(dim=1).long() - 1
+ 
+         score_list = []
+         for key in gdpo_reward_keys:
+diff -ru a/verl/trainer/ppo/v1/trainer_base.py b/verl/trainer/ppo/v1/trainer_base.py
+--- a/verl/trainer/ppo/v1/trainer_base.py
++++ b/verl/trainer/ppo/v1/trainer_base.py
+@@ -1713,6 +1713,17 @@
+         data.batch["token_level_scores"] = data.batch["rm_scores"]
+         data.non_tensor_batch["uid"] = np.array(data.batch.pop("uid").tolist(), dtype=object)
+ 
++        # GDPO reads one reward for each key of algorithm.gdpo_reward_keys. The reward manager stores the keys in
++        # extra_fields["reward_extra_info"] of each trajectory; copy them into non_tensor_batch in row order.
++        gdpo_reward_keys = self.config.algorithm.get("gdpo_reward_keys", None)
++        if self.config.algorithm.adv_estimator == "gdpo" and gdpo_reward_keys:
++            extra = tq.kv_batch_get(keys=batch.keys, partition_id=batch.partition_id, select_fields=["extra_fields"])
++            infos = [
++                e.get("reward_extra_info", {}) if isinstance(e, dict) else {} for e in extra.pop("extra_fields").tolist()
++            ]
++            for key in gdpo_reward_keys:
++                data.non_tensor_batch[key] = np.array([info[key] for info in infos], dtype=np.float32)
++
+         # 1. apply kl penalty to rewards
+         if self.config.algorithm.use_kl_in_reward:
+             data, kl_metrics = apply_kl_penalty(

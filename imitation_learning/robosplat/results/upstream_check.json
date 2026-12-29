@@ -1,0 +1,5098 @@
+{
+ "batch": {
+  "gsplat_batch": [
+   {
+    "cameras": 1,
+    "size": [
+     480,
+     640
+    ],
+    "frames_per_s": 587.816063165895
+   },
+   {
+    "cameras": 16,
+    "size": [
+     480,
+     640
+    ],
+    "frames_per_s": 2031.2202867223461
+   },
+   {
+    "cameras": 64,
+    "size": [
+     480,
+     640
+    ],
+    "frames_per_s": 2226.7166869393154
+   },
+   {
+    "cameras": 256,
+    "size": [
+     480,
+     640
+    ],
+    "frames_per_s": 2300.818616571415
+   }
+  ]
+ },
+ "compare": {
+  "none": {
+   "rows": [
+    {
+     "episode": "000000",
+     "camera": "image_0",
+     "steps": 71,
+     "psnr_db": 78.42229556917968,
+     "mean_abs_8bit": 0.0009340814581499413,
+     "max_abs_8bit": 2.0,
+     "frac_px_over_8_levels": 0.0,
+     "same_actions": true
+    },
+    {
+     "episode": "000000",
+     "camera": "image_1",
+     "steps": 71,
+     "psnr_db": 79.78801425383537,
+     "mean_abs_8bit": 0.0006824905323870305,
+     "max_abs_8bit": 2.0,
+     "frac_px_over_8_levels": 0.0,
+     "same_actions": true
+    },
+    {
+     "episode": "000001",
+     "camera": "image_0",
+     "steps": 63,
+     "psnr_db": 78.32303745318731,
+     "mean_abs_8bit": 0.0009560559792493387,
+     "max_abs_8bit": 2.0,
+     "frac_px_over_8_levels": 0.0,
+     "same_actions": true
+    },
+    {
+     "episode": "000001",
+     "camera": "image_1",
+     "steps": 63,
+     "psnr_db": 79.68103193017073,
+     "mean_abs_8bit": 0.0006998052041997354,
+     "max_abs_8bit": 1.0,
+     "frac_px_over_8_levels": 0.0,
+     "same_actions": true
+    },
+    {
+     "episode": "000002",
+     "camera": "image_0",
+     "steps": 91,
+     "psnr_db": 78.03414263783341,
+     "mean_abs_8bit": 0.0010211651141826923,
+     "max_abs_8bit": 2.0,
+     "frac_px_over_8_levels": 0.0,
+     "same_actions": true
+    },
+    {
+     "episode": "000002",
+     "camera": "image_1",
+     "steps": 91,
+     "psnr_db": 79.32343726608846,
+     "mean_abs_8bit": 0.0007595299801110348,
+     "max_abs_8bit": 2.0,
+     "frac_px_over_8_levels": 0.0,
+     "same_actions": true
+    },
+    {
+     "episode": "000003",
+     "camera": "image_0",
+     "steps": 81,
+     "psnr_db": 78.75193077105463,
+     "mean_abs_8bit": 0.0008654810273598251,
+     "max_abs_8bit": 2.0,
+     "frac_px_over_8_levels": 0.0,
+     "same_actions": true
+    },
+    {
+     "episode": "000003",
+     "camera": "image_1",
+     "steps": 81,
+     "psnr_db": 79.38016770372953,
+     "mean_abs_8bit": 0.000749878432034465,
+     "max_abs_8bit": 2.0,
+     "frac_px_over_8_levels": 0.0,
+     "same_actions": true
+    },
+    {
+     "episode": "000004",
+     "camera": "image_0",
+     "steps": 82,
+     "psnr_db": 78.63310716393377,
+     "mean_abs_8bit": 0.0008899099458523882,
+     "max_abs_8bit": 2.0,
+     "frac_px_over_8_levels": 0.0,
+     "same_actions": true
+    },
+    {
+     "episode": "000004",
+     "camera": "image_1",
+     "steps": 82,
+     "psnr_db": 79.46483952586044,
+     "mean_abs_8bit": 0.0007345308133257114,
+     "max_abs_8bit": 2.0,
+     "frac_px_over_8_levels": 0.0,
+     "same_actions": true
+    },
+    {
+     "episode": "000005",
+     "camera": "image_0",
+     "steps": 76,
+     "psnr_db": 78.4875047454317,
+     "mean_abs_8bit": 0.0009196766635827851,
+     "max_abs_8bit": 2.0,
+     "frac_px_over_8_levels": 0.0,
+     "same_actions": true
+    },
+    {
+     "episode": "000005",
+     "camera": "image_1",
+     "steps": 76,
+     "psnr_db": 79.22363766351853,
+     "mean_abs_8bit": 0.0007771274499725877,
+     "max_abs_8bit": 2.0,
+     "frac_px_over_8_levels": 0.0,
+     "same_actions": true
+    },
+    {
+     "episode": "000006",
+     "camera": "image_0",
+     "steps": 74,
+     "psnr_db": 78.33273558109832,
+     "mean_abs_8bit": 0.000953880516258446,
+     "max_abs_8bit": 2.0,
+     "frac_px_over_8_levels": 0.0,
+     "same_actions": true
+    },
+    {
+     "episode": "000006",
+     "camera": "image_1",
+     "steps": 74,
+     "psnr_db": 78.94529948479962,
+     "mean_abs_8bit": 0.0008283048062711148,
+     "max_abs_8bit": 2.0,
+     "frac_px_over_8_levels": 0.0,
+     "same_actions": true
+    },
+    {
+     "episode": "000007",
+     "camera": "image_0",
+     "steps": 86,
+     "psnr_db": 78.46582412212331,
+     "mean_abs_8bit": 0.000924221304960029,
+     "max_abs_8bit": 2.0,
+     "frac_px_over_8_levels": 0.0,
+     "same_actions": true
+    },
+    {
+     "episode": "000007",
+     "camera": "image_1",
+     "steps": 86,
+     "psnr_db": 78.63585787807013,
+     "mean_abs_8bit": 0.0008889131767805232,
+     "max_abs_8bit": 2.0,
+     "frac_px_over_8_levels": 0.0,
+     "same_actions": true
+    },
+    {
+     "episode": "000008",
+     "camera": "image_0",
+     "steps": 76,
+     "psnr_db": 78.2370782853006,
+     "mean_abs_8bit": 0.0009751570852179276,
+     "max_abs_8bit": 2.0,
+     "frac_px_over_8_levels": 0.0,
+     "same_actions": true
+    },
+    {
+     "episode": "000008",
+     "camera": "image_1",
+     "steps": 76,
+     "psnr_db": 78.90550383315123,
+     "mean_abs_8bit": 0.0008343479089569627,
+     "max_abs_8bit": 2.0,
+     "frac_px_over_8_levels": 0.0,
+     "same_actions": true
+    }
+   ],
+   "psnr_db_min": 78.03414263783341,
+   "psnr_db_mean": 78.83530254824261,
+   "all_actions_equal": true
+  },
+  "lighting": {
+   "rows": [
+    {
+     "episode": "000000",
+     "camera": "image_0",
+     "steps": 71,
+     "psnr_db": 67.74226016425492,
+     "mean_abs_8bit": 0.01076754717759683,
+     "max_abs_8bit": 3.0,
+     "frac_px_over_8_levels": 0.0,
+     "same_actions": true
+    },
+    {
+     "episode": "000000",
+     "camera": "image_1",
+     "steps": 71,
+     "psnr_db": 66.72112642177073,
+     "mean_abs_8bit": 0.013759845859008217,
+     "max_abs_8bit": 3.0,
+     "frac_px_over_8_levels": 0.0,
+     "same_actions": true
+    },
+    {
+     "episode": "000001",
+     "camera": "image_0",
+     "steps": 73,
+     "psnr_db": 67.63534743870815,
+     "mean_abs_8bit": 0.01103746945455194,
+     "max_abs_8bit": 3.0,
+     "frac_px_over_8_levels": 0.0,
+     "same_actions": true
+    },
+    {
+     "episode": "000001",
+     "camera": "image_1",
+     "steps": 73,
+     "psnr_db": 66.85073112365222,
+     "mean_abs_8bit": 0.013367953365796234,
+     "max_abs_8bit": 3.0,
+     "frac_px_over_8_levels": 0.0,
+     "same_actions": true
+    },
+    {
+     "episode": "000002",
+     "camera": "image_0",
+     "steps": 76,
+     "psnr_db": 67.63187439178027,
+     "mean_abs_8bit": 0.011022132739686129,
+     "max_abs_8bit": 3.0,
+     "frac_px_over_8_levels": 0.0,
+     "same_actions": true
+    },
+    {
+     "episode": "000002",
+     "camera": "image_1",
+     "steps": 76,
+     "psnr_db": 66.78435889894766,
+     "mean_abs_8bit": 0.013552615517064145,
+     "max_abs_8bit": 3.0,
+     "frac_px_over_8_levels": 0.0,
+     "same_actions": true
+    },
+    {
+     "episode": "000003",
+     "camera": "image_0",
+     "steps": 77,
+     "psnr_db": 67.67899182372767,
+     "mean_abs_8bit": 0.01091023234577922,
+     "max_abs_8bit": 3.0,
+     "frac_px_over_8_levels": 0.0,
+     "same_actions": true
+    },
+    {
+     "episode": "000003",
+     "camera": "image_1",
+     "steps": 77,
+     "psnr_db": 67.1499277559424,
+     "mean_abs_8bit": 0.01246986554298566,
+     "max_abs_8bit": 3.0,
+     "frac_px_over_8_levels": 0.0,
+     "same_actions": true
+    }
+   ],
+   "psnr_db_min": 66.72112642177073,
+   "psnr_db_mean": 67.274327252348,
+   "all_actions_equal": true
+  },
+  "appearance": {
+   "rows": [
+    {
+     "episode": "000000",
+     "camera": "image_0",
+     "steps": 71,
+     "psnr_db": 63.744101400958044,
+     "mean_abs_8bit": 0.01838519315764378,
+     "max_abs_8bit": 14.0,
+     "frac_px_over_8_levels": 1.2464926276408451e-05,
+     "same_actions": true
+    },
+    {
+     "episode": "000000",
+     "camera": "image_1",
+     "steps": 71,
+     "psnr_db": 63.28964807601646,
+     "mean_abs_8bit": 0.025642645750806926,
+     "max_abs_8bit": 8.0,
+     "frac_px_over_8_levels": 0.0,
+     "same_actions": true
+    },
+    {
+     "episode": "000001",
+     "camera": "image_0",
+     "steps": 73,
+     "psnr_db": 63.691425474877725,
+     "mean_abs_8bit": 0.018581721336329907,
+     "max_abs_8bit": 14.0,
+     "frac_px_over_8_levels": 1.4840740047089041e-05,
+     "same_actions": true
+    },
+    {
+     "episode": "000001",
+     "camera": "image_1",
+     "steps": 73,
+     "psnr_db": 63.93878528848697,
+     "mean_abs_8bit": 0.022455015138948344,
+     "max_abs_8bit": 7.0,
+     "frac_px_over_8_levels": 0.0,
+     "same_actions": true
+    },
+    {
+     "episode": "000002",
+     "camera": "image_0",
+     "steps": 79,
+     "psnr_db": 63.55337141162401,
+     "mean_abs_8bit": 0.019203346992846784,
+     "max_abs_8bit": 15.0,
+     "frac_px_over_8_levels": 1.854232594936709e-05,
+     "same_actions": true
+    },
+    {
+     "episode": "000002",
+     "camera": "image_1",
+     "steps": 79,
+     "psnr_db": 63.96930829058677,
+     "mean_abs_8bit": 0.021943555099551686,
+     "max_abs_8bit": 8.0,
+     "frac_px_over_8_levels": 0.0,
+     "same_actions": true
+    },
+    {
+     "episode": "000003",
+     "camera": "image_0",
+     "steps": 77,
+     "psnr_db": 63.31368101508056,
+     "mean_abs_8bit": 0.019423777922923432,
+     "max_abs_8bit": 15.0,
+     "frac_px_over_8_levels": 2.6554256290584414e-05,
+     "same_actions": true
+    },
+    {
+     "episode": "000003",
+     "camera": "image_1",
+     "steps": 77,
+     "psnr_db": 64.07511925099757,
+     "mean_abs_8bit": 0.021563046938413148,
+     "max_abs_8bit": 8.0,
+     "frac_px_over_8_levels": 0.0,
+     "same_actions": true
+    }
+   ],
+   "psnr_db_min": 63.28964807601646,
+   "psnr_db_mean": 63.69693002607851,
+   "all_actions_equal": true
+  },
+  "camera": {
+   "rows": [
+    {
+     "episode": "000000",
+     "camera": "image_0",
+     "steps": 71,
+     "psnr_db": 74.55622045164607,
+     "mean_abs_8bit": 0.002221192552450117,
+     "max_abs_8bit": 3.0,
+     "frac_px_over_8_levels": 0.0,
+     "same_actions": true
+    },
+    {
+     "episode": "000000",
+     "camera": "image_1",
+     "steps": 71,
+     "psnr_db": 59.279039477929004,
+     "mean_abs_8bit": 0.030146925662045188,
+     "max_abs_8bit": 12.0,
+     "frac_px_over_8_levels": 7.264043243838028e-05,
+     "same_actions": true
+    },
+    {
+     "episode": "000001",
+     "camera": "image_0",
+     "steps": 74,
+     "psnr_db": 72.34927219223454,
+     "mean_abs_8bit": 0.0036819732940948763,
+     "max_abs_8bit": 3.0,
+     "frac_px_over_8_levels": 0.0,
+     "same_actions": true
+    },
+    {
+     "episode": "000001",
+     "camera": "image_1",
+     "steps": 74,
+     "psnr_db": 58.05428884994988,
+     "mean_abs_8bit": 0.025449391957875843,
+     "max_abs_8bit": 44.0,
+     "frac_px_over_8_levels": 0.00026455441036739866,
+     "same_actions": true
+    },
+    {
+     "episode": "000002",
+     "camera": "image_0",
+     "steps": 81,
+     "psnr_db": 71.24119986970331,
+     "mean_abs_8bit": 0.0035013583461934155,
+     "max_abs_8bit": 5.0,
+     "frac_px_over_8_levels": 0.0,
+     "same_actions": true
+    },
+    {
+     "episode": "000002",
+     "camera": "image_1",
+     "steps": 81,
+     "psnr_db": 37.862290889777924,
+     "mean_abs_8bit": 0.17092914345823687,
+     "max_abs_8bit": 238.0,
+     "frac_px_over_8_levels": 0.0031289936583719135,
+     "same_actions": true
+    },
+    {
+     "episode": "000003",
+     "camera": "image_0",
+     "steps": 74,
+     "psnr_db": 76.98395732973077,
+     "mean_abs_8bit": 0.0012963097374718469,
+     "max_abs_8bit": 2.0,
+     "frac_px_over_8_levels": 0.0,
+     "same_actions": true
+    },
+    {
+     "episode": "000003",
+     "camera": "image_1",
+     "steps": 74,
+     "psnr_db": 30.866631819822953,
+     "mean_abs_8bit": 0.484085632874085,
+     "max_abs_8bit": 238.0,
+     "frac_px_over_8_levels": 0.006251154719172297,
+     "same_actions": true
+    }
+   ],
+   "psnr_db_min": 30.866631819822953,
+   "psnr_db_mean": 60.14911261009931,
+   "all_actions_equal": true
+  },
+  "all": {
+   "rows": [
+    {
+     "episode": "000000",
+     "camera": "image_0",
+     "steps": 71,
+     "psnr_db": 64.56227627144555,
+     "mean_abs_8bit": 0.01902341171049736,
+     "max_abs_8bit": 11.0,
+     "frac_px_over_8_levels": 4.513162962147887e-06,
+     "same_actions": true
+    },
+    {
+     "episode": "000000",
+     "camera": "image_1",
+     "steps": 71,
+     "psnr_db": 64.97210392691623,
+     "mean_abs_8bit": 0.018558699200410797,
+     "max_abs_8bit": 7.0,
+     "frac_px_over_8_levels": 0.0,
+     "same_actions": true
+    },
+    {
+     "episode": "000001",
+     "camera": "image_0",
+     "steps": 76,
+     "psnr_db": 64.37173819667811,
+     "mean_abs_8bit": 0.0196161102830318,
+     "max_abs_8bit": 16.0,
+     "frac_px_over_8_levels": 4.6177914268092105e-06,
+     "same_actions": true
+    },
+    {
+     "episode": "000001",
+     "camera": "image_1",
+     "steps": 76,
+     "psnr_db": 64.2545578561437,
+     "mean_abs_8bit": 0.022528062786972315,
+     "max_abs_8bit": 7.0,
+     "frac_px_over_8_levels": 0.0,
+     "same_actions": true
+    },
+    {
+     "episode": "000002",
+     "camera": "image_0",
+     "steps": 78,
+     "psnr_db": 64.57550224897497,
+     "mean_abs_8bit": 0.019268133701422274,
+     "max_abs_8bit": 13.0,
+     "frac_px_over_8_levels": 5.086263020833333e-06,
+     "same_actions": true
+    },
+    {
+     "episode": "000002",
+     "camera": "image_1",
+     "steps": 78,
+     "psnr_db": 39.65092658446525,
+     "mean_abs_8bit": 0.14279161762987447,
+     "max_abs_8bit": 172.0,
+     "frac_px_over_8_levels": 0.004046317858573718,
+     "same_actions": true
+    },
+    {
+     "episode": "000003",
+     "camera": "image_0",
+     "steps": 90,
+     "psnr_db": 64.2225013800803,
+     "mean_abs_8bit": 0.019664340549045138,
+     "max_abs_8bit": 13.0,
+     "frac_px_over_8_levels": 6.6121419270833336e-06,
+     "same_actions": true
+    },
+    {
+     "episode": "000003",
+     "camera": "image_1",
+     "steps": 90,
+     "psnr_db": 37.38167009322329,
+     "mean_abs_8bit": 0.18657187002676504,
+     "max_abs_8bit": 178.0,
+     "frac_px_over_8_levels": 0.004165988498263889,
+     "same_actions": true
+    }
+   ],
+   "psnr_db_min": 37.38167009322329,
+   "psnr_db_mean": 57.99890956974093,
+   "all_actions_equal": true
+  }
+ },
+ "generate_gsplat_all": {
+  "rasterizer": "gsplat",
+  "aug": "all",
+  "grid": "[2, 2]",
+  "demos": 4,
+  "wall_s": 41.75598757294938,
+  "s_per_demo": 10.438996893237345,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_gsplat_appearance": {
+  "rasterizer": "gsplat",
+  "aug": "appearance",
+  "grid": "[2, 2]",
+  "demos": 4,
+  "wall_s": 24.500519667752087,
+  "s_per_demo": 6.125129916938022,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_gsplat_camera": {
+  "rasterizer": "gsplat",
+  "aug": "camera",
+  "grid": "[2, 2]",
+  "demos": 4,
+  "wall_s": 28.353536577895284,
+  "s_per_demo": 7.088384144473821,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_gsplat_lighting": {
+  "rasterizer": "gsplat",
+  "aug": "lighting",
+  "grid": "[2, 2]",
+  "demos": 4,
+  "wall_s": 33.043386769946665,
+  "s_per_demo": 8.260846692486666,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_gsplat_none": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[3, 3]",
+  "demos": 9,
+  "wall_s": 32.65973122185096,
+  "s_per_demo": 3.6288590246501067,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_inria_all": {
+  "rasterizer": "inria",
+  "aug": "all",
+  "grid": "[2, 2]",
+  "demos": 4,
+  "wall_s": 35.81555094383657,
+  "s_per_demo": 8.953887735959142,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_inria_appearance": {
+  "rasterizer": "inria",
+  "aug": "appearance",
+  "grid": "[2, 2]",
+  "demos": 4,
+  "wall_s": 27.556879413779825,
+  "s_per_demo": 6.889219853444956,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_inria_camera": {
+  "rasterizer": "inria",
+  "aug": "camera",
+  "grid": "[2, 2]",
+  "demos": 4,
+  "wall_s": 33.01560367178172,
+  "s_per_demo": 8.25390091794543,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_inria_lighting": {
+  "rasterizer": "inria",
+  "aug": "lighting",
+  "grid": "[2, 2]",
+  "demos": 4,
+  "wall_s": 27.535901281051338,
+  "s_per_demo": 6.883975320262834,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_inria_none": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[3, 3]",
+  "demos": 9,
+  "wall_s": 40.137023380957544,
+  "s_per_demo": 4.459669264550838,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p16_0_0": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 324.5595203540288,
+  "s_per_demo": 20.2849700221268,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p16_0_1": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 325.6136751160957,
+  "s_per_demo": 20.35085469475598,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p16_0_10": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 320.3449739799835,
+  "s_per_demo": 20.021560873748967,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p16_0_11": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 292.2920555751771,
+  "s_per_demo": 18.268253473448567,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p16_0_12": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 327.70839421311393,
+  "s_per_demo": 20.48177463831962,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p16_0_13": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 320.044864163734,
+  "s_per_demo": 20.002804010233376,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p16_0_14": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 326.6185901002027,
+  "s_per_demo": 20.41366188126267,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p16_0_15": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 323.5401599048637,
+  "s_per_demo": 20.22125999405398,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p16_0_2": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 327.04197359317914,
+  "s_per_demo": 20.440123349573696,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p16_0_3": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 324.74052867433056,
+  "s_per_demo": 20.29628304214566,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p16_0_4": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 322.4358622240834,
+  "s_per_demo": 20.152241389005212,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p16_0_5": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 327.34681341191754,
+  "s_per_demo": 20.459175838244846,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p16_0_6": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 327.6643706462346,
+  "s_per_demo": 20.479023165389663,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p16_0_7": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 327.46641447301954,
+  "s_per_demo": 20.46665090456372,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p16_0_8": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 324.3158886502497,
+  "s_per_demo": 20.269743040640606,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p16_0_9": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 45.20058248192072,
+  "s_per_demo": 2.825036405120045,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p16_1_0": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 332.5472568781115,
+  "s_per_demo": 20.78420355488197,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p16_1_1": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 336.6394030819647,
+  "s_per_demo": 21.039962692622794,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p16_1_10": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 334.13596953172237,
+  "s_per_demo": 20.883498095732648,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p16_1_11": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 333.3498294670135,
+  "s_per_demo": 20.834364341688342,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p16_1_12": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 330.52858352987096,
+  "s_per_demo": 20.658036470616935,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p16_1_13": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 336.19625485595316,
+  "s_per_demo": 21.012265928497072,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p16_1_14": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 240.0398198440671,
+  "s_per_demo": 15.002488740254194,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p16_1_15": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 334.5428930018097,
+  "s_per_demo": 20.908930812613107,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p16_1_2": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 321.6535988152027,
+  "s_per_demo": 20.10334992595017,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p16_1_3": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 318.726228389889,
+  "s_per_demo": 19.920389274368063,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p16_1_4": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 332.3478860151954,
+  "s_per_demo": 20.771742875949712,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p16_1_5": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 332.25206359894946,
+  "s_per_demo": 20.76575397493434,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p16_1_6": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 336.4563822350465,
+  "s_per_demo": 21.028523889690405,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p16_1_7": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 326.56820491189137,
+  "s_per_demo": 20.41051280699321,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p16_1_8": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 336.79929157998413,
+  "s_per_demo": 21.049955723749008,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p16_1_9": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 333.37990891886875,
+  "s_per_demo": 20.836244307429297,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p16_2_0": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 337.63747023185715,
+  "s_per_demo": 21.102341889491072,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p16_2_1": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 335.9436508179642,
+  "s_per_demo": 20.996478176122764,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p16_2_10": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 304.21981259901077,
+  "s_per_demo": 19.013738287438173,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p16_2_11": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 335.04844006197527,
+  "s_per_demo": 20.940527503873454,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p16_2_12": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 337.7276692548767,
+  "s_per_demo": 21.107979328429792,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p16_2_13": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 337.73949751397595,
+  "s_per_demo": 21.108718594623497,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p16_2_14": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 329.09055186482146,
+  "s_per_demo": 20.56815949155134,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p16_2_15": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 337.6592074204236,
+  "s_per_demo": 21.103700463776477,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p16_2_2": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 233.70029704272747,
+  "s_per_demo": 14.606268565170467,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p16_2_3": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 334.1123447427526,
+  "s_per_demo": 20.88202154642204,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p16_2_4": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 335.9952222746797,
+  "s_per_demo": 20.99970139216748,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p16_2_5": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 335.7202244908549,
+  "s_per_demo": 20.98251403067843,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p16_2_6": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 335.0109802316874,
+  "s_per_demo": 20.938186264480464,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p16_2_7": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 334.9806159376167,
+  "s_per_demo": 20.936288496101042,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p16_2_8": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 327.2158789127134,
+  "s_per_demo": 20.450992432044586,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p16_2_9": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 331.9241060218774,
+  "s_per_demo": 20.745256626367336,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p16_3_0": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 319.5920931859873,
+  "s_per_demo": 19.974505824124208,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p16_3_1": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 322.7515553459525,
+  "s_per_demo": 20.171972209122032,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p16_3_10": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 322.1985115390271,
+  "s_per_demo": 20.137406971189193,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p16_3_11": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 320.5989768607542,
+  "s_per_demo": 20.037436053797137,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p16_3_12": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 313.24276843108237,
+  "s_per_demo": 19.577673026942648,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p16_3_13": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 79.7784986901097,
+  "s_per_demo": 4.986156168131856,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p16_3_14": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 235.97717192023993,
+  "s_per_demo": 14.748573245014995,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p16_3_15": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 321.414228125941,
+  "s_per_demo": 20.088389257871313,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p16_3_2": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 320.91199468960986,
+  "s_per_demo": 20.056999668100616,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p16_3_3": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 322.97690331563354,
+  "s_per_demo": 20.186056457227096,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p16_3_4": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 320.95188709907234,
+  "s_per_demo": 20.05949294369202,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p16_3_5": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 312.49856938654557,
+  "s_per_demo": 19.531160586659098,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p16_3_6": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 322.0407164078206,
+  "s_per_demo": 20.127544775488786,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p16_3_7": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 319.9253851911053,
+  "s_per_demo": 19.99533657444408,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p16_3_8": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 322.94607366994023,
+  "s_per_demo": 20.184129604371265,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p16_3_9": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 322.2537688887678,
+  "s_per_demo": 20.140860555547988,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p2_0_0": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 40.450904111377895,
+  "s_per_demo": 2.5281815069611184,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p2_0_1": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 40.435579404234886,
+  "s_per_demo": 2.5272237127646804,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p2_1_0": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 39.04655591864139,
+  "s_per_demo": 2.4404097449150868,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p2_1_1": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 39.717975130770355,
+  "s_per_demo": 2.482373445673147,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p2_2_0": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 40.27580481721088,
+  "s_per_demo": 2.51723780107568,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p2_2_1": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 39.02212566509843,
+  "s_per_demo": 2.438882854068652,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p2_3_0": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 39.166329618077725,
+  "s_per_demo": 2.447895601129858,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p2_3_1": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 39.10680470010266,
+  "s_per_demo": 2.444175293756416,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_0_0": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 627.2930677109398,
+  "s_per_demo": 39.20581673193374,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_0_1": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 646.5894569018856,
+  "s_per_demo": 40.41184105636785,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_0_10": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 638.0106785600074,
+  "s_per_demo": 39.87566741000046,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_0_11": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 658.1474878978916,
+  "s_per_demo": 41.13421799361822,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_0_12": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 660.1239874009043,
+  "s_per_demo": 41.25774921255652,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_0_13": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 655.1127215907909,
+  "s_per_demo": 40.94454509942443,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_0_14": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 659.8619944481179,
+  "s_per_demo": 41.24137465300737,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_0_15": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 457.9082244010642,
+  "s_per_demo": 28.619264025066514,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_0_16": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 644.9726824969985,
+  "s_per_demo": 40.310792656062404,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_0_17": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 659.2541704829782,
+  "s_per_demo": 41.20338565518614,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_0_18": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 660.1602480662987,
+  "s_per_demo": 41.26001550414367,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_0_19": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 654.2263114573434,
+  "s_per_demo": 40.88914446608396,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_0_2": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 621.1766623230651,
+  "s_per_demo": 38.82354139519157,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_0_20": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 658.8839559420012,
+  "s_per_demo": 41.180247246375075,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_0_21": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 660.1655571958981,
+  "s_per_demo": 41.260347324743634,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_0_22": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 635.4141168487258,
+  "s_per_demo": 39.713382303045364,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_0_23": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 458.78214416792616,
+  "s_per_demo": 28.673884010495385,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_0_24": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 658.8129973830655,
+  "s_per_demo": 41.175812336441595,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_0_25": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 617.526379130315,
+  "s_per_demo": 38.59539869564469,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_0_26": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 640.4475465039723,
+  "s_per_demo": 40.027971656498266,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_0_27": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 657.2947784168646,
+  "s_per_demo": 41.080923651054036,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_0_28": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 660.1978272469714,
+  "s_per_demo": 41.262364202935714,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_0_29": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 623.2539049349725,
+  "s_per_demo": 38.95336905843578,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_0_3": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 658.5248078419827,
+  "s_per_demo": 41.15780049012392,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_0_30": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 658.5680285538547,
+  "s_per_demo": 41.16050178461592,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_0_31": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 637.9175389059819,
+  "s_per_demo": 39.86984618162387,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_0_4": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 660.1576453759335,
+  "s_per_demo": 41.259852835995844,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_0_5": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 657.0333807826973,
+  "s_per_demo": 41.064586298918584,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_0_6": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 44.77497157594189,
+  "s_per_demo": 2.798435723496368,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_0_7": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 571.1945287673734,
+  "s_per_demo": 35.69965804796084,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_0_8": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 635.7367262770422,
+  "s_per_demo": 39.733545392315136,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_0_9": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 657.384867514018,
+  "s_per_demo": 41.08655421962612,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_1_0": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 678.3459101249464,
+  "s_per_demo": 42.39661938280915,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_1_1": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 678.7664411389269,
+  "s_per_demo": 42.42290257118293,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_1_10": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 675.3295851289295,
+  "s_per_demo": 42.20809907055809,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_1_11": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 679.6183847892098,
+  "s_per_demo": 42.47614904932561,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_1_12": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 651.5494447122328,
+  "s_per_demo": 40.72184029451455,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_1_13": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 666.1059277867898,
+  "s_per_demo": 41.631620486674365,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_1_14": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 677.3799436441623,
+  "s_per_demo": 42.33624647776014,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_1_15": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 653.7365807727911,
+  "s_per_demo": 40.85853629829944,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_1_16": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 668.0341909350827,
+  "s_per_demo": 41.75213693344267,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_1_17": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 677.8537848107517,
+  "s_per_demo": 42.36586155067198,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_1_18": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 671.8574588042684,
+  "s_per_demo": 41.991091175266774,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_1_19": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 669.3748444542289,
+  "s_per_demo": 41.835927778389305,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_1_2": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 663.8631110358983,
+  "s_per_demo": 41.491444439743645,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_1_20": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 656.1807757611386,
+  "s_per_demo": 41.011298485071165,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_1_21": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 653.6306134453043,
+  "s_per_demo": 40.85191334033152,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_1_22": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 440.27291265595704,
+  "s_per_demo": 27.517057040997315,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_1_23": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 672.992493074853,
+  "s_per_demo": 42.06203081717831,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_1_24": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 677.9622415457852,
+  "s_per_demo": 42.372640096611576,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_1_25": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 669.6647350862622,
+  "s_per_demo": 41.85404594289139,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_1_26": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 677.7520426879637,
+  "s_per_demo": 42.35950266799773,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_1_27": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 656.0690057668835,
+  "s_per_demo": 41.00431286043022,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_1_28": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 678.5642511090264,
+  "s_per_demo": 42.41026569431415,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_1_29": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 658.9664115100168,
+  "s_per_demo": 41.18540071937605,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_1_3": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 638.1500054881908,
+  "s_per_demo": 39.884375343011925,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_1_30": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 677.3279724889435,
+  "s_per_demo": 42.33299828055897,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_1_31": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 664.5409172070213,
+  "s_per_demo": 41.53380732543883,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_1_4": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 678.8159464662895,
+  "s_per_demo": 42.42599665414309,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_1_5": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 675.0023122308776,
+  "s_per_demo": 42.18764451442985,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_1_6": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 630.1068216608837,
+  "s_per_demo": 39.38167635380523,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_1_7": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 644.97379818419,
+  "s_per_demo": 40.31086238651187,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_1_8": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 677.3899405882694,
+  "s_per_demo": 42.336871286766836,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_1_9": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 645.9461121140048,
+  "s_per_demo": 40.3716320071253,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_2_0": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 96.55874872533605,
+  "s_per_demo": 6.034921795333503,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_2_1": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 599.3620056118816,
+  "s_per_demo": 37.4601253507426,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_2_10": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 617.6059960718267,
+  "s_per_demo": 38.60037475448917,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_2_11": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 95.30866868421435,
+  "s_per_demo": 5.956791792763397,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_2_12": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 617.7495752968825,
+  "s_per_demo": 38.60934845605516,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_2_13": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 616.4573634951375,
+  "s_per_demo": 38.528585218446096,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_2_14": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 552.8071516938508,
+  "s_per_demo": 34.55044698086567,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_2_15": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 617.7498294766992,
+  "s_per_demo": 38.6093643422937,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_2_16": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 593.8684407998808,
+  "s_per_demo": 37.11677754999255,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_2_17": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 595.3358166730031,
+  "s_per_demo": 37.208488542062696,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_2_18": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 405.3608210366219,
+  "s_per_demo": 25.33505131478887,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_2_19": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 615.5576477330178,
+  "s_per_demo": 38.47235298331361,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_2_2": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 615.9489875710569,
+  "s_per_demo": 38.49681172319106,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_2_20": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 608.9392930548638,
+  "s_per_demo": 38.05870581592899,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_2_21": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 611.8397872322239,
+  "s_per_demo": 38.239986702013994,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_2_22": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 585.2178729139268,
+  "s_per_demo": 36.57611705712043,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_2_23": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 95.29818912222981,
+  "s_per_demo": 5.956136820139363,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_2_24": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 615.3402074486949,
+  "s_per_demo": 38.45876296554343,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_2_25": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 572.3562921457924,
+  "s_per_demo": 35.772268259112025,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_2_26": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 612.433715772815,
+  "s_per_demo": 38.27710723580094,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_2_27": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 616.6798435067758,
+  "s_per_demo": 38.54249021917349,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_2_28": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 514.5086548090912,
+  "s_per_demo": 32.1567909255682,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_2_29": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 610.9844698612578,
+  "s_per_demo": 38.186529366328614,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_2_3": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 615.2099205302075,
+  "s_per_demo": 38.450620033137966,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_2_30": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 598.4437514781021,
+  "s_per_demo": 37.40273446738138,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_2_31": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 607.514626655262,
+  "s_per_demo": 37.96966416595387,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_2_4": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 617.6773209809326,
+  "s_per_demo": 38.604832561308285,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_2_5": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 613.7366213570349,
+  "s_per_demo": 38.35853883481468,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_2_6": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 615.5848083188757,
+  "s_per_demo": 38.47405051992973,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_2_7": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 616.4999060546979,
+  "s_per_demo": 38.53124412841862,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_2_8": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 398.5227502863854,
+  "s_per_demo": 24.90767189289909,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_2_9": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 588.0636583101004,
+  "s_per_demo": 36.75397864438128,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_3_0": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 638.7461095992476,
+  "s_per_demo": 39.92163184995297,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_3_1": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 614.4766874783672,
+  "s_per_demo": 38.40479296739795,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_3_10": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 618.090530668851,
+  "s_per_demo": 38.63065816680319,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_3_11": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 630.845664575696,
+  "s_per_demo": 39.427854035981,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_3_12": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 578.1682182350196,
+  "s_per_demo": 36.135513639688725,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_3_13": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 638.8645829670131,
+  "s_per_demo": 39.92903643543832,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_3_14": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 638.9760404666886,
+  "s_per_demo": 39.936002529168036,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_3_15": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 640.8315376639366,
+  "s_per_demo": 40.05197110399604,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_3_16": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 641.0124695897102,
+  "s_per_demo": 40.06327934935689,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_3_17": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 594.2146544619463,
+  "s_per_demo": 37.138415903871646,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_3_18": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 584.0182043407112,
+  "s_per_demo": 36.50113777129445,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_3_19": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 639.7021909831092,
+  "s_per_demo": 39.98138693644432,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_3_2": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 640.7018026029691,
+  "s_per_demo": 40.04386266268557,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_3_20": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 640.6083896458149,
+  "s_per_demo": 40.03802435286343,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_3_21": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 640.2843845719472,
+  "s_per_demo": 40.0177740357467,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_3_22": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 640.431599704083,
+  "s_per_demo": 40.02697498150519,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_3_23": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 576.3350558090024,
+  "s_per_demo": 36.02094098806265,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_3_24": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 634.0027176351286,
+  "s_per_demo": 39.62516985219554,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_3_25": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 635.5109039470553,
+  "s_per_demo": 39.71943149669096,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_3_26": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 48.42668643780053,
+  "s_per_demo": 3.026667902362533,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_3_27": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 637.1804501209408,
+  "s_per_demo": 39.8237781325588,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_3_28": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 639.9843219169416,
+  "s_per_demo": 39.99902011980885,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_3_29": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 632.7897396828048,
+  "s_per_demo": 39.5493587301753,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_3_3": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 633.616082420107,
+  "s_per_demo": 39.601005151256686,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_3_30": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 603.0977293387987,
+  "s_per_demo": 37.69360808367492,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_3_31": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 631.5225007212721,
+  "s_per_demo": 39.470156295079505,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_3_4": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 624.4415509719402,
+  "s_per_demo": 39.02759693574626,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_3_5": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 398.1405561026186,
+  "s_per_demo": 24.88378475641366,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_3_6": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 49.32344618299976,
+  "s_per_demo": 3.082715386437485,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_3_7": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 636.2893043509685,
+  "s_per_demo": 39.76808152193553,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_3_8": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 604.2358335060999,
+  "s_per_demo": 37.76473959413124,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p32_3_9": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 631.5877671102062,
+  "s_per_demo": 39.47423544438789,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p8_0_0": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 168.1706689093262,
+  "s_per_demo": 10.510666806832887,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p8_0_1": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 167.97775691282004,
+  "s_per_demo": 10.498609807051253,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p8_0_2": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 165.16432774579152,
+  "s_per_demo": 10.32277048411197,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p8_0_3": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 169.26635622885078,
+  "s_per_demo": 10.579147264303174,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p8_0_4": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 169.3151398426853,
+  "s_per_demo": 10.582196240167832,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p8_0_5": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 166.739381656982,
+  "s_per_demo": 10.421211353561375,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p8_0_6": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 165.6868919613771,
+  "s_per_demo": 10.35543074758607,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p8_0_7": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 165.55593396630138,
+  "s_per_demo": 10.347245872893836,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p8_1_0": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 169.1982299410738,
+  "s_per_demo": 10.574889371317113,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p8_1_1": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 161.6068840357475,
+  "s_per_demo": 10.100430252234219,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p8_1_2": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 169.17626775288954,
+  "s_per_demo": 10.573516734555596,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p8_1_3": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 165.45186062715948,
+  "s_per_demo": 10.340741289197467,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p8_1_4": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 161.53799315635115,
+  "s_per_demo": 10.096124572271947,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p8_1_5": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 161.68541555991396,
+  "s_per_demo": 10.105338472494623,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p8_1_6": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 168.96114178886637,
+  "s_per_demo": 10.560071361804148,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p8_1_7": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 169.2717512869276,
+  "s_per_demo": 10.579484455432976,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p8_2_0": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 170.83459118381143,
+  "s_per_demo": 10.677161948988214,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p8_2_1": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 170.81119316397235,
+  "s_per_demo": 10.675699572748272,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p8_2_2": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 170.59640102367848,
+  "s_per_demo": 10.662275063979905,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p8_2_3": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 170.8209652742371,
+  "s_per_demo": 10.676310329639819,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p8_2_4": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 170.75211392203346,
+  "s_per_demo": 10.672007120127091,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p8_2_5": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 168.47313296515495,
+  "s_per_demo": 10.529570810322184,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p8_2_6": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 145.68593598436564,
+  "s_per_demo": 9.105370999022853,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p8_2_7": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 169.42006422998384,
+  "s_per_demo": 10.58875401437399,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p8_3_0": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 164.86241677729413,
+  "s_per_demo": 10.303901048580883,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p8_3_1": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 165.01791319297627,
+  "s_per_demo": 10.313619574561017,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p8_3_2": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 155.41755007905886,
+  "s_per_demo": 9.713596879941178,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p8_3_3": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 156.2250132439658,
+  "s_per_demo": 9.764063327747863,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p8_3_4": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 157.37948330584913,
+  "s_per_demo": 9.836217706615571,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p8_3_5": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 165.00313113024458,
+  "s_per_demo": 10.312695695640286,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p8_3_6": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 161.86011464288458,
+  "s_per_demo": 10.116257165180286,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_gsplat_p8_3_7": {
+  "rasterizer": "gsplat",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 161.51728882221505,
+  "s_per_demo": 10.09483055138844,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p16_0_0": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 328.7089674877934,
+  "s_per_demo": 20.54431046798709,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p16_0_1": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 350.953790335916,
+  "s_per_demo": 21.93461189599475,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p16_0_10": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 358.57659691479057,
+  "s_per_demo": 22.41103730717441,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p16_0_11": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 355.2760663339868,
+  "s_per_demo": 22.204754145874176,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p16_0_12": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 358.62765739206225,
+  "s_per_demo": 22.41422858700389,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p16_0_13": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 355.12363686505705,
+  "s_per_demo": 22.195227304066066,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p16_0_14": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 322.9193133809604,
+  "s_per_demo": 20.182457086310023,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p16_0_15": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 359.46806770097464,
+  "s_per_demo": 22.466754231310915,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p16_0_2": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 358.7441077698022,
+  "s_per_demo": 22.42150673561264,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p16_0_3": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 358.7777699260041,
+  "s_per_demo": 22.423610620375257,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p16_0_4": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 360.6349605806172,
+  "s_per_demo": 22.539685036288574,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p16_0_5": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 360.53272830415517,
+  "s_per_demo": 22.533295519009698,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p16_0_6": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 360.6578390598297,
+  "s_per_demo": 22.541114941239357,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p16_0_7": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 358.95683134905994,
+  "s_per_demo": 22.434801959316246,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p16_0_8": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 360.75670770695433,
+  "s_per_demo": 22.547294231684646,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p16_0_9": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 358.92207545368,
+  "s_per_demo": 22.432629715855,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p16_1_0": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 347.07029499672353,
+  "s_per_demo": 21.69189343729522,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p16_1_1": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 336.1861268300563,
+  "s_per_demo": 21.01163292687852,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p16_1_10": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 356.20970324985683,
+  "s_per_demo": 22.263106453116052,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p16_1_11": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 353.37379367509857,
+  "s_per_demo": 22.08586210469366,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p16_1_12": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 351.9794147689827,
+  "s_per_demo": 21.998713423061417,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p16_1_13": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 356.5500537720509,
+  "s_per_demo": 22.28437836075318,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p16_1_14": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 356.7864857269451,
+  "s_per_demo": 22.29915535793407,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p16_1_15": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 348.5093934298493,
+  "s_per_demo": 21.78183708936558,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p16_1_2": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 353.4019234413281,
+  "s_per_demo": 22.087620215083007,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p16_1_3": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 350.8791699456051,
+  "s_per_demo": 21.92994812160032,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p16_1_4": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 355.44027000805363,
+  "s_per_demo": 22.215016875503352,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p16_1_5": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 349.3711497900076,
+  "s_per_demo": 21.835696861875476,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p16_1_6": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 350.19915105588734,
+  "s_per_demo": 21.88744694099296,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p16_1_7": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 311.93013844871894,
+  "s_per_demo": 19.495633653044933,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p16_1_8": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 353.21156093198806,
+  "s_per_demo": 22.075722558249254,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p16_1_9": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 351.458283057902,
+  "s_per_demo": 21.966142691118876,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p16_2_0": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 356.6375091089867,
+  "s_per_demo": 22.28984431931167,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p16_2_1": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 351.5090253907256,
+  "s_per_demo": 21.96931408692035,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p16_2_10": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 353.68803687393665,
+  "s_per_demo": 22.10550230462104,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p16_2_11": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 353.91273870738223,
+  "s_per_demo": 22.11954616921139,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p16_2_12": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 358.9677824652754,
+  "s_per_demo": 22.43548640407971,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p16_2_13": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 358.12610760191455,
+  "s_per_demo": 22.38288172511966,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p16_2_14": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 357.5988661479205,
+  "s_per_demo": 22.34992913424503,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p16_2_15": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 345.98764050612226,
+  "s_per_demo": 21.62422753163264,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p16_2_2": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 344.9608193729073,
+  "s_per_demo": 21.560051210806705,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p16_2_3": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 358.9645417048596,
+  "s_per_demo": 22.435283856553724,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p16_2_4": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 358.83197220787406,
+  "s_per_demo": 22.42699826299213,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p16_2_5": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 330.35950207710266,
+  "s_per_demo": 20.647468879818916,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p16_2_6": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 356.24833874125034,
+  "s_per_demo": 22.265521171328146,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p16_2_7": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 351.83720357110724,
+  "s_per_demo": 21.989825223194202,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p16_2_8": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 358.9877846329473,
+  "s_per_demo": 22.436736539559206,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p16_2_9": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 355.017955402378,
+  "s_per_demo": 22.188622212648625,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p16_3_0": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 330.9633584008552,
+  "s_per_demo": 20.68520990005345,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p16_3_1": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 356.37242253962904,
+  "s_per_demo": 22.273276408726815,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p16_3_10": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 352.56448176922277,
+  "s_per_demo": 22.035280110576423,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p16_3_11": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 358.8981147808954,
+  "s_per_demo": 22.431132173805963,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p16_3_12": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 354.6348351840861,
+  "s_per_demo": 22.164677199005382,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p16_3_13": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 358.79341808799654,
+  "s_per_demo": 22.424588630499784,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p16_3_14": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 358.9248012593016,
+  "s_per_demo": 22.43280007870635,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p16_3_15": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 344.36181893991306,
+  "s_per_demo": 21.522613683744567,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p16_3_2": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 357.2679859427735,
+  "s_per_demo": 22.329249121423345,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p16_3_3": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 353.87410693988204,
+  "s_per_demo": 22.117131683742628,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p16_3_4": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 338.0640127710067,
+  "s_per_demo": 21.129000798187917,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p16_3_5": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 355.53922637412325,
+  "s_per_demo": 22.221201648382703,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p16_3_6": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 346.9651797399856,
+  "s_per_demo": 21.6853237337491,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p16_3_7": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 355.7752992887981,
+  "s_per_demo": 22.235956205549883,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p16_3_8": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 358.7968235053122,
+  "s_per_demo": 22.424801469082013,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p16_3_9": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 356.6399713726714,
+  "s_per_demo": 22.289998210791964,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p2_0_0": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 43.26020583463833,
+  "s_per_demo": 2.7037628646648955,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p2_0_1": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 43.429451948963106,
+  "s_per_demo": 2.714340746810194,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p2_1_0": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 43.516933823004365,
+  "s_per_demo": 2.719808363937773,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p2_1_1": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 43.74104949692264,
+  "s_per_demo": 2.733815593557665,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p2_2_0": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 44.80793312890455,
+  "s_per_demo": 2.8004958205565345,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p2_2_1": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 44.79059741599485,
+  "s_per_demo": 2.7994123384996783,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p2_3_0": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 42.85963591886684,
+  "s_per_demo": 2.6787272449291777,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p2_3_1": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 43.31430198531598,
+  "s_per_demo": 2.7071438740822487,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_0_0": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 721.7265385566279,
+  "s_per_demo": 45.107908659789246,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_0_1": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 696.8585362778977,
+  "s_per_demo": 43.5536585173686,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_0_10": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 605.4900087378919,
+  "s_per_demo": 37.843125546118245,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_0_11": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 592.155679795891,
+  "s_per_demo": 37.00972998724319,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_0_12": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 722.8798926118761,
+  "s_per_demo": 45.17999328824226,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_0_13": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 704.8636174700223,
+  "s_per_demo": 44.05397609187639,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_0_14": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 708.6977467099205,
+  "s_per_demo": 44.29360916937003,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_0_15": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 718.9374409280717,
+  "s_per_demo": 44.933590058004484,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_0_16": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 720.6676396019757,
+  "s_per_demo": 45.04172747512348,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_0_17": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 722.0558427344076,
+  "s_per_demo": 45.12849017090048,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_0_18": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 720.1395545210689,
+  "s_per_demo": 45.00872215756681,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_0_19": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 687.0593700106256,
+  "s_per_demo": 42.9412106256641,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_0_2": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 708.7823589220643,
+  "s_per_demo": 44.29889743262902,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_0_20": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 673.8433931632899,
+  "s_per_demo": 42.11521207270562,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_0_21": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 684.6214791680686,
+  "s_per_demo": 42.78884244800429,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_0_22": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 723.2613726030104,
+  "s_per_demo": 45.20383578768815,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_0_23": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 600.2600689758547,
+  "s_per_demo": 37.51625431099092,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_0_24": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 692.0405650609173,
+  "s_per_demo": 43.25253531630733,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_0_25": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 718.8263855548576,
+  "s_per_demo": 44.9266490971786,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_0_26": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 713.0417940109037,
+  "s_per_demo": 44.56511212568148,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_0_27": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 720.27613012027,
+  "s_per_demo": 45.01725813251687,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_0_28": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 706.9135170020163,
+  "s_per_demo": 44.18209481262602,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_0_29": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 697.4142044829205,
+  "s_per_demo": 43.58838778018253,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_0_3": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 722.464022135362,
+  "s_per_demo": 45.15400138346013,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_0_30": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 723.2580973049626,
+  "s_per_demo": 45.20363108156016,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_0_31": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 722.9872780330479,
+  "s_per_demo": 45.186704877065495,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_0_4": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 601.2257011909969,
+  "s_per_demo": 37.57660632443731,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_0_5": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 699.4675385858864,
+  "s_per_demo": 43.7167211616179,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_0_6": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 720.2507820879109,
+  "s_per_demo": 45.01567388049443,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_0_7": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 722.666849612724,
+  "s_per_demo": 45.16667810079525,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_0_8": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 718.7918505701236,
+  "s_per_demo": 44.92449066063273,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_0_9": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 677.245068541728,
+  "s_per_demo": 42.327816783858,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_1_0": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 711.3248808267526,
+  "s_per_demo": 44.45780505167204,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_1_1": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 648.9725335151888,
+  "s_per_demo": 40.5607833446993,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_1_10": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 670.4879305842333,
+  "s_per_demo": 41.90549566151458,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_1_11": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 709.9933095327578,
+  "s_per_demo": 44.374581845797366,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_1_12": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 691.9860110501759,
+  "s_per_demo": 43.24912569063599,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_1_13": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 699.3190097981133,
+  "s_per_demo": 43.70743811238208,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_1_14": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 658.0992396501824,
+  "s_per_demo": 41.1312024781364,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_1_15": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 712.5355289098807,
+  "s_per_demo": 44.53347055686754,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_1_16": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 718.1011466667987,
+  "s_per_demo": 44.88132166667492,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_1_17": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 714.2046723053791,
+  "s_per_demo": 44.63779201908619,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_1_18": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 694.4425997436047,
+  "s_per_demo": 43.40266248397529,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_1_19": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 709.6541526489891,
+  "s_per_demo": 44.35338454056182,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_1_2": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 705.2447690740228,
+  "s_per_demo": 44.07779806712642,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_1_20": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 384.66793882800266,
+  "s_per_demo": 24.041746176750166,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_1_21": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 679.5501260100864,
+  "s_per_demo": 42.4718828756304,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_1_22": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 715.1061011552811,
+  "s_per_demo": 44.69413132220507,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_1_23": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 692.6185475466773,
+  "s_per_demo": 43.28865922166733,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_1_24": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 696.755454279948,
+  "s_per_demo": 43.54721589249675,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_1_25": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 525.0541517273523,
+  "s_per_demo": 32.81588448295952,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_1_26": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 718.0480433809571,
+  "s_per_demo": 44.87800271130982,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_1_27": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 705.1411559451371,
+  "s_per_demo": 44.07132224657107,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_1_28": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 718.0513041499071,
+  "s_per_demo": 44.87820650936919,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_1_29": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 715.7586965649389,
+  "s_per_demo": 44.73491853530868,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_1_3": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 715.9649115507491,
+  "s_per_demo": 44.74780697192182,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_1_30": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 714.5490248971619,
+  "s_per_demo": 44.65931405607262,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_1_31": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 704.9807282751426,
+  "s_per_demo": 44.06129551719641,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_1_4": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 707.3963270536624,
+  "s_per_demo": 44.2122704408539,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_1_5": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 716.0098668178543,
+  "s_per_demo": 44.7506166761159,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_1_6": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 715.3500744230114,
+  "s_per_demo": 44.70937965143821,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_1_7": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 692.2723124399781,
+  "s_per_demo": 43.26701952749863,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_1_8": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 710.5850210720673,
+  "s_per_demo": 44.41156381700421,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_1_9": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 700.490103580989,
+  "s_per_demo": 43.78063147381181,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_2_0": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 669.0964692309499,
+  "s_per_demo": 41.81852932693437,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_2_1": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 724.2243459220044,
+  "s_per_demo": 45.26402162012528,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_2_10": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 712.3411929700524,
+  "s_per_demo": 44.52132456062827,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_2_11": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 684.1181233748794,
+  "s_per_demo": 42.75738271092996,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_2_12": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 712.955265623983,
+  "s_per_demo": 44.55970410149894,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_2_13": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 697.5853648851626,
+  "s_per_demo": 43.59908530532266,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_2_14": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 724.2914959760383,
+  "s_per_demo": 45.26821849850239,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_2_15": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 724.4555792012252,
+  "s_per_demo": 45.278473700076574,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_2_16": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 724.3393277190626,
+  "s_per_demo": 45.27120798244141,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_2_17": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 442.2706037038006,
+  "s_per_demo": 27.641912731487537,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_2_18": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 668.0397253991105,
+  "s_per_demo": 41.752482837444404,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_2_19": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 705.3839796269313,
+  "s_per_demo": 44.0864987266832,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_2_2": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 701.5940753207542,
+  "s_per_demo": 43.84962970754714,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_2_20": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 610.4448283873498,
+  "s_per_demo": 38.152801774209365,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_2_21": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 681.3471543039195,
+  "s_per_demo": 42.58419714399497,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_2_22": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 713.0990163059905,
+  "s_per_demo": 44.56868851912441,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_2_23": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 724.3175984541886,
+  "s_per_demo": 45.269849903386785,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_2_24": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 720.1067108148709,
+  "s_per_demo": 45.00666942592943,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_2_25": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 707.2917922148481,
+  "s_per_demo": 44.205737013428006,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_2_26": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 719.9493120992556,
+  "s_per_demo": 44.996832006203476,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_2_27": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 724.849470702,
+  "s_per_demo": 45.303091918875,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_2_28": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 723.5371953309514,
+  "s_per_demo": 45.22107470818446,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_2_29": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 724.4355538077652,
+  "s_per_demo": 45.27722211298533,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_2_3": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 724.4158462942578,
+  "s_per_demo": 45.27599039339111,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_2_30": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 702.3895302708261,
+  "s_per_demo": 43.89934564192663,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_2_31": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 724.2232172540389,
+  "s_per_demo": 45.26395107837743,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_2_4": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 724.3051754492335,
+  "s_per_demo": 45.269073465577094,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_2_5": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 692.982395619154,
+  "s_per_demo": 43.31139972619712,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_2_6": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 723.4408709760755,
+  "s_per_demo": 45.21505443600472,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_2_7": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 705.2498515266925,
+  "s_per_demo": 44.07811572041828,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_2_8": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 720.3701929179952,
+  "s_per_demo": 45.0231370573747,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_2_9": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 724.4574352521449,
+  "s_per_demo": 45.27858970325906,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_3_0": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 714.6837973399088,
+  "s_per_demo": 44.6677373337443,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_3_1": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 638.4818303743377,
+  "s_per_demo": 39.90511439839611,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_3_10": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 719.2734943572432,
+  "s_per_demo": 44.9545933973277,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_3_11": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 718.5347371399403,
+  "s_per_demo": 44.908421071246266,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_3_12": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 698.6059607136995,
+  "s_per_demo": 43.662872544606216,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_3_13": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 570.9790643467568,
+  "s_per_demo": 35.6861915216723,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_3_14": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 717.530343930237,
+  "s_per_demo": 44.84564649563981,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_3_15": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 681.164333535824,
+  "s_per_demo": 42.572770845989,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_3_16": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 708.8112058942206,
+  "s_per_demo": 44.30070036838879,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_3_17": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 639.2373056281358,
+  "s_per_demo": 39.95233160175849,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_3_18": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 719.0825024107471,
+  "s_per_demo": 44.942656400671694,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_3_19": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 717.6754315206781,
+  "s_per_demo": 44.85471447004238,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_3_2": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 684.3034638459794,
+  "s_per_demo": 42.768966490373714,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_3_20": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 698.8767229090445,
+  "s_per_demo": 43.67979518181528,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_3_21": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 638.5909897247329,
+  "s_per_demo": 39.91193685779581,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_3_22": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 717.5745285297744,
+  "s_per_demo": 44.8484080331109,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_3_23": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 719.5455371290445,
+  "s_per_demo": 44.97159607056528,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_3_24": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 632.5347498757765,
+  "s_per_demo": 39.53342186723603,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_3_25": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 679.3738172645681,
+  "s_per_demo": 42.460863579035504,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_3_26": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 715.035838088952,
+  "s_per_demo": 44.6897398805595,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_3_27": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 717.4879299951717,
+  "s_per_demo": 44.84299562469823,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_3_28": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 710.9803349645808,
+  "s_per_demo": 44.4362709352863,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_3_29": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 712.4523964361288,
+  "s_per_demo": 44.52827477725805,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_3_3": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 634.857702605892,
+  "s_per_demo": 39.67860641286825,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_3_30": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 703.8821336231194,
+  "s_per_demo": 43.992633351444965,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_3_31": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 674.3226060490124,
+  "s_per_demo": 42.145162878063275,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_3_4": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 640.3768281000666,
+  "s_per_demo": 40.023551756254165,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_3_5": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 714.4055932839401,
+  "s_per_demo": 44.65034958024626,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_3_6": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 718.3088909056969,
+  "s_per_demo": 44.894305681606056,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_3_7": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 719.6281487052329,
+  "s_per_demo": 44.976759294077056,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_3_8": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 709.5542267770506,
+  "s_per_demo": 44.347139173565665,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p32_3_9": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 716.9321782309562,
+  "s_per_demo": 44.80826113943476,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p8_0_0": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 177.9008684931323,
+  "s_per_demo": 11.118804280820768,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p8_0_1": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 175.22107515623793,
+  "s_per_demo": 10.95131719726487,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p8_0_2": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 177.96710472926497,
+  "s_per_demo": 11.122944045579061,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p8_0_3": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 175.36803498491645,
+  "s_per_demo": 10.960502186557278,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p8_0_4": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 177.8793704858981,
+  "s_per_demo": 11.117460655368632,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p8_0_5": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 175.23322250926867,
+  "s_per_demo": 10.952076406829292,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p8_0_6": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 176.219700044021,
+  "s_per_demo": 11.013731252751313,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p8_0_7": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 176.20085584092885,
+  "s_per_demo": 11.012553490058053,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p8_1_0": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 155.14076246414334,
+  "s_per_demo": 9.696297654008958,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p8_1_1": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 172.44326537381858,
+  "s_per_demo": 10.777704085863661,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p8_1_2": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 172.11019020713866,
+  "s_per_demo": 10.756886887946166,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p8_1_3": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 172.66143762506545,
+  "s_per_demo": 10.79133985156659,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p8_1_4": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 168.55311170313507,
+  "s_per_demo": 10.534569481445942,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p8_1_5": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 153.60289885522798,
+  "s_per_demo": 9.600181178451749,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p8_1_6": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 168.76431600470096,
+  "s_per_demo": 10.54776975029381,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p8_1_7": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 172.7933749309741,
+  "s_per_demo": 10.799585933185881,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p8_2_0": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 178.17145847622305,
+  "s_per_demo": 11.13571615476394,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p8_2_1": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 176.5778646930121,
+  "s_per_demo": 11.036116543313256,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p8_2_2": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 176.76035270886496,
+  "s_per_demo": 11.04752204430406,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p8_2_3": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 176.3063293560408,
+  "s_per_demo": 11.01914558475255,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p8_2_4": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 175.6387326796539,
+  "s_per_demo": 10.97742079247837,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p8_2_5": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 175.53123231884092,
+  "s_per_demo": 10.970702019927558,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p8_2_6": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 177.80749180307612,
+  "s_per_demo": 11.112968237692257,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p8_2_7": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 178.18292077211663,
+  "s_per_demo": 11.13643254825729,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p8_3_0": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 178.26209397194907,
+  "s_per_demo": 11.141380873246817,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p8_3_1": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 177.07795644039288,
+  "s_per_demo": 11.067372277524555,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p8_3_2": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 178.60910711623728,
+  "s_per_demo": 11.16306919476483,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p8_3_3": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 165.35569950565696,
+  "s_per_demo": 10.33473121910356,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p8_3_4": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 178.4853555969894,
+  "s_per_demo": 11.155334724811837,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p8_3_5": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 178.0641325530596,
+  "s_per_demo": 11.129008284566225,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p8_3_6": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 178.42824126034975,
+  "s_per_demo": 11.15176507877186,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "generate_thr_inria_p8_3_7": {
+  "rasterizer": "inria",
+  "aug": "none",
+  "grid": "[4, 4]",
+  "demos": 16,
+  "wall_s": 166.08766768686473,
+  "s_per_demo": 10.380479230429046,
+  "gpu": "NVIDIA H200 NVL"
+ },
+ "gpu_util": {
+  "samples_every_s": 30,
+  "mean_util_percent": {
+   "0": 69.0,
+   "1": 69.1,
+   "2": 68.6,
+   "3": 68.0
+  }
+ },
+ "render": {
+  "n_gaussians": 370942,
+  "cameras": [
+   {
+    "camera": "front",
+    "size": [
+     480,
+     640
+    ],
+    "psnr_db": 81.11104846392166,
+    "mean_abs_8bit": 0.0004969618055555555,
+    "max_abs_8bit": 2.0,
+    "frac_px_over_8_levels": 0.0,
+    "ms_inria": 2.1459717163816094,
+    "ms_gsplat": 1.642524665221572
+   },
+   {
+    "camera": "side",
+    "size": [
+     480,
+     640
+    ],
+    "psnr_db": 82.99056331353205,
+    "mean_abs_8bit": 0.00032660590277777777,
+    "max_abs_8bit": 1.0,
+    "frac_px_over_8_levels": 0.0,
+    "ms_inria": 2.219117085915059,
+    "ms_gsplat": 1.4687447063624859
+   }
+  ]
+ },
+ "throughput_gsplat_p16": {
+  "rasterizer": "gsplat",
+  "processes_per_gpu": 16,
+  "gpus": 4,
+  "demos": 1024,
+  "wall_s": 441.12331223487854,
+  "demos_per_s": 2.321346370954808,
+  "s_per_demo": 0.4307844846043736,
+  "mean_util_percent": {
+   "0": 75.9,
+   "1": 77.4,
+   "2": 77.8,
+   "3": 76.1
+  },
+  "max_mem_mib": {
+   "0": 34161.0,
+   "1": 35215.0,
+   "2": 35215.0,
+   "3": 33731.0
+  },
+  "total_mem_mib": {
+   "0": 143771.0,
+   "1": 143771.0,
+   "2": 143771.0,
+   "3": 143771.0
+  }
+ },
+ "throughput_gsplat_p2": {
+  "rasterizer": "gsplat",
+  "processes_per_gpu": 2,
+  "gpus": 4,
+  "demos": 128,
+  "wall_s": 58.524609327316284,
+  "demos_per_s": 2.187114129786359,
+  "s_per_demo": 0.45722351036965847,
+  "mean_util_percent": {
+   "0": 51.8,
+   "1": 47.4,
+   "2": 47.7,
+   "3": 44.9
+  },
+  "max_mem_mib": {
+   "0": 4549.0,
+   "1": 4413.0,
+   "2": 4413.0,
+   "3": 4413.0
+  },
+  "total_mem_mib": {
+   "0": 143771.0,
+   "1": 143771.0,
+   "2": 143771.0,
+   "3": 143771.0
+  }
+ },
+ "throughput_gsplat_p32": {
+  "rasterizer": "gsplat",
+  "processes_per_gpu": 32,
+  "gpus": 4,
+  "demos": 2048,
+  "wall_s": 879.6350347995758,
+  "demos_per_s": 2.3282383249623924,
+  "s_per_demo": 0.4295092943357304,
+  "mean_util_percent": {
+   "0": 78.4,
+   "1": 80.0,
+   "2": 76.6,
+   "3": 76.8
+  },
+  "max_mem_mib": {
+   "0": 70312.0,
+   "1": 70433.0,
+   "2": 63832.0,
+   "3": 66033.0
+  },
+  "total_mem_mib": {
+   "0": 143771.0,
+   "1": 143771.0,
+   "2": 143771.0,
+   "3": 143771.0
+  }
+ },
+ "throughput_gsplat_p8": {
+  "rasterizer": "gsplat",
+  "processes_per_gpu": 8,
+  "gpus": 4,
+  "demos": 512,
+  "wall_s": 225.38431596755981,
+  "demos_per_s": 2.271675372804972,
+  "s_per_demo": 0.44020374212414026,
+  "mean_util_percent": {
+   "0": 73.8,
+   "1": 73.8,
+   "2": 72.3,
+   "3": 73.8
+  },
+  "max_mem_mib": {
+   "0": 18163.0,
+   "1": 17618.0,
+   "2": 17618.0,
+   "3": 17618.0
+  },
+  "total_mem_mib": {
+   "0": 143771.0,
+   "1": 143771.0,
+   "2": 143771.0,
+   "3": 143771.0
+  }
+ },
+ "throughput_inria_p16": {
+  "rasterizer": "inria",
+  "processes_per_gpu": 16,
+  "gpus": 4,
+  "demos": 1024,
+  "wall_s": 459.142769575119,
+  "demos_per_s": 2.2302431135909813,
+  "s_per_demo": 0.44838161091320217,
+  "mean_util_percent": {
+   "0": 77.5,
+   "1": 77.1,
+   "2": 77.4,
+   "3": 77.3
+  },
+  "max_mem_mib": {
+   "0": 44093.0,
+   "1": 41865.0,
+   "2": 44655.0,
+   "3": 44655.0
+  },
+  "total_mem_mib": {
+   "0": 143771.0,
+   "1": 143771.0,
+   "2": 143771.0,
+   "3": 143771.0
+  }
+ },
+ "throughput_inria_p2": {
+  "rasterizer": "inria",
+  "processes_per_gpu": 2,
+  "gpus": 4,
+  "demos": 128,
+  "wall_s": 63.539050817489624,
+  "demos_per_s": 2.0145091617384847,
+  "s_per_demo": 0.4963988345116377,
+  "mean_util_percent": {
+   "0": 44.1,
+   "1": 42.3,
+   "2": 44.9,
+   "3": 43.2
+  },
+  "max_mem_mib": {
+   "0": 5729.0,
+   "1": 5593.0,
+   "2": 5593.0,
+   "3": 5593.0
+  },
+  "total_mem_mib": {
+   "0": 143771.0,
+   "1": 143771.0,
+   "2": 143771.0,
+   "3": 143771.0
+  }
+ },
+ "throughput_inria_p32": {
+  "rasterizer": "inria",
+  "processes_per_gpu": 32,
+  "gpus": 4,
+  "demos": 2048,
+  "wall_s": 929.2275116443634,
+  "demos_per_s": 2.203981236388335,
+  "s_per_demo": 0.4537243709200993,
+  "mean_util_percent": {
+   "0": 81.2,
+   "1": 80.5,
+   "2": 80.5,
+   "3": 80.9
+  },
+  "max_mem_mib": {
+   "0": 81754.0,
+   "1": 80981.0,
+   "2": 83725.0,
+   "3": 80556.0
+  },
+  "total_mem_mib": {
+   "0": 143771.0,
+   "1": 143771.0,
+   "2": 143771.0,
+   "3": 143771.0
+  }
+ },
+ "throughput_inria_p8": {
+  "rasterizer": "inria",
+  "processes_per_gpu": 8,
+  "gpus": 4,
+  "demos": 512,
+  "wall_s": 232.2453441619873,
+  "demos_per_s": 2.2045651844925187,
+  "s_per_demo": 0.45360418781638145,
+  "mean_util_percent": {
+   "0": 75.6,
+   "1": 75.4,
+   "2": 76.0,
+   "3": 75.7
+  },
+  "max_mem_mib": {
+   "0": 22842.0,
+   "1": 20860.0,
+   "2": 22330.0,
+   "3": 22330.0
+  },
+  "total_mem_mib": {
+   "0": 143771.0,
+   "1": 143771.0,
+   "2": 143771.0,
+   "3": 143771.0
+  }
+ },
+ "torch": "2.4.1+cu124"
+}

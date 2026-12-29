@@ -510,6 +510,7 @@ The robot moves, so the splat blurs it. The recipe runs, but a background needs 
 | A test set from your own room | Film the flight room (section 10). Place a real gate and measure its corners with a tape or an ArUco board. Photos of the real gate, not composites, are the only sim-to-real test | Section 8.3 |
 | Real-to-sim evaluation | Fly the policy in the splat of the real room first. A failure there costs no hardware. A success there is no proof for the real flight | GRaD-Nav, SOUS VIDE and FalconGym 2.0 report real tests; their simulated scores are higher |
 | Fast background path | AnySplat ([`../../anysplat/README.md`](../../anysplat/README.md)) builds a splat in one forward pass from uncalibrated images. Use it when a per-scene gsplat run is too slow; compare its quality with section 6.2 | AnySplat lesson results |
+| Demonstration generation | RoboSplat edits one demonstration in splat space (new object poses, views, lighting) for imitation learning. The RoboSplat lesson (`imitation_learning/robosplat/README.md`) runs it with gsplat | RoboSplat, arXiv 2504.13175, RSS 2025 |
 | Costs | One 7k-step splat: 46 to 88 s on an H200. One 30k-step splat: 341 to 890 s. ViPE (`dense` setting) on the 5 s sample video: 74 s on an A100 (Slurm 26173653) | Section 6.2; ViPE lesson |
 
 ## 12. API/Interface

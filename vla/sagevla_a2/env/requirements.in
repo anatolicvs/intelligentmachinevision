@@ -1,0 +1,20 @@
+# Top-level pins of the SageVLA-A2 lesson environment (ours). install_env.sh resolves them once and writes
+# requirements.lock.txt; later installs read only the lock file. The upstream package itself (its own
+# dependency ranges: pyproject.toml at the pinned commit) installs from the source copy in the data folder.
+# Tested setup of upstream (tutorials/installation.md): Python 3.11, CUDA 12.8, PyTorch 2.10.0, transformers 5.2.0.
+torch==2.10.0+cu128
+torchvision==0.25.0+cu128
+transformers==5.2.0
+flash-linear-attention==0.5.0
+# On Hopper GPUs (H100, H200) with Triton >= 3.4, fla 0.5.0 refuses its Triton backward of the gated delta rule
+# (fla/ops/common/chunk_o.py:715, fla issue #640: wrong results) and uses its TileLang backend if tilelang is
+# installed. Training only; vla/sagevla_a2/check_fla.py checks the gradients on the GPU of the job.
+tilelang==0.1.16
+safetensors>=0.4.3,<1.0.0
+# torchcodec 1.0.0 (the newest, picked by upstream's open range) needs a newer torch: its libtorchcodec_image.so
+# has an undefined symbol torch_from_blob with torch 2.10.0. 0.10.0 loads with torch 2.10.0 and FFmpeg 7.
+torchcodec==0.10.0
+# deepspeed builds from source with the installed torch; its setup.py needs setuptools (upstream range).
+setuptools>=71.0.0,<81.0.0
+pytest>=8.1.0,<9.0.0
+matplotlib

@@ -1167,5 +1167,6 @@ The page shows the model licenses in its footer. The service is for a local test
 |---|---|
 | [vllm-project/vllm at `v0.35.0`](https://github.com/vllm-project/vllm/tree/v0.35.0) (`4cc0dd4`) | Sections 13.3, 13.4, 13.9: pooling runner, `MeanPool`, hybrid models, OpenVLA, Qwen3.5, metrics, KV connectors |
 | [rerun-io/rerun at `0.37.1`](https://github.com/rerun-io/rerun/tree/0.37.1) (`99d2315`) | Section 13.5: `GrpcServerSink`, gRPC server, `.rrd` frames, `WebViewer.open_channel` |
+| SageVLA-A-series at `f52d225` (pinned in `vla/sagevla_a2/pins.py`) | Section 13.3: the action expert reads the VLM K/V |
 | `third_party/nemotron-vla` at `2221539` (pinned in `vla/nemotron_vla/pins.py`) | `text_proj`: a linear layer and a LayerNorm (`models.py:495`) |
 | `vla/nemotron_vla/` (read only) | Encoders, evaluation seeds, goals, the lesson's evaluation `deploy.json` |

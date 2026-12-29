@@ -1,0 +1,40 @@
+# uv project of the RoboSplat lesson, GPU side (imitation_learning/robosplat/): gsplat reconstruction and rendering,
+# policy training, image metrics. The MuJoCo side (expert, captures, kinematics, closed-loop evaluation) runs in the
+# MuJoCo Playground environment of vla/nemotron_vla (install_env.sh there).
+# gsplat 1.5.3 has prebuilt wheels for torch 2.4 + CUDA 12.4 only for CPython 3.10: so Python 3.10 here.
+[project]
+name = "imv-robosplat-lesson"
+version = "0.1.0"
+requires-python = "==3.10.*"
+dependencies = [
+    "torch==2.4.1",
+    "torchvision==0.19.1",  # lpips imports it for the AlexNet backbone
+    "gsplat==1.5.3+pt24cu124",
+    "numpy==1.26.4",
+    "scipy==1.13.1",
+    "pillow==10.4.0",
+    "imageio==2.36.1",
+    "lpips==0.1.4",
+    "matplotlib==3.9.4",
+    "pytest==8.3.4",
+    "ninja",
+    "setuptools==75.6.0",  # torch.utils.cpp_extension imports it; gsplat loads its CUDA library through it
+]
+
+[tool.uv]
+package = false
+
+[[tool.uv.index]]
+name = "pytorch-cu124"
+url = "https://download.pytorch.org/whl/cu124"
+explicit = true
+
+[[tool.uv.index]]
+name = "gsplat-pt24cu124"
+url = "https://docs.gsplat.studio/whl/pt24cu124"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu124" }
+torchvision = { index = "pytorch-cu124" }
+gsplat = { index = "gsplat-pt24cu124" }

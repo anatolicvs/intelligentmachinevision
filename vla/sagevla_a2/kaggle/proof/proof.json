@@ -1,0 +1,101 @@
+{
+ "what": "Local runs of the notebook with jupyter nbconvert --execute",
+ "note": "These runs used the smoke checkpoint (8 training steps of batch 8 on 4 GPUs) and the reference of the smoke run: 4 episodes (train/0, train/1, paraphrase/0, paraphrase/1). A GPU run plays train/0 to train/3, so 2 of its 4 episodes have a reference. Both agree. The code path is the same for the final checkpoint.",
+ "runs": [
+  {
+   "name": "gpu_user",
+   "device": "Tesla V100-SXM2-32GB",
+   "dtype": "float16",
+   "user_is_root": false,
+   "env_user": "not root",
+   "episodes": 4,
+   "success": 0,
+   "same_outcome": "2/4",
+   "ms_per_chunk": 1400,
+   "minutes": 9.0,
+   "times_s": {
+    "install_s": 153.6,
+    "download_s": 69.4,
+    "episodes_s": 294.4,
+    "total_s": 524.4
+   },
+   "server_last_line": "[serve] 48 chunks, 1399.9 ms per chunk, peak memory: host 22.8 GB, GPU 11.1 GB"
+  },
+  {
+   "name": "gpu_root",
+   "device": "Tesla V100-SXM2-32GB",
+   "dtype": "float16",
+   "user_is_root": false,
+   "env_user": "root",
+   "episodes": 4,
+   "success": 0,
+   "same_outcome": "2/4",
+   "ms_per_chunk": 1515,
+   "minutes": 9.0,
+   "times_s": {
+    "install_s": 153.6,
+    "download_s": 69.3,
+    "episodes_s": 299.8,
+    "total_s": 529.8
+   },
+   "server_last_line": "[serve] 48 chunks, 1515.4 ms per chunk, peak memory: host 22.8 GB, GPU 11.1 GB"
+  },
+  {
+   "name": "cpu_user",
+   "device": "CPU",
+   "dtype": "float32",
+   "user_is_root": false,
+   "env_user": "not root",
+   "episodes": 2,
+   "success": 0,
+   "same_outcome": "2/2",
+   "ms_per_chunk": 12081,
+   "minutes": 10.4,
+   "times_s": {
+    "install_s": 153.7,
+    "download_s": 69.0,
+    "episodes_s": 380.3,
+    "total_s": 610.3
+   },
+   "server_last_line": "[serve] 24 chunks, 12080.9 ms per chunk, peak memory: host 36.4 GB, GPU 0.0 GB"
+  },
+  {
+   "name": "cpu4_user",
+   "device": "CPU",
+   "dtype": "float32",
+   "user_is_root": false,
+   "env_user": "not root",
+   "episodes": 2,
+   "success": 0,
+   "same_outcome": "2/2",
+   "ms_per_chunk": 20511,
+   "minutes": 14.3,
+   "times_s": {
+    "install_s": 127.8,
+    "download_s": 31.3,
+    "episodes_s": 681.1,
+    "total_s": 845.8
+   },
+   "server_last_line": "[serve] 24 chunks, 20511.3 ms per chunk, peak memory: host 36.4 GB, GPU 0.0 GB"
+  },
+  {
+   "name": "cpu4_bf16_user",
+   "device": "CPU",
+   "dtype": "bfloat16",
+   "user_is_root": false,
+   "env_user": "not root",
+   "episodes": 2,
+   "success": 0,
+   "same_outcome": "2/2",
+   "ms_per_chunk": 129707,
+   "minutes": 62.0,
+   "times_s": {
+    "install_s": 175.7,
+    "download_s": 52.6,
+    "episodes_s": 3476.0,
+    "total_s": 3708.0
+   },
+   "server_last_line": "[serve] 24 chunks, 129706.7 ms per chunk, peak memory: host 23.9 GB, GPU 0.0 GB"
+  }
+ ]
+}

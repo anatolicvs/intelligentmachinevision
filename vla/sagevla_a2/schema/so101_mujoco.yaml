@@ -1,0 +1,24 @@
+# SO-101 arm in MuJoCo (ours, Apache-2.0): the robot schema of the SageVLA-A2 lesson.
+# install_env.sh copies this file into the upstream schema folder of the source copy in the data folder.
+# Raw layout (6 values, radians, relative to the hover pose of the Playground task):
+#   shoulder_pan, shoulder_lift, elbow_flex, wrist_flex, wrist_roll, gripper
+# The 5 arm joints train as delta actions; the gripper stays absolute.
+robot_type: so101_mujoco
+action_mask_spec: [5, -1]
+# The pretraining layouts of the joint-space arms put the first arm at 0:6 and its gripper at 7.
+# We use the same slots: arm joints to 0:5, gripper to 7. Slots 5, 6 and 8 to 31 stay zero.
+action_reorder:
+  - [0, 5, 0, 5]
+  - [5, 6, 7, 8]
+state_reorder:
+  - [0, 5, 0, 5]
+  - [5, 6, 7, 8]
+feature_mapping:
+  observation.state:
+    - observation.state
+  action:
+    - action
+image_mapping:
+  observation.images.side: observation.images.image0
+  observation.images.wrist_cam: observation.images.image1
+description: "SO-101 single arm (5 joints + gripper), MuJoCo Playground SO101PickCube"

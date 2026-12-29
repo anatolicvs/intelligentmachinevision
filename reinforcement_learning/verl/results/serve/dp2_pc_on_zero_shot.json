@@ -1,0 +1,156 @@
+{
+ "label": "dp2_pc_on",
+ "workload": "zero_shot",
+ "shots": 0,
+ "max_tokens": 512,
+ "levels": [
+  {
+   "concurrency": 1,
+   "requests": 64,
+   "wall_seconds": 32.77906279312447,
+   "requests_per_second": 1.9524658286881906,
+   "output_tokens_per_second": 437.1693019547152,
+   "output_tokens_mean": 223.90625,
+   "latency_seconds": {
+    "p50": 0.4997682629618794,
+    "p95": 0.7701355397701263,
+    "p99": 0.9795668391184873,
+    "mean": 0.5121697869617492
+   },
+   "ttft_seconds": {
+    "p50": 0.005250964546576142,
+    "p95": 0.005999625194817781,
+    "mean": 0.007079142415022943
+   },
+   "tpot_seconds_mean": 0.0022621060611114096,
+   "prometheus_after": {
+    "vllm:kv_cache_usage_perc": 3.0384516050641075e-05,
+    "vllm:prefix_cache_queries_total": 6277.0,
+    "vllm:prefix_cache_hits_total": 0.0,
+    "vllm:num_preemptions_total": 0.0,
+    "vllm:prompt_tokens_total": 6277.0,
+    "vllm:generation_tokens_total": 13358.0,
+    "vllm:request_success_total": 59.0,
+    "vllm:time_to_first_token_seconds_sum": 0.4210057258605957,
+    "vllm:time_to_first_token_seconds_count": 63.0,
+    "vllm:e2e_request_latency_seconds_sum": 31.501800775527954,
+    "vllm:e2e_request_latency_seconds_count": 62.0,
+    "vllm:request_prefill_time_seconds_sum": 0.3380062202923,
+    "vllm:request_prefill_time_seconds_count": 62.0,
+    "vllm:request_decode_time_seconds_sum": 31.08704274520278,
+    "vllm:request_decode_time_seconds_count": 62.0
+   }
+  },
+  {
+   "concurrency": 8,
+   "requests": 64,
+   "wall_seconds": 3.9476863518357277,
+   "requests_per_second": 16.212027576668834,
+   "output_tokens_per_second": 3253.804597223612,
+   "output_tokens_mean": 200.703125,
+   "latency_seconds": {
+    "p50": 0.4743072013370693,
+    "p95": 0.6612620645901188,
+    "p99": 0.7751148291910066,
+    "mean": 0.4651765744492877
+   },
+   "ttft_seconds": {
+    "p50": 0.007202265085652471,
+    "p95": 0.013119543995708225,
+    "mean": 0.007831072027329355
+   },
+   "tpot_seconds_mean": 0.0022904896257618275,
+   "prometheus_after": {
+    "vllm:kv_cache_usage_perc": 0.00044057548273401803,
+    "vllm:prefix_cache_queries_total": 11551.0,
+    "vllm:prefix_cache_hits_total": 0.0,
+    "vllm:num_preemptions_total": 0.0,
+    "vllm:prompt_tokens_total": 11551.0,
+    "vllm:generation_tokens_total": 22772.0,
+    "vllm:request_success_total": 103.0,
+    "vllm:time_to_first_token_seconds_sum": 0.8477511405944824,
+    "vllm:time_to_first_token_seconds_count": 123.0,
+    "vllm:e2e_request_latency_seconds_sum": 56.23773670196533,
+    "vllm:e2e_request_latency_seconds_count": 115.0,
+    "vllm:request_prefill_time_seconds_sum": 0.5925558414310217,
+    "vllm:request_prefill_time_seconds_count": 115.0,
+    "vllm:request_decode_time_seconds_sum": 55.44741047313437,
+    "vllm:request_decode_time_seconds_count": 115.0
+   }
+  },
+  {
+   "concurrency": 32,
+   "requests": 128,
+   "wall_seconds": 2.4817382618784904,
+   "requests_per_second": 51.57675245862292,
+   "output_tokens_per_second": 10624.005119719155,
+   "output_tokens_mean": 205.984375,
+   "latency_seconds": {
+    "p50": 0.4686121519189328,
+    "p95": 0.8131532184779644,
+    "p99": 1.022277263212018,
+    "mean": 0.4958915704009996
+   },
+   "ttft_seconds": {
+    "p50": 0.007825170643627644,
+    "p95": 0.03524249664042145,
+    "mean": 0.013062372672720812
+   },
+   "tpot_seconds_mean": 0.0023568947624051343,
+   "prometheus_after": {
+    "vllm:kv_cache_usage_perc": 0.00044057548273401803,
+    "vllm:prefix_cache_queries_total": 11551.0,
+    "vllm:prefix_cache_hits_total": 0.0,
+    "vllm:num_preemptions_total": 0.0,
+    "vllm:prompt_tokens_total": 11551.0,
+    "vllm:generation_tokens_total": 22772.0,
+    "vllm:request_success_total": 103.0,
+    "vllm:time_to_first_token_seconds_sum": 0.8477511405944824,
+    "vllm:time_to_first_token_seconds_count": 123.0,
+    "vllm:e2e_request_latency_seconds_sum": 56.23773670196533,
+    "vllm:e2e_request_latency_seconds_count": 115.0,
+    "vllm:request_prefill_time_seconds_sum": 0.5925558414310217,
+    "vllm:request_prefill_time_seconds_count": 115.0,
+    "vllm:request_decode_time_seconds_sum": 55.44741047313437,
+    "vllm:request_decode_time_seconds_count": 115.0
+   }
+  },
+  {
+   "concurrency": 128,
+   "requests": 512,
+   "wall_seconds": 3.350164818111807,
+   "requests_per_second": 152.82830182921248,
+   "output_tokens_per_second": 31983.799549417865,
+   "output_tokens_mean": 209.279296875,
+   "latency_seconds": {
+    "p50": 0.5654421865474433,
+    "p95": 1.8314223930239673,
+    "p99": 2.917502115024253,
+    "mean": 0.7051760812137218
+   },
+   "ttft_seconds": {
+    "p50": 0.01084953616373241,
+    "p95": 1.383143535512499,
+    "mean": 0.15885396743124147
+   },
+   "tpot_seconds_mean": 0.0026238155821217794,
+   "prometheus_after": {
+    "vllm:kv_cache_usage_perc": 0.00600094191999756,
+    "vllm:prefix_cache_queries_total": 51430.0,
+    "vllm:prefix_cache_hits_total": 0.0,
+    "vllm:num_preemptions_total": 0.0,
+    "vllm:prompt_tokens_total": 51430.0,
+    "vllm:generation_tokens_total": 91187.0,
+    "vllm:request_success_total": 391.0,
+    "vllm:time_to_first_token_seconds_sum": 7.745420217514038,
+    "vllm:time_to_first_token_seconds_count": 502.0,
+    "vllm:e2e_request_latency_seconds_sum": 204.77293848991394,
+    "vllm:e2e_request_latency_seconds_count": 403.0,
+    "vllm:request_prefill_time_seconds_sum": 3.874056895263493,
+    "vllm:request_prefill_time_seconds_count": 403.0,
+    "vllm:request_decode_time_seconds_sum": 197.9968085680157,
+    "vllm:request_decode_time_seconds_count": 403.0
+   }
+  }
+ ]
+}

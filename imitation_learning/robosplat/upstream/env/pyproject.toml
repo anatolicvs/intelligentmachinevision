@@ -1,0 +1,53 @@
+# uv project to run RoboSplat (Yang et al., RSS 2025; code commit 372c9c7) for the upstream check
+# (imitation_learning/robosplat/upstream/check.py). Versions follow the RoboSplat README and requirements.txt
+# (torch 2.4.1, Python 3.10), with CUDA 12.4 wheels instead of 11.8 (a CUDA 12 build runs on H200).
+# install.sh builds two CUDA extensions into this environment from source: the RoboSplat copy of
+# diff-gaussian-rasterization (Inria license, non-commercial: local runs only, never published) and PyTorch3D (BSD).
+# gsplat (Apache-2.0) is the open replacement under test.
+[project]
+name = "imv-robosplat-env"
+version = "0.1.0"
+requires-python = "==3.10.*"
+dependencies = [
+    "torch==2.4.1",
+    "torchvision==0.19.1",
+    "gsplat==1.5.3+pt24cu124",
+    "sapien==3.0.0b1",
+    "numpy==1.26.1",
+    "pillow==10.4.0",
+    "mplib==0.2.1",
+    "h5py==3.13.0",
+    "click==8.1.8",
+    "roboticstoolbox-python==1.1.1",
+    "rtb-data==1.0.1",  # 2.0.0 moved the Franka meshes; roboticstoolbox 1.1.1 needs the old layout
+    "spatialgeometry==1.1.0",  # 1.4 stops on the collision meshes that rtb-data 1.0.1 does not ship
+    "e3nn==0.5.5",
+    "einops==0.7.0",
+    "plyfile==1.1",
+    "scipy>=1.11",
+    "imageio>=2.34",
+    "imageio-ffmpeg>=0.5",
+    "iopath>=0.1.10",
+    "fvcore>=0.1.5",
+    "setuptools<75",
+    "wheel",
+    "ninja",
+]
+
+[tool.uv]
+package = false
+
+[[tool.uv.index]]
+name = "pytorch-cu124"
+url = "https://download.pytorch.org/whl/cu124"
+explicit = true
+
+[[tool.uv.index]]
+name = "gsplat-pt24cu124"
+url = "https://docs.gsplat.studio/whl/pt24cu124"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu124" }
+torchvision = { index = "pytorch-cu124" }
+gsplat = { index = "gsplat-pt24cu124" }

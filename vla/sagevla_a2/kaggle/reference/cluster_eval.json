@@ -1,0 +1,486 @@
+{
+ "what": "Outcome of each episode of the cluster run, reasoning none (vla/sagevla_a2 eval stage).",
+ "run": "main",
+ "episodes": {
+  "paraphrase/0": {
+   "goal": "left",
+   "seed": 10000,
+   "success": false,
+   "dist": 0.1798
+  },
+  "paraphrase/1": {
+   "goal": "right",
+   "seed": 10001,
+   "success": false,
+   "dist": 0.3499
+  },
+  "paraphrase/10": {
+   "goal": "left",
+   "seed": 10010,
+   "success": false,
+   "dist": 0.1054
+  },
+  "paraphrase/11": {
+   "goal": "right",
+   "seed": 10011,
+   "success": false,
+   "dist": 0.1934
+  },
+  "paraphrase/12": {
+   "goal": "left",
+   "seed": 10012,
+   "success": false,
+   "dist": 0.1519
+  },
+  "paraphrase/13": {
+   "goal": "right",
+   "seed": 10013,
+   "success": false,
+   "dist": 0.1578
+  },
+  "paraphrase/14": {
+   "goal": "left",
+   "seed": 10014,
+   "success": true,
+   "dist": 0.0185
+  },
+  "paraphrase/15": {
+   "goal": "right",
+   "seed": 10015,
+   "success": false,
+   "dist": 0.1674
+  },
+  "paraphrase/16": {
+   "goal": "left",
+   "seed": 10016,
+   "success": true,
+   "dist": 0.0355
+  },
+  "paraphrase/17": {
+   "goal": "right",
+   "seed": 10017,
+   "success": false,
+   "dist": 0.1473
+  },
+  "paraphrase/18": {
+   "goal": "left",
+   "seed": 10018,
+   "success": false,
+   "dist": 0.1649
+  },
+  "paraphrase/19": {
+   "goal": "right",
+   "seed": 10019,
+   "success": true,
+   "dist": 0.0069
+  },
+  "paraphrase/2": {
+   "goal": "left",
+   "seed": 10002,
+   "success": false,
+   "dist": 0.2218
+  },
+  "paraphrase/20": {
+   "goal": "left",
+   "seed": 10020,
+   "success": true,
+   "dist": 0.0241
+  },
+  "paraphrase/21": {
+   "goal": "right",
+   "seed": 10021,
+   "success": false,
+   "dist": 0.1888
+  },
+  "paraphrase/22": {
+   "goal": "left",
+   "seed": 10022,
+   "success": false,
+   "dist": 0.1997
+  },
+  "paraphrase/23": {
+   "goal": "right",
+   "seed": 10023,
+   "success": true,
+   "dist": 0.0184
+  },
+  "paraphrase/24": {
+   "goal": "left",
+   "seed": 10024,
+   "success": false,
+   "dist": 0.1505
+  },
+  "paraphrase/25": {
+   "goal": "right",
+   "seed": 10025,
+   "success": false,
+   "dist": 0.184
+  },
+  "paraphrase/26": {
+   "goal": "left",
+   "seed": 10026,
+   "success": false,
+   "dist": 0.1598
+  },
+  "paraphrase/27": {
+   "goal": "right",
+   "seed": 10027,
+   "success": false,
+   "dist": 0.2211
+  },
+  "paraphrase/28": {
+   "goal": "left",
+   "seed": 10028,
+   "success": false,
+   "dist": 0.2652
+  },
+  "paraphrase/29": {
+   "goal": "right",
+   "seed": 10029,
+   "success": true,
+   "dist": 0.0173
+  },
+  "paraphrase/3": {
+   "goal": "right",
+   "seed": 10003,
+   "success": false,
+   "dist": 0.2023
+  },
+  "paraphrase/30": {
+   "goal": "left",
+   "seed": 10030,
+   "success": true,
+   "dist": 0.026
+  },
+  "paraphrase/31": {
+   "goal": "right",
+   "seed": 10031,
+   "success": false,
+   "dist": 0.1738
+  },
+  "paraphrase/32": {
+   "goal": "left",
+   "seed": 10032,
+   "success": false,
+   "dist": 0.1589
+  },
+  "paraphrase/33": {
+   "goal": "right",
+   "seed": 10033,
+   "success": false,
+   "dist": 0.2458
+  },
+  "paraphrase/34": {
+   "goal": "left",
+   "seed": 10034,
+   "success": true,
+   "dist": 0.0306
+  },
+  "paraphrase/35": {
+   "goal": "right",
+   "seed": 10035,
+   "success": false,
+   "dist": 0.2076
+  },
+  "paraphrase/36": {
+   "goal": "left",
+   "seed": 10036,
+   "success": false,
+   "dist": 0.1843
+  },
+  "paraphrase/37": {
+   "goal": "right",
+   "seed": 10037,
+   "success": false,
+   "dist": 0.1631
+  },
+  "paraphrase/38": {
+   "goal": "left",
+   "seed": 10038,
+   "success": true,
+   "dist": 0.0355
+  },
+  "paraphrase/39": {
+   "goal": "right",
+   "seed": 10039,
+   "success": false,
+   "dist": 0.2087
+  },
+  "paraphrase/4": {
+   "goal": "left",
+   "seed": 10004,
+   "success": false,
+   "dist": 0.1802
+  },
+  "paraphrase/5": {
+   "goal": "right",
+   "seed": 10005,
+   "success": false,
+   "dist": 0.1862
+  },
+  "paraphrase/6": {
+   "goal": "left",
+   "seed": 10006,
+   "success": false,
+   "dist": 0.259
+  },
+  "paraphrase/7": {
+   "goal": "right",
+   "seed": 10007,
+   "success": false,
+   "dist": 0.2335
+  },
+  "paraphrase/8": {
+   "goal": "left",
+   "seed": 10008,
+   "success": false,
+   "dist": 0.2153
+  },
+  "paraphrase/9": {
+   "goal": "right",
+   "seed": 10009,
+   "success": false,
+   "dist": 0.167
+  },
+  "train/0": {
+   "goal": "left",
+   "seed": 10000,
+   "success": false,
+   "dist": 0.1773
+  },
+  "train/1": {
+   "goal": "right",
+   "seed": 10001,
+   "success": false,
+   "dist": 0.3131
+  },
+  "train/10": {
+   "goal": "left",
+   "seed": 10010,
+   "success": false,
+   "dist": 0.2192
+  },
+  "train/11": {
+   "goal": "right",
+   "seed": 10011,
+   "success": false,
+   "dist": 0.1758
+  },
+  "train/12": {
+   "goal": "left",
+   "seed": 10012,
+   "success": false,
+   "dist": 0.1416
+  },
+  "train/13": {
+   "goal": "right",
+   "seed": 10013,
+   "success": false,
+   "dist": 0.0566
+  },
+  "train/14": {
+   "goal": "left",
+   "seed": 10014,
+   "success": false,
+   "dist": 0.1849
+  },
+  "train/15": {
+   "goal": "right",
+   "seed": 10015,
+   "success": false,
+   "dist": 0.1558
+  },
+  "train/16": {
+   "goal": "left",
+   "seed": 10016,
+   "success": false,
+   "dist": 0.2036
+  },
+  "train/17": {
+   "goal": "right",
+   "seed": 10017,
+   "success": false,
+   "dist": 0.1617
+  },
+  "train/18": {
+   "goal": "left",
+   "seed": 10018,
+   "success": true,
+   "dist": 0.0207
+  },
+  "train/19": {
+   "goal": "right",
+   "seed": 10019,
+   "success": true,
+   "dist": 0.0125
+  },
+  "train/2": {
+   "goal": "left",
+   "seed": 10002,
+   "success": false,
+   "dist": 0.2035
+  },
+  "train/20": {
+   "goal": "left",
+   "seed": 10020,
+   "success": true,
+   "dist": 0.0219
+  },
+  "train/21": {
+   "goal": "right",
+   "seed": 10021,
+   "success": false,
+   "dist": 0.1889
+  },
+  "train/22": {
+   "goal": "left",
+   "seed": 10022,
+   "success": false,
+   "dist": 0.2278
+  },
+  "train/23": {
+   "goal": "right",
+   "seed": 10023,
+   "success": true,
+   "dist": 0.0157
+  },
+  "train/24": {
+   "goal": "left",
+   "seed": 10024,
+   "success": false,
+   "dist": 0.1569
+  },
+  "train/25": {
+   "goal": "right",
+   "seed": 10025,
+   "success": false,
+   "dist": 0.1828
+  },
+  "train/26": {
+   "goal": "left",
+   "seed": 10026,
+   "success": false,
+   "dist": 0.2808
+  },
+  "train/27": {
+   "goal": "right",
+   "seed": 10027,
+   "success": true,
+   "dist": 0.0152
+  },
+  "train/28": {
+   "goal": "left",
+   "seed": 10028,
+   "success": false,
+   "dist": 0.2328
+  },
+  "train/29": {
+   "goal": "right",
+   "seed": 10029,
+   "success": false,
+   "dist": 0.1659
+  },
+  "train/3": {
+   "goal": "right",
+   "seed": 10003,
+   "success": false,
+   "dist": 0.2742
+  },
+  "train/30": {
+   "goal": "left",
+   "seed": 10030,
+   "success": false,
+   "dist": 0.1659
+  },
+  "train/31": {
+   "goal": "right",
+   "seed": 10031,
+   "success": false,
+   "dist": 0.1688
+  },
+  "train/32": {
+   "goal": "left",
+   "seed": 10032,
+   "success": false,
+   "dist": 0.1911
+  },
+  "train/33": {
+   "goal": "right",
+   "seed": 10033,
+   "success": false,
+   "dist": 0.1717
+  },
+  "train/34": {
+   "goal": "left",
+   "seed": 10034,
+   "success": false,
+   "dist": 0.2283
+  },
+  "train/35": {
+   "goal": "right",
+   "seed": 10035,
+   "success": false,
+   "dist": 0.212
+  },
+  "train/36": {
+   "goal": "left",
+   "seed": 10036,
+   "success": false,
+   "dist": 0.1655
+  },
+  "train/37": {
+   "goal": "right",
+   "seed": 10037,
+   "success": false,
+   "dist": 0.1634
+  },
+  "train/38": {
+   "goal": "left",
+   "seed": 10038,
+   "success": false,
+   "dist": 0.2384
+  },
+  "train/39": {
+   "goal": "right",
+   "seed": 10039,
+   "success": false,
+   "dist": 0.2144
+  },
+  "train/4": {
+   "goal": "left",
+   "seed": 10004,
+   "success": false,
+   "dist": 0.1831
+  },
+  "train/5": {
+   "goal": "right",
+   "seed": 10005,
+   "success": false,
+   "dist": 0.1917
+  },
+  "train/6": {
+   "goal": "left",
+   "seed": 10006,
+   "success": false,
+   "dist": 0.2265
+  },
+  "train/7": {
+   "goal": "right",
+   "seed": 10007,
+   "success": false,
+   "dist": 0.2327
+  },
+  "train/8": {
+   "goal": "left",
+   "seed": 10008,
+   "success": false,
+   "dist": 0.2309
+  },
+  "train/9": {
+   "goal": "right",
+   "seed": 10009,
+   "success": false,
+   "dist": 0.16
+  }
+ }
+}

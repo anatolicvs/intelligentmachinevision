@@ -1,0 +1,21 @@
+# pixi workspace of the build tools for the two CUDA extensions of the RoboSplat upstream check (no conda).
+# install.sh copies it to $IMV_DATA/robosplat/toolenv/pixi.toml. torch 2.4.1+cu124 needs a CUDA 12.4 compiler;
+# cuda-cccl gives CUB for PyTorch3D; the torch headers need the cuSPARSE, cuBLAS, cuSOLVER and cuRAND headers. All packages come from conda-forge.
+[workspace]
+name = "drone-splat-toolenv"
+channels = ["conda-forge"]
+platforms = ["linux-64"]
+
+[dependencies]
+cuda-version = "12.4.*"
+cuda-nvcc = "12.4.*"
+cuda-cudart-dev = "12.4.*"
+cuda-cccl = "12.4.*"
+libcusparse-dev = "12.*"
+libcublas-dev = "12.4.*"
+libcusolver-dev = "11.*"
+libcurand-dev = "10.*"
+gxx_linux-64 = "12.*"
+gcc_linux-64 = "12.*"
+ninja = "*"
+uv = "*"

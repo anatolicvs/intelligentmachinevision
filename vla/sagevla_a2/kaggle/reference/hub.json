@@ -1,0 +1,9 @@
+{
+ "repo": "anatolicvs/sagevla-a2-so101-mujoco",
+ "revision": "2f6e2159e5e323a1bf305d518bce3cf1928ee7e7",
+ "sha256": {
+  "model.safetensors": "352774b315f6ec74a79d6eeee8db3f94bf7c533da88d85de43a17e61397b5eff",
+  "config.json": "b36c2aeb1d3baedd6ddd057cb2351d894ff9baf6d253de1fdeb8e00dfd76494b",
+  "stats.json": "9a39914966b41d89d9792ef0efd76a7baceb7afd7cdc999a8718d569f74ca8a4"
+ }
+}
