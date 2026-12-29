@@ -37,6 +37,15 @@ Our cluster runs jobs through Slurm. Thus the Slurm backend is ours: one array t
 Run every command from the folder `reinforcement_learning/` of the repository.
 Start each Python command with `pixi run --frozen`. Plain `pixi run` stops on a network fetch on our cluster.
 
+The learners stand in `reinforcement_learning/exercises/`, files of a course.
+If your copy of the repository has no such folder, build it once, from the repository root.
+The command fetches the files from the repository of the course and fills in our lines:
+
+```bash
+python -c "from reinforcement_learning.kaggle.course_fill import build_lab; build_lab('rl_lab')"
+export PYTHONPATH=$PWD/rl_lab/reinforcement_learning
+```
+
 | Concept | Meaning | Code | Page section |
 |---|---|---|---|
 | Algorithm as a function | One call trains one run. Each hyperparameter is a keyword argument. | [`algos.py:62`](algos.py) `ppo`, [`algos.py:163`](algos.py) `dqn` | Launching from Scripts |

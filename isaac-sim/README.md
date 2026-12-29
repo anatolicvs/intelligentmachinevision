@@ -64,6 +64,14 @@ Both simulators have the methods `reset` and `step`. Inside they differ:
 | `rerun-sdk` | Rerun files | For example in `third_party/mujoco_playground/.venv` |
 | Singularity and a GPU with RT cores | Isaac Sim | See [Containers and Slurm](#containers-and-slurm) |
 
+If your copy of the repository has no folder `reinforcement_learning/exercises/`, build it once, from the repository root.
+The command fetches the files from the repository of the course and fills in our lines:
+
+```bash
+python -c "from reinforcement_learning.kaggle.course_fill import build_lab; build_lab('rl_lab')"
+export PYTHONPATH=$PWD/rl_lab/reinforcement_learning
+```
+
 ## Quickstart
 
 Run the tests and the tutorials from the repository root:

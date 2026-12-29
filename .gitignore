@@ -53,3 +53,6 @@ interactive_math/pages/
 # A film straight from a phone can hold the place where it was taken.
 real2sim2real/assets/*.mov
 real2sim2real/assets/*.MOV
+
+# reinforcement_learning/kaggle/course_fill.py builds the course learners here.
+/rl_lab/
