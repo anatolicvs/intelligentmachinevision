@@ -53,7 +53,7 @@ Each request starts with the same 8 solved examples. Prefix caching keeps the wo
 | Our code | [`gsm8k_eval.py`](gsm8k_eval.py), [`gsm8k_rewards.py`](gsm8k_rewards.py), [`serve_bench.py`](serve_bench.py), [`toy_core_algos.py`](toy_core_algos.py), [`kaggle_eval.py`](kaggle_eval.py), [`report.py`](report.py), [`stage_hub.py`](stage_hub.py), [`install_env.sh`](install_env.sh), [`slurms/verl_gsm8k.sh`](../../slurms/verl_gsm8k.sh), the GDPO fix [`env/gdpo_v1_reward_keys.patch`](env/gdpo_v1_reward_keys.patch) (it shows lines of verl, Apache-2.0) |
 | Jobs | Slurm 26185145 (2026-12-08): checks, base score, GRPO in 889 s, merge, final score, load test. The stages `pair`, `async` and `async_sep` ran as smoke tests of 4 steps (Slurm 26185144) |
 | Tests | `pytest reinforcement_learning/verl` in the verl environment: 28 passed, 1 skipped, 2026-12-29 |
-| Kaggle notebook | [`kaggle/verl_gsm8k_grpo.ipynb`](kaggle/verl_gsm8k_grpo.ipynb): the GRPO math of verl on a hand-made batch (CPU), then base against post-trained model on 250 test questions (one T4) |
+| Kaggle notebook | [Run it on Kaggle](https://www.kaggle.com/code/aytacozkan/verl-grpo-on-gsm8k-with-qwen2-5-1-5b), source [`kaggle/verl_gsm8k_grpo.ipynb`](kaggle/verl_gsm8k_grpo.ipynb): the GRPO math of verl on a hand-made batch (CPU), then base against post-trained model on 250 test questions. 7.5 minutes on two T4 ([`results/kaggle/`](results/kaggle/t4x2_2026-12-31.json)) |
 | Hugging Face | [`qwen2.5-gsm8k-grpo-verl`](https://huggingface.co/anatolicvs/qwen2.5-gsm8k-grpo-verl) (merged safetensors and a model card) |
 
 ### 1.2 Quick reference

@@ -68,7 +68,7 @@ This notebook does two things:
 1. It runs the GRPO math of verl (`core_algos.py`) on a batch of 8 answers that you can check by hand (CPU).
 2. It scores the base model and the post-trained model on the first __SUBSET__ GSM8K test questions (one GPU).
 
-**Analogy.** A teacher gives one exercise to 8 students. The teacher does not grade on an absolute scale.
+A teacher gives one exercise to 8 students. The teacher does not grade on an absolute scale.
 Each student gets the score minus the class mean, divided by the spread of the class (the group advantage).
 Students above the mean learn "do more of this", students below learn "do less of this".
 A clip limits how far one lesson can move a student (the PPO clip).
@@ -182,7 +182,7 @@ print("hand values: equal")
 EVAL_TEXT = """
 ## 3. Base model and post-trained model on GSM8K
 
-**Do.** Run `kaggle_eval.py` for each model. It does these steps:
+Run `kaggle_eval.py` for each model. It does these steps:
 
 1. It downloads the GSM8K test split at the pinned revision and takes the first `N` questions.
 2. It adds the instruction of verl's data script: `Let's think step by step and output the final answer after "####".`
@@ -255,7 +255,8 @@ for label, r in RESULT.items():
 for label, e in EXPECTED.items():
     print(f"cluster, full test split ({e['questions_full']} questions), {label}: {e['full_test']}")
 print()
-print("post-trained model, first answer:")
+verdict = "correct" if RESULT["grpo"]["per_question"]["strict"][0] else "wrong"
+print(f"post-trained model, answer to the first test question ({verdict} by the strict score):")
 print(RESULT["grpo"]["example"]["greedy_completion"][:1200])
 '''
 
@@ -290,12 +291,9 @@ CLOSING = """
 
 
 def runtime_text() -> str:
-    proof = HERE / "proof" / "proof.json"
-    note = "Not measured on Kaggle."
-    if proof.is_file():
-        p = json.loads(proof.read_text())
-        note += f" The local test run ({p.get('machine', 'CPU')}, {p.get('questions', '?')} questions) took {p.get('total_seconds', '?')} s."
-    return note
+    """The time of the newest run on Kaggle, from results/kaggle/ (the file is the notebook_results.json of that run)."""
+    run = json.loads(sorted((RESULTS / "kaggle").glob("t4x2_*.json"))[-1].read_text())
+    return f"{run['total_seconds'] / 60:.1f} minutes on Kaggle with {len(run['gpus'])} x {run['gpus'][0]}, {run['questions']} questions."
 
 
 def fill(text: str) -> str:

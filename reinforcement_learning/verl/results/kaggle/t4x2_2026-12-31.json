@@ -1,0 +1,40 @@
+{
+ "model": "anatolicvs/qwen2.5-gsm8k-grpo-verl",
+ "base": "Qwen/Qwen2.5-1.5B-Instruct",
+ "questions": 250,
+ "max_new_tokens": 1024,
+ "gpus": [
+  "Tesla T4",
+  "Tesla T4"
+ ],
+ "toy_grpo_advantage": [
+  0.866,
+  -0.866,
+  -0.866,
+  0.866,
+  0.5,
+  0.5,
+  0.5,
+  -1.5
+ ],
+ "scores": {
+  "base": {
+   "strict": 0.092,
+   "flexible": 0.66,
+   "last_number": 0.688,
+   "format": 0.116
+  },
+  "grpo": {
+   "strict": 0.792,
+   "flexible": 0.792,
+   "last_number": 0.792,
+   "format": 0.988
+  }
+ },
+ "strict_equal_to_cluster": {
+  "base": 210,
+  "grpo": 215
+ },
+ "evaluation_seconds": 441.3,
+ "total_seconds": 450.6
+}
